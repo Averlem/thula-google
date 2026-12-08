@@ -1,0 +1,22 @@
+{
+ "osm:nuwara-eliya": {
+  "moe_rows": 543,
+  "osm_features_named": 113,
+  "located": 543,
+  "by_source": {
+   "division_centroid": 471,
+   "osm": 72
+  },
+  "osm_match_coverage": 0.1326,
+  "review_candidates": 15,
+  "null_rates": {
+   "name": 0.0,
+   "zone": 0.0,
+   "division": 0.0,
+   "medium": 0.0,
+   "type": 0.0
+  },
+  "accept_threshold": 85.0,
+  "review_threshold": 70.0
+ }
+}

@@ -1,0 +1,164 @@
+{
+  "district": "Nuwara Eliya",
+  "sources": {
+    "2.2": {
+      "title": "Teachers 2024 (national, by type of school)",
+      "url": "https://dmb.moe.gov.lk/2024/02/02_Excel/Tbl20240202.xlsx"
+    },
+    "2.3": {
+      "title": "Students 2024 (national, by type of school and medium)",
+      "url": "https://dmb.moe.gov.lk/2024/02/02_Excel/Tbl20240203.xlsx"
+    },
+    "2.6": {
+      "title": "Government schools, students and teachers by district 2024",
+      "url": "https://dmb.moe.gov.lk/2024/02/02_Excel/Tbl20240206.xlsx"
+    },
+    "3.1": {
+      "title": "Government schools by type of school 2024",
+      "url": "https://dmb.moe.gov.lk/2024/03/03_Excel/Tbl20240301.xlsx"
+    },
+    "3.2": {
+      "title": "National and provincial schools 2024",
+      "url": "https://dmb.moe.gov.lk/2024/03/03_Excel/Tbl20240302.xlsx"
+    },
+    "3.3": {
+      "title": "Government schools by medium 2024",
+      "url": "https://dmb.moe.gov.lk/2024/03/03_Excel/Tbl20240303.xlsx"
+    },
+    "4.12": {
+      "title": "Total A/L students by medium 2024",
+      "url": "https://dmb.moe.gov.lk/2024/04/04_Excel/Tbl20240412.xlsx"
+    },
+    "4.13": {
+      "title": "Total (1-13) students by medium 2024",
+      "url": "https://dmb.moe.gov.lk/2024/04/04_Excel/Tbl20240413.xlsx"
+    },
+    "4.14": {
+      "title": "Students by type of school 2024",
+      "url": "https://dmb.moe.gov.lk/2024/04/04_Excel/Tbl20240414.xlsx"
+    },
+    "5.12": {
+      "title": "Total A/L students in national schools 2024",
+      "url": "https://dmb.moe.gov.lk/2024/05/05_Excel/Tbl20240512.xlsx"
+    }
+  },
+  "real": {
+    "schools_total": 551,
+    "national_schools": 8,
+    "provincial_schools": 543,
+    "schools_by_type": {
+      "1AB": 37,
+      "1C": 95,
+      "Type2": 145,
+      "Type3": 274
+    },
+    "schools_by_medium": {
+      "S": 212,
+      "T": 309,
+      "S/T": 3,
+      "S/E": 14,
+      "T/E": 11,
+      "S/T/E": 2
+    },
+    "students_total": 146564,
+    "students_by_medium": {
+      "si": 56785,
+      "ta": 87301,
+      "bilingual": 2202
+    },
+    "students_by_type": {
+      "1AB": 41497,
+      "1C": 43826,
+      "Type2": 32844,
+      "Type3": 28585
+    },
+    "al_students_by_medium": {
+      "si": 6778,
+      "ta": 7084,
+      "en": 84
+    },
+    "al_students_national_schools": {
+      "si": 2016,
+      "ta": 249,
+      "bilingual": 0
+    },
+    "teachers_total": 9532,
+    "national_students_per_teacher_by_type": {
+      "1AB": 19.367,
+      "1C": 15.249,
+      "Type2": 11.387,
+      "Type3": 17.367
+    },
+    "central_province_teachers_2024": 32313,
+    "rti_central_vacancies_2026": {
+      "source": "The Morning, 22 Sep 2026, Ministry RTI response (project doc source [1])",
+      "vacancies_total": 6961,
+      "sinhala": 4420,
+      "tamil": 2280,
+      "english": 261
+    },
+    "national_teacher_plan": {
+      "source": "The Morning, 25 Oct 2026 (project doc source [2]); RTI vacancies 40,185 (source [1])",
+      "new_teachers_planned": 30000,
+      "vacancies_national": 40185
+    }
+  },
+  "estimate": {
+    "teachers_by_type": {
+      "value": {
+        "1AB": 2139,
+        "1C": 2870,
+        "Type2": 2880,
+        "Type3": 1643
+      },
+      "method": "district teachers (2.6) split by students by type (4.14) / national STR by type (2.2, 2.3)"
+    },
+    "national_school_students": {
+      "value": 11325,
+      "method": "national-school A/L students (5.12) / assumed A/L share 0.2"
+    },
+    "national_school_teachers": {
+      "value": 584,
+      "method": "national-school students / 1AB national STR"
+    },
+    "provincial_teachers": {
+      "value": 8948,
+      "method": "district teachers - national-school teachers"
+    },
+    "provincial_students_by_medium": {
+      "value": {
+        "si": 46705,
+        "ta": 86056
+      },
+      "method": "4.13 minus national estimate split by 5.12 medium shares"
+    },
+    "provincial_students_by_type": {
+      "value": {
+        "1AB": 30172,
+        "1C": 43826,
+        "Type2": 32844,
+        "Type3": 28585
+      },
+      "method": "4.14 with national estimate removed from 1AB"
+    },
+    "provincial_al_students_by_medium": {
+      "value": {
+        "si": 4762,
+        "ta": 6835
+      },
+      "method": "4.12 minus 5.12"
+    },
+    "vacancy_rate": {
+      "value": 0.1772,
+      "method": "Central Province RTI vacancies (Sep 2026) / (Central teachers 2024 + vacancies); applied to the district; years differ (2024 counts vs 2026 vacancies)"
+    },
+    "required_places_provincial": {
+      "value": 10876,
+      "method": "provincial teachers / (1 - vacancy rate)"
+    },
+    "recruit_ratio": {
+      "value": 0.747,
+      "method": "planned new teachers / national vacancies; the union expects fewer"
+    }
+  }
+}

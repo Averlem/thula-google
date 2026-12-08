@@ -83,6 +83,14 @@ not offered there run in the nearest supported location, and each exception is l
 | `infra/`, `scripts/` | Terraform and the helper scripts it runs |
 | `eval/` | evaluation harness and results |
 
+## Data sources
+
+- Schools, students and teacher totals: Ministry of Education, School Census 2024 tables (`data/raw/moe2024`).
+- School locations: 72 of 543 schools matched to OpenStreetMap (© OpenStreetMap contributors, ODbL,
+  https://www.openstreetmap.org/copyright); the rest are placed at their division's centroid and labelled so.
+- Circular: National Teacher Transfer Policy, circular 20/2007 (Ministry of Education), in English, Sinhala and Tamil.
+- Every assumption behind the synthetic teachers is listed in `data/ASSUMPTIONS.md`.
+
 ## Known limits
 
 - Sinhala and Tamil interface strings and glossary terms were machine-drafted and are marked

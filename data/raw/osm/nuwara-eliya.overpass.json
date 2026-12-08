@@ -1,0 +1,2057 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-08T16:52:40Z",
+    "timestamp_areas_base": "2026-12-08T12:49:35Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1830414104,
+  "lat": 6.8895920,
+  "lon": 80.5961975,
+  "tags": {
+    "addr:city": "hatton",
+    "addr:street": "Dunbar Road",
+    "amenity": "school",
+    "name": "Highland Central College"
+  }
+},
+{
+  "type": "node",
+  "id": 1834947637,
+  "lat": 7.0563069,
+  "lon": 80.5705529,
+  "tags": {
+    "addr:city": "Hapugastalawa, Srilanka",
+    "addr:street": "Hurihela Road",
+    "amenity": "school",
+    "name": "Al Minhaj National School",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 1834947714,
+  "lat": 7.0518012,
+  "lon": 80.5919958,
+  "tags": {
+    "amenity": "school",
+    "name": "Harangala Primary School"
+  }
+},
+{
+  "type": "node",
+  "id": 3393447974,
+  "lat": 6.9720881,
+  "lon": 80.7777290,
+  "tags": {
+    "addr:city": "Nuwara Eliya",
+    "amenity": "school",
+    "name": "Girls' High School"
+  }
+},
+{
+  "type": "node",
+  "id": 3770199610,
+  "lat": 7.1003492,
+  "lon": 80.6432759,
+  "tags": {
+    "amenity": "school",
+    "name": "Delta Gemunupura College"
+  }
+},
+{
+  "type": "node",
+  "id": 4435551272,
+  "lat": 7.0419312,
+  "lon": 80.6320814,
+  "tags": {
+    "amenity": "school",
+    "name": "Rojasangama Maha Vidyalaya"
+  }
+},
+{
+  "type": "node",
+  "id": 4437596327,
+  "lat": 7.0648649,
+  "lon": 80.5527787,
+  "tags": {
+    "amenity": "school",
+    "name": "Gorokoya School"
+  }
+},
+{
+  "type": "node",
+  "id": 4437614117,
+  "lat": 7.0543058,
+  "lon": 80.5886279,
+  "tags": {
+    "addr:city": "Harangala",
+    "addr:street": "Harangala Road",
+    "amenity": "school",
+    "name": "Harangala Vidyalaya"
+  }
+},
+{
+  "type": "node",
+  "id": 4437616319,
+  "lat": 7.0507993,
+  "lon": 80.6628390,
+  "tags": {
+    "amenity": "school",
+    "name": "Niyamgamdora School"
+  }
+},
+{
+  "type": "node",
+  "id": 4442011587,
+  "lat": 6.9183415,
+  "lon": 80.5064626,
+  "tags": {
+    "addr:street": "Norton - Maskeliya Road",
+    "amenity": "school",
+    "name": "Kiriwan Eliya School"
+  }
+},
+{
+  "type": "node",
+  "id": 4443541025,
+  "lat": 6.8297657,
+  "lon": 80.5747430,
+  "tags": {
+    "addr:city": "maskeliya",
+    "addr:street": "vidyalaya mawatha",
+    "amenity": "school",
+    "name": "Samaneliya navodya vidyalaya"
+  }
+},
+{
+  "type": "node",
+  "id": 4443924907,
+  "lat": 6.8624130,
+  "lon": 80.7084533,
+  "tags": {
+    "addr:city": "Agarapathana",
+    "amenity": "school",
+    "name": "Agarapathana Sinhala School"
+  }
+},
+{
+  "type": "node",
+  "id": 4443924908,
+  "lat": 6.8606128,
+  "lon": 80.7104274,
+  "tags": {
+    "addr:city": "Agarapatana",
+    "amenity": "school",
+    "name": "Agarapatana Tamil Maha Vidyalayam"
+  }
+},
+{
+  "type": "node",
+  "id": 4458867402,
+  "lat": 7.0721039,
+  "lon": 80.5689409,
+  "tags": {
+    "amenity": "school",
+    "name": "CP/ Kot/ Kahira Muslim Vidyalaya"
+  }
+},
+{
+  "type": "node",
+  "id": 4711093189,
+  "lat": 7.0792332,
+  "lon": 80.6581843,
+  "tags": {
+    "addr:street": "Peradeniya - Badulla - Chenkaladi Road",
+    "amenity": "school",
+    "name": "Weerasekara collge"
+  }
+},
+{
+  "type": "node",
+  "id": 4882143896,
+  "lat": 6.9385097,
+  "lon": 80.7466230,
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "node",
+  "id": 4890143757,
+  "lat": 6.9859569,
+  "lon": 80.4926473,
+  "tags": {
+    "amenity": "school",
+    "name": "Ginigathhena Central College"
+  }
+},
+{
+  "type": "node",
+  "id": 5211060846,
+  "lat": 7.1050169,
+  "lon": 80.8257066,
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "node",
+  "id": 5220190796,
+  "lat": 7.0138064,
+  "lon": 80.8617139,
+  "tags": {
+    "amenity": "school",
+    "education": "school",
+    "name": "Ragala High School",
+    "name:si": "රාගල උසස් පාසල"
+  }
+},
+{
+  "type": "node",
+  "id": 5255327267,
+  "lat": 7.0571505,
+  "lon": 80.6508464,
+  "tags": {
+    "amenity": "school",
+    "name": "Hadunuwewa Central Collage"
+  }
+},
+{
+  "type": "node",
+  "id": 5274043368,
+  "lat": 6.9298890,
+  "lon": 80.4905917,
+  "tags": {
+    "amenity": "school",
+    "name": "Laxapana Central College"
+  }
+},
+{
+  "type": "node",
+  "id": 5395803304,
+  "lat": 7.0311232,
+  "lon": 80.9078345,
+  "tags": {
+    "amenity": "school",
+    "name": "Rupaha School"
+  }
+},
+{
+  "type": "node",
+  "id": 5623994832,
+  "lat": 7.0553871,
+  "lon": 80.5724629,
+  "tags": {
+    "addr:city": "hapugastalawa",
+    "addr:postcode": "20668",
+    "addr:street": "Nawalapitiya - Harangala Road",
+    "amenity": "school",
+    "name": "An Noor Primary School",
+    "operator": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 5678396549,
+  "lat": 7.0346345,
+  "lon": 80.7831493,
+  "tags": {
+    "amenity": "school",
+    "name": "Udawela Maha Vidyalaya"
+  }
+},
+{
+  "type": "node",
+  "id": 6185575101,
+  "lat": 7.0535291,
+  "lon": 80.9279805,
+  "tags": {
+    "amenity": "school",
+    "name": "Madulla Maha Vidyalaya"
+  }
+},
+{
+  "type": "node",
+  "id": 6186156931,
+  "lat": 7.0711825,
+  "lon": 80.5819407,
+  "tags": {
+    "amenity": "school",
+    "name": "Nayapana Maha Vidyalaya"
+  }
+},
+{
+  "type": "node",
+  "id": 6387800405,
+  "lat": 7.0369690,
+  "lon": 80.9218892,
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "node",
+  "id": 6576256313,
+  "lat": 7.0698516,
+  "lon": 80.8137479,
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "node",
+  "id": 6594239697,
+  "lat": 7.0757262,
+  "lon": 80.8683121,
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "node",
+  "id": 6594240814,
+  "lat": 7.0727131,
+  "lon": 80.8402428,
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "node",
+  "id": 7066604317,
+  "lat": 7.0256023,
+  "lon": 80.8755303,
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "node",
+  "id": 7276381695,
+  "lat": 7.1379326,
+  "lon": 80.7991032,
+  "tags": {
+    "amenity": "school",
+    "name": "Bogamuwa School"
+  }
+},
+{
+  "type": "node",
+  "id": 8598051558,
+  "lat": 7.0204531,
+  "lon": 80.8412050,
+  "tags": {
+    "amenity": "school",
+    "name": "Silverkandy Tamil Vidyalayam"
+  }
+},
+{
+  "type": "node",
+  "id": 9272074434,
+  "lat": 7.0685087,
+  "lon": 80.8418950,
+  "tags": {
+    "amenity": "school",
+    "name": "Highforest No.03 Tamil Vidyalayam"
+  }
+},
+{
+  "type": "node",
+  "id": 9288146401,
+  "lat": 6.9359100,
+  "lon": 80.6631428,
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "node",
+  "id": 9650997955,
+  "lat": 6.8812198,
+  "lon": 80.7137324,
+  "tags": {
+    "alt_name": "CP/N St. Regulars Tamil Vidyalayam Lindula",
+    "amenity": "school",
+    "name": "CP/N St. Regulus Tamil Vidyalayam Lindula",
+    "note": "alt_name spelled according to sign, probably wrong"
+  }
+},
+{
+  "type": "node",
+  "id": 9771990680,
+  "lat": 6.8961247,
+  "lon": 80.7361256,
+  "tags": {
+    "addr:city": "maria",
+    "addr:street": "Elgin - Maria Road",
+    "amenity": "school",
+    "grades": "1 to 11",
+    "name": "CP/N/ Thangakelle No-01 Tamil Maha Vidyalayam",
+    "operator": "I.J.P Pradeepkumar",
+    "operator:type": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 9772132742,
+  "lat": 6.8972427,
+  "lon": 80.7194392,
+  "tags": {
+    "addr:city": "maria",
+    "addr:street": "Maria - Dessford Road",
+    "amenity": "school",
+    "grades": "1 to 13",
+    "name": "CP/N/ Maria Tamil Maha Vidyalayam"
+  }
+},
+{
+  "type": "node",
+  "id": 9774980740,
+  "lat": 6.7970015,
+  "lon": 80.6792487,
+  "tags": {
+    "addr:place": "Fetteresso",
+    "addr:subdistrict": "Norwood",
+    "addr:village": "Loinorn",
+    "amenity": "school",
+    "building": "residential",
+    "name": "St Marys C.C",
+    "year_of_construction": "2022-01-01"
+  }
+},
+{
+  "type": "node",
+  "id": 9775019020,
+  "lat": 6.9107488,
+  "lon": 80.5212814,
+  "tags": {
+    "amenity": "school",
+    "name": "ganapathy t.m.v"
+  }
+},
+{
+  "type": "node",
+  "id": 9775019021,
+  "lat": 6.9117527,
+  "lon": 80.5212867,
+  "tags": {
+    "amenity": "school",
+    "name": "vidulipura sinhala maha vidyalaya"
+  }
+},
+{
+  "type": "node",
+  "id": 9857668972,
+  "lat": 7.0219176,
+  "lon": 80.6790585,
+  "tags": {
+    "amenity": "school",
+    "name": "North Punduloya T.V School"
+  }
+},
+{
+  "type": "node",
+  "id": 10149057756,
+  "lat": 6.9465343,
+  "lon": 80.6365920,
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "node",
+  "id": 10928589848,
+  "lat": 6.9163075,
+  "lon": 80.6006243,
+  "tags": {
+    "amenity": "school",
+    "name": "cambridge Collage"
+  }
+},
+{
+  "type": "node",
+  "id": 10969460996,
+  "lat": 6.9355885,
+  "lon": 80.7353668,
+  "tags": {
+    "addr:city": "Nanuoya",
+    "addr:street": "Radella Short Cut Road",
+    "amenity": "school",
+    "name": "CP/N/Nawalar  College",
+    "name:ta": "மமா/நு/நாவலர் கல்லூரி"
+  }
+},
+{
+  "type": "node",
+  "id": 10991566492,
+  "lat": 6.9442877,
+  "lon": 80.7395956,
+  "tags": {
+    "amenity": "school",
+    "name": "N/GLASSUGH TAMIL VITHIYALAYAM"
+  }
+},
+{
+  "type": "node",
+  "id": 11636596004,
+  "lat": 6.8677165,
+  "lon": 80.6169256,
+  "tags": {
+    "amenity": "school",
+    "education": "school",
+    "name": "Montessori"
+  }
+},
+{
+  "type": "node",
+  "id": 11961091809,
+  "lat": 6.9164484,
+  "lon": 80.5900098,
+  "tags": {
+    "addr:city": "Hatton",
+    "addr:street": "Hatton - Maskeliya - Dalhousie Road,",
+    "amenity": "school",
+    "name": "Webster International School, Hatton",
+    "phone": "0512223000"
+  }
+},
+{
+  "type": "node",
+  "id": 11961143922,
+  "lat": 6.9098592,
+  "lon": 80.5874341,
+  "tags": {
+    "addr:city": "hatton",
+    "addr:street": "Avissawella- Hwy, Hatton",
+    "amenity": "school",
+    "name": "Highlevel International School"
+  }
+},
+{
+  "type": "node",
+  "id": 12169895175,
+  "lat": 7.1333888,
+  "lon": 80.8501299,
+  "tags": {
+    "amenity": "school",
+    "name": "Pannala Maha Vidyalaya"
+  }
+},
+{
+  "type": "node",
+  "id": 12183611513,
+  "lat": 7.0757042,
+  "lon": 80.9184790,
+  "tags": {
+    "amenity": "school",
+    "name": "Mahena Wewathenna School"
+  }
+},
+{
+  "type": "way",
+  "id": 288252643,
+  "center": {
+    "lat": 7.0493649,
+    "lon": 80.6055570
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Tyspane Kanda Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 330318571,
+  "center": {
+    "lat": 6.8938880,
+    "lon": 80.5998402
+  },
+  "tags": {
+    "addr:street": "Station Road",
+    "amenity": "school",
+    "name": "Sri Pada Central College",
+    "name:en": "Sri Pada Central College",
+    "opening_hours": "Mo-Fr 08:00-14:00"
+  }
+},
+{
+  "type": "way",
+  "id": 463816728,
+  "center": {
+    "lat": 7.1804203,
+    "lon": 80.7716182
+  },
+  "tags": {
+    "addr:city": "Hanguranketha",
+    "addr:street": "Thennekumbura - Rikillagaskada - Ragala Road",
+    "amenity": "school",
+    "name": "Diyathilaka Central College"
+  }
+},
+{
+  "type": "way",
+  "id": 486837447,
+  "center": {
+    "lat": 6.9591132,
+    "lon": 80.7712364
+  },
+  "tags": {
+    "addr:city": "Nuwara Eliya",
+    "addr:street": "A5 Peradeniya-Badulla-Chenkaladi Road",
+    "amenity": "school",
+    "name": "Gamini National School"
+  }
+},
+{
+  "type": "way",
+  "id": 489313718,
+  "center": {
+    "lat": 7.0913152,
+    "lon": 80.7973879
+  },
+  "tags": {
+    "addr:city": "Padiyapelella",
+    "addr:street": "Ragala - Rikillagaskada - Thennekumbura Road",
+    "amenity": "school",
+    "name": "Padiyapelella Primary School"
+  }
+},
+{
+  "type": "way",
+  "id": 490900543,
+  "center": {
+    "lat": 6.9693040,
+    "lon": 80.7703834
+  },
+  "tags": {
+    "addr:city": "Nuwara Eliya",
+    "addr:street": "Park Road",
+    "amenity": "school",
+    "name": "Good Shepherd Convent"
+  }
+},
+{
+  "type": "way",
+  "id": 492782530,
+  "center": {
+    "lat": 6.9408001,
+    "lon": 80.7716212
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Ruwan Eliya Vidyachakra Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 492783149,
+  "center": {
+    "lat": 6.9436994,
+    "lon": 80.7750501
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Tamil Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 492835927,
+  "center": {
+    "lat": 7.0632017,
+    "lon": 80.6834644
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Gamini Dissanayaka National School"
+  }
+},
+{
+  "type": "way",
+  "id": 496512617,
+  "center": {
+    "lat": 6.9389025,
+    "lon": 80.7465573
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Nanu Oya James Pieris Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 509675601,
+  "center": {
+    "lat": 7.0628683,
+    "lon": 80.6337556
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Maswela Gamunu Maha Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 509675611,
+  "center": {
+    "lat": 7.0727903,
+    "lon": 80.6725604
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 511529930,
+  "center": {
+    "lat": 6.8341839,
+    "lon": 80.5701222
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "St. Joseph's College"
+  }
+},
+{
+  "type": "way",
+  "id": 517388176,
+  "center": {
+    "lat": 6.9255741,
+    "lon": 80.6096144
+  },
+  "tags": {
+    "amenity": "school",
+    "check_date": "2024-05-19",
+    "grades": "1-13",
+    "name": "Kotagala Tamil Vidyalaya",
+    "operator:type": "government",
+    "religion": "all"
+  }
+},
+{
+  "type": "way",
+  "id": 517438682,
+  "center": {
+    "lat": 7.0972760,
+    "lon": 80.7986279
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Padiyapelella Maha Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 517438684,
+  "center": {
+    "lat": 7.0886429,
+    "lon": 80.8055674
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Ukuthule Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 518549566,
+  "center": {
+    "lat": 7.1141967,
+    "lon": 80.9069265
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 518549568,
+  "center": {
+    "lat": 7.0945193,
+    "lon": 80.8897537
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 538060231,
+  "center": {
+    "lat": 7.0591430,
+    "lon": 80.7715783
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Deegalahinna Maha Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 541401379,
+  "center": {
+    "lat": 7.1796823,
+    "lon": 80.7562816
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Hapuwala Primary School"
+  }
+},
+{
+  "type": "way",
+  "id": 541401387,
+  "center": {
+    "lat": 7.1276054,
+    "lon": 80.7378079
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Handawalapitiya Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 548949541,
+  "center": {
+    "lat": 7.0054619,
+    "lon": 80.7333239
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Kikiliyamana Maha Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 585632614,
+  "center": {
+    "lat": 6.9708989,
+    "lon": 80.7714309
+  },
+  "tags": {
+    "amenity": "school",
+    "building": "yes",
+    "check_date": "2024-12-14",
+    "name": "Holy Cross Pre-School"
+  }
+},
+{
+  "type": "way",
+  "id": 588358512,
+  "center": {
+    "lat": 6.9348900,
+    "lon": 80.4692169
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 588358513,
+  "center": {
+    "lat": 6.9612315,
+    "lon": 80.4575881
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 588358514,
+  "center": {
+    "lat": 6.9760078,
+    "lon": 80.4505124
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 588904926,
+  "center": {
+    "lat": 7.0466924,
+    "lon": 80.5670324
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Ground"
+  }
+},
+{
+  "type": "way",
+  "id": 589127329,
+  "center": {
+    "lat": 6.9335760,
+    "lon": 80.6649671
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "CP/N/Talawakele T.M.V"
+  }
+},
+{
+  "type": "way",
+  "id": 589127330,
+  "center": {
+    "lat": 6.9338237,
+    "lon": 80.6647605
+  },
+  "tags": {
+    "amenity": "school",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 590134371,
+  "center": {
+    "lat": 7.1016300,
+    "lon": 80.8110188
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Landupita School"
+  }
+},
+{
+  "type": "way",
+  "id": 660546650,
+  "center": {
+    "lat": 7.1179275,
+    "lon": 80.9277915
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 666703884,
+  "center": {
+    "lat": 6.9418033,
+    "lon": 80.5409157
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Watawala Tamil Maha Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 681317755,
+  "center": {
+    "lat": 7.0290282,
+    "lon": 80.8525179
+  },
+  "tags": {
+    "addr:city": "Ragala",
+    "addr:street": "Thennekumbura - Rikillagaskada - Ragala Road",
+    "amenity": "school",
+    "name": "Rathnayakapatana School"
+  }
+},
+{
+  "type": "way",
+  "id": 682412645,
+  "center": {
+    "lat": 6.8821642,
+    "lon": 80.6929784
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Holbrook Tamil Maha Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 682923297,
+  "center": {
+    "lat": 7.0785883,
+    "lon": 80.6578606
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Weerasekara Maha Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 682923300,
+  "center": {
+    "lat": 7.0700732,
+    "lon": 80.6648699
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Delumthalamda Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 686294728,
+  "center": {
+    "lat": 7.0047323,
+    "lon": 80.8619178
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 705062516,
+  "center": {
+    "lat": 6.9423145,
+    "lon": 80.5681971
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 737551956,
+  "center": {
+    "lat": 6.9222202,
+    "lon": 80.6490135
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 766427354,
+  "center": {
+    "lat": 6.9880631,
+    "lon": 80.4943958
+  },
+  "tags": {
+    "amenity": "school",
+    "building": "yes",
+    "name": "Residence"
+  }
+},
+{
+  "type": "way",
+  "id": 766427355,
+  "center": {
+    "lat": 6.9881534,
+    "lon": 80.4942703
+  },
+  "tags": {
+    "amenity": "school",
+    "building": "yes",
+    "name": "Hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 766427356,
+  "center": {
+    "lat": 6.9882379,
+    "lon": 80.4941489
+  },
+  "tags": {
+    "amenity": "school",
+    "building": "yes",
+    "name": "a1"
+  }
+},
+{
+  "type": "way",
+  "id": 770333983,
+  "center": {
+    "lat": 7.1507138,
+    "lon": 80.7606409
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 770333985,
+  "center": {
+    "lat": 7.1554902,
+    "lon": 80.7358981
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 770333986,
+  "center": {
+    "lat": 7.1380662,
+    "lon": 80.7247173
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 770678841,
+  "center": {
+    "lat": 6.8795685,
+    "lon": 80.6323512
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 772223403,
+  "center": {
+    "lat": 6.9149255,
+    "lon": 80.7396111
+  },
+  "tags": {
+    "addr:city": "Nanu Oya",
+    "addr:street": "Avissawella - Hatton - Nuwara Eliya Road",
+    "amenity": "school",
+    "name": "Abbotsford Tamil School"
+  }
+},
+{
+  "type": "way",
+  "id": 772445271,
+  "center": {
+    "lat": 6.9508492,
+    "lon": 80.6819013
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 772529733,
+  "center": {
+    "lat": 6.8849092,
+    "lon": 80.5897660
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 779270043,
+  "center": {
+    "lat": 7.1631468,
+    "lon": 80.8163564
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Udagalauda School"
+  }
+},
+{
+  "type": "way",
+  "id": 779270046,
+  "center": {
+    "lat": 7.1466333,
+    "lon": 80.8170081
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Moragolla School"
+  }
+},
+{
+  "type": "way",
+  "id": 779270047,
+  "center": {
+    "lat": 7.1334329,
+    "lon": 80.8026246
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Pallewela Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 779497524,
+  "center": {
+    "lat": 7.1836355,
+    "lon": 80.7766228
+  },
+  "tags": {
+    "addr:city": "Hanguranketha",
+    "addr:street": "Hanguranketha - Adhikarigama Road",
+    "amenity": "school",
+    "name": "Ananda Model School"
+  }
+},
+{
+  "type": "way",
+  "id": 779497531,
+  "center": {
+    "lat": 7.1952955,
+    "lon": 80.7838389
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 780595304,
+  "center": {
+    "lat": 7.1140889,
+    "lon": 80.8546309
+  },
+  "tags": {
+    "addr:street": "Walapane - Padiyapelella Road",
+    "amenity": "school",
+    "name": "Keerithi Bandara Maha Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 792577296,
+  "center": {
+    "lat": 6.9078740,
+    "lon": 80.6076107
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 792866513,
+  "center": {
+    "lat": 6.9685765,
+    "lon": 80.6101394
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 792866529,
+  "center": {
+    "lat": 7.0214579,
+    "lon": 80.6466114
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Halpola School"
+  }
+},
+{
+  "type": "way",
+  "id": 793006791,
+  "center": {
+    "lat": 6.9934842,
+    "lon": 80.6275981
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Beramana School"
+  }
+},
+{
+  "type": "way",
+  "id": 793006793,
+  "center": {
+    "lat": 7.0076919,
+    "lon": 80.6285003
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Wijayabahukanda School"
+  }
+},
+{
+  "type": "way",
+  "id": 793524073,
+  "center": {
+    "lat": 7.0454654,
+    "lon": 80.6449559
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Rathanasara Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 793846996,
+  "center": {
+    "lat": 7.0353829,
+    "lon": 80.6174863
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Medhananda Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 793846997,
+  "center": {
+    "lat": 7.0406854,
+    "lon": 80.5763455
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 795283886,
+  "center": {
+    "lat": 7.0173756,
+    "lon": 80.4956226
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 802201225,
+  "center": {
+    "lat": 6.7836737,
+    "lon": 80.6988100
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Campion Tamil Maha Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 806015777,
+  "center": {
+    "lat": 7.0786439,
+    "lon": 80.6938404
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 807519999,
+  "center": {
+    "lat": 7.1052545,
+    "lon": 80.7425989
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 807762596,
+  "center": {
+    "lat": 7.0689901,
+    "lon": 80.8058901
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 807762598,
+  "center": {
+    "lat": 7.0798879,
+    "lon": 80.8022855
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Mathurata Maha Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 807985926,
+  "center": {
+    "lat": 7.1238911,
+    "lon": 80.7827724
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Wilawala Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 807985939,
+  "center": {
+    "lat": 7.1140472,
+    "lon": 80.7930947
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 807985942,
+  "center": {
+    "lat": 7.1176881,
+    "lon": 80.7979878
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 808109085,
+  "center": {
+    "lat": 7.1264264,
+    "lon": 80.7970298
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 808321256,
+  "center": {
+    "lat": 7.1565664,
+    "lon": 80.7852199
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 821215672,
+  "center": {
+    "lat": 6.8002351,
+    "lon": 80.5994984
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 821215674,
+  "center": {
+    "lat": 6.7903671,
+    "lon": 80.6080488
+  },
+  "tags": {
+    "addr:hamlet": "Gawarawila",
+    "addr:street": "Maskeliya-Upcot Road",
+    "amenity": "school",
+    "name": "Gawarawila Sinhala School"
+  }
+},
+{
+  "type": "way",
+  "id": 821886924,
+  "center": {
+    "lat": 6.8680484,
+    "lon": 80.5786048
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Summerville Tamil School"
+  }
+},
+{
+  "type": "way",
+  "id": 821886936,
+  "center": {
+    "lat": 6.8725787,
+    "lon": 80.6016778
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 821886943,
+  "center": {
+    "lat": 6.9063806,
+    "lon": 80.5756885
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Shananon Tamil School"
+  }
+},
+{
+  "type": "way",
+  "id": 821886952,
+  "center": {
+    "lat": 6.8905399,
+    "lon": 80.5729345
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 836761149,
+  "center": {
+    "lat": 6.9078408,
+    "lon": 80.6795992
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 836761150,
+  "center": {
+    "lat": 6.9050338,
+    "lon": 80.6784832
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 837430554,
+  "center": {
+    "lat": 6.8374109,
+    "lon": 80.6133842
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 837938913,
+  "center": {
+    "lat": 6.7996121,
+    "lon": 80.6836425
+  },
+  "tags": {
+    "addr:place": "Fetteresso",
+    "addr:subdistrict": "Norwood",
+    "addr:village": "Loinorn",
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 853695458,
+  "center": {
+    "lat": 6.9104195,
+    "lon": 80.7540064
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 864572930,
+  "center": {
+    "lat": 6.9213113,
+    "lon": 80.5598594
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Kuilwatte Tamil School"
+  }
+},
+{
+  "type": "way",
+  "id": 864572937,
+  "center": {
+    "lat": 6.9248009,
+    "lon": 80.5799263
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 865281323,
+  "center": {
+    "lat": 6.8655276,
+    "lon": 80.5382304
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 865446357,
+  "center": {
+    "lat": 6.7897678,
+    "lon": 80.6087040
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 865454365,
+  "center": {
+    "lat": 6.9537201,
+    "lon": 80.7876564
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 882909264,
+  "center": {
+    "lat": 7.0142516,
+    "lon": 80.5966647
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 882909275,
+  "center": {
+    "lat": 7.0396238,
+    "lon": 80.6005230
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 882909301,
+  "center": {
+    "lat": 7.0254112,
+    "lon": 80.5919789
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Ananda Dasanayaka Maha Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 884286941,
+  "center": {
+    "lat": 7.1134927,
+    "lon": 80.7667651
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 899229340,
+  "center": {
+    "lat": 6.9933507,
+    "lon": 80.8200398
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 911280713,
+  "center": {
+    "lat": 7.0234615,
+    "lon": 80.9155208
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Senarath Maha Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 1003925804,
+  "center": {
+    "lat": 6.8618946,
+    "lon": 80.6241045
+  },
+  "tags": {
+    "addr:city": "Hatton",
+    "addr:street": "Sanchimalle Road",
+    "amenity": "school",
+    "name": "Hornsey college"
+  }
+},
+{
+  "type": "way",
+  "id": 1039251813,
+  "center": {
+    "lat": 7.0033707,
+    "lon": 80.8657185
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "ragala school"
+  }
+},
+{
+  "type": "way",
+  "id": 1039251820,
+  "center": {
+    "lat": 7.0061074,
+    "lon": 80.8641171
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "ragala school"
+  }
+},
+{
+  "type": "way",
+  "id": 1039251982,
+  "center": {
+    "lat": 7.0622574,
+    "lon": 80.8513820
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "School high forest"
+  }
+},
+{
+  "type": "way",
+  "id": 1056542813,
+  "center": {
+    "lat": 6.8707188,
+    "lon": 80.6095396
+  },
+  "tags": {
+    "amenity": "school",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1072531156,
+  "center": {
+    "lat": 6.7966706,
+    "lon": 80.6793784
+  },
+  "tags": {
+    "addr:place": "Fetteresso",
+    "addr:subdistrict": "Norwood",
+    "addr:village": "Loinorn",
+    "amenity": "school",
+    "building": "residential",
+    "name": "ST'Mary' Primary",
+    "year_of_construction": "2022-01-01"
+  }
+},
+{
+  "type": "way",
+  "id": 1072531170,
+  "center": {
+    "lat": 6.7966553,
+    "lon": 80.6794905
+  },
+  "tags": {
+    "addr:place": "Fetteresso",
+    "addr:subdistrict": "Norwood",
+    "addr:village": "Loinorn",
+    "amenity": "school",
+    "landuse": "residential",
+    "name": "St Marys primary",
+    "year_of_construction": "2022-01-01"
+  }
+},
+{
+  "type": "way",
+  "id": 1072531204,
+  "center": {
+    "lat": 6.8903343,
+    "lon": 80.7559648
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "CP/N/Elgin tamil vidyalayam"
+  }
+},
+{
+  "type": "way",
+  "id": 1072930965,
+  "center": {
+    "lat": 7.0145790,
+    "lon": 80.6676959
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "punduloya TMV",
+    "name:en": "Pundaluoya Tamil Vidyalaya"
+  }
+},
+{
+  "type": "way",
+  "id": 1077773192,
+  "center": {
+    "lat": 7.0792572,
+    "lon": 80.8918041
+  },
+  "tags": {
+    "addr:city": "Nildandahinna",
+    "addr:postcode": "22280",
+    "addr:street": "Nildandahinna - Rupaha Road",
+    "amenity": "school",
+    "grades": "6-13",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d7/SNC_mainhall.jpg",
+    "name": "Sri Sumangala National College",
+    "operator": "Ministry of Education",
+    "operator:type": "public/government",
+    "phone": "+94522278172",
+    "religion": "buddhist",
+    "source": "Wikipedia;local knowledge",
+    "start_date": "1864",
+    "wikidata": "Q17074594",
+    "wikipedia": "en:Sri Sumangala National College"
+  }
+},
+{
+  "type": "way",
+  "id": 1078154769,
+  "center": {
+    "lat": 7.0779050,
+    "lon": 80.8917947
+  },
+  "tags": {
+    "amenity": "school",
+    "grades": "1-5",
+    "name": "Sri Sumangala primary School",
+    "operator": "Ministry of Education",
+    "operator:type": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 1109219998,
+  "center": {
+    "lat": 6.9465454,
+    "lon": 80.6369718
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 1156878862,
+  "center": {
+    "lat": 7.0862019,
+    "lon": 80.8690265
+  },
+  "tags": {
+    "amenity": "school",
+    "building": "residential",
+    "name": "poijjkoj0j"
+  }
+},
+{
+  "type": "way",
+  "id": 1157575977,
+  "center": {
+    "lat": 6.9106582,
+    "lon": 80.5213066
+  },
+  "tags": {
+    "amenity": "school",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1174687550,
+  "center": {
+    "lat": 6.9735912,
+    "lon": 80.7693204
+  },
+  "tags": {
+    "amenity": "school",
+    "building": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 1174687558,
+  "center": {
+    "lat": 6.9720515,
+    "lon": 80.7785255
+  },
+  "tags": {
+    "amenity": "school",
+    "building": "yes",
+    "name": "Holy Trinity College"
+  }
+},
+{
+  "type": "way",
+  "id": 1176194132,
+  "center": {
+    "lat": 6.8818861,
+    "lon": 80.6916932
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 1192256905,
+  "center": {
+    "lat": 7.1344042,
+    "lon": 80.7859601
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "denike primary school"
+  }
+},
+{
+  "type": "way",
+  "id": 1192257350,
+  "center": {
+    "lat": 7.1342402,
+    "lon": 80.7868127
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Denike secondary school"
+  }
+},
+{
+  "type": "way",
+  "id": 1216429815,
+  "center": {
+    "lat": 6.8953017,
+    "lon": 80.5965131
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "bosco school"
+  }
+},
+{
+  "type": "way",
+  "id": 1221369720,
+  "center": {
+    "lat": 6.9352926,
+    "lon": 80.6653470
+  },
+  "tags": {
+    "addr:full": "DAYAGAMA WEST 2ND DIVISION",
+    "addr:place": "Dayagama West 2nd Division",
+    "addr:subdistrict": "Talawakelle",
+    "addr:village": "Dayagama West",
+    "amenity": "school",
+    "name": "Dell Tamil Vidyayam"
+  }
+},
+{
+  "type": "way",
+  "id": 1229657627,
+  "center": {
+    "lat": 7.0122889,
+    "lon": 80.6677714
+  },
+  "tags": {
+    "amenity": "school",
+    "landuse": "religious",
+    "name": "Punduloya Pentecostal Assembies Church"
+  }
+},
+{
+  "type": "way",
+  "id": 1240687440,
+  "center": {
+    "lat": 6.8315755,
+    "lon": 80.5324823
+  },
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 1307207329,
+  "center": {
+    "lat": 7.0543836,
+    "lon": 80.5885872
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Harangala School"
+  }
+},
+{
+  "type": "way",
+  "id": 1338573858,
+  "center": {
+    "lat": 7.0991553,
+    "lon": 80.8662778
+  },
+  "tags": {
+    "amenity": "school",
+    "grades": "1-13",
+    "name": "Batagolla Pussadeva M.V."
+  }
+},
+{
+  "type": "way",
+  "id": 1552310689,
+  "center": {
+    "lat": 6.9452475,
+    "lon": 80.6729890
+  },
+  "tags": {
+    "amenity": "school",
+    "education": "school"
+  }
+},
+{
+  "type": "relation",
+  "id": 7838521,
+  "center": {
+    "lat": 7.0312870,
+    "lon": 80.6571116
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Kumbaloluwa Vidyalaya",
+    "type": "multipolygon"
+  }
+}
+
+  ]
+}

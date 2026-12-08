@@ -1,0 +1,4349 @@
+{
+ "district": "Nuwara Eliya",
+ "schools": {
+  "5002": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5003": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5004": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5005": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5006": {
+   "lat": 6.862413,
+   "lon": 80.7084533,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Agarapathana Sinhala School",
+   "osm_id": "node/4443924907"
+  },
+  "5007": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5008": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5009": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5010": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5011": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5012": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5013": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5014": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5015": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5016": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5017": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5018": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5019": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5020": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5021": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5022": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5023": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5024": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5025": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5026": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5027": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5028": {
+   "lat": 6.9720881,
+   "lon": 80.777729,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Girls' High School",
+   "osm_id": "node/3393447974"
+  },
+  "5029": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5030": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5031": {
+   "lat": 6.9859569,
+   "lon": 80.4926473,
+   "source": "osm",
+   "match_score": 95.7,
+   "osm_name": "Ginigathhena Central College",
+   "osm_id": "node/4890143757"
+  },
+  "5032": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5033": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5034": {
+   "lat": 6.8297657,
+   "lon": 80.574743,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Samaneliya navodya vidyalaya",
+   "osm_id": "node/4443541025"
+  },
+  "5036": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5037": {
+   "lat": 6.9117527,
+   "lon": 80.5212867,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "vidulipura sinhala maha vidyalaya",
+   "osm_id": "node/9775019021"
+  },
+  "5038": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5039": {
+   "lat": 6.929889,
+   "lon": 80.4905917,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Laxapana Central College",
+   "osm_id": "node/5274043368"
+  },
+  "5040": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5041": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5042": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5043": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5044": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5045": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5046": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5047": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5048": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5049": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5050": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5051": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5052": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5053": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5054": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5055": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5056": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5057": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5058": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5059": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5060": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5062": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5063": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5064": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5065": {
+   "lat": 7.0571505,
+   "lon": 80.6508464,
+   "source": "osm",
+   "match_score": 90.0,
+   "osm_name": "Hadunuwewa Central Collage",
+   "osm_id": "node/5255327267"
+  },
+  "5066": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5067": {
+   "lat": 7.0518012,
+   "lon": 80.5919958,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Harangala Primary School",
+   "osm_id": "node/1834947714"
+  },
+  "5068": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5069": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5072": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5073": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5074": {
+   "lat": 7.1003492,
+   "lon": 80.6432759,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Delta Gemunupura College",
+   "osm_id": "node/3770199610"
+  },
+  "5075": {
+   "lat": 7.0700732,
+   "lon": 80.6648699,
+   "source": "osm",
+   "match_score": 88.9,
+   "osm_name": "Delumthalamda Vidyalaya",
+   "osm_id": "way/682923300"
+  },
+  "5077": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5078": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5079": {
+   "lat": 7.0214579,
+   "lon": 80.6466114,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Halpola School",
+   "osm_id": "way/792866529"
+  },
+  "5080": {
+   "lat": 7.0454654,
+   "lon": 80.6449559,
+   "source": "osm",
+   "match_score": 92.3,
+   "osm_name": "Rathanasara Vidyalaya",
+   "osm_id": "way/793524073"
+  },
+  "5081": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5082": {
+   "lat": 7.077905,
+   "lon": 80.8917947,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Sri Sumangala primary School",
+   "osm_id": "way/1078154769"
+  },
+  "5083": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5084": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5085": {
+   "lat": 7.031287,
+   "lon": 80.6571116,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Kumbaloluwa Vidyalaya",
+   "osm_id": "relation/7838521"
+  },
+  "5087": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5089": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5091": {
+   "lat": 7.0711825,
+   "lon": 80.5819407,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Nayapana Maha Vidyalaya",
+   "osm_id": "node/6186156931"
+  },
+  "5092": {
+   "lat": 7.0507993,
+   "lon": 80.662839,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Niyamgamdora School",
+   "osm_id": "node/4437616319"
+  },
+  "5094": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5096": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5097": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5098": {
+   "lat": 7.0419312,
+   "lon": 80.6320814,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Rojasangama Maha Vidyalaya",
+   "osm_id": "node/4435551272"
+  },
+  "5100": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5101": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5102": {
+   "lat": 7.0493649,
+   "lon": 80.605557,
+   "source": "osm",
+   "match_score": 88.9,
+   "osm_name": "Tyspane Kanda Vidyalaya",
+   "osm_id": "way/288252643"
+  },
+  "5104": {
+   "lat": 7.0792332,
+   "lon": 80.6581843,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Weerasekara collge",
+   "osm_id": "node/4711093189"
+  },
+  "5105": {
+   "lat": 7.0054619,
+   "lon": 80.7333239,
+   "source": "osm",
+   "match_score": 95.7,
+   "osm_name": "Kikiliyamana Maha Vidyalaya",
+   "osm_id": "way/548949541"
+  },
+  "5106": {
+   "lat": 7.0353829,
+   "lon": 80.6174863,
+   "source": "osm",
+   "match_score": 91.7,
+   "osm_name": "Medhananda Vidyalaya",
+   "osm_id": "way/793846996"
+  },
+  "5107": {
+   "lat": 7.0254112,
+   "lon": 80.5919789,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Ananda Dasanayaka Maha Vidyalaya",
+   "osm_id": "way/882909301"
+  },
+  "5109": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5110": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5112": {
+   "lat": 7.0991553,
+   "lon": 80.8662778,
+   "source": "osm",
+   "match_score": 94.7,
+   "osm_name": "Batagolla Pussadeva M.V.",
+   "osm_id": "way/1338573858"
+  },
+  "5113": {
+   "lat": 7.1140889,
+   "lon": 80.8546309,
+   "source": "osm",
+   "match_score": 96.8,
+   "osm_name": "Keerithi Bandara Maha Vidyalaya",
+   "osm_id": "way/780595304"
+  },
+  "5114": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5115": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5116": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5117": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5118": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5119": {
+   "lat": 7.10163,
+   "lon": 80.8110188,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Landupita School",
+   "osm_id": "way/590134371"
+  },
+  "5120": {
+   "lat": 7.1333888,
+   "lon": 80.8501299,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Pannala Maha Vidyalaya",
+   "osm_id": "node/12169895175"
+  },
+  "5121": {
+   "lat": 7.0886429,
+   "lon": 80.8055674,
+   "source": "osm",
+   "match_score": 87.5,
+   "osm_name": "Ukuthule Vidyalaya",
+   "osm_id": "way/517438684"
+  },
+  "5122": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5123": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5124": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5125": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5126": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5127": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5128": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5130": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5131": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5132": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5133": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5134": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5135": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5136": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5138": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5139": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5140": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5141": {
+   "lat": 7.0234615,
+   "lon": 80.9155208,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Senarath Maha Vidyalaya",
+   "osm_id": "way/911280713"
+  },
+  "5142": {
+   "lat": 7.0311232,
+   "lon": 80.9078345,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Rupaha School",
+   "osm_id": "node/5395803304"
+  },
+  "5143": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5144": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5145": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5146": {
+   "lat": 7.0757042,
+   "lon": 80.918479,
+   "source": "osm",
+   "match_score": 88.2,
+   "osm_name": "Mahena Wewathenna School",
+   "osm_id": "node/12183611513"
+  },
+  "5147": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5148": {
+   "lat": 7.0535291,
+   "lon": 80.9279805,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Madulla Maha Vidyalaya",
+   "osm_id": "node/6185575101"
+  },
+  "5149": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5150": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5151": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5152": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5153": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5154": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5155": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5156": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5158": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5159": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5160": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5161": {
+   "lat": 7.0290282,
+   "lon": 80.8525179,
+   "source": "osm",
+   "match_score": 93.8,
+   "osm_name": "Rathnayakapatana School",
+   "osm_id": "way/681317755"
+  },
+  "5162": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5163": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5164": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5165": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5166": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5167": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5168": {
+   "lat": 6.933576,
+   "lon": 80.6649671,
+   "source": "osm",
+   "match_score": 98.2,
+   "osm_name": "CP/N/Talawakele T.M.V",
+   "osm_id": "way/589127329"
+  },
+  "5169": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5170": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5171": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5172": {
+   "lat": 6.8606128,
+   "lon": 80.7104274,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Agarapatana Tamil Maha Vidyalayam",
+   "osm_id": "node/4443924908"
+  },
+  "5173": {
+   "lat": 6.9255741,
+   "lon": 80.6096144,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Kotagala Tamil Vidyalaya",
+   "osm_id": "way/517388176"
+  },
+  "5174": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5175": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5176": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5177": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5178": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5179": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5180": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5181": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5182": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5183": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5184": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5186": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5187": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5188": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5189": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5190": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5191": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5192": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5193": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5194": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5195": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5196": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5197": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5198": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5199": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5201": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5202": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5203": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5204": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5205": {
+   "lat": 6.9352926,
+   "lon": 80.665347,
+   "source": "osm",
+   "match_score": 86.1,
+   "osm_name": "Dell Tamil Vidyayam",
+   "osm_id": "way/1221369720"
+  },
+  "5206": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5207": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5208": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5209": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5210": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5211": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5212": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5213": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5214": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5215": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5216": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5217": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5218": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5219": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5220": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5221": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5222": {
+   "lat": 6.9063806,
+   "lon": 80.5756885,
+   "source": "osm",
+   "match_score": 96.3,
+   "osm_name": "Shananon Tamil School",
+   "osm_id": "way/821886943"
+  },
+  "5223": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5224": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5225": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5226": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5227": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5228": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5229": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5230": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5231": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5233": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5234": {
+   "lat": 6.9418033,
+   "lon": 80.5409157,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Watawala Tamil Maha Vidyalaya",
+   "osm_id": "way/666703884"
+  },
+  "5235": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5236": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5237": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5238": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5239": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5240": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5241": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5242": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5243": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5244": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5245": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5246": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5247": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5248": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5249": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5250": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5251": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5252": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5253": {
+   "lat": 6.9107488,
+   "lon": 80.5212814,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "ganapathy t.m.v",
+   "osm_id": "node/9775019020"
+  },
+  "5254": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5255": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5256": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5257": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5258": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5259": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5260": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5261": {
+   "lat": 6.8618946,
+   "lon": 80.6241045,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Hornsey college",
+   "osm_id": "way/1003925804"
+  },
+  "5262": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5263": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5264": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5265": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5266": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5267": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5268": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5269": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5270": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5271": {
+   "lat": 6.7836737,
+   "lon": 80.69881,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Campion Tamil Maha Vidyalaya",
+   "osm_id": "way/802201225"
+  },
+  "5272": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5273": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5274": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5275": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5276": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5277": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5278": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5279": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5280": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5281": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5282": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5283": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5284": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5285": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5286": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5287": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5288": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5289": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5290": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5291": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5292": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5293": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5294": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5295": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5296": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5297": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5298": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5299": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5300": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5301": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5302": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5303": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5304": {
+   "lat": 6.8680484,
+   "lon": 80.5786048,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Summerville Tamil School",
+   "osm_id": "way/821886924"
+  },
+  "5305": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5306": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5307": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5308": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5309": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5310": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5311": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5312": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5313": {
+   "lat": 7.0138064,
+   "lon": 80.8617139,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Ragala High School",
+   "osm_id": "node/5220190796"
+  },
+  "5314": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5315": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5316": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5317": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5318": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5319": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5320": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5321": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5322": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5323": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5324": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5325": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5326": {
+   "lat": 7.0622574,
+   "lon": 80.851382,
+   "source": "osm",
+   "match_score": 92.9,
+   "osm_name": "School high forest",
+   "osm_id": "way/1039251982"
+  },
+  "5327": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5328": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5329": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5330": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5332": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5333": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5334": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5335": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5336": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5337": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5338": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5339": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5340": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5341": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5342": {
+   "lat": 7.0204531,
+   "lon": 80.841205,
+   "source": "osm",
+   "match_score": 88.7,
+   "osm_name": "Silverkandy Tamil Vidyalayam",
+   "osm_id": "node/8598051558"
+  },
+  "5343": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5345": {
+   "lat": 7.014579,
+   "lon": 80.6676959,
+   "source": "osm",
+   "match_score": 87.2,
+   "osm_name": "Pundaluoya Tamil Vidyalaya",
+   "osm_id": "way/1072930965"
+  },
+  "5346": {
+   "lat": 7.0721039,
+   "lon": 80.5689409,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "CP/ Kot/ Kahira Muslim Vidyalaya",
+   "osm_id": "node/4458867402"
+  },
+  "5347": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5348": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5349": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5350": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5351": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5352": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5353": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5354": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5355": {
+   "lat": 7.0219176,
+   "lon": 80.6790585,
+   "source": "osm",
+   "match_score": 99.8,
+   "osm_name": "North Punduloya T.V School",
+   "osm_id": "node/9857668972"
+  },
+  "5356": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5357": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5358": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5359": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5360": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5361": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5362": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5363": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5364": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5365": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5366": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5367": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5368": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5369": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5370": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5371": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5372": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5373": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5374": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5375": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5376": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5377": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5378": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5379": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5380": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5381": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5382": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5383": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5384": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5385": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5386": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5387": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5388": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5390": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5391": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5392": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5393": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5394": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5395": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5396": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5397": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5398": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5399": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5400": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5401": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5402": {
+   "lat": 6.8903343,
+   "lon": 80.7559648,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "CP/N/Elgin tamil vidyalayam",
+   "osm_id": "way/1072531204"
+  },
+  "5403": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5404": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5405": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5406": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5407": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5408": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5409": {
+   "lat": 6.8961247,
+   "lon": 80.7361256,
+   "source": "osm",
+   "match_score": 99.0,
+   "osm_name": "CP/N/ Thangakelle No-01 Tamil Maha Vidyalayam",
+   "osm_id": "node/9771990680"
+  },
+  "5410": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5411": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5412": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5414": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5415": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5416": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5418": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5419": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5420": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5421": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5422": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5423": {
+   "lat": 6.9442877,
+   "lon": 80.7395956,
+   "source": "osm",
+   "match_score": 97.1,
+   "osm_name": "N/GLASSUGH TAMIL VITHIYALAYAM",
+   "osm_id": "node/10991566492"
+  },
+  "5424": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5425": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5426": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5427": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5430": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5431": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5432": {
+   "lat": 7.1804203,
+   "lon": 80.7716182,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Diyathilaka Central College",
+   "osm_id": "way/463816728"
+  },
+  "5433": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5434": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5435": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5436": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5437": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5438": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5439": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5440": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5441": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5442": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5443": {
+   "lat": 7.1276054,
+   "lon": 80.7378079,
+   "source": "osm",
+   "match_score": 96.6,
+   "osm_name": "Handawalapitiya Vidyalaya",
+   "osm_id": "way/541401387"
+  },
+  "5444": {
+   "lat": 7.1796823,
+   "lon": 80.7562816,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Hapuwala Primary School",
+   "osm_id": "way/541401379"
+  },
+  "5446": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5447": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5448": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5449": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5450": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5452": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5453": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5455": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5458": {
+   "lat": 7.1344042,
+   "lon": 80.7859601,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "denike primary school",
+   "osm_id": "way/1192256905"
+  },
+  "5459": {
+   "lat": 7.0913152,
+   "lon": 80.7973879,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Padiyapelella Primary School",
+   "osm_id": "way/489313718"
+  },
+  "5460": {
+   "lat": 7.0798879,
+   "lon": 80.8022855,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Mathurata Maha Vidyalaya",
+   "osm_id": "way/807762598"
+  },
+  "5462": {
+   "lat": 7.0346345,
+   "lon": 80.7831493,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Udawela Maha Vidyalaya",
+   "osm_id": "node/5678396549"
+  },
+  "5463": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5464": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5465": {
+   "lat": 7.059143,
+   "lon": 80.7715783,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Deegalahinna Maha Vidyalaya",
+   "osm_id": "way/538060231"
+  },
+  "5466": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5467": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5468": {
+   "lat": 7.1334329,
+   "lon": 80.8026246,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Pallewela Vidyalaya",
+   "osm_id": "way/779270047"
+  },
+  "5469": {
+   "lat": 7.1379326,
+   "lon": 80.7991032,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Bogamuwa School",
+   "osm_id": "node/7276381695"
+  },
+  "5470": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5471": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5472": {
+   "lat": 7.1466333,
+   "lon": 80.8170081,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Moragolla School",
+   "osm_id": "way/779270046"
+  },
+  "5473": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5475": {
+   "lat": 7.1238911,
+   "lon": 80.7827724,
+   "source": "osm",
+   "match_score": 93.3,
+   "osm_name": "Wilawala Vidyalaya",
+   "osm_id": "way/807985926"
+  },
+  "5476": {
+   "lat": 7.1631468,
+   "lon": 80.8163564,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Udagalauda School",
+   "osm_id": "way/779270043"
+  },
+  "5478": {
+   "lat": 7.097276,
+   "lon": 80.7986279,
+   "source": "osm",
+   "match_score": 96.0,
+   "osm_name": "Padiyapelella Maha Vidyalaya",
+   "osm_id": "way/517438682"
+  },
+  "5479": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5480": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5481": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5482": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5483": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5484": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5485": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5486": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5487": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5488": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5489": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5490": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5491": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5492": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5493": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5494": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5495": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5496": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5497": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5498": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5499": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5500": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5501": {
+   "lat": 6.9355885,
+   "lon": 80.7353668,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "CP/N/Nawalar  College",
+   "osm_id": "node/10969460996"
+  },
+  "5502": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5503": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5504": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5505": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5506": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5507": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5508": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5509": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5510": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5511": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5512": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5513": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5514": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5515": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5516": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5517": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5518": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5519": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5520": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5521": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5522": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5523": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5524": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5525": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5526": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5527": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5528": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5529": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5530": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5531": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5532": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5533": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5534": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5535": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5536": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5537": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5538": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5539": {
+   "lat": 6.94665,
+   "lon": 80.73984,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5540": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5541": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5542": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5543": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5544": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5545": {
+   "lat": 7.12067,
+   "lon": 80.78733,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5546": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5547": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5548": {
+   "lat": 7.0553871,
+   "lon": 80.5724629,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "An Noor Primary School",
+   "osm_id": "node/5623994832"
+  },
+  "5549": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5550": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5551": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5552": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5553": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5554": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5555": {
+   "lat": 7.06069,
+   "lon": 80.86643,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 14
+  },
+  "5556": {
+   "lat": 7.0033707,
+   "lon": 80.8657185,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "ragala school",
+   "osm_id": "way/1039251813"
+  },
+  "5557": {
+   "lat": 6.7970015,
+   "lon": 80.6792487,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "St Marys C.C",
+   "osm_id": "node/9774980740"
+  },
+  "5558": {
+   "lat": 6.8341839,
+   "lon": 80.5701222,
+   "source": "osm",
+   "match_score": 96.6,
+   "osm_name": "St. Joseph's College",
+   "osm_id": "way/511529930"
+  },
+  "5559": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5560": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5561": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5562": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5563": {
+   "lat": 6.95064,
+   "lon": 80.75116,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 3
+  },
+  "5564": {
+   "lat": 6.8821642,
+   "lon": 80.6929784,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Holbrook Tamil Maha Vidyalaya",
+   "osm_id": "way/682412645"
+  },
+  "5565": {
+   "lat": 6.89291,
+   "lon": 80.71217,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 5
+  },
+  "5566": {
+   "lat": 6.9720515,
+   "lon": 80.7785255,
+   "source": "osm",
+   "match_score": 100.0,
+   "osm_name": "Holy Trinity College",
+   "osm_id": "way/1174687558"
+  },
+  "5567": {
+   "lat": 6.92958,
+   "lon": 80.63729,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5568": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5569": {
+   "lat": 6.89453,
+   "lon": 80.57983,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5570": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5571": {
+   "lat": 6.87247,
+   "lon": 80.5457,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5572": {
+   "lat": 6.91434,
+   "lon": 80.51982,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 4
+  },
+  "5573": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5574": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5575": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  },
+  "5576": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5577": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5578": {
+   "lat": 7.0512,
+   "lon": 80.64367,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 19
+  },
+  "5579": {
+   "lat": 6.79034,
+   "lon": 80.68903,
+   "source": "division_centroid",
+   "match_score": null,
+   "osm_name": null,
+   "n_division_matches": 2
+  }
+ }
+}

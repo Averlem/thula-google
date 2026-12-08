@@ -1,0 +1,107 @@
+[
+ {
+  "census_no": "5533",
+  "moe_name": "KOTAGALA CAMBRIDGE COLLEGE",
+  "osm_name": "cambridge Collage",
+  "osm_id": "node/10928589848",
+  "score": 83.3
+ },
+ {
+  "census_no": "5024",
+  "moe_name": "VIDYACHAKRA S.V.",
+  "osm_name": "Ruwan Eliya Vidyachakra Vidyalaya",
+  "osm_id": "way/492782530",
+  "score": 82.4
+ },
+ {
+  "census_no": "5386",
+  "moe_name": "LINDULA MARIA TAMIL M.V.",
+  "osm_name": "CP/N/ Maria Tamil Maha Vidyalayam",
+  "osm_id": "node/9772132742",
+  "score": 81.0
+ },
+ {
+  "census_no": "5251",
+  "moe_name": "BOGAWANTALAWA ST. MARYS CENTRAL COLLEGE",
+  "osm_name": "St Marys primary",
+  "osm_id": "way/1072531170",
+  "score": 80.6
+ },
+ {
+  "census_no": "5066",
+  "moe_name": "GAMUNU M.V.",
+  "osm_name": "Maswela Gamunu Maha Vidyalaya",
+  "osm_id": "way/509675601",
+  "score": 80.0
+ },
+ {
+  "census_no": "5486",
+  "moe_name": "MAHA ELIYA TAMIL V.",
+  "osm_name": "Kiriwan Eliya School",
+  "osm_id": "node/4442011587",
+  "score": 77.8
+ },
+ {
+  "census_no": "5577",
+  "moe_name": "MAHAWELI P.V., BERAMANA",
+  "osm_name": "Beramana School",
+  "osm_id": "way/793006791",
+  "score": 77.6
+ },
+ {
+  "census_no": "5394",
+  "moe_name": "LINDULA TAMIL VIDYALAYAM",
+  "osm_name": "CP/N St. Regulus Tamil Vidyalayam Lindula",
+  "osm_id": "node/9650997955",
+  "score": 76.3
+ },
+ {
+  "census_no": "5248",
+  "moe_name": "ST. REGULARS TAMIL V.",
+  "osm_name": "CP/N St. Regulus Tamil Vidyalayam Lindula",
+  "osm_id": "node/9650997955",
+  "score": 76.0
+ },
+ {
+  "census_no": "5545",
+  "moe_name": "AGARAM MODEL P.S.",
+  "osm_name": "Ananda Model School",
+  "osm_id": "way/779497524",
+  "score": 75.0
+ },
+ {
+  "census_no": "5026",
+  "moe_name": "SRI PARAKUM VIDYALAYA",
+  "osm_name": "Sri Pada Central College",
+  "osm_id": "way/330318571",
+  "score": 73.7
+ },
+ {
+  "census_no": "5243",
+  "moe_name": "ST. ANDREW'S TAMIL V.",
+  "osm_name": "CP/N St. Regulus Tamil Vidyalayam Lindula",
+  "osm_id": "node/9650997955",
+  "score": 73.4
+ },
+ {
+  "census_no": "5243",
+  "moe_name": "ST. ANDREW'S TAMIL V.",
+  "osm_name": "St Marys primary",
+  "osm_id": "way/1072531170",
+  "score": 72.0
+ },
+ {
+  "census_no": "5248",
+  "moe_name": "ST. REGULARS TAMIL V.",
+  "osm_name": "St Marys primary",
+  "osm_id": "way/1072531170",
+  "score": 72.0
+ },
+ {
+  "census_no": "5547",
+  "moe_name": "SUMANGALA PRIMARY SCHOOL",
+  "osm_name": "Sri Sumangala National College",
+  "osm_id": "way/1077773192",
+  "score": 70.9
+ }
+]
