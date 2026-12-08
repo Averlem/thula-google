@@ -36,7 +36,7 @@ def _google_request():
     return google.auth.transport.requests.Request()
 
 
-def _verify_bearer(token: str) -> Principal:
+def _verify_bearer(token: str, host: str | None = None) -> Principal:
     from google.oauth2 import id_token
 
     s = settings()
@@ -49,7 +49,11 @@ def _verify_bearer(token: str) -> Principal:
     except Exception:  # noqa: BLE001 - try the next token type
         pass
     try:  # our own service accounts (scheduler, agents, pipeline) via Google OIDC
-        c = id_token.verify_oauth2_token(token, _google_request())
+        # Audience = this service's own URL (the Scheduler job and the agents call the Cloud Run URL directly),
+        # so a token our service account minted for some other service is not accepted here.
+        c = id_token.verify_oauth2_token(token, _google_request(), audience=f"https://{host}" if host else None)
+        if not host:
+            raise ValueError("no host to check the audience against")
         email = c.get("email", "")
         if c.get("email_verified") and email.endswith(f"@{s.project}.iam.gserviceaccount.com") \
                 and email.split("@")[0] in ("thula-pipeline", "thula-agents", "thula-api"):
@@ -68,9 +72,10 @@ def principal(
     x_thula_role: str | None = Header(default=None),
     x_thula_teacher: str | None = Header(default=None),
     x_thula_school: str | None = Header(default=None),
+    host: str | None = Header(default=None),
 ) -> Principal:
     if authorization and authorization.lower().startswith("bearer "):
-        p = _verify_bearer(authorization.split(" ", 1)[1])
+        p = _verify_bearer(authorization.split(" ", 1)[1], host)
         # The agents service acts for the signed-in end user and forwards who that is. These headers are trusted
         # only from that one service account (Agent Engine verified the user's Firebase token before calling).
         if p.role == "service" and p.uid.startswith("thula-agents@") and x_thula_role:
@@ -103,7 +108,7 @@ def principal_from_request(request) -> Principal:
     h = request.headers
     return principal(h.get("authorization"), h.get("x-demo-role"), h.get("x-demo-teacher"),
                      h.get("x-demo-school"), h.get("x-demo-user"), h.get("x-thula-role"),
-                     h.get("x-thula-teacher"), h.get("x-thula-school"))
+                     h.get("x-thula-teacher"), h.get("x-thula-school"), h.get("host"))
 
 
 def get_principal(request) -> Principal:

@@ -26,7 +26,7 @@ def test_api_prefix_serves_same_routes(client):
 
 
 def test_forwarded_identity_only_from_agents_service(client, monkeypatch):
-    def fake(token):
+    def fake(token, host=None):
         return {"agents": deps.Principal("service", "thula-agents@p.iam.gserviceaccount.com"),
                 "pipeline": deps.Principal("service", "thula-pipeline@p.iam.gserviceaccount.com")}[token]
 
@@ -116,3 +116,21 @@ def test_assistant_reply_shaping():
         {"tool": "edit_scenario", "response": {"plan_id": "P1", "comparison": []}}]})
     assert out["answer"] == "3 years." and out["citations"] == [{"clause": "3.2", "page": 2}]
     assert out["scenario"]["plan_id"] == "P1" and out["handoff"] is True
+
+
+def test_service_token_audience_must_be_this_service(monkeypatch):
+    from google.oauth2 import id_token
+
+    seen = {}
+
+    def fake_verify(token, req, audience=None):
+        seen["aud"] = audience
+        return {"email": "thula-agents@demo.iam.gserviceaccount.com", "email_verified": True}
+
+    monkeypatch.setattr(id_token, "verify_firebase_token", lambda *a, **k: (_ for _ in ()).throw(ValueError()))
+    monkeypatch.setattr(id_token, "verify_oauth2_token", fake_verify)
+    monkeypatch.setattr(deps, "settings", lambda: type("S", (), {"project": "demo", "mode": "cloud"})())
+    p = deps._verify_bearer("t", "thula-api-123.asia-south1.run.app")
+    assert p.role == "service" and seen["aud"] == "https://thula-api-123.asia-south1.run.app"
+    with pytest.raises(Exception):
+        deps._verify_bearer("t", None)
