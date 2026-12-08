@@ -1,0 +1,59 @@
+{
+  "eval": "letters",
+  "ai_mode": "stub",
+  "note": "Fixtures are hand-built from synthetic people and real MoE school names; this measures the composer + Auditor pipeline, not language quality. Sinhala/Tamil templates are machine-drafted (needs_native_review). In stub mode back-translation is a pass-through and is not measured.",
+  "sources": {
+    "fixtures": 8,
+    "plan_people": 0,
+    "plan_id": null
+  },
+  "rephrase": false,
+  "faithfulness": {
+    "letters": 24,
+    "passed_audit": 24,
+    "rate": 1.0,
+    "failure_checks": {},
+    "examples": []
+  },
+  "auditor_recall": {
+    "injected": 180,
+    "caught": 180,
+    "rate": 1.0,
+    "by_mutation": {
+      "wrong_school_name": {
+        "injected": 21,
+        "caught": 21
+      },
+      "wrong_school_claim": {
+        "injected": 21,
+        "caught": 21
+      },
+      "wrong_number": {
+        "injected": 24,
+        "caught": 24
+      },
+      "wrong_rule_id": {
+        "injected": 21,
+        "caught": 21
+      },
+      "altered_quote": {
+        "injected": 21,
+        "caught": 21
+      },
+      "promise": {
+        "injected": 24,
+        "caught": 24
+      },
+      "tampered_claim_value": {
+        "injected": 24,
+        "caught": 24
+      },
+      "extra_school": {
+        "injected": 24,
+        "caught": 24
+      }
+    }
+  },
+  "seconds": 0.05,
+  "generated_at": "2026-12-08T22:31:56+0530"
+}

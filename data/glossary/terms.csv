@@ -1,0 +1,41 @@
+key,en,si,ta,note,review
+transfer_board,Transfer Board,ස්ථාන මාරු මණ්ඩලය,இடமாற்றச் சபை,NTTP 20/2007 §2,needs_native_review
+appeal_board,Appeal Board,අභියාචනා මණ්ඩලය,மேன்முறையீட்டுச் சபை,NTTP 20/2007 §2.5,needs_native_review
+zonal_office,Zonal Education Office,කලාප අධ්‍යාපන කාර්යාලය,வலயக் கல்வி அலுவலகம்,,needs_native_review
+teachers_service,Sri Lanka Teachers' Service,ශ්‍රී ලංකා ගුරු සේවය,இலங்கை ஆசிரியர் சேவை,,needs_native_review
+nttp,National Teacher Transfer Policy,ජාතික ගුරු ස්ථාන මාරු ප්‍රතිපත්තිය,தேசிய ஆசிரியர் இடமாற்றக் கொள்கை,Circular 20/2007,needs_native_review
+transfer,teacher transfer,ගුරු ස්ථාන මාරුව,ஆசிரியர் இடமாற்றம்,,needs_native_review
+appeal,appeal,අභියාචනය,மேன்முறையீடு,,needs_native_review
+first_appointment,first appointment,පළමු පත්වීම,முதல் நியமனம்,NTTP 20/2007 §3.4(iii),needs_native_review
+vacancy,vacancy,පුරප්පාඩුව,வெற்றிடம்,,needs_native_review
+circular,circular,චක්‍රලේඛය,சுற்றறிக்கை,,needs_native_review
+zone,zone,කලාපය,வலயம்,,needs_native_review
+replacement_chain,replacement chain,ආදේශන දාමය,பதிலீட்டுச் சங்கிலி,Thula term,needs_native_review
+class_very_difficult,very difficult school,අති දුෂ්කර පාසල,மிகக் கஷ்டப் பிரதேசப் பாடசாலை,NTTP 20/2007 §3.1,needs_native_review
+class_difficult,difficult school,දුෂ්කර පාසල,கஷ்டப் பிரதேசப் பாடசாலை,NTTP 20/2007 §3.1,needs_native_review
+class_non_popular,non-congenial school,ජනප්‍රිය නොවන පාසල,பிரபலமற்ற பாடசாலை,NTTP 20/2007 §3.1 / §3.2,needs_native_review
+class_popular,congenial school,ජනප්‍රිය පාසල,பிரபல பாடசாலை,NTTP 20/2007 §3.1 / §3.2,needs_native_review
+class_more_popular,more congenial school,වඩාත් ජනප්‍රිය පාසල,மிகப் பிரபல பாடசாலை,NTTP 20/2007 §3.1 / §3.2,needs_native_review
+medium,medium,මාධ්‍යය,மொழிமூலம்,language of instruction,needs_native_review
+medium_si,Sinhala medium,සිංහල මාධ්‍යය,சிங்கள மொழிமூலம்,,needs_native_review
+medium_ta,Tamil medium,දෙමළ මාධ්‍යය,தமிழ் மொழிமூலம்,,needs_native_review
+medium_en,English medium,ඉංග්‍රීසි මාධ්‍යය,ஆங்கில மொழிமூலம்,,needs_native_review
+level_primary,primary,ප්‍රාථමික,ஆரம்பப் பிரிவு,,needs_native_review
+level_secondary,secondary,ද්විතීයික,இடைநிலை,,needs_native_review
+level_al,A/L,උසස් පෙළ,க.பொ.த. உயர்தரம்,Advanced Level,needs_native_review
+subject_primary,Primary,ප්‍රාථමික,ஆரம்பப் பிரிவு,,needs_native_review
+subject_maths,Mathematics,ගණිතය,கணிதம்,,needs_native_review
+subject_science,Science,විද්‍යාව,விஞ்ஞானம்,,needs_native_review
+subject_english,English,ඉංග්‍රීසි,ஆங்கிலம்,,needs_native_review
+subject_first_language,First Language,ප්‍රථම භාෂාව,முதல் மொழி,,needs_native_review
+subject_history,History,ඉතිහාසය,வரலாறு,,needs_native_review
+subject_religion,Religion,ආගම,சமயம்,,needs_native_review
+subject_ict,ICT,තොරතුරු හා සන්නිවේදන තාක්ෂණය,தகவல் தொடர்பாடல் தொழில்நுட்பம்,,needs_native_review
+subject_al_maths,A/L Combined Maths,උසස් පෙළ සංයුක්ත ගණිතය,உயர்தர இணைந்த கணிதம்,,needs_native_review
+subject_al_physics,A/L Physics,උසස් පෙළ භෞතික විද්‍යාව,உயர்தர பௌதிகவியல்,,needs_native_review
+subject_al_chemistry,A/L Chemistry,උසස් පෙළ රසායන විද්‍යාව,உயர்தர இரசாயனவியல்,,needs_native_review
+subject_al_biology,A/L Biology,උසස් පෙළ ජීව විද්‍යාව,உயர்தர உயிரியல்,,needs_native_review
+subject_al_commerce,A/L Commerce,උසස් පෙළ වාණිජ,உயர்தர வர்த்தகம்,,needs_native_review
+subject_al_arts,A/L Arts,උසස් පෙළ කලා,உயர்தர கலை,,needs_native_review
+subject_al_tech,A/L Technology,උසස් පෙළ තාක්ෂණවේදය,உயர்தர தொழில்நுட்பவியல்,,needs_native_review
+route_appeal,Appeal Board via the zonal office,කලාප අධ්‍යාපන කාර්යාලය හරහා අභියාචනා මණ්ඩලය,வலயக் கல்வி அலுவலகம் ஊடாக மேன்முறையீட்டுச் சபை,letter appeal route,needs_native_review
