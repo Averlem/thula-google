@@ -47,12 +47,13 @@ def test_agent_tool_endpoints(client):
     rule = next(r for r in rb["rules"] if r["rule_id"] == "NTTP2007-3.2-min-service-difficult")
     v = client.post("/compiler/validate", json={"rule": {"rule_id": "x"}}, headers=BOARD).json()
     assert v["valid"] is False and v["errors"]
-    clean = {k: v for k, v in rule.items() if k not in ("id", "rulebook_id", "origin")}
+    clean = dict(rule)  # stored form: storage-only fields (id, rulebook_id, origin, circular_id) are ignored
     assert client.post("/compiler/validate", json={"rule": clean}, headers=BOARD).json() == {"valid": True, "errors": []}
     q = client.post("/compiler/quote-check", json={"rulebook_id": "nttp-2007", "rule_id": rule["rule_id"]},
                     headers=BOARD).json()
     assert q["checked"] and q["verified"], q
     assert client.post("/compiler/validate", json={"rule": clean}).status_code == 403
+    assert not client.post("/compiler/validate", json={"rule": clean | {"bogus": 1}}, headers=BOARD).json()["valid"]
 
     g = client.post("/intake/guard", json={"text": "My NIC is 199012345678, call 0771234567", "language": "en"},
                     headers={"X-Demo-Role": "teacher", "X-Demo-Teacher": "kavitha"}).json()
@@ -91,3 +92,27 @@ def test_letters_end_to_end_on_a_real_plan(client):
     assert client.post("/letters/release", json={"plan_id": pid}, headers=BOARD).status_code == 200
     assert client.get("/letters/kavitha?lang=en", headers=t).status_code == 200
     assert client.get("/letters/suresh?lang=en", headers=t).status_code == 403
+
+
+def test_assistant_offline_mode_cites_and_never_calls_a_model(client):
+    t = {"X-Demo-Role": "teacher", "X-Demo-Teacher": "kavitha"}
+    r = client.post("/assistant/sahaya/query", json={"message": "minimum years of service in a difficult school"},
+                    headers=t)
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["offline"] and body["answer"].startswith("Offline demo mode") and body["session_id"]
+    assert body["citations"][0]["clause"] == "3.2" and body["citations"][0]["page"] == 4
+    m = {"X-Demo-Role": "ministry"}
+    assert client.post("/assistant/sandbox/query", json={"message": "30 km"}, headers=m).json()["offline"]
+    assert client.post("/assistant/sandbox/query", json={"message": "x"}, headers=t).status_code == 403
+    assert client.post("/assistant/sahaya/query", json={"message": "x"}).status_code == 401
+
+
+def test_assistant_reply_shaping():
+    from thula.api.routes_ask import _shape
+
+    out = _shape({"reply": "3 years.", "tool_calls": [{"tool": "intake"}], "tool_results": [
+        {"tool": "archive_search", "response": {"citations": [{"clause": "3.2", "page": 2}]}},
+        {"tool": "edit_scenario", "response": {"plan_id": "P1", "comparison": []}}]})
+    assert out["answer"] == "3 years." and out["citations"] == [{"clause": "3.2", "page": 2}]
+    assert out["scenario"]["plan_id"] == "P1" and out["handoff"] is True

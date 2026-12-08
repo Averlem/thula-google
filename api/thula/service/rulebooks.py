@@ -36,7 +36,8 @@ def seed_gold(store: Store, rid: str = DEFAULT_RULEBOOK) -> None:
     docs = {}
     for r in gold_rules():
         r = dict(r, status="approved", approved_by="board-officer-01 (demo seed)", approved_at=now_iso())
-        docs[_key(rid, r["rule_id"], r["version"])] = r | {"rulebook_id": rid, "origin": "gold-seed"}
+        docs[_key(rid, r["rule_id"], r["version"])] = r | {"rulebook_id": rid, "origin": "gold-seed",
+                                                           "circular_id": f"nttp-2007-{r['source']['language']}"}
     store.put_many("rules", docs)
     store.put("rulebooks", rid, {"title": "National Teacher Transfer Policy (Circular 20/2007)",
                                  "version": 1, "updated_at": now_iso(), "district_scope": "all"})
@@ -114,6 +115,10 @@ def add_rules(store: Store, rid: str, rules: list[dict[str, Any]], actor: str) -
         prev = [d for d in all_versions(store, rid) if d["rule_id"] == r["rule_id"]]
         v = max((d.get("version", 1) for d in prev), default=0) + 1
         doc = _clean(r) | {"version": v, "rulebook_id": rid, "created_at": now_iso(), "created_by": actor}
+        circ = r.get("circular_id") or next((d.get("circular_id") for d in sorted(
+            prev, key=lambda d: -d.get("version", 1)) if d.get("circular_id")), None)
+        if circ:  # storage-only link to the circular the quote comes from (for the page viewer)
+            doc["circular_id"] = circ
         if prev:
             doc["supersedes"] = _key(rid, r["rule_id"], v - 1)
         k = _key(rid, r["rule_id"], v)

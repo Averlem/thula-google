@@ -61,15 +61,19 @@ async def chat(message: str, *, user_id: str, session_id: str, role: str, agent:
     msg = types.Content(role="user", parts=[types.Part(text=message)])
     text_parts: list[str] = []
     tool_calls: list[dict[str, Any]] = []
+    tool_results: list[dict[str, Any]] = []
     authors: list[str] = []
     async for ev in r.run_async(user_id=user_id, session_id=session_id, new_message=msg):
         if ev.author and ev.author not in authors and ev.author != "user":
             authors.append(ev.author)
         for fc in ev.get_function_calls() or []:
             tool_calls.append({"agent": ev.author, "tool": fc.name, "args": dict(fc.args or {})})
+        for fr in ev.get_function_responses() or []:
+            tool_results.append({"tool": fr.name, "response": fr.response})
         if ev.is_final_response() and ev.content and ev.content.parts:
             text_parts.extend(p.text for p in ev.content.parts if getattr(p, "text", None))
-    return {"session_id": session_id, "reply": "\n".join(text_parts).strip(), "agents": authors, "tool_calls": tool_calls}
+    return {"session_id": session_id, "reply": "\n".join(text_parts).strip(), "agents": authors, "tool_calls": tool_calls,
+            "tool_results": tool_results}
 
 
 def chat_sync(message: str, **kw: Any) -> dict[str, Any]:

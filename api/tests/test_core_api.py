@@ -125,6 +125,8 @@ def test_rulebook_approval_flow(client):
     edited["params"] = {"years": 2}
     k = client.put(f"/rulebooks/{rid}/rules/{rule['rule_id']}", json=edited, headers=BOARD).json()["key"]
     assert k.endswith(":v2")
+    v2 = next(r for r in client.get(f"/rulebooks/{rid}", headers=BOARD).json()["rules"] if r["rule_id"] == rule["rule_id"])
+    assert rule["circular_id"] == v2["circular_id"] == "nttp-2007-en"  # page-viewer link survives edits
     # draft does not displace the rule in force until approved
     assert f"{rid}:{rule['rule_id']}:v1" in client.get(f"/rulebooks/{rid}", headers=BOARD).json()["in_force"]
     r = client.post(f"/rulebooks/{rid}/rules/{rule['rule_id']}/approve", json={"note": "board decision"}, headers=BOARD)

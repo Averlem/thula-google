@@ -127,6 +127,7 @@ class AssistantBody(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
     session_id: str | None = None
     language: str = Field(default="en", pattern="^(si|ta|en)$")
+    base_plan_id: str | None = None  # policy lab: the plan a sandbox scenario is compared against
 
 
 @router.post("/assistant/{agent}/query")
@@ -136,14 +137,60 @@ async def assistant_query(agent: str, body: AssistantBody, c: Caller = Depends(c
     if c.role == "public":
         raise HTTPException(401, "sign in to use the assistants")
     session_id = body.session_id or uuid.uuid4().hex
+    message = body.message
+    if agent == "sandbox" and body.base_plan_id:
+        message = f"[base plan {body.base_plan_id}] {message}"
     if settings().mode == "cloud" and os.environ.get("THULA_AGENT_ENGINE"):
-        return _agent_engine_query(agent, body, c, session_id)
+        # The deployed engine exposes the orchestrator, which routes by the caller's role.
+        return _shape(_agent_engine_query("orchestrator", body.model_copy(update={"message": message}), c, session_id))
     local = _local_agents()
-    out = await local.chat(body.message, user_id=c.uid, session_id=session_id, role=c.role, agent=agent,
+    if agent != "orchestrator" and agent not in local.allowed_agents(c.role):
+        raise HTTPException(403, f"{agent} is not available for role {c.role}")
+    if not settings().ai_live:
+        return _offline(agent, body, c, session_id)
+    out = await local.chat(message, user_id=c.uid, session_id=session_id, role=c.role, agent=agent,
                            teacher_id=c.teacher_id, school_id=c.school_id, language=body.language)
     if out.get("error"):
         raise HTTPException(out.get("status", 400), out.get("detail"))
-    return out
+    return _shape(out)
+
+
+CITING_TOOLS = {"archive_search", "clause_search", "rule_lookup"}
+
+
+def _shape(out: dict[str, Any]) -> dict[str, Any]:
+    """Reply in the web contract: answer, citations from the retrieval tools' own results, sandbox scenario."""
+    citations, scenario = [], None
+    for tr in out.get("tool_results", []):
+        resp = tr.get("response") or {}
+        resp = resp.get("result", resp) if isinstance(resp, dict) else resp
+        if tr.get("tool") in CITING_TOOLS and isinstance(resp, dict):
+            citations += resp.get("citations") or []
+        if tr.get("tool") in ("edit_scenario", "compare") and isinstance(resp, dict) and resp.get("plan_id"):
+            scenario = resp
+    return out | {"answer": out.get("reply", ""), "citations": citations, "scenario": scenario,
+                  "handoff": any(t.get("tool") == "intake" for t in out.get("tool_calls", []))}
+
+
+def _offline(agent: str, body: AssistantBody, c: Caller, session_id: str) -> dict[str, Any]:
+    """No model in stub mode: answer from the clause index (retrieval only), clearly labelled, never invented."""
+    from thula.retrieval.archive import archive_search
+
+    if agent == "sandbox":
+        return {"session_id": session_id, "offline": True, "citations": [], "scenario": None, "handoff": False,
+                "answer": "Offline demo mode: the policy lab assistant needs the live model. Use the form to "
+                          "set the distance limit, zone moves or coverage floors directly."}
+    res = archive_search(body.message, language=body.language)
+    hits = res.get("results", [])[:3]
+    if not hits:
+        answer = "Offline demo mode: no matching clause found in the indexed circulars."
+    else:
+        top = hits[0]
+        answer = (f"Offline demo mode (no AI model): the closest clause is {top['title']}, page {top['page']}: "
+                  f"\"{(top['snippets'] or [''])[0][:600]}\"")
+    cites = [ci | {"snippet": (h["snippets"] or [""])[0][:300]} for ci, h in zip(res.get("citations", []), hits)]
+    return {"session_id": session_id, "offline": True, "answer": answer, "citations": cites, "scenario": None,
+            "handoff": False, "engine": res.get("engine")}
 
 
 def _local_agents():
@@ -190,7 +237,7 @@ def _agent_engine_query(agent: str, body: AssistantBody, c: Caller, session_id: 
         "input": {"user_id": c.uid, "session_id": session_id, "message": body.message}}, timeout=120, stream=True)
     if r.status_code >= 400:
         raise HTTPException(502, f"agent engine query: {r.text[:300]}")
-    reply, agents, tools = [], [], []
+    reply, agents, tools, results = [], [], [], []
     for line in r.iter_lines(decode_unicode=True):
         if not line:
             continue
@@ -208,4 +255,8 @@ def _agent_engine_query(agent: str, body: AssistantBody, c: Caller, session_id: 
             if part.get("function_call"):
                 tools.append({"agent": author, "tool": part["function_call"].get("name"),
                               "args": part["function_call"].get("args", {})})
-    return {"session_id": session_id, "reply": "".join(reply).strip(), "agents": agents, "tool_calls": tools}
+            if part.get("function_response"):
+                results.append({"tool": part["function_response"].get("name"),
+                                "response": part["function_response"].get("response", {})})
+    return {"session_id": session_id, "reply": "".join(reply).strip(), "agents": agents, "tool_calls": tools,
+            "tool_results": results}

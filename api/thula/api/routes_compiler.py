@@ -151,7 +151,8 @@ def validate(request: Request, body: ValidateIn) -> dict[str, Any]:
     _require(request, "board", "ministry")
     from thula.rules.rulebook import validate_rule
 
-    errors = validate_rule(body.rule)
+    storage_only = {"id", "rulebook_id", "origin", "circular_id", "created_at", "created_by", "updated_at"}
+    errors = validate_rule({k: v for k, v in body.rule.items() if k not in storage_only})
     return {"valid": not errors, "errors": errors}
 
 

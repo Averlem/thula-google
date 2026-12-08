@@ -16,7 +16,8 @@ from thula.solver.model import Instance, Post, Recruit, Request, School, Teacher
 from thula.store import Store, now_iso
 
 DEMO_COLLECTIONS = ("schools", "posts", "teachers", "recruits", "requests", "appeals", "plans", "plan_items",
-                    "plan_chains", "scenarios", "letters", "jobs", "rules", "rulebooks", "meta")
+                    "plan_chains", "scenarios", "letters", "jobs", "rules", "rulebooks", "meta", "circulars",
+                    "circular_pages", "clauses")
 ACTIVE_REQUEST = ("submitted", "confirmed")
 GOLD_RULEBOOK = REPO / "data" / "rulebooks" / "nttp-2007.gold.json"
 
@@ -51,9 +52,10 @@ def seed_demo(store: Store, *, district: str | None = None, seed: int | None = N
     store.put_many("requests", reqs)
     store.put_many("recruits", {r["id"]: r for r in data["recruits"]})
     rulebooks.seed_gold(store)
+    clauses = index_repo_circular(store)
     store.put("meta", "demo", {"district": district, "seed": seed, "seeded_at": now_iso(), "synthetic": True,
                                "data_version": now_iso()})
-    store.audit("system", "seed_demo", f"district:{district}", {"seed": seed})
+    store.audit("system", "seed_demo", f"district:{district}", {"seed": seed, "clauses_indexed": clauses})
     invalidate()
     return {"district": district, "seed": seed, "schools": len(data["schools"]), "posts": len(data["posts"]),
             "teachers": len(teachers), "requests": len(reqs), "recruits": len(data["recruits"])}
@@ -121,3 +123,24 @@ def teacher_json(t: Teacher) -> dict[str, Any]:
 
 def gold_rules() -> list[dict[str, Any]]:
     return json.loads(GOLD_RULEBOOK.read_text("utf-8"))["rules"]
+
+
+def index_repo_circular(store: Store, language: str = "en") -> int:
+    """Register circular 20/2007 from the repo and index its clauses for search and Sahaya citations.
+
+    Uses the checked-in page transcription (no OCR call). Rules are not recompiled: the gold rulebook is seeded.
+    """
+    from pathlib import Path as _P
+
+    from thula.compiler.compile import register_repo_circular
+    from thula.compiler.ocr import ocr_circular
+    from thula.compiler.segment import segment
+    from thula.retrieval.index import index_clauses
+
+    cid = register_repo_circular(store, language=language, actor="seed")
+    circ = store.get("circulars", cid) or {}
+    ocr = ocr_circular(_P(circ["local_path"]), language=language, circular_no=circ["circular_no"],
+                       document=circ["document"], engine="fixture")
+    store.put_many("circular_pages", {f"{cid}:{pg['page']}": {"circular_id": cid, **pg} for pg in ocr["pages"]})
+    store.put("circulars", cid, {"pages": len(ocr["pages"]), "ocr_engine": ocr["engine"]}, merge=True)
+    return index_clauses(segment(ocr), circular_id=cid, store=store)
