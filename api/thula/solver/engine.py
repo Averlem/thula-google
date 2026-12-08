@@ -105,6 +105,7 @@ def solve(
     force: dict[str, str] | None = None,
     hint: PlanResult | None = None,
     stages: tuple[str, ...] = ("place_recruits", "fill_classrooms", "release_teachers", "respect_people"),
+    stay_close_to: PlanResult | None = None,
 ) -> PlanResult:
     """Build and solve the staged model. `force` maps person -> post for appeals and counterfactuals."""
     scn = scn or Scenario()
@@ -179,6 +180,11 @@ def solve(
                                  for k, mv in enumerate(elig.moves) if mv.kind in ("transfer", "recruit"))
                            - scn.excess_weight * sum(excess.values())),
     }
+
+    if stay_close_to is not None:  # counterfactuals: fewest changes vs the base plan, after the locked stages
+        same = [x[k] for k, mv in enumerate(elig.moves)
+                if mv.person_id not in force and stay_close_to.assignment.get(mv.person_id) == mv.post_id]
+        objectives["stay_close"] = ("max", sum(same))
 
     solver = cp_model.CpSolver()
     prm = solver.parameters

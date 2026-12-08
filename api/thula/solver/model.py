@@ -133,3 +133,16 @@ def haversine_km(a: LatLon, b: LatLon) -> float:
     lat1, lon1, lat2, lon2 = map(math.radians, (*a, *b))
     h = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
     return 2 * 6371.0 * math.asin(math.sqrt(h))
+
+
+def group_key(pid: str) -> tuple[str, str, str]:
+    """(subject, medium, level) of a post id. Moves never change it, so groups are independent sub-problems."""
+    _, subject, medium, level = pid.split("|")
+    return subject, medium, level
+
+
+def subinstance(inst: Instance, key: tuple[str, str, str]) -> Instance:
+    posts = {pid: p for pid, p in inst.posts.items() if (p.subject, p.medium, p.level) == key}
+    teachers = [t for t in inst.teachers if t.post_id in posts]
+    recruits = [r for r in inst.recruits if (r.subject, r.medium, r.level) == key]
+    return Instance(inst.district, inst.schools, posts, teachers, recruits, inst.road_km)
