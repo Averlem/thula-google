@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thula.averlem.dev/schemas/rule.schema.json",
+  "title": "Thula rule",
+  "description": "One machine-checkable rule compiled from a transfer circular. Every rule carries a verbatim clause citation. Only rules with status 'approved' reach the placement engine.",
+  "type": "object",
+  "required": ["rule_id", "kind", "applies_to", "params", "strength", "source", "status", "version"],
+  "additionalProperties": false,
+  "properties": {
+    "rule_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,79}$",
+      "description": "Stable id, e.g. NTTP2007-3.2-min-service-difficult."
+    },
+    "kind": { "$ref": "#/$defs/kind" },
+    "title": { "type": "string", "maxLength": 200 },
+    "applies_to": { "$ref": "#/$defs/applies_to" },
+    "params": { "type": "object" },
+    "strength": {
+      "enum": ["hard", "soft", "priority", "informational"],
+      "description": "hard: removes moves; soft: penalised in stage 3; priority: feeds stage-2 priority points; informational: procedural, not used by the solver."
+    },
+    "weight": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Only for soft rules: penalty weight in stage 3."
+    },
+    "source": { "$ref": "#/$defs/source" },
+    "interpretation_note": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Why the compiler is unsure; required when status is needs_interpretation."
+    },
+    "status": { "enum": ["draft", "needs_interpretation", "approved", "rejected", "superseded"] },
+    "version": { "type": "integer", "minimum": 1 },
+    "supersedes": { "type": ["string", "null"] },
+    "approved_by": { "type": ["string", "null"] },
+    "approved_at": { "type": ["string", "null"], "format": "date-time" },
+    "tests": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/rule_test" },
+      "maxItems": 20
+    }
+  },
+  "allOf": [
+    { "$ref": "#/$defs/params_by_kind" },
+    {
+      "if": { "properties": { "status": { "const": "approved" } } },
+      "then": { "required": ["approved_by", "approved_at"], "properties": { "approved_by": { "type": "string" }, "approved_at": { "type": "string" } } }
+    },
+    {
+      "if": { "properties": { "status": { "const": "needs_interpretation" } } },
+      "then": { "required": ["interpretation_note"] }
+    }
+  ],
+  "$defs": {
+    "kind": {
+      "enum": [
+        "eligibility_match",
+        "service_scope",
+        "distance_limit",
+        "min_service_before_transfer",
+        "max_service_at_station",
+        "hardship_credit",
+        "reason_priority",
+        "excess_identification_order",
+        "spouse_colocation",
+        "protected_post",
+        "first_appointment_school_class",
+        "no_involuntary_transfer",
+        "no_excess_creation",
+        "school_classification",
+        "procedural"
+      ]
+    },
+    "school_class": {
+      "enum": ["more_popular", "popular", "non_popular", "difficult", "very_difficult"],
+      "description": "Circular 20/2007 §3.1. §3.2 calls them more congenial / congenial / non-congenial / difficult / very difficult."
+    },
+    "medium": { "enum": ["si", "ta", "en"] },
+    "level": { "enum": ["primary", "secondary", "al"] },
+    "reason_category": { "enum": ["medical", "spouse", "hardship_service", "children_schooling", "other"] },
+    "applies_to": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["service", "school_scope"],
+      "properties": {
+        "service": { "type": "string", "examples": ["Sri Lanka Teachers' Service"] },
+        "school_scope": { "enum": ["provincial", "national", "any"] },
+        "province": { "type": "string" },
+        "zones": { "type": "array", "items": { "type": "string" } },
+        "school_classes": { "type": "array", "items": { "$ref": "#/$defs/school_class" }, "uniqueItems": true },
+        "subjects": { "type": "array", "items": { "type": "string" } },
+        "mediums": { "type": "array", "items": { "$ref": "#/$defs/medium" }, "uniqueItems": true },
+        "levels": { "type": "array", "items": { "$ref": "#/$defs/level" }, "uniqueItems": true }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["document", "language", "clause", "page", "quote"],
+      "properties": {
+        "document": { "type": "string" },
+        "circular_no": { "type": "string" },
+        "document_uri": { "type": "string", "description": "gs:// path of the source PDF." },
+        "language": { "$ref": "#/$defs/medium" },
+        "clause": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "page": { "type": "integer", "minimum": 1, "description": "1-based page in the source PDF." },
+        "bbox": {
+          "type": "array",
+          "description": "Normalised [x0, y0, x1, y1] of the quoted text on the page, from Document AI layout.",
+          "items": { "type": "number", "minimum": 0, "maximum": 1 },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "quote": { "type": "string", "minLength": 3, "maxLength": 2000, "description": "Verbatim text; checked against OCR text by the Auditor." },
+        "quote_verified": { "type": "boolean" }
+      }
+    },
+    "rule_test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case", "given", "expect"],
+      "properties": {
+        "case": { "type": "string" },
+        "given": {
+          "type": "object",
+          "description": "Fixture facts. Teacher fields: years_at_station, age, pregnant, school_class, current_zone, distance_km, is_recruit, target_school_class, target_has_post, requested, excess_after.",
+          "additionalProperties": true
+        },
+        "expect": { "enum": ["allowed", "blocked"] }
+      }
+    },
+    "years": { "type": "number", "minimum": 0, "maximum": 40 },
+    "params_by_kind": {
+      "allOf": [
+        { "if": { "properties": { "kind": { "const": "eligibility_match" } } },
+          "then": { "properties": { "params": {
+            "type": "object", "additionalProperties": false, "required": ["match"],
+            "properties": { "match": { "type": "array", "items": { "enum": ["subject", "medium", "level"] }, "minItems": 1, "uniqueItems": true } } } } } },
+        { "if": { "properties": { "kind": { "const": "service_scope" } } },
+          "then": { "properties": { "params": {
+            "type": "object", "additionalProperties": false, "required": ["allow_national_provincial"],
+            "properties": {
+              "allow_national_provincial": { "type": "boolean" },
+              "allow_inter_provincial": { "type": "boolean" },
+              "allow_inter_zonal": { "type": "boolean" } } } } } },
+        { "if": { "properties": { "kind": { "const": "distance_limit" } } },
+          "then": { "properties": { "params": {
+            "type": "object", "additionalProperties": false, "required": ["max_km", "measure", "from"],
+            "properties": {
+              "max_km": { "type": "number", "exclusiveMinimum": 0, "maximum": 500 },
+              "measure": { "enum": ["road", "straight_line"] },
+              "from": { "enum": ["home", "current_school"] },
+              "zone_overrides": { "type": "object", "additionalProperties": { "type": "number", "exclusiveMinimum": 0 } } } } } } },
+        { "if": { "properties": { "kind": { "const": "min_service_before_transfer" } } },
+          "then": { "properties": { "params": {
+            "type": "object", "additionalProperties": false, "required": ["years"],
+            "properties": { "years": { "$ref": "#/$defs/years" } } } } } },
+        { "if": { "properties": { "kind": { "const": "max_service_at_station" } } },
+          "then": { "properties": { "params": {
+            "type": "object", "additionalProperties": false, "required": ["years"],
+            "properties": { "years": { "$ref": "#/$defs/years" }, "compulsory": { "type": "boolean" } } } } } },
+        { "if": { "properties": { "kind": { "const": "hardship_credit" } } },
+          "then": { "properties": { "params": {
+            "type": "object", "additionalProperties": false, "required": ["points_per_year"],
+            "properties": {
+              "points_per_year": { "type": "object", "propertyNames": { "$ref": "#/$defs/school_class" }, "additionalProperties": { "type": "number", "minimum": 0 } },
+              "cap_years": { "$ref": "#/$defs/years" } } } } } },
+        { "if": { "properties": { "kind": { "const": "reason_priority" } } },
+          "then": { "properties": { "params": {
+            "type": "object", "additionalProperties": false, "required": ["points"],
+            "properties": {
+              "points": { "type": "object", "propertyNames": { "$ref": "#/$defs/reason_category" }, "additionalProperties": { "type": "number", "minimum": 0 } },
+              "requires_evidence": { "type": "array", "items": { "$ref": "#/$defs/reason_category" } },
+              "points_per_year_waited": { "type": "number", "minimum": 0 } } } } } },
+        { "if": { "properties": { "kind": { "const": "excess_identification_order" } } },
+          "then": { "properties": { "params": {
+            "type": "object", "additionalProperties": false, "required": ["order_by"],
+            "properties": { "order_by": { "type": "array", "items": { "enum": ["years_at_station_desc", "years_at_station_asc", "age_asc", "age_desc", "appointment_date_desc"] }, "minItems": 1 } } } } } },
+        { "if": { "properties": { "kind": { "const": "spouse_colocation" } } },
+          "then": { "properties": { "params": {
+            "type": "object", "additionalProperties": false, "required": ["scope"],
+            "properties": { "scope": { "enum": ["zone", "division", "max_km"] }, "max_km": { "type": "number" } } } } } },
+        { "if": { "properties": { "kind": { "const": "protected_post" } } },
+          "then": { "properties": { "params": {
+            "type": "object", "additionalProperties": false,
+            "properties": { "criticality_multiplier": { "type": "number", "minimum": 1, "maximum": 20 }, "must_not_be_left_empty": { "type": "boolean" } } } } } },
+        { "if": { "properties": { "kind": { "const": "first_appointment_school_class" } } },
+          "then": { "properties": { "params": {
+            "type": "object", "additionalProperties": false, "required": ["school_classes"],
+            "properties": { "school_classes": { "type": "array", "items": { "$ref": "#/$defs/school_class" }, "minItems": 1, "uniqueItems": true } } } } } },
+        { "if": { "properties": { "kind": { "const": "no_involuntary_transfer" } } },
+          "then": { "properties": { "params": {
+            "type": "object", "additionalProperties": false, "required": ["condition"],
+            "properties": { "condition": { "enum": ["age_over", "pregnant", "always"] }, "age": { "type": "integer", "minimum": 18, "maximum": 70 } } } } } },
+        { "if": { "properties": { "kind": { "const": "no_excess_creation" } } },
+          "then": { "properties": { "params": { "type": "object", "additionalProperties": false, "properties": {} } } } },
+        { "if": { "properties": { "kind": { "const": "school_classification" } } },
+          "then": { "properties": { "params": {
+            "type": "object", "additionalProperties": false, "required": ["classes"],
+            "properties": {
+              "classes": { "type": "array", "items": { "$ref": "#/$defs/school_class" }, "minItems": 1 },
+              "aliases": { "type": "object", "additionalProperties": { "$ref": "#/$defs/school_class" } } } } } } },
+        { "if": { "properties": { "kind": { "const": "procedural" } } },
+          "then": { "properties": { "params": {
+            "type": "object", "additionalProperties": false, "required": ["summary"],
+            "properties": { "summary": { "type": "string", "maxLength": 500 } } }, "strength": { "const": "informational" } } } }
+      ]
+    }
+  }
+}

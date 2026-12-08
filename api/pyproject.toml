@@ -1,0 +1,25 @@
+[project]
+name = "thula"
+version = "0.1.0"
+description = "Thula placement API: rules, CP-SAT engine, letters"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "ortools>=9.12",
+  "pydantic>=2.8",
+  "jsonschema>=4.23",
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["thula*"]
+
+[tool.setuptools.package-data]
+"thula.rules" = ["*.json"]

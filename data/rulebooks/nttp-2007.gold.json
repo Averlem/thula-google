@@ -1,0 +1,193 @@
+{
+  "rulebook_id": "nttp-2007",
+  "title": "National Teacher Transfer Policy (Circular 20/2007), gold labels",
+  "note": "Hand-labelled by the team from the English scan (moe.gov.lk/wp-content/uploads/2024/08/20-2007-en.pdf). Quotes are transcribed verbatim, including the source's own typos. bbox is filled after Document AI OCR. Used as (a) the evaluation gold set for the Policy Compiler and (b) the fallback rulebook. Status is 'draft' here: approval happens in the Rulebook studio.",
+  "rules": [
+    {
+      "rule_id": "NTTP2007-3.1-school-classes",
+      "kind": "school_classification",
+      "title": "Five school categories",
+      "applies_to": { "service": "Sri Lanka Teachers' Service", "school_scope": "any" },
+      "params": {
+        "classes": ["more_popular", "popular", "non_popular", "difficult", "very_difficult"],
+        "aliases": { "more congenial": "more_popular", "congenial": "popular", "non-congenial": "non_popular" }
+      },
+      "strength": "informational",
+      "source": { "document": "National Teacher Transfer Policy (2007)", "circular_no": "20/2007", "language": "en", "clause": "3.1", "page": 3,
+        "quote": "It should be considered that schools are classified under the above 5 categories." },
+      "interpretation_note": "§3.1 names the classes popular / non-popular, while §3.2 uses congenial / non-congenial. We assume they are the same five classes; an officer must confirm.",
+      "status": "needs_interpretation", "version": 1
+    },
+    {
+      "rule_id": "NTTP2007-3.2-min-service-difficult",
+      "kind": "min_service_before_transfer",
+      "title": "Minimum 3 years in a difficult or very difficult school",
+      "applies_to": { "service": "Sri Lanka Teachers' Service", "school_scope": "any", "school_classes": ["difficult", "very_difficult"] },
+      "params": { "years": 3 },
+      "strength": "hard",
+      "source": { "document": "National Teacher Transfer Policy (2007)", "circular_no": "20/2007", "language": "en", "clause": "3.2", "page": 4,
+        "quote": "In a very difficult or difficult school -03 years (Minimum)" },
+      "status": "draft", "version": 1,
+      "tests": [
+        { "case": "2 years in a difficult school requests a transfer", "given": { "school_class": "difficult", "years_at_station": 2 }, "expect": "blocked" },
+        { "case": "3 years in a very difficult school requests a transfer", "given": { "school_class": "very_difficult", "years_at_station": 3 }, "expect": "allowed" }
+      ]
+    },
+    {
+      "rule_id": "NTTP2007-3.2-min-service-non-popular",
+      "kind": "min_service_before_transfer",
+      "title": "Minimum 4 years in a non-congenial school",
+      "applies_to": { "service": "Sri Lanka Teachers' Service", "school_scope": "any", "school_classes": ["non_popular"] },
+      "params": { "years": 4 },
+      "strength": "hard",
+      "source": { "document": "National Teacher Transfer Policy (2007)", "circular_no": "20/2007", "language": "en", "clause": "3.2", "page": 4,
+        "quote": "In a Non-congenial school -04 years (Minimum)" },
+      "status": "draft", "version": 1,
+      "tests": [
+        { "case": "3 years in a non-congenial school", "given": { "school_class": "non_popular", "years_at_station": 3 }, "expect": "blocked" },
+        { "case": "5 years in a non-congenial school", "given": { "school_class": "non_popular", "years_at_station": 5 }, "expect": "allowed" }
+      ]
+    },
+    {
+      "rule_id": "NTTP2007-3.2-max-service-popular",
+      "kind": "max_service_at_station",
+      "title": "Maximum 8 years in a congenial school",
+      "applies_to": { "service": "Sri Lanka Teachers' Service", "school_scope": "any", "school_classes": ["popular"] },
+      "params": { "years": 8, "compulsory": false },
+      "strength": "soft",
+      "weight": 0,
+      "source": { "document": "National Teacher Transfer Policy (2007)", "circular_no": "20/2007", "language": "en", "clause": "3.2", "page": 4,
+        "quote": "In a congenial school -08 years (Maximum)" },
+      "status": "draft", "version": 1
+    },
+    {
+      "rule_id": "NTTP2007-3.2-max-service-more-popular",
+      "kind": "max_service_at_station",
+      "title": "Maximum 6 years in a more congenial school",
+      "applies_to": { "service": "Sri Lanka Teachers' Service", "school_scope": "any", "school_classes": ["more_popular"] },
+      "params": { "years": 6, "compulsory": false },
+      "strength": "soft",
+      "weight": 0,
+      "source": { "document": "National Teacher Transfer Policy (2007)", "circular_no": "20/2007", "language": "en", "clause": "3.2", "page": 4,
+        "quote": "In a more congenial school -06 years (Maximum)" },
+      "status": "draft", "version": 1
+    },
+    {
+      "rule_id": "NTTP2007-3.3-hardship",
+      "kind": "hardship_credit",
+      "title": "Service in difficult schools earns priority",
+      "applies_to": { "service": "Sri Lanka Teachers' Service", "school_scope": "any", "school_classes": ["difficult", "very_difficult"] },
+      "params": { "points_per_year": { "very_difficult": 2, "difficult": 1 }, "cap_years": 10 },
+      "strength": "priority",
+      "source": { "document": "National Teacher Transfer Policy (2007)", "circular_no": "20/2007", "language": "en", "clause": "3.3", "page": 4,
+        "quote": "Every teacher should complete a compulsory period of service in a school classified above as difficult or very difficult schools" },
+      "interpretation_note": "§3.3 rewards hardship service with salary increments, not with transfer priority. Using it as transfer priority is a Board scheme choice (§3.4 iv). Points per year are placeholders for the Board to set.",
+      "status": "needs_interpretation", "version": 1
+    },
+    {
+      "rule_id": "NTTP2007-3.4i-over-55",
+      "kind": "no_involuntary_transfer",
+      "title": "Over 55: only on request",
+      "applies_to": { "service": "Sri Lanka Teachers' Service", "school_scope": "any" },
+      "params": { "condition": "age_over", "age": 55 },
+      "strength": "hard",
+      "source": { "document": "National Teacher Transfer Policy (2007)", "circular_no": "20/2007", "language": "en", "clause": "3.4 (i)", "page": 4,
+        "quote": "Teachers who are over 55 years of age should not be transferred other than upon their requests." },
+      "status": "draft", "version": 1,
+      "tests": [
+        { "case": "57-year-old, no request", "given": { "age": 57, "requested": false }, "expect": "blocked" },
+        { "case": "57-year-old who asked to move", "given": { "age": 57, "requested": true }, "expect": "allowed" }
+      ]
+    },
+    {
+      "rule_id": "NTTP2007-3.4ii-pregnant",
+      "kind": "no_involuntary_transfer",
+      "title": "Pregnant teachers: only with consent",
+      "applies_to": { "service": "Sri Lanka Teachers' Service", "school_scope": "any" },
+      "params": { "condition": "pregnant" },
+      "strength": "hard",
+      "source": { "document": "National Teacher Transfer Policy (2007)", "circular_no": "20/2007", "language": "en", "clause": "3.4 (ii)", "page": 4,
+        "quote": "Pregnant teachers should not be transferred without their discretion." },
+      "status": "draft", "version": 1
+    },
+    {
+      "rule_id": "NTTP2007-3.4ii-medical",
+      "kind": "reason_priority",
+      "title": "Medical reasons need a Medical Board recommendation",
+      "applies_to": { "service": "Sri Lanka Teachers' Service", "school_scope": "any" },
+      "params": { "points": { "medical": 10, "spouse": 4, "children_schooling": 3, "hardship_service": 0, "other": 0 }, "requires_evidence": ["medical"], "points_per_year_waited": 1 },
+      "strength": "priority",
+      "source": { "document": "National Teacher Transfer Policy (2007)", "circular_no": "20/2007", "language": "en", "clause": "3.4 (ii)", "page": 4,
+        "quote": "Transfers requested by teachers on medical grounds should be should be established by recommendation by a Government Medical Board relating to the health condition." },
+      "interpretation_note": "The circular requires evidence for medical reasons but sets no points. Point values are placeholders for the Board's scheme (§3.4 iv).",
+      "status": "needs_interpretation", "version": 1
+    },
+    {
+      "rule_id": "NTTP2007-3.4iii-first-appointment",
+      "kind": "first_appointment_school_class",
+      "title": "First appointments go to difficult or non-congenial schools",
+      "applies_to": { "service": "Sri Lanka Teachers' Service", "school_scope": "any" },
+      "params": { "school_classes": ["very_difficult", "difficult", "non_popular"] },
+      "strength": "hard",
+      "source": { "document": "National Teacher Transfer Policy (2007)", "circular_no": "20/2007", "language": "en", "clause": "3.4 (iii)", "page": 5,
+        "quote": "The first appoint as a teacher should be given to school under the category of very difficult, difficult or non-congenial schools" },
+      "status": "draft", "version": 1,
+      "tests": [
+        { "case": "recruit to a popular school", "given": { "is_recruit": true, "target_school_class": "popular" }, "expect": "blocked" },
+        { "case": "recruit to a difficult school", "given": { "is_recruit": true, "target_school_class": "difficult" }, "expect": "allowed" }
+      ]
+    },
+    {
+      "rule_id": "NTTP2007-3.4v-subject-balance",
+      "kind": "eligibility_match",
+      "title": "Teachers fill posts of their own subject, medium and level",
+      "applies_to": { "service": "Sri Lanka Teachers' Service", "school_scope": "any" },
+      "params": { "match": ["subject", "medium", "level"] },
+      "strength": "hard",
+      "source": { "document": "National Teacher Transfer Policy (2007)", "circular_no": "20/2007", "language": "en", "clause": "3.4 (v)", "page": 5,
+        "quote": "Excess and subject wise balancing of teachers /transfers should be done by the Teacher Transfer Board" },
+      "interpretation_note": "The clause covers subject-wise balancing. Matching medium and level is standard practice and a genuine job requirement, but it is not written here.",
+      "status": "needs_interpretation", "version": 1,
+      "tests": [
+        { "case": "target school has no post for this subject and medium", "given": { "target_has_post": false }, "expect": "blocked" }
+      ]
+    },
+    {
+      "rule_id": "NTTP2007-3.4vii-no-excess",
+      "kind": "no_excess_creation",
+      "title": "No placement that creates further excess",
+      "applies_to": { "service": "Sri Lanka Teachers' Service", "school_scope": "any" },
+      "params": {},
+      "strength": "hard",
+      "source": { "document": "National Teacher Transfer Policy (2007)", "circular_no": "20/2007", "language": "en", "clause": "3.4 (vii)", "page": 5,
+        "quote": "teacher placement should not be done when it would create a further excess of teachers." },
+      "status": "draft", "version": 1,
+      "tests": [
+        { "case": "placement into a school already over its cadre", "given": { "excess_before": 1, "excess_after": 2 }, "expect": "blocked" },
+        { "case": "placement into a school with a vacancy", "given": { "excess_before": 0, "excess_after": 0 }, "expect": "allowed" }
+      ]
+    },
+    {
+      "rule_id": "NTTP2007-1.1-students-first",
+      "kind": "procedural",
+      "title": "Students' needs come first",
+      "applies_to": { "service": "Sri Lanka Teachers' Service", "school_scope": "any" },
+      "params": { "summary": "Basis for stage 1 of the plan: filling classrooms comes before granting requests." },
+      "strength": "informational",
+      "source": { "document": "National Teacher Transfer Policy (2007)", "circular_no": "20/2007", "language": "en", "clause": "1.1", "page": 1,
+        "quote": "Priority should be given for the students' requirements in providing transfers for teachers as education should always student centered." },
+      "status": "draft", "version": 1
+    },
+    {
+      "rule_id": "NTTP2007-4.1-timeframe",
+      "kind": "procedural",
+      "title": "Annual transfer timetable",
+      "applies_to": { "service": "Sri Lanka Teachers' Service", "school_scope": "any" },
+      "params": { "summary": "Applications 1-30 June; Board meets 1 June-31 July; letters 15-30 Sept; appeals 1-15 Oct; appeal decisions before 1 Nov." },
+      "strength": "informational",
+      "source": { "document": "National Teacher Transfer Policy (2007)", "circular_no": "20/2007", "language": "en", "clause": "4.1", "page": 5,
+        "quote": "Periods relating to annual teacher transfers are indicated below." },
+      "status": "draft", "version": 1
+    }
+  ]
+}
