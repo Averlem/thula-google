@@ -1,0 +1,7 @@
+# Used only when api/ itself is the build context. The image is built from the repo root with
+# api/Dockerfile.dockerignore (BuildKit picks the Dockerfile-specific ignore file).
+**/__pycache__
+**/*.pyc
+.pytest_cache
+*.egg-info
+tests

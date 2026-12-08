@@ -1,4 +1,5 @@
-# Secret containers only; values are added out of band (never in Terraform state or git).
+# Secret containers. Values come from Terraform-managed keys (maps) or are added out of band (gemini-dev-key,
+# used only for local development against the Gemini API).
 locals {
   secrets = ["maps-browser-key", "maps-server-key", "gemini-dev-key"]
 }

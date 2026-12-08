@@ -1,0 +1,27 @@
+# Local run without Google Cloud: in-memory store and stubbed AI (no keys, no network).
+#   make local      -> API on http://localhost:8080
+#   make local-web  -> plus the web app on http://localhost:3000
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    environment:
+      THULA_MODE: local
+      THULA_AI_MODE: stub
+      THULA_LOCAL_DATA: /app/data/local
+    ports: ["8080:8080"]
+    volumes: ["thula-local:/app/data/local"]
+
+  web:
+    profiles: ["web"]
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE: http://localhost:8080
+    ports: ["3000:8080"]
+    depends_on: [api]
+
+volumes:
+  thula-local: {}

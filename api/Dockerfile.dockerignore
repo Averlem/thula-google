@@ -1,0 +1,11 @@
+**
+!api/pyproject.toml
+!api/thula/**
+!data/rulebooks/**
+!data/raw/moe2024/**
+!data/raw/circulars/**
+!data/circulars/**
+!data/glossary/**
+!data/derived/**
+**/__pycache__
+**/*.pyc

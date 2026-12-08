@@ -1,0 +1,104 @@
+[
+  {
+    "name": "plan_id",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "created_at",
+    "type": "TIMESTAMP",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "scenario_id",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "person_id",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "Synthetic id (T00001 / R0001); never a real identifier"
+  },
+  {
+    "name": "kind",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "teacher | recruit"
+  },
+  {
+    "name": "from_post",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "to_post",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "from_school",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "to_school",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "from_zone",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "to_zone",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "subject",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "medium",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "level",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "moved",
+    "type": "BOOL",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "granted",
+    "type": "BOOL",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "rank",
+    "type": "INT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "chain_id",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "priority",
+    "type": "INT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "years_at_station",
+    "type": "FLOAT64",
+    "mode": "NULLABLE"
+  }
+]

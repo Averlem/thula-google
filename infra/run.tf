@@ -1,4 +1,38 @@
-# thula-api: FastAPI + OR-Tools CP-SAT. Scales to zero; CPU sized for the solver.
+# Cloud Run services. Everything scales to zero; max instances are the real cost brakes.
+locals {
+  has = {
+    web      = contains(keys(local.enabled_images), "web")
+    guard    = contains(keys(local.enabled_images), "guard")
+    pipeline = contains(keys(local.enabled_images), "pipeline")
+  }
+
+  api_env = {
+    THULA_MODE                 = "cloud"
+    GOOGLE_CLOUD_PROJECT       = var.project_id
+    THULA_REGION               = var.region
+    THULA_MODEL_FLASH          = var.models.flash
+    THULA_MODEL_LITE           = var.models.lite
+    THULA_MODEL_EMBED          = var.models.embed
+    THULA_MODEL_LIVE           = var.models.live
+    THULA_MODEL_TTS            = var.models.tts
+    THULA_GEMINI_LOCATION      = local.loc.gemini
+    THULA_DOCAI_LOCATION       = local.loc.documentai
+    THULA_DOCAI_PROCESSOR      = google_document_ai_processor.ocr.id
+    THULA_SEARCH_LOCATION      = local.loc.vertex_search
+    THULA_SEARCH_ENGINE        = var.components.search ? google_discovery_engine_search_engine.circulars[0].engine_id : ""
+    THULA_TRANSLATION_LOCATION = local.loc.translation
+    THULA_SPEECH_LOCATION      = local.loc.speech_si
+    THULA_MODEL_ARMOR_LOCATION = local.loc.model_armor
+    THULA_MODEL_ARMOR_TEMPLATE = google_model_armor_template.default.template_id
+    THULA_BQ_DATASET           = google_bigquery_dataset.thula.dataset_id
+    THULA_BQ_VIEWS             = google_bigquery_dataset.views.dataset_id
+    THULA_CIRCULARS_BUCKET     = google_storage_bucket.circulars.name
+    THULA_UPLOADS_BUCKET       = google_storage_bucket.uploads.name
+    THULA_GLOSSARY             = local.glossary_id
+  }
+}
+
+# --------------------------------------------------------------------------- api
 resource "google_cloud_run_v2_service" "api" {
   name                = "thula-api"
   location            = local.loc.run
@@ -14,50 +48,191 @@ resource "google_cloud_run_v2_service" "api" {
       max_instance_count = 3
     }
     containers {
-      image = var.api_image
+      image = terraform_data.image["api"].output
       resources {
         limits            = { cpu = "4", memory = "8Gi" }
         cpu_idle          = true
         startup_cpu_boost = true
       }
-      env {
-        name  = "GOOGLE_CLOUD_PROJECT"
-        value = var.project_id
+      dynamic "env" {
+        for_each = merge(local.api_env, local.has.guard ? { THULA_GUARD_URL = google_cloud_run_v2_service.guard[0].uri } : {})
+        content {
+          name  = env.key
+          value = env.value
+        }
       }
       env {
-        name  = "THULA_REGION"
-        value = var.region
+        name = "THULA_MAPS_SERVER_KEY"
+        value_source {
+          secret_key_ref {
+            secret  = google_secret_manager_secret.s["maps-server-key"].secret_id
+            version = "latest"
+          }
+        }
       }
-      env {
-        name  = "THULA_GEMINI_LOCATION"
-        value = local.loc.gemini
-      }
-      env {
-        name  = "THULA_BQ_DATASET"
-        value = google_bigquery_dataset.thula.dataset_id
-      }
-      env {
-        name  = "THULA_CIRCULARS_BUCKET"
-        value = google_storage_bucket.circulars.name
-      }
-      env {
-        name  = "THULA_UPLOADS_BUCKET"
-        value = google_storage_bucket.uploads.name
+      startup_probe {
+        http_get { path = "/health" }
+        initial_delay_seconds = 2
+        period_seconds        = 5
+        failure_threshold     = 24
       }
     }
   }
-
-  lifecycle {
-    ignore_changes = [template[0].containers[0].image, client, client_version]
-  }
-  depends_on = [google_project_service.apis]
+  depends_on = [google_secret_manager_secret_version.maps_server, google_secret_manager_secret_iam_member.api]
 }
 
-# The web front end calls the API with Firebase ID tokens checked in the app, so the service is public at the
-# Cloud Run layer; AI endpoints additionally require App Check and are rate limited in the app.
+# Firebase Hosting proxies anonymously, so the API is public at the Cloud Run layer and enforces
+# Firebase Auth roles and App Check in the application (docs/api.md).
 resource "google_cloud_run_v2_service_iam_member" "api_public" {
   name     = google_cloud_run_v2_service.api.name
   location = google_cloud_run_v2_service.api.location
   role     = "roles/run.invoker"
   member   = "allUsers"
+}
+
+# --------------------------------------------------------------------------- web (static PWA behind nginx)
+resource "google_cloud_run_v2_service" "web" {
+  count               = local.has.web ? 1 : 0
+  name                = "thula-web"
+  location            = local.loc.run
+  ingress             = "INGRESS_TRAFFIC_ALL"
+  deletion_protection = false
+
+  template {
+    service_account = google_service_account.sa["guard"].email # no Google API access needed; least-privileged identity
+    scaling {
+      min_instance_count = var.web_min_instances
+      max_instance_count = 4
+    }
+    containers {
+      image = terraform_data.image["web"].output
+      resources {
+        limits   = { cpu = "1", memory = "512Mi" }
+        cpu_idle = true
+      }
+      # Public config is inlined at build time (builds.tf build_args); the container just serves files.
+    }
+  }
+}
+
+resource "google_cloud_run_v2_service_iam_member" "web_public" {
+  count    = local.has.web ? 1 : 0
+  name     = google_cloud_run_v2_service.web[0].name
+  location = google_cloud_run_v2_service.web[0].location
+  role     = "roles/run.invoker"
+  member   = "allUsers"
+}
+
+# --------------------------------------------------------------------------- guard (Gemma 4, CPU: Free Trial has no GPUs)
+resource "google_cloud_run_v2_service" "guard" {
+  count               = local.has.guard ? 1 : 0
+  name                = "thula-guard"
+  location            = local.loc.run
+  ingress             = "INGRESS_TRAFFIC_ALL"
+  deletion_protection = false
+
+  template {
+    service_account                  = google_service_account.sa["guard"].email
+    timeout                          = "300s"
+    max_instance_request_concurrency = 2
+    scaling {
+      min_instance_count = 0
+      max_instance_count = 2
+    }
+    containers {
+      image = terraform_data.image["guard"].output
+      resources {
+        limits            = { cpu = "4", memory = "16Gi" }
+        cpu_idle          = true
+        startup_cpu_boost = true
+      }
+      startup_probe {
+        http_get { path = "/healthz" } # Ollama + Gemma weights load before this answers
+        initial_delay_seconds = 10
+        period_seconds        = 10
+        timeout_seconds       = 5
+        failure_threshold     = 60
+      }
+    }
+  }
+}
+
+resource "google_cloud_run_v2_service_iam_member" "guard_invokers" {
+  for_each = local.has.guard ? toset(["api", "pipeline"]) : toset([])
+  name     = google_cloud_run_v2_service.guard[0].name
+  location = google_cloud_run_v2_service.guard[0].location
+  role     = "roles/run.invoker"
+  member   = "serviceAccount:${google_service_account.sa[each.value].email}"
+}
+
+# --------------------------------------------------------------------------- pipeline (Eventarc target)
+resource "google_cloud_run_v2_service" "pipeline" {
+  count               = local.has.pipeline ? 1 : 0
+  name                = "thula-pipeline"
+  location            = local.loc.run
+  ingress             = "INGRESS_TRAFFIC_INTERNAL_ONLY"
+  deletion_protection = false
+
+  template {
+    service_account                  = google_service_account.sa["pipeline"].email
+    timeout                          = "600s"
+    max_instance_request_concurrency = 4
+    scaling {
+      min_instance_count = 0
+      max_instance_count = 3
+    }
+    containers {
+      image = terraform_data.image["pipeline"].output
+      resources {
+        limits   = { cpu = "2", memory = "2Gi" }
+        cpu_idle = true
+      }
+      dynamic "env" {
+        for_each = merge(local.api_env, local.has.guard ? { THULA_GUARD_URL = google_cloud_run_v2_service.guard[0].uri } : {})
+        content {
+          name  = env.key
+          value = env.value
+        }
+      }
+    }
+  }
+}
+
+resource "google_cloud_run_v2_service_iam_member" "pipeline_invoker" {
+  count    = local.has.pipeline ? 1 : 0
+  name     = google_cloud_run_v2_service.pipeline[0].name
+  location = google_cloud_run_v2_service.pipeline[0].location
+  role     = "roles/run.invoker"
+  member   = "serviceAccount:${google_service_account.sa["pipeline"].email}"
+}
+
+resource "google_eventarc_trigger" "uploads" {
+  count           = local.has.pipeline ? 1 : 0
+  name            = "thula-uploads-finalized"
+  location        = local.loc.storage # must match the bucket location
+  service_account = google_service_account.sa["pipeline"].email
+
+  matching_criteria {
+    attribute = "type"
+    value     = "google.cloud.storage.object.v1.finalized"
+  }
+  matching_criteria {
+    attribute = "bucket"
+    value     = google_storage_bucket.uploads.name
+  }
+  destination {
+    cloud_run_service {
+      service = google_cloud_run_v2_service.pipeline[0].name
+      region  = local.loc.run
+      path    = "/"
+    }
+  }
+  retry_policy { max_attempts = 3 }
+
+  depends_on = [
+    google_project_iam_member.gcs_pubsub,
+    google_project_iam_member.sa,
+    google_cloud_run_v2_service_iam_member.pipeline_invoker,
+    google_project_service_identity.agents,
+  ]
 }

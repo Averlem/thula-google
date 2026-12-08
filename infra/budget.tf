@@ -1,11 +1,3 @@
-resource "google_monitoring_notification_channel" "budget_email" {
-  for_each     = toset(var.budget_alert_emails)
-  display_name = "Budget alerts ${each.value}"
-  type         = "email"
-  labels       = { email_address = each.value }
-  depends_on   = [google_project_service.apis]
-}
-
 # Alerts only: a budget does not cap spending. Scale-to-zero and max instances are the actual brakes.
 resource "google_billing_budget" "credit" {
   billing_account = var.billing_account
@@ -32,7 +24,7 @@ resource "google_billing_budget" "credit" {
     spend_basis       = "FORECASTED_SPEND"
   }
   all_updates_rule {
-    monitoring_notification_channels = [for c in google_monitoring_notification_channel.budget_email : c.id]
+    monitoring_notification_channels = local.alert_channels
     disable_default_iam_recipients   = false
   }
   depends_on = [google_project_service.apis]

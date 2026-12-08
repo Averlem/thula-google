@@ -3,6 +3,8 @@ terraform {
   required_providers {
     google      = { source = "hashicorp/google", version = ">= 7.0, < 8.0" }
     google-beta = { source = "hashicorp/google-beta", version = ">= 7.0, < 8.0" }
+    random      = { source = "hashicorp/random", version = ">= 3.6, < 4.0" }
+    external    = { source = "hashicorp/external", version = ">= 2.3, < 3.0" }
   }
   # bucket is passed at init time: terraform init -backend-config="bucket=<project>-tfstate"
   backend "gcs" {

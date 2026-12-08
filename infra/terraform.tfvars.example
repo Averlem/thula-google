@@ -1,3 +1,9 @@
-project_id          = "thula-averlem"
-billing_account     = "XXXXXX-XXXXXX-XXXXXX"
-budget_alert_emails = []
+project_id      = "thula-averlem"
+billing_account = "XXXXXX-XXXXXX-XXXXXX"
+alert_emails    = []
+
+# Deploy a subset while parts are still being built:
+# components = { guard = false, agents = false }
+
+# Set to the model ids actually served on build day:
+# models = { flash = "gemini-3.8-flash", embed = "gemini-embedding-2" }

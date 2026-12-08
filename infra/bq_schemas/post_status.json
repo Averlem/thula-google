@@ -1,0 +1,92 @@
+[
+  {
+    "name": "plan_id",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "created_at",
+    "type": "TIMESTAMP",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "post_id",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "school_id",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "school_name",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "zone",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "school_class",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "subject",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "medium",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "level",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "required",
+    "type": "INT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "staffed_before",
+    "type": "INT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "staffed_after",
+    "type": "INT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "short_before",
+    "type": "INT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "short_after",
+    "type": "INT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "critical",
+    "type": "BOOL",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "lat",
+    "type": "FLOAT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "lon",
+    "type": "FLOAT64",
+    "mode": "NULLABLE"
+  }
+]

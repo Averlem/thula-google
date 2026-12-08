@@ -1,0 +1,25 @@
+# CI: tests and offline Terraform checks. No deploy here (deploys are `make deploy`).
+steps:
+  - id: api-tests
+    name: python:3.12-slim
+    entrypoint: bash
+    env: ["THULA_MODE=local", "THULA_AI_MODE=stub"]
+    args:
+      - -c
+      - |
+        pip install -q -e "api[dev]" && python -m pytest -q api/tests
+  - id: terraform-checks
+    name: hashicorp/terraform:1.14
+    entrypoint: sh
+    waitFor: ["-"]
+    args:
+      - -c
+      - |
+        terraform -chdir=infra fmt -check -recursive &&
+        terraform -chdir=infra/bootstrap init -backend=false -input=false >/dev/null &&
+        terraform -chdir=infra/bootstrap validate &&
+        terraform -chdir=infra init -backend=false -input=false >/dev/null &&
+        terraform -chdir=infra validate
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: 1200s

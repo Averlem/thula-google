@@ -1,0 +1,18 @@
+# Generic image build used by infra/builds.tf:
+#   gcloud builds submit <repo> --config scripts/cloudbuild-image.yaml --substitutions=^~^_IMAGE=..~_DOCKERFILE=..~_BUILD_ARGS=..
+# _BUILD_ARGS is a space-separated list of --build-arg=KEY=VALUE (no spaces inside values).
+substitutions:
+  _IMAGE: ""
+  _DOCKERFILE: ""
+  _BUILD_ARGS: ""
+steps:
+  - name: gcr.io/cloud-builders/docker
+    entrypoint: bash
+    env: ["DOCKER_BUILDKIT=1"]
+    args: ["-c", "docker build -f ${_DOCKERFILE} -t ${_IMAGE} ${_BUILD_ARGS} ."]
+images: ["${_IMAGE}"]
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: E2_HIGHCPU_8
+  diskSizeGb: 200 # the guard image bakes Gemma weights
+timeout: 3600s

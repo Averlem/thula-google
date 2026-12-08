@@ -1,0 +1,18 @@
+# Files never uploaded to Cloud Build (used via --ignore-file).
+.git
+.gitignore
+**/.venv/
+**/node_modules/
+**/.next/
+web/out/
+**/__pycache__/
+**/.pytest_cache/
+**/*.egg-info/
+**/.terraform/
+**/*.tfstate*
+**/.DS_Store
+data/local/
+data/synthetic/out/
+research/
+eval/out/
+*.zip

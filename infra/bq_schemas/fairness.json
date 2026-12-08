@@ -1,0 +1,53 @@
+[
+  {
+    "name": "plan_id",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "created_at",
+    "type": "TIMESTAMP",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "variant",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "dimension",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "medium | zone | school_class | gender (audit only)"
+  },
+  {
+    "name": "group_value",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "applicants",
+    "type": "INT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "granted",
+    "type": "INT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "grant_rate",
+    "type": "FLOAT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "fill_rate",
+    "type": "FLOAT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "mean_commute_km",
+    "type": "FLOAT64",
+    "mode": "NULLABLE"
+  }
+]

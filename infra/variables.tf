@@ -1,6 +1,6 @@
 variable "project_id" {
   type        = string
-  description = "GCP project id"
+  description = "GCP project id (created by infra/bootstrap)"
 }
 
 variable "billing_account" {
@@ -19,20 +19,75 @@ variable "budget_usd" {
   default = 300
 }
 
-variable "budget_alert_emails" {
+variable "alert_emails" {
   type        = list(string)
   default     = []
-  description = "Extra emails for budget alerts (billing admins always get them)."
-}
-
-variable "api_image" {
-  type        = string
-  default     = "us-docker.pkg.dev/cloudrun/container/hello"
-  description = "Initial image; make deploy replaces it and Terraform ignores later image changes."
+  description = "Emails for budget, uptime and error alerts (billing admins always get budget alerts)."
 }
 
 variable "web_min_instances" {
   type        = number
   default     = 0
   description = "Set to 1 during judging weeks to avoid cold starts on the live link."
+}
+
+variable "components" {
+  type = object({
+    web      = optional(bool, true)
+    guard    = optional(bool, true)
+    pipeline = optional(bool, true)
+    agents   = optional(bool, true)
+    firebase = optional(bool, true)
+    search   = optional(bool, true)
+  })
+  default     = {}
+  description = "Turn components off to deploy a subset. A component is also skipped while its source (Dockerfile) does not exist yet."
+}
+
+variable "models" {
+  type = object({
+    flash = optional(string, "gemini-3.8-flash")
+    lite  = optional(string, "gemini-3.5-flash-lite")
+    embed = optional(string, "gemini-embedding-2")
+    live  = optional(string, "gemini-3.8-live")
+    tts   = optional(string, "gemini-2.5-flash-tts")
+  })
+  default     = {}
+  description = "Model ids are configuration (project doc 4.1): set what is actually served on build day."
+}
+
+variable "agents_entrypoint" {
+  type = object({
+    module = optional(string, "thula_agents.app")
+    object = optional(string, "app")
+  })
+  default = {}
+}
+
+variable "agent_engine_min_instances" {
+  type        = number
+  default     = 0
+  description = "0 scales Agent Engine to zero (cold starts); 1 keeps one instance billed all month."
+}
+
+variable "demo_personas" {
+  type = map(object({
+    role       = string
+    teacher_id = optional(string)
+    school_id  = optional(string)
+  }))
+  default = {
+    board     = { role = "board" }
+    ministry  = { role = "ministry" }
+    principal = { role = "principal", school_id = "S5114" }
+    teacher   = { role = "teacher", teacher_id = "T00042" }
+    admin     = { role = "admin" }
+  }
+  description = "Demo sign-ins created in Identity Platform. teacher_id / school_id must exist in the seeded synthetic data."
+}
+
+variable "app_check_enforced_services" {
+  type        = list(string)
+  default     = ["firebasevertexai.googleapis.com"]
+  description = "Firebase services where App Check is enforced (Firebase AI Logic). The API verifies App Check tokens itself."
 }
