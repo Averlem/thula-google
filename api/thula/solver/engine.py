@@ -123,7 +123,7 @@ def solve(
     force = force or {}
 
     crit = {pid: max(1, int(round(criticality(p, inst, policy, scn) * SCALE))) for pid, p in inst.posts.items()}
-    prio = {tid: int(round(priority_points(inst.teacher_by_id[tid], policy) * SCALE)) + 1 for tid in elig.in_model}
+    prio = {tid: int(round(priority_points(inst.teacher_by_id[tid], policy) * SCALE)) + 1 for tid in sorted(elig.in_model)}
     lp = _solve_lp(inst, policy, scn, elig, force, stages, stay_close_to, crit, prio) if USE_LP else None
     lp_hint: dict[int, int] | None = None
     if lp is not None and lp[0] == "integral":
@@ -149,7 +149,7 @@ def solve(
 
     # one decision per applicant; recruits get an "unplaced" slack so the model is never infeasible
     unplaced: dict[str, cp_model.IntVar] = {}
-    for tid in elig.in_model:
+    for tid in sorted(elig.in_model):
         m.AddExactlyOne(x[k] for k in by_person[tid])
     for r in inst.recruits:
         u = m.NewBoolVar(f"unplaced[{r.id}]")
@@ -158,7 +158,7 @@ def solve(
 
     init = inst.initial_count()
     fixed_count = {pid: 0 for pid in inst.posts}
-    for tid in elig.fixed:
+    for tid in sorted(elig.fixed):
         fixed_count[inst.teacher_by_id[tid].post_id] += 1
 
     short: dict[str, cp_model.IntVar] = {}
@@ -183,13 +183,13 @@ def solve(
             m.Add(SCALE * (demand - sum(short[p.id] for p in ps)) >= int(round(floor * SCALE)) * demand)
 
     transfers = [k for k, mv in enumerate(elig.moves) if mv.kind == "transfer"]
-    granted_expr = {tid: sum(x[k] for k in by_person[tid] if elig.moves[k].kind == "transfer") for tid in elig.in_model}
+    granted_expr = {tid: sum(x[k] for k in by_person[tid] if elig.moves[k].kind == "transfer") for tid in sorted(elig.in_model)}
     pref = lambda r: scn.pref_points[r - 1] if r and r <= len(scn.pref_points) else 0  # noqa: E731
 
     objectives = {
         "place_recruits": ("min", sum(unplaced.values())),
         "fill_classrooms": ("min", sum(crit[p] * short[p] for p in inst.posts)),
-        "release_teachers": ("max", sum(prio[t] * granted_expr[t] for t in elig.in_model)),
+        "release_teachers": ("max", sum(prio[t] * granted_expr[t] for t in sorted(elig.in_model))),
         "respect_people": ("max",
                            sum(pref(elig.moves[k].rank) * x[k] for k in transfers)
                            - sum(int(round(scn.commute_weight * elig.moves[k].km)) * x[k]
@@ -300,7 +300,7 @@ def _solve_lp(inst: Instance, policy: Policy, scn: Scenario, elig: Eligibility, 
         if not ks:
             raise Infeasible(f"forced move {pid} -> {target} is not an eligible move")
         x[ks[0]].SetLb(1.0)
-    for tid in elig.in_model:
+    for tid in sorted(elig.in_model):
         s.Add(sum(x[k] for k in by_person[tid]) == 1)
     unplaced = {}
     for r in inst.recruits:
@@ -308,7 +308,7 @@ def _solve_lp(inst: Instance, policy: Policy, scn: Scenario, elig: Eligibility, 
         s.Add(sum(x[k] for k in by_person.get(r.id, [])) + unplaced[r.id] == 1)
     init = inst.initial_count()
     fixed_count = {pid: 0 for pid in inst.posts}
-    for tid in elig.fixed:
+    for tid in sorted(elig.fixed):
         fixed_count[inst.teacher_by_id[tid].post_id] += 1
     short, excess = {}, {}
     for pid, post in inst.posts.items():

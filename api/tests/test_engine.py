@@ -141,3 +141,27 @@ def test_lp_path_matches_cp_sat_on_district_groups():
         assert [s.value for s in a.stages] == [s.value for s in b.stages], key
         again = engine.solve(sub, pol, SCN)
         assert again.assignment == a.assignment  # deterministic
+
+
+def test_plan_is_identical_across_processes():
+    """Audit reproducibility: same inputs, same plan, whatever Python's per-process string hash order is."""
+    import os
+    import subprocess
+    import sys
+
+    code = ("import hashlib, json\n"
+            "from thula.store import MemoryStore\n"
+            "from thula.service import data as d, rulebooks as rb\n"
+            "from thula.solver.engine import solve\n"
+            "from thula.solver.model import Scenario, subinstance\n"
+            "st = MemoryStore(); d.seed_demo(st); inst = d.load_instance(st)\n"
+            "pol, _ = rb.policy_for(st, 'nttp-2007')\n"
+            "r = solve(subinstance(inst, ('maths', 'ta', 'secondary')), pol, Scenario())\n"
+            "print(hashlib.sha256(json.dumps(sorted(r.assignment.items(), key=str)).encode()).hexdigest())\n")
+    out = set()
+    for seed in ("1", "2"):
+        env = dict(os.environ, PYTHONHASHSEED=seed, THULA_MODE="local")
+        res = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=300)
+        assert res.returncode == 0, res.stderr[-500:]
+        out.add(res.stdout.strip().splitlines()[-1])
+    assert len(out) == 1
