@@ -105,8 +105,8 @@
     "sd": 0.0096
    },
    "thula": {
-    "mean": 0.5459,
-    "sd": 0.015
+    "mean": 0.5463,
+    "sd": 0.0144
    }
   },
   "first_choice": {
@@ -119,8 +119,8 @@
     "sd": 14.2934
    },
    "thula": {
-    "mean": 516,
-    "sd": 28.4868
+    "mean": 514.4,
+    "sd": 30.3364
    }
   },
   "mean_commute_km_movers": {
@@ -253,7 +253,7 @@
      "released_10plus": 365,
      "waiting_10plus": 462,
      "top3_rate": 0.5599162742019885,
-     "first_choice": 540,
+     "first_choice": 538,
      "mean_commute_km_movers": 3.0,
      "recruits": 1267,
      "recruits_placed": 1267,
@@ -273,20 +273,20 @@
     "teachers_released_via_chains": 772
    },
    "timing": {
-    "thula_by_group_wall_s": 3.21,
+    "thula_by_group_wall_s": 3.38,
     "stage_wall_s": {
      "place_recruits": 0.34,
      "fill_classrooms": 0.32,
-     "release_teachers": 0.44,
+     "release_teachers": 0.61,
      "respect_people": 0.72
     },
     "all_stages_optimal": true,
     "baseline_wall_s": 0.504,
     "why_not": {
      "n": 20,
-     "mean_s": 0.545,
-     "median_s": 0.082,
-     "max_s": 6.285,
+     "mean_s": 0.551,
+     "median_s": 0.083,
+     "max_s": 6.353,
      "answers": {
       "cost": 8,
       "ruled_out": 5,
@@ -367,8 +367,8 @@
      "granted": 1095,
      "released_10plus": 335,
      "waiting_10plus": 461,
-     "top3_rate": 0.523681377825619,
-     "first_choice": 474,
+     "top3_rate": 0.5252960172228203,
+     "first_choice": 468,
      "mean_commute_km_movers": 3.0,
      "recruits": 1300,
      "recruits_placed": 1300,
@@ -385,23 +385,23 @@
     "total": 1588,
     "recruit_chains_releasing": 479,
     "longest": 11,
-    "teachers_released_via_chains": 691
+    "teachers_released_via_chains": 692
    },
    "timing": {
-    "thula_by_group_wall_s": 3.38,
+    "thula_by_group_wall_s": 3.5,
     "stage_wall_s": {
      "place_recruits": 0.38,
      "fill_classrooms": 0.37,
-     "release_teachers": 0.43,
-     "respect_people": 0.68
+     "release_teachers": 0.59,
+     "respect_people": 0.67
     },
     "all_stages_optimal": true,
     "baseline_wall_s": 0.53,
     "why_not": {
      "n": 20,
-     "mean_s": 0.575,
+     "mean_s": 0.587,
      "median_s": 0.039,
-     "max_s": 6.717,
+     "max_s": 6.915,
      "answers": {
       "ruled_out": 6,
       "blocked_capacity": 7,
@@ -498,25 +498,25 @@
    },
    "chains": {
     "total": 1519,
-    "recruit_chains_releasing": 523,
+    "recruit_chains_releasing": 524,
     "longest": 7,
-    "teachers_released_via_chains": 792
+    "teachers_released_via_chains": 794
    },
    "timing": {
-    "thula_by_group_wall_s": 2.98,
+    "thula_by_group_wall_s": 3.04,
     "stage_wall_s": {
      "place_recruits": 0.31,
-     "fill_classrooms": 0.33,
-     "release_teachers": 0.46,
-     "respect_people": 0.57
+     "fill_classrooms": 0.31,
+     "release_teachers": 0.52,
+     "respect_people": 0.56
     },
     "all_stages_optimal": true,
-    "baseline_wall_s": 0.471,
+    "baseline_wall_s": 0.473,
     "why_not": {
      "n": 20,
-     "mean_s": 0.504,
-     "median_s": 0.067,
-     "max_s": 5.795,
+     "mean_s": 0.509,
+     "median_s": 0.068,
+     "max_s": 5.819,
      "answers": {
       "cost": 10,
       "blocked_capacity": 3,
@@ -618,20 +618,20 @@
     "teachers_released_via_chains": 752
    },
    "timing": {
-    "thula_by_group_wall_s": 3.24,
+    "thula_by_group_wall_s": 3.23,
     "stage_wall_s": {
      "place_recruits": 0.33,
-     "fill_classrooms": 0.35,
-     "release_teachers": 0.46,
-     "respect_people": 0.69
+     "fill_classrooms": 0.34,
+     "release_teachers": 0.49,
+     "respect_people": 0.65
     },
     "all_stages_optimal": true,
-    "baseline_wall_s": 0.511,
+    "baseline_wall_s": 0.522,
     "why_not": {
      "n": 20,
-     "mean_s": 0.51,
+     "mean_s": 0.508,
      "median_s": 0.062,
-     "max_s": 1.801,
+     "max_s": 1.789,
      "answers": {
       "blocked_capacity": 7,
       "cost": 10,
@@ -733,20 +733,20 @@
     "teachers_released_via_chains": 833
    },
    "timing": {
-    "thula_by_group_wall_s": 3.17,
+    "thula_by_group_wall_s": 3.28,
     "stage_wall_s": {
      "place_recruits": 0.35,
      "fill_classrooms": 0.39,
-     "release_teachers": 0.44,
-     "respect_people": 0.62
+     "release_teachers": 0.51,
+     "respect_people": 0.65
     },
     "all_stages_optimal": true,
-    "baseline_wall_s": 0.49,
+    "baseline_wall_s": 0.491,
     "why_not": {
      "n": 20,
-     "mean_s": 0.514,
-     "median_s": 0.049,
-     "max_s": 6.692,
+     "mean_s": 0.516,
+     "median_s": 0.05,
+     "max_s": 6.661,
      "answers": {
       "ruled_out": 4,
       "cost": 8,

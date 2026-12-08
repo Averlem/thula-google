@@ -90,20 +90,20 @@
   "teachers_released_via_chains": 752
  },
  "timing": {
-  "thula_by_group_wall_s": 3.24,
+  "thula_by_group_wall_s": 3.23,
   "stage_wall_s": {
    "place_recruits": 0.33,
-   "fill_classrooms": 0.35,
-   "release_teachers": 0.46,
-   "respect_people": 0.69
+   "fill_classrooms": 0.34,
+   "release_teachers": 0.49,
+   "respect_people": 0.65
   },
   "all_stages_optimal": true,
-  "baseline_wall_s": 0.511,
+  "baseline_wall_s": 0.522,
   "why_not": {
    "n": 20,
-   "mean_s": 0.51,
+   "mean_s": 0.508,
    "median_s": 0.062,
-   "max_s": 1.801,
+   "max_s": 1.789,
    "answers": {
     "blocked_capacity": 7,
     "cost": 10,

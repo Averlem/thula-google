@@ -69,8 +69,8 @@
    "granted": 1095,
    "released_10plus": 335,
    "waiting_10plus": 461,
-   "top3_rate": 0.523681377825619,
-   "first_choice": 474,
+   "top3_rate": 0.5252960172228203,
+   "first_choice": 468,
    "mean_commute_km_movers": 3.0,
    "recruits": 1300,
    "recruits_placed": 1300,
@@ -87,23 +87,23 @@
   "total": 1588,
   "recruit_chains_releasing": 479,
   "longest": 11,
-  "teachers_released_via_chains": 691
+  "teachers_released_via_chains": 692
  },
  "timing": {
-  "thula_by_group_wall_s": 3.38,
+  "thula_by_group_wall_s": 3.5,
   "stage_wall_s": {
    "place_recruits": 0.38,
    "fill_classrooms": 0.37,
-   "release_teachers": 0.43,
-   "respect_people": 0.68
+   "release_teachers": 0.59,
+   "respect_people": 0.67
   },
   "all_stages_optimal": true,
   "baseline_wall_s": 0.53,
   "why_not": {
    "n": 20,
-   "mean_s": 0.575,
+   "mean_s": 0.587,
    "median_s": 0.039,
-   "max_s": 6.717,
+   "max_s": 6.915,
    "answers": {
     "ruled_out": 6,
     "blocked_capacity": 7,
