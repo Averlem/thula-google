@@ -1,0 +1,91 @@
+# Thula: fair, explainable teacher placement
+
+**Team Averlem**: Janidu Kodithuwakku, Navodhya Fernando. AI Kasthiram (DevFest Sri Lanka 2026), Track 1:
+Government Digitalisation.
+
+Every year Sri Lankan provincial schools lose teachers to transfers while hardship schools stay empty. Teachers
+apply on paper, wait years, and get a decision with no reason. Thula turns the transfer circular into checked
+rules, places teachers and new recruits with an exact optimiser, and gives every teacher a letter in Sinhala,
+Tamil or English that says what was decided and which clause decided it.
+
+**AI proposes; the Transfer Board decides.** Nothing is applied until an officer approves it, and every action is
+written to an append-only audit log.
+
+> All people in this repository are synthetic. Schools are the real 2024 Ministry of Education list for
+> Nuwara Eliya (543 provincial schools); teachers, requests and recruits are generated (`api/thula/synth.py`).
+> No real personal data is stored anywhere. The design follows Sri Lanka's PDPA (in force 1 January 2027).
+
+## What it does
+
+| Who | What they get |
+|---|---|
+| Teacher | Apply by chat, form, photo of a paper form or voice note (si/ta/en). After OCR or speech-to-text, personal data is redacted (rules plus a Gemma guard) before Gemini sees the text. Follow the request, read the decision letter, hear it read aloud, ask "why not my first choice?" |
+| Principal | Confirm requests from their own school; see staffing by subject and medium. |
+| Transfer Board | Rulebook studio (rules drafted from the circular, each with a verified quote and page), run the plan, see replacement chains, why-not answers, appeal simulation, logged overrides, approve and release letters. |
+| Ministry | Policy lab: try a rule change (e.g. a 30 km limit) in a sandbox and compare outcomes; fairness audit; Ask Thula (questions in plain language, answered with checked read-only SQL). |
+| Public | Aggregate results per school. No names. |
+
+## How it works
+
+1. **Policy Compiler.** OCR the circular (Document AI), split it into clauses, draft rules with Gemini
+   structured output, and keep a rule only if its quote is found word for word on the cited page. Rules
+   validate against `api/thula/rules/rule.schema.json` and carry their own test cases. An officer approves each
+   rule; approval is refused if the rule's tests fail.
+2. **Planner.** OR-Tools CP-SAT, lexicographic: place recruits → fill classrooms (weighted by criticality) →
+   release teachers (by priority) → respect preferences and commute. Each stage is locked before the next.
+   Replacement chains show who replaced whom. A seniority-first baseline is computed for comparison.
+3. **Explainer.** "Why not?" re-solves with the teacher forced into the school and reports the cost: which
+   classrooms would empty, who would lose their transfer. Or it names the rule that ruled the move out.
+4. **Letters.** Composed from plan facts only, then checked by an auditor that compares every claim (school,
+   rank, dates, clause numbers) back to those facts before release.
+5. **Agents.** 11 ADK agents with per-agent tool allowlists and role routing, deployed on Vertex AI Agent Engine;
+   Model Armor screens prompts and replies.
+
+See `docs/api.md` for the API contract, `infra/README.md` for deployment and `eval/README.md` for evaluation.
+
+## Run it locally (no cloud account needed)
+
+```bash
+make venv     # Python 3.12 virtualenv with the API and test dependencies
+make test     # the whole suite, models stubbed, no network
+make local    # API on :8080 (in-memory store, stubbed AI)
+cd web && npm install && npm run dev   # web app on :3000, pick a demo role from the switcher
+```
+
+In stub mode, nothing calls a model. The assistant answers from the clause index only and says so; letters use
+templates. Set `THULA_AI_MODE=live` with Google Cloud credentials to use Gemini.
+
+## Deploy (everything is Terraform)
+
+```bash
+make bootstrap   # project, billing link, state bucket
+make deploy      # APIs, IAM, Firestore, BigQuery, AI services, image builds, Cloud Run, Firebase, Agent Engine
+```
+
+Details, region choices and cost notes are in `infra/README.md`. Default region is `asia-south1`; services
+not offered there run in the nearest supported location, and each exception is listed in `infra/regions.tf`.
+
+## Repository
+
+| Path | Contents |
+|---|---|
+| `api/thula/solver` | CP-SAT model, eligibility, chains, baseline, counterfactuals, metrics |
+| `api/thula/rules` | rule schema, rulebook compiler to solver policy |
+| `api/thula/compiler`, `retrieval` | OCR, clause segmentation, rule drafting, clause index, archive search |
+| `api/thula/intake` | redaction, extraction, school lookup, intake pipeline |
+| `api/thula/letters` | composition, auditor, glossary, text-to-speech |
+| `api/thula/analytics` | BigQuery export, Ask Thula, fairness audit |
+| `api/thula/service`, `api` | plan and rulebook services, FastAPI routes |
+| `agents/` | ADK agents for Agent Engine |
+| `guard/`, `pipeline/` | Gemma privacy guard service; Eventarc intake pipeline |
+| `web/` | Next.js PWA, five role views, si/ta/en |
+| `ingest/`, `data/` | MoE school lists, OSM geocoding review, calibration, circular 20/2007 |
+| `infra/`, `scripts/` | Terraform and the helper scripts it runs |
+| `eval/` | evaluation harness and results |
+
+## Known limits
+
+- Sinhala and Tamil interface strings and glossary terms were machine-drafted and are marked
+  `needs_native_review`.
+- Circular 20/2007 has no distance rule; distance limits exist only as policy-lab scenarios.
+- Results on synthetic teachers show how the method behaves; they are not a claim about real districts.
