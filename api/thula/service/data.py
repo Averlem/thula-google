@@ -6,6 +6,8 @@ next plan. Teachers without a request (or with an unconfirmed one) stay where th
 
 from __future__ import annotations
 
+import uuid
+
 import json
 import threading
 from dataclasses import asdict
@@ -54,6 +56,7 @@ def seed_demo(store: Store, *, district: str | None = None, seed: int | None = N
     rulebooks.seed_gold(store)
     clauses = index_repo_circular(store)
     store.put("meta", "demo", {"district": district, "seed": seed, "seeded_at": now_iso(), "synthetic": True,
+                               "seed_id": uuid.uuid4().hex,
                                "data_version": now_iso()})
     store.audit("system", "seed_demo", f"district:{district}", {"seed": seed, "clauses_indexed": clauses})
     invalidate()

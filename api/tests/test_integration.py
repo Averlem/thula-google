@@ -134,3 +134,14 @@ def test_service_token_audience_must_be_this_service(monkeypatch):
     assert p.role == "service" and seen["aud"] == "https://thula-api-123.asia-south1.run.app"
     with pytest.raises(Exception):
         deps._verify_bearer("t", None)
+
+
+def test_school_lookup_follows_reseeding():
+    from thula.intake.schools import district_schools
+
+    st = MemoryStore()
+    set_store(st)
+    data_svc.seed_demo(st, data=TINY)
+    assert {r.id for r in district_schools("Test")} == {"A", "B", "C"}
+    data_svc.seed_demo(st, data=TINY | {"schools": TINY["schools"][:2]})
+    assert {r.id for r in district_schools("Test")} == {"A", "B"}

@@ -62,9 +62,21 @@ class Match:
     score: float  # 0..100
 
 
-@lru_cache(maxsize=4)
+def _seed_stamp() -> str:
+    """Changes only when the demo data is re-seeded (not on every request), so caches stay valid between seeds."""
+    from thula.store import get_store
+
+    m = get_store().get("meta", "demo") or {}
+    return m.get("seed_id") or m.get("seeded_at") or "unseeded"
+
+
 def district_schools(district: str) -> tuple[SchoolRef, ...]:
     """Schools from the store if seeded, else straight from the MoE 2024 list."""
+    return _district_schools(district, _seed_stamp())
+
+
+@lru_cache(maxsize=4)
+def _district_schools(district: str, stamp: str) -> tuple[SchoolRef, ...]:
     from thula.store import get_store
 
     rows = [r for r in get_store().query("schools") if not district or r.get("district", district) == district]
@@ -72,13 +84,17 @@ def district_schools(district: str) -> tuple[SchoolRef, ...]:
         return tuple(SchoolRef(r["id"], r["name"], r.get("zone", ""), normalise(r["name"])) for r in rows)
     try:
         from thula.synth import load_schools  # local / tests: read the MoE 2024 list directly
-    except ImportError:  # slim images (pipeline) rely on the seeded `schools` collection
+    except ImportError:  # slim images (pipeline) rely on the seeded `schools` collection; the stamp changes on seed
         return ()
     return tuple(SchoolRef(f"S{r['census_no']}", r["name"], r["zone"], normalise(r["name"])) for r in load_schools(district))
 
 
-@lru_cache(maxsize=4)
 def _school_vectors(district: str) -> tuple[tuple[float, ...], ...]:
+    return _school_vectors_at(district, _seed_stamp())
+
+
+@lru_cache(maxsize=4)
+def _school_vectors_at(district: str, stamp: str) -> tuple[tuple[float, ...], ...]:
     refs = district_schools(district)
     return tuple(tuple(v) for v in get_ai().embed([r.norm for r in refs], task_type="RETRIEVAL_DOCUMENT"))
 
