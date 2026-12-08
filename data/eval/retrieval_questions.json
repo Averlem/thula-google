@@ -1,0 +1,546 @@
+{
+ "note": "Retrieval gold set for circular 20/2007. English questions written by the team from the English circular; gold_clauses lists every clause that answers the question (a hit = any gold clause in top-k). Sinhala and Tamil entries are placeholders to be written and checked by native speakers; they are skipped by the harness until filled.",
+ "items": [
+  {
+   "id": "en-01",
+   "language": "en",
+   "question": "Can a teacher over 55 be transferred without asking?",
+   "gold_clauses": [
+    "3.4 (i)"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "en-02",
+   "language": "en",
+   "question": "How long must I serve in a very difficult school before I can transfer?",
+   "gold_clauses": [
+    "3.2"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "en-03",
+   "language": "en",
+   "question": "What is the minimum period in a non-congenial school?",
+   "gold_clauses": [
+    "3.2"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "en-04",
+   "language": "en",
+   "question": "What is the maximum number of years a teacher can stay in a congenial school?",
+   "gold_clauses": [
+    "3.2"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "en-05",
+   "language": "en",
+   "question": "Where are newly appointed teachers posted for their first appointment?",
+   "gold_clauses": [
+    "3.4 (iii)"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "en-06",
+   "language": "en",
+   "question": "Can a pregnant teacher be transferred against her wishes?",
+   "gold_clauses": [
+    "3.4 (ii)"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "en-07",
+   "language": "en",
+   "question": "What proof do I need to ask for a transfer on medical grounds?",
+   "gold_clauses": [
+    "3.4 (ii)"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "en-08",
+   "language": "en",
+   "question": "Can the health of my spouse or parents be considered for a transfer?",
+   "gold_clauses": [
+    "3.4 (ii)"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "en-09",
+   "language": "en",
+   "question": "Who is on the Appeal Board?",
+   "gold_clauses": [
+    "2.5"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "en-10",
+   "language": "en",
+   "question": "If I appeal against my transfer, can I keep working at my current school?",
+   "gold_clauses": [
+    "3.4 (vi)"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "en-11",
+   "language": "en",
+   "question": "How long does the Appeal Board have to give a decision?",
+   "gold_clauses": [
+    "3.4 (vi)"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "en-12",
+   "language": "en",
+   "question": "How are excess teachers identified?",
+   "gold_clauses": [
+    "3.4 (vii)",
+    "3.4 (v)"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "en-13",
+   "language": "en",
+   "question": "Can a placement create more excess teachers in a school?",
+   "gold_clauses": [
+    "3.4 (vii)"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "en-14",
+   "language": "en",
+   "question": "When are applications for annual transfers called?",
+   "gold_clauses": [
+    "4.1"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "en-15",
+   "language": "en",
+   "question": "When are transfer letters issued?",
+   "gold_clauses": [
+    "4.1"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "en-16",
+   "language": "en",
+   "question": "What are the five categories of schools?",
+   "gold_clauses": [
+    "3.1"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "en-17",
+   "language": "en",
+   "question": "Do teachers in difficult schools get any salary increment?",
+   "gold_clauses": [
+    "3.3"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "en-18",
+   "language": "en",
+   "question": "At which levels are Teacher Transfer Boards established?",
+   "gold_clauses": [
+    "2.1"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "en-19",
+   "language": "en",
+   "question": "Who decides the number of inter-provincial teacher transfers?",
+   "gold_clauses": [
+    "2.2"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "en-20",
+   "language": "en",
+   "question": "Can a provincial transfer policy override the national policy?",
+   "gold_clauses": [
+    "7"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "en-21",
+   "language": "en",
+   "question": "How are mutual transfers handled?",
+   "gold_clauses": [
+    "2.4 (iii)"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "en-22",
+   "language": "en",
+   "question": "What should students' needs have to do with transfers?",
+   "gold_clauses": [
+    "1.1"
+   ],
+   "circular_no": "20/2007",
+   "status": "team_written"
+  },
+  {
+   "id": "si-01",
+   "language": "si",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "si-02",
+   "language": "si",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "si-03",
+   "language": "si",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "si-04",
+   "language": "si",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "si-05",
+   "language": "si",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "si-06",
+   "language": "si",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "si-07",
+   "language": "si",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "si-08",
+   "language": "si",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "si-09",
+   "language": "si",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "si-10",
+   "language": "si",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "si-11",
+   "language": "si",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "si-12",
+   "language": "si",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "si-13",
+   "language": "si",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "si-14",
+   "language": "si",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "si-15",
+   "language": "si",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "si-16",
+   "language": "si",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "si-17",
+   "language": "si",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "si-18",
+   "language": "si",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "si-19",
+   "language": "si",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "si-20",
+   "language": "si",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "ta-01",
+   "language": "ta",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "ta-02",
+   "language": "ta",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "ta-03",
+   "language": "ta",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "ta-04",
+   "language": "ta",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "ta-05",
+   "language": "ta",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "ta-06",
+   "language": "ta",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "ta-07",
+   "language": "ta",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "ta-08",
+   "language": "ta",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "ta-09",
+   "language": "ta",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "ta-10",
+   "language": "ta",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "ta-11",
+   "language": "ta",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "ta-12",
+   "language": "ta",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "ta-13",
+   "language": "ta",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "ta-14",
+   "language": "ta",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "ta-15",
+   "language": "ta",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "ta-16",
+   "language": "ta",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "ta-17",
+   "language": "ta",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "ta-18",
+   "language": "ta",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "ta-19",
+   "language": "ta",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  },
+  {
+   "id": "ta-20",
+   "language": "ta",
+   "question": null,
+   "gold_clauses": [],
+   "circular_no": "20/2007",
+   "status": "needs_native_review"
+  }
+ ]
+}

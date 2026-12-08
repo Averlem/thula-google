@@ -13,3 +13,5 @@ node_modules/
 out/
 .DS_Store
 data/synthetic/out/
+data/local/
+eval/results/*.stub.json

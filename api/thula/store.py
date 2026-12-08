@@ -27,6 +27,7 @@ class Store(Protocol):
     def get(self, coll: str, doc_id: str) -> dict[str, Any] | None: ...
     def put(self, coll: str, doc_id: str, doc: dict[str, Any], *, merge: bool = False) -> None: ...
     def add(self, coll: str, doc: dict[str, Any]) -> str: ...
+    def put_many(self, coll: str, docs: dict[str, dict[str, Any]]) -> None: ...
     def delete(self, coll: str, doc_id: str) -> None: ...
     def query(self, coll: str, where: Iterable[Where] = (), order_by: str | None = None,
               descending: bool = False, limit: int | None = None) -> list[dict[str, Any]]: ...
@@ -92,6 +93,15 @@ class MemoryStore:
         self.put(coll, doc_id, doc)
         return doc_id
 
+    def put_many(self, coll, docs):
+        if coll == "audit_log":
+            raise PermissionError("audit_log is append-only; use audit()")
+        with self._lock:
+            c = self._d.setdefault(coll, {})
+            for doc_id, doc in docs.items():
+                c[doc_id] = {k: v for k, v in doc.items() if k != "id"}
+            self._flush()
+
     def delete(self, coll, doc_id):
         with self._lock:
             self._d.get(coll, {}).pop(doc_id, None)
@@ -152,6 +162,14 @@ class FirestoreStore:
         doc_id = uuid.uuid4().hex[:20]
         self.put(coll, doc_id, doc)
         return doc_id
+
+    def put_many(self, coll, docs):
+        if coll == "audit_log":
+            raise PermissionError("audit_log is append-only; use audit()")
+        bw = self.db.bulk_writer()
+        for doc_id, doc in docs.items():
+            bw.set(self.db.collection(coll).document(doc_id), {k: v for k, v in doc.items() if k != "id"})
+        bw.close()
 
     def delete(self, coll, doc_id):
         self.db.collection(coll).document(doc_id).delete()

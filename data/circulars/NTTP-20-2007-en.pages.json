@@ -1,0 +1,945 @@
+{
+ "document": "National Teacher Transfer Policy (2007)",
+ "circular_no": "20/2007",
+ "language": "en",
+ "source_pdf": "data/raw/circulars/NTTP-20-2007-en.pdf",
+ "source_url": "https://moe.gov.lk/wp-content/uploads/2024/08/20-2007-en.pdf",
+ "source": "manual transcription (team), not OCR",
+ "note": "Line-by-line verbatim transcription of the scanned English circular, including the source's own typos. Table rows (section 4.1) are marked kind=table_row and cells are separated by ' | '. bbox is null: real coordinates come from Document AI OCR. Used as the stub-mode OCR fixture and as OCR ground truth for character error rate.",
+ "pages": [
+  {
+   "page": 1,
+   "width": null,
+   "height": null,
+   "lines": [
+    {
+     "text": "Circular No. 2007/20",
+     "bbox": null
+    },
+    {
+     "text": "Date. 2007.12.13",
+     "bbox": null
+    },
+    {
+     "text": "All Provincial Secretaries of Education",
+     "bbox": null
+    },
+    {
+     "text": "Provincial Directors of Education",
+     "bbox": null
+    },
+    {
+     "text": "Zonal Directors of Education",
+     "bbox": null
+    },
+    {
+     "text": "Divisional Directors of Education",
+     "bbox": null
+    },
+    {
+     "text": "Principals of all schools and",
+     "bbox": null
+    },
+    {
+     "text": "Parivenadhipathis of all Pirivenas",
+     "bbox": null
+    },
+    {
+     "text": "National Teacher Transfer Policy",
+     "bbox": null
+    },
+    {
+     "text": "Government has decided to formulate a National Teacher Transfer Policy for the",
+     "bbox": null
+    },
+    {
+     "text": "fruitful performance of the Educational Process and for the provision of maximum",
+     "bbox": null
+    },
+    {
+     "text": "welfare for the students and teachers. Accordingly, a decision has been taken by the",
+     "bbox": null
+    },
+    {
+     "text": "Cabinet of Ministers that this National Teacher Transfer Policy should be based on the",
+     "bbox": null
+    },
+    {
+     "text": "under mentioned basic factors.",
+     "bbox": null
+    },
+    {
+     "text": "1. National Teacher Transfer Policy should be based on the following basic factors.",
+     "bbox": null
+    },
+    {
+     "text": "1.1 Priority should be given for the students' requirements in providing transfers for",
+     "bbox": null
+    },
+    {
+     "text": "teachers as education should always student centered.",
+     "bbox": null
+    },
+    {
+     "text": "1.2 Teacher Transfer Policy should provide opportunities for the development of teachers'",
+     "bbox": null
+    },
+    {
+     "text": "knowledge, skills and attitudes as the development of quality in education depends on",
+     "bbox": null
+    },
+    {
+     "text": "their knowledge, skills and attitudes.",
+     "bbox": null
+    },
+    {
+     "text": "1.3 Teacher Transfer Policy should be prepared in a manner to ensure the confidence",
+     "bbox": null
+    },
+    {
+     "text": "relating to teachers employment security and to safeguard their academic independence",
+     "bbox": null
+    },
+    {
+     "text": "and to be freed from undue fear for un-reasonable transfers and whereby they could",
+     "bbox": null
+    },
+    {
+     "text": "derive maximum job satisfaction.",
+     "bbox": null
+    },
+    {
+     "text": "1.4 Minimizing as far as possible the disparities found area wise in education and",
+     "bbox": null
+    },
+    {
+     "text": "maintaining the student based learning teaching process continuously and without any",
+     "bbox": null
+    },
+    {
+     "text": "interruption should be a basic objective of the Teacher Transfer Policy.",
+     "bbox": null
+    },
+    {
+     "text": "1.5 Regarding the human resources which are limited to a certain area and a school the",
+     "bbox": null
+    },
+    {
+     "text": "teacher Transfer Policy should ensure that such human resources in teachers' service are",
+     "bbox": null
+    },
+    {
+     "text": "equally and reasonably distributed for the benefit of the community living in other areas",
+     "bbox": null
+    },
+    {
+     "text": "in the island.",
+     "bbox": null
+    },
+    {
+     "text": "1.6 Opportunities should be provided for all teachers to serve in schools located under",
+     "bbox": null
+    },
+    {
+     "text": "different socio-economical and cultural environments and to improve their efficiency by",
+     "bbox": null
+    },
+    {
+     "text": "gaining various experiences as the monotonousness caused by serving continuously in the",
+     "bbox": null
+    },
+    {
+     "text": "same school or in the same area would create an unfavourable impact on their",
+     "bbox": null
+    },
+    {
+     "text": "professional development.",
+     "bbox": null
+    },
+    {
+     "text": "1.7 Opportunities should be provided by this Policy to lead the teachers' for their maximum",
+     "bbox": null
+    },
+    {
+     "text": "efficiency by the systematic management of the human resources in the field.",
+     "bbox": null
+    },
+    {
+     "text": "1.8 National Teacher Transfer Policy should be implemented systematically and with a",
+     "bbox": null
+    },
+    {
+     "text": "transparency",
+     "bbox": null
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "width": null,
+   "height": null,
+   "lines": [
+    {
+     "text": "2. Teacher Transfer Boards",
+     "bbox": null
+    },
+    {
+     "text": "2.1 Establishment of Teacher Transfer Boards",
+     "bbox": null
+    },
+    {
+     "text": "Teacher Transfer Boards indicated below should be established and implemented at the",
+     "bbox": null
+    },
+    {
+     "text": "following levels for the fulfillment of the aims and objectives indicated above.",
+     "bbox": null
+    },
+    {
+     "text": "I Zonal Education Office",
+     "bbox": null
+    },
+    {
+     "text": "II Provincial Education Office",
+     "bbox": null
+    },
+    {
+     "text": "III Line Ministry",
+     "bbox": null
+    },
+    {
+     "text": "2.2 Board for the determination of the number of the Inter Provincial Teacher",
+     "bbox": null
+    },
+    {
+     "text": "transfers",
+     "bbox": null
+    },
+    {
+     "text": "Here the Board for the determination of the number of Inter Provincial teacher",
+     "bbox": null
+    },
+    {
+     "text": "transfer means a Board consisting of the following members convened by the Teacher",
+     "bbox": null
+    },
+    {
+     "text": "Cadre Committee of the Ministry of Education for obtaining the concurrence for the",
+     "bbox": null
+    },
+    {
+     "text": "number of teacher transfers that could be exchanged among the various Provinces in",
+     "bbox": null
+    },
+    {
+     "text": "effecting Provincial Teacher transfers.",
+     "bbox": null
+    },
+    {
+     "text": "1 Secretaries of all Provincial Public Service Commissions or their representatives",
+     "bbox": null
+    },
+    {
+     "text": "2.Secretary of the Finance Commission or his representative",
+     "bbox": null
+    },
+    {
+     "text": "3.Provincial Director of Education or his representative",
+     "bbox": null
+    },
+    {
+     "text": "4.Proincial Secretary of Education or his representative",
+     "bbox": null
+    },
+    {
+     "text": "5.Director , National Schools or his representative",
+     "bbox": null
+    },
+    {
+     "text": "6.Trade Union representatives who represent Teachers' Transfer Boards.",
+     "bbox": null
+    },
+    {
+     "text": "This Board should determine the number of teachers that could be exchanged among",
+     "bbox": null
+    },
+    {
+     "text": "each Province according to their categories. Thereafter, Provincial Director of Education",
+     "bbox": null
+    },
+    {
+     "text": "should obtain recommendations from the teacher Transfer Boards for the transfers",
+     "bbox": null
+    },
+    {
+     "text": "relating to the respective numbers and submit them to the Provincial Public Service",
+     "bbox": null
+    },
+    {
+     "text": "Commission.",
+     "bbox": null
+    },
+    {
+     "text": "2.3 Composition of the Teacher Transfer Board.",
+     "bbox": null
+    },
+    {
+     "text": "This should in conformity with the provisions in para 3.5 in Chapter III of the",
+     "bbox": null
+    },
+    {
+     "text": "Establishment Code. Namely,",
+     "bbox": null
+    },
+    {
+     "text": "3.5. (a) This Transfer board should consist of, apart from an officer nominated for the",
+     "bbox": null
+    },
+    {
+     "text": "Transfer Appeal Board two representatives of the Management ( Namely, Head",
+     "bbox": null
+    },
+    {
+     "text": "of Department or Senior Deputy and Staff Officer in charge of establishment",
+     "bbox": null
+    },
+    {
+     "text": "work of the Department )",
+     "bbox": null
+    },
+    {
+     "text": "(b) (i) A representative of the Trade Unions of the Department or of the Services",
+     "bbox": null
+    },
+    {
+     "text": "of the Department having a membership of over 15% or more the total number of",
+     "bbox": null
+    },
+    {
+     "text": "members in that Department OR",
+     "bbox": null
+    },
+    {
+     "text": "(ii) A representative of each Trade Union who has been released on full time",
+     "bbox": null
+    },
+    {
+     "text": "basis for trade Union work.",
+     "bbox": null
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "width": null,
+   "height": null,
+   "lines": [
+    {
+     "text": "2.4 Performance of the Teacher Transfer Boards.",
+     "bbox": null
+    },
+    {
+     "text": "(i) Performance of the Transfer Boards in the implementation of the National",
+     "bbox": null
+    },
+    {
+     "text": "Teacher Transfer Policy should be in accordance with sections 3.1 and 3.2 in",
+     "bbox": null
+    },
+    {
+     "text": "Chapter III of the Establishment Code. However in the case of a transfer to be",
+     "bbox": null
+    },
+    {
+     "text": "made owing to any disciplinary action against a teacher or very urgent and",
+     "bbox": null
+    },
+    {
+     "text": "specific instances based on exigencies of service or for health reasons upon a",
+     "bbox": null
+    },
+    {
+     "text": "request by a teacher( to be established by a Medical Board Report) such",
+     "bbox": null
+    },
+    {
+     "text": "transfers should be decided and implemented by the respective authorities.",
+     "bbox": null
+    },
+    {
+     "text": "However, the transfers of teachers made on exigencies of services too should",
+     "bbox": null
+    },
+    {
+     "text": "be brought to the notice of the Transfer Board concerned within a period of",
+     "bbox": null
+    },
+    {
+     "text": "two weeks.",
+     "bbox": null
+    },
+    {
+     "text": "(ii) Regarding these transfers referred for the awareness of the Transfer Board",
+     "bbox": null
+    },
+    {
+     "text": "within 2 weeks in this manner the Transferring authority should submit",
+     "bbox": null
+    },
+    {
+     "text": "reasons to establish that the transfer has been made without violating the",
+     "bbox": null
+    },
+    {
+     "text": "transfer scheme adopted by the Transfer board. Such transfers may be",
+     "bbox": null
+    },
+    {
+     "text": "cancelled in instances where the Transfer Board is not satisfied with the",
+     "bbox": null
+    },
+    {
+     "text": "submissions made.",
+     "bbox": null
+    },
+    {
+     "text": "(iii) Mutual transfers should be implemented by the Transfer Board based on the",
+     "bbox": null
+    },
+    {
+     "text": "nature of such appointments.",
+     "bbox": null
+    },
+    {
+     "text": "(iv) In the placement of teachers for popular schools, the scheme should be",
+     "bbox": null
+    },
+    {
+     "text": "prepared so that their creative ability, tests done in various fields and",
+     "bbox": null
+    },
+    {
+     "text": "contributions made to the school community could be based.",
+     "bbox": null
+    },
+    {
+     "text": "2.5 Composition of the Appeal Board.",
+     "bbox": null
+    },
+    {
+     "text": "The Appeal Board should consist of one officer who represented the Transfer Board,",
+     "bbox": null
+    },
+    {
+     "text": "2 staff officers nominated by the Head of the Department who did not represent the",
+     "bbox": null
+    },
+    {
+     "text": "Transfer board and Trade Union representatives.",
+     "bbox": null
+    },
+    {
+     "text": "3.Special reasons/facts to be considered in the implementation of Teacher",
+     "bbox": null
+    },
+    {
+     "text": "transfer Policy",
+     "bbox": null
+    },
+    {
+     "text": "Special attention should be drawn to the following reasons/factors in implementing",
+     "bbox": null
+    },
+    {
+     "text": "the transfers of teachers.",
+     "bbox": null
+    },
+    {
+     "text": "3.1 School Classification.",
+     "bbox": null
+    },
+    {
+     "text": "i More popular schools",
+     "bbox": null
+    },
+    {
+     "text": "ii Popular schools",
+     "bbox": null
+    },
+    {
+     "text": "iii Non-popular schools",
+     "bbox": null
+    },
+    {
+     "text": "iv Difficult schools",
+     "bbox": null
+    },
+    {
+     "text": "v Very difficult schools",
+     "bbox": null
+    },
+    {
+     "text": "It should be considered that schools are classified under the above 5 categories.",
+     "bbox": null
+    },
+    {
+     "text": "Likewise, the school classifications made by the Transfer Board on timely basis",
+     "bbox": null
+    },
+    {
+     "text": "according to the requirements of implementing the National Teacher Transfer Policy",
+     "bbox": null
+    },
+    {
+     "text": "should be applied at the various instances.",
+     "bbox": null
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "width": null,
+   "height": null,
+   "lines": [
+    {
+     "text": "3.2 Period of Service",
+     "bbox": null
+    },
+    {
+     "text": "As indicated in the Minute of Sri Lanka Teachers' Service every teacher is required",
+     "bbox": null
+    },
+    {
+     "text": "to serve a minimum compulsory period in a school named by the Standing Committee",
+     "bbox": null
+    },
+    {
+     "text": "which has been included in the Teachers' Service Minute. Namely,",
+     "bbox": null
+    },
+    {
+     "text": "In a very difficult or difficult school -03 years (Minimum)",
+     "bbox": null
+    },
+    {
+     "text": "In a Non-congenial school -04 years (Minimum)",
+     "bbox": null
+    },
+    {
+     "text": "And",
+     "bbox": null
+    },
+    {
+     "text": "In a congenial school -08 years (Maximum)",
+     "bbox": null
+    },
+    {
+     "text": "In a more congenial school -06 years (Maximum)",
+     "bbox": null
+    },
+    {
+     "text": "Teachers' period of service should be stipulated as indicated above",
+     "bbox": null
+    },
+    {
+     "text": "3.3 Inducement for serving in difficult schools",
+     "bbox": null
+    },
+    {
+     "text": "Every teacher should complete a compulsory period of service in a school classified",
+     "bbox": null
+    },
+    {
+     "text": "above as difficult or very difficult schools and after such compulsory period if a",
+     "bbox": null
+    },
+    {
+     "text": "teacher is serving in such very difficult school he will be entitled every year at the",
+     "bbox": null
+    },
+    {
+     "text": "rate of one additional salary increment annually so long as he/she is remaining in the",
+     "bbox": null
+    },
+    {
+     "text": "school and if the teacher is serving compulsorily in a difficult school he/she will be",
+     "bbox": null
+    },
+    {
+     "text": "entitled at the rate of one additional salary increment annually once in two years. In",
+     "bbox": null
+    },
+    {
+     "text": "the case of a teacher completing the compulsory period of service in a difficult",
+     "bbox": null
+    },
+    {
+     "text": "school without serving in a very difficult school he/she will be entitled after such",
+     "bbox": null
+    },
+    {
+     "text": "compulsory period of service to an additional salary increment annually once in two",
+     "bbox": null
+    },
+    {
+     "text": "years .The first instance the teacher will be entitled to an additional salary increment",
+     "bbox": null
+    },
+    {
+     "text": "in this manner should be the first salary increment stage which comes after the",
+     "bbox": null
+    },
+    {
+     "text": "compulsory period of service.",
+     "bbox": null
+    },
+    {
+     "text": "For this purpose the inducements provided for teachers in difficult schools under",
+     "bbox": null
+    },
+    {
+     "text": "the Circular No. 99/17 dated 27.05.1999 issued by the Secretary of the Ministry of",
+     "bbox": null
+    },
+    {
+     "text": "Education and Higher Education should be specially considered.",
+     "bbox": null
+    },
+    {
+     "text": "3.4 Other matters",
+     "bbox": null
+    },
+    {
+     "text": "i Teachers who are over 55 years of age should not be transferred other than",
+     "bbox": null
+    },
+    {
+     "text": "upon their requests.",
+     "bbox": null
+    },
+    {
+     "text": "ii Transfers requested by teachers on medical grounds should be should be",
+     "bbox": null
+    },
+    {
+     "text": "established by recommendation by a Government Medical Board relating to",
+     "bbox": null
+    },
+    {
+     "text": "the health condition. Pregnant teachers should not be transferred without",
+     "bbox": null
+    },
+    {
+     "text": "their discretion. However when requests are made by pregnant teachers action",
+     "bbox": null
+    },
+    {
+     "text": "should be taken based on the facts established by Medical Reports.In addition",
+     "bbox": null
+    },
+    {
+     "text": "to the personal health of the teacher the health position of the following family",
+     "bbox": null
+    },
+    {
+     "text": "members too can be considered when it is in a position which would directly",
+     "bbox": null
+    },
+    {
+     "text": "affect their living together.",
+     "bbox": null
+    },
+    {
+     "text": "1. Spouse",
+     "bbox": null
+    },
+    {
+     "text": "2. Children",
+     "bbox": null
+    },
+    {
+     "text": "3. Parents/parents of the spouse.",
+     "bbox": null
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "width": null,
+   "height": null,
+   "lines": [
+    {
+     "text": "iii First appointment",
+     "bbox": null
+    },
+    {
+     "text": "The first appoint as a teacher should be given to school under the category of very",
+     "bbox": null
+    },
+    {
+     "text": "difficult, difficult or non-congenial schools subject to the relevant minimum",
+     "bbox": null
+    },
+    {
+     "text": "period of Service and after the completion of the minimum period of service he",
+     "bbox": null
+    },
+    {
+     "text": "will be eligible to obtain a transfer to a school preferred by him.",
+     "bbox": null
+    },
+    {
+     "text": "iv Subject to the theorem of this National Teacher Transfer Policy every Teacher",
+     "bbox": null
+    },
+    {
+     "text": "Transfer Board should prepare a Scheme relevant to their functions and to act under such",
+     "bbox": null
+    },
+    {
+     "text": "policies.",
+     "bbox": null
+    },
+    {
+     "text": "v Excess and subject wise balancing of teachers /transfers should be done by the Teacher",
+     "bbox": null
+    },
+    {
+     "text": "Transfer Board and the methodology of identifying the excess should be included in the",
+     "bbox": null
+    },
+    {
+     "text": "scheme prepared by the Transfer Board. Balancing of excess teachers according to subjects",
+     "bbox": null
+    },
+    {
+     "text": "should be made based on an information note prepared by the principle and the excess teacher.",
+     "bbox": null
+    },
+    {
+     "text": "Transfer should be granted by the Teacher Transfer board after considering such details and the",
+     "bbox": null
+    },
+    {
+     "text": "teacher should be provided with the opportunity to submit an appeal for this purpose.",
+     "bbox": null
+    },
+    {
+     "text": "vi In instances where a teacher who has obtained a transfers forwards an appeal",
+     "bbox": null
+    },
+    {
+     "text": "against such transfer he/she should be allowed to work in the school serving at",
+     "bbox": null
+    },
+    {
+     "text": "present until a decision is made by the Appeal Board.The decision of the Appeal",
+     "bbox": null
+    },
+    {
+     "text": "Board should be issued to the teacher within one month from the date of transfer.",
+     "bbox": null
+    },
+    {
+     "text": "vii Identification of the excess should be done based on the period of service indicated at 3.2",
+     "bbox": null
+    },
+    {
+     "text": "above and teacher placement should not be done when it would",
+     "bbox": null
+    },
+    {
+     "text": "create a further excess of teachers.",
+     "bbox": null
+    },
+    {
+     "text": "4. Periods for effecting transfers.",
+     "bbox": null
+    },
+    {
+     "text": "Other than the instance specified at para 2.4 above, in all other instances teacher transfer",
+     "bbox": null
+    },
+    {
+     "text": "process should be commenced on 31st May and completed on 01st November in order to",
+     "bbox": null
+    },
+    {
+     "text": "minimize the difficulties that would be caused to students and teachers. ( Implementation",
+     "bbox": null
+    },
+    {
+     "text": "should be from 01st January of the ensuing year._",
+     "bbox": null
+    },
+    {
+     "text": "4.1 Time Frame relevant to the Teacher Transfer process",
+     "bbox": null
+    },
+    {
+     "text": "Periods relating to annual teacher transfers are indicated below.",
+     "bbox": null
+    },
+    {
+     "text": "Reason | Periods",
+     "bbox": null,
+     "kind": "table_row"
+    },
+    {
+     "text": "1Collection of all details relevant for teacher transfers | Before 31st May",
+     "bbox": null,
+     "kind": "table_row"
+    },
+    {
+     "text": "2.Call for applications for transfers | Between 01 June-30th June",
+     "bbox": null,
+     "kind": "table_row"
+    },
+    {
+     "text": "3.Transfer Board meeting | Between 01 June –31 July",
+     "bbox": null,
+     "kind": "table_row"
+    },
+    {
+     "text": "4.Obtain Transfer Board Recommendation | Between 01 Aug.-15 Aug.",
+     "bbox": null,
+     "kind": "table_row"
+    },
+    {
+     "text": "5.Issue Transfer letters | Between 15 Sept.-30 Sept",
+     "bbox": null,
+     "kind": "table_row"
+    },
+    {
+     "text": "6.Acceptance of appeals | Between 01 Oct.-15 Oct",
+     "bbox": null,
+     "kind": "table_row"
+    },
+    {
+     "text": "7.Obtain Appeal Board Decisions | Before 01st. Nov.",
+     "bbox": null,
+     "kind": "table_row"
+    },
+    {
+     "text": "Other than the annual teacher transfers, the transfers in the special instances indicated at 2.4",
+     "bbox": null
+    },
+    {
+     "text": "above may be done efficiently and deviating from the above time frame without prejudice to",
+     "bbox": null
+    },
+    {
+     "text": "the basic factors based on the National Teacher Transfer Policy",
+     "bbox": null
+    },
+    {
+     "text": "5. Apart from the instances differentiated in this Policy, in all other instances, it should be accepted",
+     "bbox": null
+    },
+    {
+     "text": "on policy to act in accordance with the provisions in Chapter III of the Establishment Code.",
+     "bbox": null
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "width": null,
+   "height": null,
+   "lines": [
+    {
+     "text": "6. This National Teacher Transfer Policy should be enforced effective from",
+     "bbox": null
+    },
+    {
+     "text": "01.01.2007.Accordingly it is notified that every officer handling teachers' transfers",
+     "bbox": null
+    },
+    {
+     "text": "should take action in terms of this Policy.",
+     "bbox": null
+    },
+    {
+     "text": "7. As this National Teacher Transfer Policy has been approved by the Cabinet of",
+     "bbox": null
+    },
+    {
+     "text": "Ministers , in the event of formulating any Teacher Transfer Policy on Provincial",
+     "bbox": null
+    },
+    {
+     "text": "Level in consideration of the Provincial requirements, any matter contained in such",
+     "bbox": null
+    },
+    {
+     "text": "Policy should not supercede the matters in the Teacher Transfer Policy.",
+     "bbox": null
+    },
+    {
+     "text": "Secretary,",
+     "bbox": null
+    },
+    {
+     "text": "Ministry of Education",
+     "bbox": null
+    },
+    {
+     "text": "Copies :",
+     "bbox": null
+    },
+    {
+     "text": "1.Auditor General",
+     "bbox": null
+    },
+    {
+     "text": "2.Secretary of the Education Service Committee of the Public Service Commission",
+     "bbox": null
+    },
+    {
+     "text": "3.All Provincial Chief Secretaries",
+     "bbox": null
+    },
+    {
+     "text": "4.Secretaries of Provincial Public Service Commissions",
+     "bbox": null
+    },
+    {
+     "text": "5.Secretary, Finance Commission",
+     "bbox": null
+    },
+    {
+     "text": "6.Director General-National Institute of Education",
+     "bbox": null
+    },
+    {
+     "text": "7.Commissioner General of Examinations",
+     "bbox": null
+    },
+    {
+     "text": "8.Commissioner General of Educational Publications and D.D.G.E",
+     "bbox": null
+    },
+    {
+     "text": "9 Secretary, National Education Commission",
+     "bbox": null
+    },
+    {
+     "text": "10.All Divisional Heads of the Ministry of Education",
+     "bbox": null
+    },
+    {
+     "text": "11.Secretary, Teacher Cadre Committee",
+     "bbox": null
+    },
+    {
+     "text": "12.Record Room",
+     "bbox": null
+    },
+    {
+     "text": "13.Trade Union Representatives",
+     "bbox": null
+    }
+   ]
+  }
+ ]
+}
