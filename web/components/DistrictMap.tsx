@@ -33,6 +33,13 @@ export function DistrictMap(props: MapProps) {
         <Legend color="#f59e0b" label={`1 ${t("legend_vacant")}`} />
         <Legend color="#16a34a" label={t("legend_full")} />
         {props.chain && props.chain.length > 1 && <Legend color="#0f766e" label={t("chains")} line />}
+        <span className="ml-auto text-slate-400">
+          School locations: 13% from{" "}
+          <a className="underline" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+            © OpenStreetMap contributors
+          </a>{" "}
+          (ODbL), the rest at division centroids.
+        </span>
       </div>
     </div>
   );

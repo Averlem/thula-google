@@ -48,7 +48,9 @@ function Viewer() {
   // The quote and bbox belong to the cited page only.
   const hits = useMemo(() => (page === startPage ? matchLines(lines, q, bbox) : new Set<number>()), [lines, q, bbox, page, startPage]);
   const firstHit = useRef<HTMLParagraphElement>(null);
-  useEffect(() => firstHit.current?.scrollIntoView({ block: "center" }), [hits]);
+  useEffect(() => {
+    firstHit.current?.scrollIntoView({ block: "center" }); // may return a Promise in newer browsers
+  }, [hits]);
   const pages = doc.data?.pages;
   const boxes = lines.some((l) => l.bbox);
   const aspect = data.data?.width && data.data?.height ? data.data.height / data.data.width : 1.414;

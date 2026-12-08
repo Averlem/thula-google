@@ -154,6 +154,14 @@ const en = {
   circular_title: "Document title",
   circular_no: "Circular no.",
   map_estimate: "Estimate for this plan: vacancies before, minus teachers placed in, plus teachers moved out.",
+  waiting_confirmation: "Waiting for your confirmation",
+  already_confirmed: "Already confirmed",
+  disparity_flag: "disparity above threshold",
+  group: "Group",
+  fill_rate: "Fill rate",
+  applicants: "Applicants",
+  granted: "Granted",
+  grant_rate: "Grant rate",
 };
 
 export type Dict = typeof en;

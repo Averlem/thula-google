@@ -1,19 +1,51 @@
 "use client";
+import { useEffect, useState } from "react";
+import { useApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import type { DictKey } from "@/lib/i18n/en";
-import type { Metrics, StageResult, WhyNot } from "@/lib/types";
+import type { District, Metrics, StageResult, WhyNot } from "@/lib/types";
 import { fmt } from "./ui";
 
+// School names from /district (school list only, no personal data), loaded once per page and shared.
+let namesCache: Promise<Record<string, string>> | null = null;
+
+export function useSchoolNames(): Record<string, string> {
+  const api = useApi();
+  const [names, setNames] = useState<Record<string, string>>({});
+  useEffect(() => {
+    let alive = true;
+    namesCache ||= api<District>("/district")
+      .then((d) => Object.fromEntries(d.schools.map((s) => [s.id, s.name])))
+      .catch((e) => {
+        namesCache = null;
+        throw e;
+      });
+    namesCache.then((m) => alive && setNames(m)).catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [api]);
+  return names;
+}
+
+/** "School name (S5039)", or the bare id while names load or if the id is unknown. */
+export function SchoolName({ id, names }: { id: string | null | undefined; names: Record<string, string> }) {
+  if (!id) return null;
+  const n = names[id];
+  return n ? <span title={id}>{n} <span className="text-slate-500">({id})</span></span> : <span>{id}</span>;
+}
+
 export function WhyNotView({ w }: { w: WhyNot }) {
+  const names = useSchoolNames();
   const box = "rounded-lg border p-3 text-sm";
   switch (w.answer) {
     case "granted":
-      return <p className={`${box} border-green-200 bg-green-50`}>✓ {w.school_id} (#{w.rank})</p>;
+      return <p className={`${box} border-green-200 bg-green-50`}>✓ <SchoolName id={w.school_id} names={names} /> (#{w.rank})</p>;
     case "ruled_out":
     case "blocked_capacity":
       return (
         <div className={`${box} border-amber-200 bg-amber-50`}>
-          <p className="font-semibold">{w.school_id}{w.rank ? ` (#${w.rank})` : ""}</p>
+          <p className="font-semibold"><SchoolName id={w.school_id} names={names} />{w.rank ? ` (#${w.rank})` : ""}</p>
           <p>{w.reason}</p>
           {w.rule_id && <p className="mt-1 text-xs text-slate-600">Rule: <code>{w.rule_id}</code></p>}
         </div>
@@ -21,13 +53,13 @@ export function WhyNotView({ w }: { w: WhyNot }) {
     case "cost":
       return (
         <div className={`${box} border-slate-200 bg-white`}>
-          <p className="font-semibold">{w.school_id}{w.rank ? ` (#${w.rank})` : ""}</p>
+          <p className="font-semibold"><SchoolName id={w.school_id} names={names} />{w.rank ? ` (#${w.rank})` : ""}</p>
           {w.first_worse_stage && <p className="text-xs text-slate-600">Stage: {w.first_worse_stage}</p>}
           {w.newly_empty_posts && w.newly_empty_posts.length > 0 && (
             <ul className="mt-1 list-disc pl-5">
               {w.newly_empty_posts.map((p) => (
                 <li key={p.post_id}>
-                  {p.school}: {p.subject} ({p.medium}, {p.level}) – {p.places}
+                  <SchoolName id={p.school} names={names} />: {p.subject} ({p.medium}, {p.level}) – {p.places}
                 </li>
               ))}
             </ul>
@@ -126,7 +158,10 @@ export function KeyValues({ data }: { data: unknown }) {
   );
 }
 
+const SCHOOL_COLS = new Set(["school_id", "from_school", "to_school", "school"]);
+
 export function DataTable({ rows, columns }: { rows: Array<Record<string, unknown> | unknown[]>; columns?: string[] }) {
+  const names = useSchoolNames();
   if (!rows.length) return <p className="text-sm text-slate-500">–</p>;
   const cols = columns || (Array.isArray(rows[0]) ? (rows[0] as unknown[]).map((_, i) => String(i)) : Object.keys(rows[0] as Record<string, unknown>));
   return (
@@ -138,9 +173,14 @@ export function DataTable({ rows, columns }: { rows: Array<Record<string, unknow
         <tbody>
           {rows.slice(0, 500).map((r, i) => (
             <tr key={i}>
-              {cols.map((c, j) => (
-                <td key={c} className="tabular-nums">{fmt(Array.isArray(r) ? r[j] : (r as Record<string, unknown>)[c])}</td>
-              ))}
+              {cols.map((c, j) => {
+                const v = Array.isArray(r) ? r[j] : (r as Record<string, unknown>)[c];
+                return (
+                  <td key={c} className="tabular-nums">
+                    {SCHOOL_COLS.has(c) && typeof v === "string" ? <SchoolName id={v} names={names} /> : fmt(v)}
+                  </td>
+                );
+              })}
             </tr>
           ))}
         </tbody>

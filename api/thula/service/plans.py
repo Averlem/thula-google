@@ -393,11 +393,11 @@ def letter_facts(store: Store, pid: str, person_id: str) -> dict[str, Any]:
 
 
 def public_results(store: Store, zone: str | None = None) -> dict[str, Any]:
-    plans = store.query("plans", [("kind", "==", "plan")])
-    if not plans:
-        return {"plan_id": None, "schools": []}
-    approved = [p for p in plans if p.get("status") == "approved"]
-    plan = max(approved or plans, key=lambda p: p["created_at"])
+    # only what the Transfer Board approved is public; drafts and sandbox scenarios never are
+    approved = [p for p in store.query("plans", [("kind", "==", "plan")]) if p.get("status") == "approved"]
+    if not approved:
+        return {"plan_id": None, "plan_status": None, "synthetic": True, "schools": []}
+    plan = max(approved, key=lambda p: p["created_at"])
     schools = {d["id"]: d for d in store.query("schools")}
     rows = []
     for sid, agg in plan.get("schools", {}).items():

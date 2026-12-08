@@ -110,6 +110,11 @@ def test_scenario_and_public_and_audit(client):
     granted = next(c for c in sc["comparison"] if c["metric"] == "granted")
     assert granted["base"] == 2 and granted["scenario"] == 0 and granted["delta"] == -2
     assert client.post(f"/plans/{sc['plan_id']}/approve", json={}, headers=BOARD).status_code == 409
+    listed = [r["plan_id"] for r in client.get("/plans", headers=BOARD).json()]
+    assert pid in listed and sc["plan_id"] not in listed  # sandbox scenarios never appear as district plans
+    assert sc["plan_id"] in [r["plan_id"] for r in client.get("/plans?include_scenarios=true", headers=BOARD).json()]
+    assert client.get("/public/results").json()["plan_id"] is None  # nothing approved yet: nothing public
+    client.post(f"/plans/{pid}/approve", json={"note": "ok"}, headers=BOARD)
     pub = client.get("/public/results").json()
     assert pub["plan_id"] == pid and "kavitha" not in str(pub)
     actions = [a["action"] for a in client.get("/audit", headers=BOARD).json()]

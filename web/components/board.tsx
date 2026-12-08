@@ -6,7 +6,7 @@ import { useI18n } from "@/lib/i18n";
 import { chainPath, estimateAfter } from "@/lib/util";
 import type { AskResult, Chain, District, PlanItem, PlanSummary, PublicResults, Rule, Rulebook, WhyNot } from "@/lib/types";
 import { DistrictMap } from "./DistrictMap";
-import { DataTable, KeyValues, MetricsTable, StagesView, WhyNotView } from "./shared";
+import { DataTable, KeyValues, MetricsTable, SchoolName, StagesView, WhyNotView } from "./shared";
 import { ErrorBox, Loading, Section, StatusChip, useLoad } from "./ui";
 
 // ------------------------------------------------------------------ rulebook studio
@@ -233,6 +233,7 @@ export function PlanPanel() {
     return moves.data ? estimateAfter(before, moves.data) : {};
   }, [results.data, view, exact, moves.data]);
   const chainIds = useMemo(() => (chain ? chainPath(chain) : undefined), [chain]);
+  const names = useMemo(() => Object.fromEntries((district.data?.schools || []).map((s) => [s.id, s.name])), [district.data]);
 
   async function run() {
     setBusy(true);
@@ -327,8 +328,8 @@ export function PlanPanel() {
                   <ol className="space-y-0.5">
                     {c.links.map((l, i) => (
                       <li key={i}>
-                        {i + 1}. {l.person_id} {l.from_school ? `${l.from_school} → ` : "→ "}
-                        {l.to_school}
+                        {i + 1}. {l.person_id}{" "}
+                        {l.from_school && <><SchoolName id={l.from_school} names={names} /> </>}→ <SchoolName id={l.to_school} names={names} />
                       </li>
                     ))}
                   </ol>

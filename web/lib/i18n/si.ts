@@ -150,6 +150,14 @@ const si: Dict = {
   circular_title: "ලේඛන මාතෘකාව",
   circular_no: "චක්‍රලේඛ අංකය",
   map_estimate: "මෙම සැලැස්ම සඳහා ඇස්තමේන්තුව: පෙර පුරප්පාඩු, ඇතුළු වූ ගුරුවරුන් අඩු කර, පිටව ගිය ගුරුවරුන් එකතු කර.",
+  waiting_confirmation: "ඔබේ තහවුරු කිරීම බලාපොරොත්තුවෙන්",
+  already_confirmed: "දැනටමත් තහවුරු කළ",
+  disparity_flag: "විෂමතාව සීමාවට වඩා වැඩිය",
+  group: "කණ්ඩායම",
+  fill_rate: "පිරවුම් අනුපාතය",
+  applicants: "අයදුම්කරුවන්",
+  granted: "ලබා දුන්",
+  grant_rate: "ප්‍රදාන අනුපාතය",
 };
 
 export default si;

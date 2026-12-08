@@ -26,8 +26,12 @@ export function SahayaChat({ intent, seed }: { intent?: string; seed?: string })
   const [err, setErr] = useState<unknown>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => saveDraft(key, { msgs: msgs.slice(-40) }), [key, msgs]);
-  useEffect(() => endRef.current?.scrollIntoView({ block: "nearest" }), [msgs]);
+  useEffect(() => {
+    saveDraft(key, { msgs: msgs.slice(-40) });
+  }, [key, msgs]);
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ block: "nearest" }); // newer browsers return a Promise: never return it
+  }, [msgs]);
 
   async function send(message: string) {
     if (!message.trim()) return;
@@ -138,7 +142,9 @@ export function ApplyForm({ prefill }: { prefill?: Partial<ApplyDraft> }) {
   const [done, setDone] = useState(false);
   const [err, setErr] = useState<unknown>(null);
   const district = useLoad(() => api<District>("/district"), []);
-  useEffect(() => saveDraft(key, d), [key, d]);
+  useEffect(() => {
+    saveDraft(key, d);
+  }, [key, d]);
 
   const byId = useMemo(() => Object.fromEntries((district.data?.schools || []).map((s) => [s.id, s])), [district.data]);
   const matches = useMemo(() => {

@@ -152,8 +152,11 @@ def create_plan(body: PlanIn, p: Principal = Depends(require("board"))) -> dict:
 
 
 @router.get("/plans")
-def list_plans(p: Principal = Depends(require("board", "ministry", "principal", "teacher"))) -> list[dict]:
-    rows = [plan_svc.summary_view(x) for x in get_store().query("plans")]
+def list_plans(include_scenarios: bool = False,
+               p: Principal = Depends(require("board", "ministry", "principal", "teacher"))) -> list[dict]:
+    """District plans, newest first. Sandbox scenarios only on request: they can never be approved."""
+    rows = [plan_svc.summary_view(x) for x in get_store().query("plans")
+            if include_scenarios or x.get("kind") != "scenario"]
     if p.role in ("teacher", "principal"):
         rows = [r for r in rows if r.get("status") == "approved"]
     return sorted(rows, key=lambda r: r["created_at"], reverse=True)

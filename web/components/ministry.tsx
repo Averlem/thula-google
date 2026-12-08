@@ -5,7 +5,7 @@ import { useI18n } from "@/lib/i18n";
 import { parsePairs } from "@/lib/util";
 import type { AssistantReply, Metrics, PlanSummary, ScenarioResult } from "@/lib/types";
 import { usePlans } from "./board";
-import { KeyValues, MetricsTable } from "./shared";
+import { MetricsTable } from "./shared";
 import { ErrorBox, Loading, Section, useLoad } from "./ui";
 import { Citations, OfflineBadge } from "./VoiceSession";
 
@@ -130,17 +130,79 @@ export function PolicyLab() {
   );
 }
 
+interface FairnessGroup {
+  group: string;
+  places?: number | null;
+  filled?: number | null;
+  fill_rate?: number | null;
+  applicants?: number | null;
+  granted?: number | null;
+  grant_rate?: number | null;
+}
+
+interface FairnessDimension {
+  groups: FairnessGroup[];
+  fill_disparity?: number | null;
+  grant_disparity?: number | null;
+  fill_disparity_flag?: boolean;
+  grant_disparity_flag?: boolean;
+}
+
+interface Fairness {
+  plan_id: string;
+  note?: string;
+  dimensions: Record<string, FairnessDimension>;
+}
+
+const pct = (v: number | null | undefined) => (v === null || v === undefined ? "–" : `${(v * 100).toFixed(1)}%`);
+const num = (v: number | null | undefined) => (v === null || v === undefined ? "–" : v.toLocaleString());
+
 export function FairnessPanel() {
   const { t } = useI18n();
   const api = useApi();
   const plans = usePlans();
   const plan = plans.data?.find((p) => p.status === "approved") || plans.data?.[0];
-  const f = useLoad(() => api<unknown>(`/fairness/${plan!.plan_id}`), [plan?.plan_id]);
+  const f = useLoad(() => api<Fairness>(`/fairness/${plan!.plan_id}`), [plan?.plan_id]);
   return (
     <Section title={t("fairness")}>
       {(plans.loading || f.loading) && <Loading />}
       <ErrorBox error={f.error} onRetry={f.reload} />
-      {f.data !== null && <KeyValues data={f.data} />}
+      {f.data?.note && <p className="mb-3 text-xs text-slate-600">{f.data.note}</p>}
+      <div className="grid gap-4 lg:grid-cols-2">
+        {Object.entries(f.data?.dimensions || {}).map(([dim, d]) => (
+          <div key={dim}>
+            <h3 className="mb-1 flex flex-wrap items-center gap-2 text-sm font-semibold">
+              {dim}
+              {(d.fill_disparity_flag || d.grant_disparity_flag) && <span className="chip bg-red-100 text-red-800">⚑ {t("disparity_flag")}</span>}
+              <span className="text-xs font-normal text-slate-500">
+                {t("fill_rate")} ratio {pct(d.fill_disparity)} · {t("grant_rate")} ratio {pct(d.grant_disparity)} (lowest ÷ highest group; flagged below 80%)
+              </span>
+            </h3>
+            <table className="tbl">
+              <thead>
+                <tr>
+                  <th>{t("group")}</th>
+                  <th className="text-right">{t("fill_rate")}</th>
+                  <th className="text-right">{t("applicants")}</th>
+                  <th className="text-right">{t("granted")}</th>
+                  <th className="text-right">{t("grant_rate")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {d.groups.map((g) => (
+                  <tr key={g.group}>
+                    <td>{g.group}</td>
+                    <td className={`text-right tabular-nums ${d.fill_disparity_flag ? "font-medium" : ""}`}>{pct(g.fill_rate)}</td>
+                    <td className="text-right tabular-nums">{num(g.applicants)}</td>
+                    <td className="text-right tabular-nums">{num(g.granted)}</td>
+                    <td className={`text-right tabular-nums ${d.grant_disparity_flag ? "font-medium" : ""}`}>{pct(g.grant_rate)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+      </div>
     </Section>
   );
 }
