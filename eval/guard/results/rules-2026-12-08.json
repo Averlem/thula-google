@@ -1,0 +1,41 @@
+{
+  "dataset": "synthetic_guard_v1 (SYNTHETIC, templated; not real-world accuracy)",
+  "mode": "rules",
+  "examples": 200,
+  "date": "2026-12-08",
+  "redaction_recall_any_label": 1.0,
+  "reason_accuracy": 1.0,
+  "per_label": {
+    "NIC": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "gold": 250,
+      "predicted": 250
+    },
+    "PHONE": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "gold": 250,
+      "predicted": 250
+    },
+    "NAME": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "gold": 250,
+      "predicted": 250
+    },
+    "ADDRESS": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "gold": 50,
+      "predicted": 50
+    },
+    "MEDICAL": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "gold": 50,
+      "predicted": 50
+    }
+  },
+  "seconds": 0.04
+}

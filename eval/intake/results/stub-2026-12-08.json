@@ -1,0 +1,10 @@
+{
+  "dataset": "synthetic intake requests v1 (60, real MoE school names, SYNTHETIC people)",
+  "ai_live": false,
+  "date": "2026-12-08",
+  "f1_preferred_schools": 1.0,
+  "acc_reason": 1.0,
+  "acc_years": 1.0,
+  "field_f1_mean": 1.0,
+  "school_misses": []
+}

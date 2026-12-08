@@ -1,0 +1,105 @@
+"""Resolve a school name the teacher said or wrote to a school id in the district.
+
+The MoE list uses abbreviations ("M.V.", "M.M.V.", "T.V.") and English spellings; teachers say full names, in
+Sinhala or Tamil, or misspell them. We score candidates by rapidfuzz on normalised names (70 %) plus embedding
+similarity (30 %), and return the top 3. If the best match is not clearly ahead, the teacher is asked to pick.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from functools import lru_cache
+
+from rapidfuzz import fuzz, process
+
+from thula.ai import get_ai
+from thula.store import cosine
+
+ABBREV = [  # order matters: longest first
+    (r"\bM\.?\s?M\.?\s?V\.?", " MADHYA MAHA VIDYALAYA "),
+    (r"\bP\.?\s?T\.?\s?V\.?", " PRIMARY TAMIL VIDYALAYA "),
+    (r"\bT\.?\s?M\.?\s?V\.?", " TAMIL MAHA VIDYALAYA "),
+    (r"\bT\.?\s?V\.?(?=\s|$)", " TAMIL VIDYALAYA "),
+    (r"\bK\.?\s?V\.?(?=\s|$)", " KANISHTA VIDYALAYA "),
+    (r"\bP\.?\s?V\.?(?=\s|$)", " PRIMARY VIDYALAYA "),
+    (r"\bM\.?\s?V\.?(?=\s|$)", " MAHA VIDYALAYA "),
+    (r"\bV\.(?=\s|$)", " VIDYALAYA "),
+    (r"\bVIDYALAYAM\b", " VIDYALAYA "),
+    (r"\bVIDDYALAYA\b|\bVIDHYALAYA\b|\bVIDYALAYA\b", " VIDYALAYA "),
+    (r"\bCOLLAGE\b", " COLLEGE "),
+]
+FILLER = re.compile(r"\b(?:SCHOOL|THE|NO|NUMBER|OF)\b")
+CONFIDENT_SCORE = 85.0  # clearly the same name ...
+CONFIDENT_MARGIN = 5.0
+CLEAR_LEAD_SCORE = 60.0  # ... or a typo'd name that is still far ahead of the next candidate
+CLEAR_LEAD_MARGIN = 10.0
+
+
+def normalise(name: str) -> str:
+    s = " " + name.upper().replace("’", "'") + " "
+    for rx, rep in ABBREV:
+        s = re.sub(rx, rep, s)
+    s = re.sub(r"[^A-Z0-9 ]", " ", s)
+    s = FILLER.sub(" ", s)
+    s = re.sub(r"\b0+(\d)", r"\1", s)  # "NO 02" -> "2"
+    return re.sub(r"\s+", " ", s).strip()
+
+
+@dataclass(frozen=True)
+class SchoolRef:
+    id: str
+    name: str
+    zone: str
+    norm: str
+
+
+@dataclass
+class Match:
+    school_id: str
+    name: str
+    zone: str
+    score: float  # 0..100
+
+
+@lru_cache(maxsize=4)
+def district_schools(district: str) -> tuple[SchoolRef, ...]:
+    """Schools from the store if seeded, else straight from the MoE 2024 list."""
+    from thula.store import get_store
+
+    rows = [r for r in get_store().query("schools") if not district or r.get("district", district) == district]
+    if rows:
+        return tuple(SchoolRef(r["id"], r["name"], r.get("zone", ""), normalise(r["name"])) for r in rows)
+    try:
+        from thula.synth import load_schools  # local / tests: read the MoE 2024 list directly
+    except ImportError:  # slim images (pipeline) rely on the seeded `schools` collection
+        return ()
+    return tuple(SchoolRef(f"S{r['census_no']}", r["name"], r["zone"], normalise(r["name"])) for r in load_schools(district))
+
+
+@lru_cache(maxsize=4)
+def _school_vectors(district: str) -> tuple[tuple[float, ...], ...]:
+    refs = district_schools(district)
+    return tuple(tuple(v) for v in get_ai().embed([r.norm for r in refs], task_type="RETRIEVAL_DOCUMENT"))
+
+
+def school_lookup(name_text: str, district: str, k: int = 3) -> dict:
+    """Top-k candidates and whether the best one is confident enough to use without asking."""
+    refs = district_schools(district)
+    q = normalise(name_text)
+    if not q or not refs:
+        return {"query": name_text, "candidates": [], "confident": False}
+    fuzzy = process.extract(q, [r.norm for r in refs], scorer=fuzz.WRatio, limit=max(15, k))
+    qv = get_ai().embed([q], task_type="RETRIEVAL_QUERY")[0]
+    vecs = _school_vectors(district)
+    scored = []
+    for _, fscore, idx in fuzzy:
+        sim = max(0.0, cosine(qv, list(vecs[idx]))) * 100
+        scored.append((0.7 * fscore + 0.3 * sim, idx))
+    scored.sort(key=lambda t: -t[0])
+    cands = [Match(refs[i].id, refs[i].name, refs[i].zone, round(s, 1)) for s, i in scored[:k]]
+    top = cands[0].score
+    second = cands[1].score if len(cands) > 1 else 0.0
+    lead = top - second
+    confident = (top >= CONFIDENT_SCORE and lead >= CONFIDENT_MARGIN) or (top >= CLEAR_LEAD_SCORE and lead >= CLEAR_LEAD_MARGIN)
+    return {"query": name_text, "candidates": [c.__dict__ for c in cands], "confident": confident}

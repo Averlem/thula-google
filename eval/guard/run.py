@@ -1,0 +1,109 @@
+"""Privacy-guard evaluation on the SYNTHETIC label set (project doc §8: PII recall >= 0.98, category acc >= 0.90).
+
+Modes:
+  rules   - rule layer + keyword classifier only (always available, no network)
+  guard   - the Gemma guard service (--guard-url http://localhost:8081)
+  gemini  - zero-shot Gemini baseline (THULA_AI_MODE=live; sends synthetic text only)
+
+Metrics per label: recall (gold span covered >= 50 % by a prediction of the same label) and precision.
+"redaction recall" counts a gold span as hidden if ANY predicted span covers it: that is the privacy number.
+Results are SYNTHETIC-SET numbers and are written to eval/guard/results/.
+
+    python eval/guard/run.py --mode rules
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from collections import defaultdict
+from datetime import date
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "api"))
+
+from thula.intake.redact import LABELS, Span, call_guard, locate, merge_spans, redact  # noqa: E402
+
+DATA = REPO / "guard/train/data/synthetic_guard_v1.jsonl"
+
+
+def _cover(a: dict | Span, b: dict | Span) -> float:
+    """Fraction of a covered by b."""
+    a0, a1 = (a["start"], a["end"]) if isinstance(a, dict) else (a.start, a.end)
+    b0, b1 = (b["start"], b["end"]) if isinstance(b, dict) else (b.start, b.end)
+    return max(0, min(a1, b1) - max(a0, b0)) / max(1, a1 - a0)
+
+
+def predict(mode: str, text: str, language: str, guard_url: str | None) -> tuple[list[Span], str]:
+    if mode == "rules":
+        r = redact(text, language, use_guard=False)
+        return r.spans, r.reason_category
+    if mode == "guard":
+        g = call_guard(text, language, guard_url or "")
+        return [Span(s["start"], s["end"], s["label"]) for s in g["spans"]], g["reason_category"]
+    if mode == "gemini":
+        sys.path.insert(0, str(REPO / "guard"))
+        from app import SCHEMA, SYSTEM  # same instructions as the guard, for a fair zero-shot baseline
+
+        from thula.ai import get_ai
+
+        out = get_ai().generate_json("guard_zero_shot", f"Language: {language}\nText:\n{text}", SCHEMA, system=SYSTEM)
+        spans = [s for e in out.get("entities", []) if e.get("label") in LABELS for s in locate(text, e["text"], e["label"])]
+        return merge_spans(spans), out.get("reason_category", "other")
+    raise SystemExit(f"unknown mode {mode}")
+
+
+def evaluate(mode: str, guard_url: str | None = None, limit: int | None = None) -> dict:
+    rows = [json.loads(line) for line in DATA.read_text("utf-8").splitlines()][:limit]
+    tp_r, fn_r, tp_p, fp_p = defaultdict(int), defaultdict(int), defaultdict(int), defaultdict(int)
+    hidden = total = correct_reason = 0
+    t0 = time.perf_counter()
+    for r in rows:
+        pred, reason = predict(mode, r["text"], r["language"] if r["language"] != "mixed" else "si", guard_url)
+        correct_reason += reason == r["reason_category"]
+        for g in r["spans"]:
+            total += 1
+            hidden += any(_cover(g, p) >= 0.5 for p in pred)
+            if any(p.label == g["label"] and _cover(g, p) >= 0.5 for p in pred):
+                tp_r[g["label"]] += 1
+            else:
+                fn_r[g["label"]] += 1
+        for p in pred:
+            if any(g["label"] == p.label and _cover(p, g) >= 0.5 for g in r["spans"]):
+                tp_p[p.label] += 1
+            else:
+                fp_p[p.label] += 1
+    per_label = {}
+    for lab in LABELS:
+        rec_d, pre_d = tp_r[lab] + fn_r[lab], tp_p[lab] + fp_p[lab]
+        if rec_d or pre_d:
+            per_label[lab] = {"recall": round(tp_r[lab] / rec_d, 4) if rec_d else None,
+                              "precision": round(tp_p[lab] / pre_d, 4) if pre_d else None,
+                              "gold": rec_d, "predicted": pre_d}
+    return {
+        "dataset": "synthetic_guard_v1 (SYNTHETIC, templated; not real-world accuracy)",
+        "mode": mode, "examples": len(rows), "date": date.today().isoformat(),
+        "redaction_recall_any_label": round(hidden / total, 4) if total else None,
+        "reason_accuracy": round(correct_reason / len(rows), 4) if rows else None,
+        "per_label": per_label, "seconds": round(time.perf_counter() - t0, 2),
+    }
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", choices=["rules", "guard", "gemini"], default="rules")
+    ap.add_argument("--guard-url")
+    ap.add_argument("--limit", type=int)
+    a = ap.parse_args()
+    res = evaluate(a.mode, a.guard_url, a.limit)
+    out = REPO / "eval/guard/results" / f"{a.mode}-{res['date']}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(res, indent=2, ensure_ascii=False))
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
