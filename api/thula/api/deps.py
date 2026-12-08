@@ -92,3 +92,8 @@ def principal_from_request(request) -> Principal:
     h = request.headers
     return principal(h.get("authorization"), h.get("x-demo-role"), h.get("x-demo-teacher"),
                      h.get("x-demo-school"), h.get("x-demo-user"))
+
+
+def get_principal(request) -> Principal:
+    """Alias used by routes_ask (agents worker)."""
+    return principal_from_request(request)

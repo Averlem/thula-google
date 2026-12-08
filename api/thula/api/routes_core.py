@@ -107,7 +107,8 @@ def list_requests(status: str | None = None, school_id: str | None = None,
     st = get_store()
     if p.role == "principal":
         school_id = p.school_id
-    rows = st.query("requests", [("status", "==", status)] if status else [])
+    rows = [r for r in st.query("requests", [("status", "==", status)] if status else [])
+            if not r["id"].startswith("draft-")]  # intake drafts await teacher confirmation
     if school_id:
         inst = data_svc.load_instance(st)
         rows = [r for r in rows if inst.teacher_by_id.get(r["teacher_id"])
