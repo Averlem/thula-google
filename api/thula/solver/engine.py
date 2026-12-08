@@ -6,8 +6,13 @@ Stage 2  release teachers: maximise sum priority[i] * granted[i]
 Stage 3  respect people: preference rank, commute, overstaffing
 
 Each stage's value is locked as a constraint before the next stage runs, so a later goal can never undo an
-earlier one. If a stage stops on its time limit, the lock is "no worse than the incumbent" and the result is
-reported as not proven optimal.
+earlier one.
+
+Every stage is first solved as a linear program (GLOP). The constraints are those of a network flow (one choice
+per person, post capacities, convex shortfall/excess), so the LP optimum is normally integral, and an integral
+optimum of the relaxation is a proven optimum of the integer problem. If any stage comes back fractional, the
+whole model is solved with CP-SAT instead, warm-started from the LP. If a CP-SAT stage stops on its time limit, the
+lock is "no worse than the incumbent" and the result is reported as not proven optimal.
 """
 
 from __future__ import annotations
@@ -90,6 +95,10 @@ class PlanResult:
         return next(s for s in self.stages if s.name == name)
 
 
+class SolveTimeout(RuntimeError):
+    """A CP-SAT stage found no solution within its time limit (UNKNOWN): not proof of infeasibility."""
+
+
 class Infeasible(RuntimeError):
     pass
 
@@ -112,6 +121,16 @@ def solve(
     policy = apply_overrides(base_policy, scn.policy_overrides) if scn.policy_overrides else base_policy
     elig = build_eligibility(inst, policy, scn)
     force = force or {}
+
+    crit = {pid: max(1, int(round(criticality(p, inst, policy, scn) * SCALE))) for pid, p in inst.posts.items()}
+    prio = {tid: int(round(priority_points(inst.teacher_by_id[tid], policy) * SCALE)) + 1 for tid in elig.in_model}
+    lp = _solve_lp(inst, policy, scn, elig, force, stages, stay_close_to, crit, prio) if USE_LP else None
+    lp_hint: dict[int, int] | None = None
+    if lp is not None and lp[0] == "integral":
+        _, results, xv, sv, ev = lp
+        return _finish(inst, scn, elig, policy, results, xv, sv, ev, prio, crit, force, "lp")
+    if lp is not None:  # fractional somewhere: exact CP-SAT below, starting from the rounded LP solution
+        lp_hint = lp[2]
 
     m = cp_model.CpModel()
     x: dict[int, cp_model.IntVar] = {}
@@ -163,9 +182,6 @@ def solve(
         if demand:
             m.Add(SCALE * (demand - sum(short[p.id] for p in ps)) >= int(round(floor * SCALE)) * demand)
 
-    crit = {pid: max(1, int(round(criticality(p, inst, policy, scn) * SCALE))) for pid, p in inst.posts.items()}
-    prio = {tid: int(round(priority_points(inst.teacher_by_id[tid], policy) * SCALE)) + 1 for tid in elig.in_model}
-
     transfers = [k for k, mv in enumerate(elig.moves) if mv.kind == "transfer"]
     granted_expr = {tid: sum(x[k] for k in by_person[tid] if elig.moves[k].kind == "transfer") for tid in elig.in_model}
     pref = lambda r: scn.pref_points[r - 1] if r and r <= len(scn.pref_points) else 0  # noqa: E731
@@ -192,9 +208,13 @@ def solve(
     prm.num_workers = scn.workers
     prm.max_time_in_seconds = scn.stage_time_s
     prm.max_deterministic_time = scn.deterministic_time
+    prm.linearization_level = 2  # measured: proves the big primary groups optimal where level 1 timed out
 
     if hint is not None:
         _apply_hint(m, x, elig, hint)
+    elif lp_hint is not None:
+        for k, v in x.items():
+            m.AddHint(v, lp_hint.get(k, 0))
 
     results: list[StageResult] = []
     last_values: dict[int, int] | None = None
@@ -204,6 +224,8 @@ def solve(
         t0 = time.perf_counter()
         status = solver.Solve(m)
         wall = time.perf_counter() - t0
+        if status == cp_model.UNKNOWN:
+            raise SolveTimeout(f"stage {name}: no solution within the time limit")
         if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
             raise Infeasible(f"stage {name}: {solver.StatusName(status)}")
         val = int(round(solver.ObjectiveValue()))
@@ -215,8 +237,15 @@ def solve(
             m.AddHint(v, last_values[k])
 
     assert last_values is not None
+    return _finish(inst, scn, elig, policy, results, last_values, {p: solver.Value(v) for p, v in short.items()},
+                   {p: solver.Value(v) for p, v in excess.items()}, prio, crit, force, "cp-sat")
+
+
+def _finish(inst: Instance, scn: Scenario, elig: Eligibility, policy: Policy, results: list[StageResult],
+            values: dict[int, int], short: dict[str, int], excess: dict[str, int], prio: dict[str, int],
+            crit: dict[str, int], force: dict[str, str], engine: str) -> PlanResult:
     chosen: dict[str, Move] = {}
-    for k, val in last_values.items():
+    for k, val in values.items():
         if val:
             chosen[elig.moves[k].person_id] = elig.moves[k]
     assignment: dict[str, str | None] = {t.id: t.post_id for t in inst.teachers}
@@ -224,22 +253,143 @@ def solve(
         assignment[pid] = mv.post_id
     for r in inst.recruits:
         assignment.setdefault(r.id, None)
-
     return PlanResult(
         scenario_id=scn.id,
         assignment=assignment,
         chosen=chosen,
         stages=results,
-        short={p: solver.Value(v) for p, v in short.items()},
-        excess={p: solver.Value(v) for p, v in excess.items()},
+        short=short,
+        excess=excess,
         granted={t for t in elig.in_model if chosen.get(t) and chosen[t].kind == "transfer"},
         eligibility=elig,
         policy=policy,
         priority=prio,
         crit=crit,
-        meta={"variables": len(x), "applicants": len(elig.in_model), "recruits": len(inst.recruits),
-              "posts": len(inst.posts), "force": dict(force)},
+        meta={"variables": len(elig.moves), "applicants": len(elig.in_model), "recruits": len(inst.recruits),
+              "posts": len(inst.posts), "force": dict(force), "engine": engine},
     )
+
+
+INTEGRAL_TOL = 1e-6
+USE_LP = True  # set False to force CP-SAT (used to cross-check the two engines)
+
+
+def _solve_lp(inst: Instance, policy: Policy, scn: Scenario, elig: Eligibility, force: dict[str, str],
+              stages: tuple[str, ...], stay_close_to: "PlanResult | None", crit: dict[str, int],
+              prio: dict[str, int]):
+    """The same staged model as linear programs (GLOP).
+
+    Returns ("integral", stages, x, short, excess) when every stage's LP optimum is integral: then each stage is a
+    proven optimum of the integer model, because the LP is a relaxation of it and its optimum is attained by an
+    integer solution. Returns ("fractional", None, rounded_x, None, None) otherwise, and None when the LP is
+    infeasible or GLOP is unavailable (the caller then runs CP-SAT, which reports infeasibility itself).
+    """
+    from ortools.linear_solver import pywraplp
+
+    s = pywraplp.Solver.CreateSolver("GLOP")
+    if s is None:
+        return None
+    x = [s.NumVar(0.0, 1.0, "") for _ in elig.moves]
+    by_person: dict[str, list[int]] = {}
+    into: dict[str, list[int]] = {}
+    for k, mv in enumerate(elig.moves):
+        by_person.setdefault(mv.person_id, []).append(k)
+        into.setdefault(mv.post_id, []).append(k)
+    for pid, target in force.items():
+        ks = [k for k in by_person.get(pid, []) if elig.moves[k].post_id == target]
+        if not ks:
+            raise Infeasible(f"forced move {pid} -> {target} is not an eligible move")
+        x[ks[0]].SetLb(1.0)
+    for tid in elig.in_model:
+        s.Add(sum(x[k] for k in by_person[tid]) == 1)
+    unplaced = {}
+    for r in inst.recruits:
+        unplaced[r.id] = s.NumVar(0.0, 1.0, "")
+        s.Add(sum(x[k] for k in by_person.get(r.id, [])) + unplaced[r.id] == 1)
+    init = inst.initial_count()
+    fixed_count = {pid: 0 for pid in inst.posts}
+    for tid in elig.fixed:
+        fixed_count[inst.teacher_by_id[tid].post_id] += 1
+    short, excess = {}, {}
+    for pid, post in inst.posts.items():
+        cnt = fixed_count[pid] + sum(x[k] for k in into.get(pid, []))
+        short[pid] = s.NumVar(0.0, float(post.required), "")
+        s.Add(short[pid] >= post.required - cnt)
+        excess[pid] = s.NumVar(0.0, s.infinity(), "")
+        s.Add(excess[pid] >= cnt - post.required)
+        if policy.no_excess_creation:
+            s.Add(cnt <= max(post.required, init[pid]))
+    for key, floor in scn.coverage_floor.items():
+        zone, medium = key.split("|")
+        ps = [p for p in inst.posts.values() if p.medium == medium and inst.schools[p.school_id].zone == zone]
+        demand = sum(p.required for p in ps)
+        if demand:
+            s.Add(SCALE * (demand - sum(short[p.id] for p in ps)) >= int(round(floor * SCALE)) * demand)
+    pref = lambda r: scn.pref_points[r - 1] if r and r <= len(scn.pref_points) else 0  # noqa: E731
+    km = lambda mv: int(round(scn.commute_weight * mv.km))  # noqa: E731
+    # objectives as {variable index: coefficient} over one flat list of variables, so they can be re-evaluated
+    allv = list(x) + list(unplaced.values()) + list(short.values()) + list(excess.values())
+    pos = {id(v): i for i, v in enumerate(allv)}
+    obj: dict[str, tuple[str, dict[int, float]]] = {
+        "place_recruits": ("min", {pos[id(u)]: 1.0 for u in unplaced.values()}),
+        "fill_classrooms": ("min", {pos[id(short[p])]: float(crit[p]) for p in inst.posts}),
+        "release_teachers": ("max", {k: float(prio[mv.person_id]) for k, mv in enumerate(elig.moves)
+                                     if mv.kind == "transfer"}),
+    }
+    rp: dict[int, float] = {}
+    for k, mv in enumerate(elig.moves):
+        c = (pref(mv.rank) if mv.kind == "transfer" else 0) - (km(mv) if mv.kind in ("transfer", "recruit") else 0)
+        if c:
+            rp[k] = float(c)
+    for e in excess.values():
+        rp[pos[id(e)]] = -float(scn.excess_weight)
+    obj["respect_people"] = ("max", rp)
+    if stay_close_to is not None:
+        obj["stay_close"] = ("max", {k: 1.0 for k, mv in enumerate(elig.moves) if mv.person_id not in force
+                                     and stay_close_to.assignment.get(mv.person_id) == mv.post_id})
+
+    # Lexicographic stages without a dense lock row: after each stage, restrict to that stage's optimal face by
+    # complementary slackness with its optimal duals (fix variables with nonzero reduced cost, make constraints
+    # with nonzero duals tight). Only bounds change, so the network structure (and integral vertices) survive.
+    tol = 1e-7
+    results: list[StageResult] = []
+    vals: list[float] = []
+    for name in stages:
+        sense, coefs = obj[name]
+        o = s.Objective()
+        o.Clear()
+        for i, c in coefs.items():
+            o.SetCoefficient(allv[i], c)
+        o.SetMinimization() if sense == "min" else o.SetMaximization()
+        t0 = time.perf_counter()
+        status = s.Solve()
+        wall = time.perf_counter() - t0
+        if status != pywraplp.Solver.OPTIMAL:
+            return None
+        vals = [v.solution_value() for v in allv]
+        if any(abs(v - round(v)) > INTEGRAL_TOL for v in vals):
+            return "fractional", None, {k: int(round(vals[k])) for k in range(len(x))}, None, None
+        val = int(round(sum(c * vals[i] for i, c in coefs.items())))
+        results.append(StageResult(name, sense, val, True, wall, "OPTIMAL (LP integral)"))
+        # read every reduced cost and dual first: any bound change invalidates the solution in pywraplp
+        rcs = [v.reduced_cost() for v in allv]
+        tight = [con for con in s.constraints() if abs(con.dual_value()) > tol]
+        for i, v in enumerate(allv):
+            if abs(rcs[i]) > tol:
+                v.SetBounds(round(vals[i]), round(vals[i]))
+        for con in tight:
+            lb, ub = con.lb(), con.ub()
+            bound = lb if ub >= s.infinity() / 2 else ub if lb <= -s.infinity() / 2 else None
+            if bound is not None:
+                con.SetBounds(bound, bound)
+    # safety net: every locked stage still has its optimal value on the final solution
+    for r in results:
+        if int(round(sum(c * vals[i] for i, c in obj[r.name][1].items()))) != r.value:
+            return "fractional", None, {k: int(round(vals[k])) for k in range(len(x))}, None, None
+    xv = {k: int(round(vals[k])) for k in range(len(x))}
+    sv = {p: int(round(vals[pos[id(v)]])) for p, v in short.items()}  # saved values: bounds changed since
+    ev = {p: int(round(vals[pos[id(v)]])) for p, v in excess.items()}
+    return "integral", results, xv, sv, ev
 
 
 def _apply_hint(m: cp_model.CpModel, x, elig: Eligibility, hint: PlanResult) -> None:

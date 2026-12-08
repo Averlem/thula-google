@@ -21,7 +21,7 @@ from thula.service import rulebooks as rb_svc
 from thula.solver.baseline import seniority_baseline
 from thula.solver.chains import extract_chains
 from thula.solver.counterfactual import force_and_compare, why_not as cf_why_not
-from thula.solver.engine import PlanResult, solve_decomposed
+from thula.solver.engine import PlanResult, SolveTimeout, solve_decomposed
 from thula.solver.metrics import critical_posts, plan_metrics
 from thula.solver.model import Instance, Scenario
 from thula.store import Store, now_iso
@@ -237,7 +237,11 @@ def simulate_appeal(store: Store, pid: str, teacher_id: str, school_id: str) -> 
         if target not in inst.posts:
             return {"answer": "ruled_out", "school_id": school_id, "rule_id": res.policy.rule_for("eligibility_match"),
                     "reason": "no post for this subject, medium and level at that school"}
-        out = force_and_compare(inst, res, scn, {teacher_id: target})
+        try:
+            out = force_and_compare(inst, res, scn, {teacher_id: target})
+        except SolveTimeout as e:
+            return {"answer": "undetermined", "school_id": school_id, "detail": str(e),
+                    "reason": "the re-solve did not finish in time, so no cost can be stated; an officer can rerun it"}
         out["note"] = "school was not among the teacher's requested preferences; eligibility rules not re-checked"
         return _clean_cf(out)
     return _clean_cf(ans)

@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import Any
 
-from thula.solver.engine import Infeasible, PlanResult, solve
+from thula.solver.engine import Infeasible, PlanResult, SolveTimeout, solve
 from thula.solver.model import Instance, Scenario, group_key, subinstance
 
 
@@ -33,7 +33,12 @@ def why_not(inst: Instance, base: PlanResult, scn: Scenario, teacher_id: str, sc
                    if mv.person_id == teacher_id and mv.kind == "transfer" and inst.posts[mv.post_id].school_id == school_id), None)
     if target is None:
         return {"answer": "not_requested", "school_id": school_id}
-    res = force_and_compare(inst, base, scn, {teacher_id: target}, stage_time_s=stage_time_s)
+    try:
+        res = force_and_compare(inst, base, scn, {teacher_id: target}, stage_time_s=stage_time_s)
+    except SolveTimeout as e:
+        return {"answer": "undetermined", "school_id": school_id, "rank": rank,
+                "reason": "the re-solve did not finish in time, so no cost can be stated; an officer can rerun it",
+                "detail": str(e)}
     answer = "cost" if res.get("feasible") else "blocked_capacity"
     return {"answer": answer, "school_id": school_id, "rank": rank, **res}
 

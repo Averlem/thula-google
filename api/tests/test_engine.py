@@ -112,3 +112,32 @@ def test_policy_lab_override_changes_plan():
     plan = solve(inst, POLICY, lab)
     assert plan.granted == set()
     assert {r.rule_id for r in plan.eligibility.ruled_out} == {"scenario:distance_limit"}  # credited to the scenario, not the rulebook
+
+
+def test_lp_path_matches_cp_sat_on_district_groups():
+    """The LP-first engine must give the same stage values as CP-SAT, proven optimal, on real-size groups."""
+    from thula.service import data as data_svc
+    from thula.service import rulebooks as rb_svc
+    from thula.solver import engine
+    from thula.solver.model import subinstance
+    from thula.store import MemoryStore
+
+    st = MemoryStore()
+    data_svc.seed_demo(st)
+    inst = data_svc.load_instance(st)
+    pol, _ = rb_svc.policy_for(st, "nttp-2007")
+    for key in [("maths", "ta", "secondary"), ("science", "si", "al"), ("english", "ta", "secondary")]:
+        sub = subinstance(inst, key)
+        a = engine.solve(sub, pol, SCN)
+        assert a.meta["engine"] == "lp" and all(s.optimal for s in a.stages)
+        try:
+            engine.USE_LP = False
+            from dataclasses import replace
+
+            b = engine.solve(sub, pol, replace(SCN, stage_time_s=60, deterministic_time=1e9, workers=8))
+        finally:
+            engine.USE_LP = True
+        assert all(s.optimal for s in b.stages), key
+        assert [s.value for s in a.stages] == [s.value for s in b.stages], key
+        again = engine.solve(sub, pol, SCN)
+        assert again.assignment == a.assignment  # deterministic
