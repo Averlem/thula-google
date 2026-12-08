@@ -245,3 +245,55 @@ def solve(
 def _apply_hint(m: cp_model.CpModel, x, elig: Eligibility, hint: PlanResult) -> None:
     for k, mv in enumerate(elig.moves):
         m.AddHint(x[k], 1 if hint.assignment.get(mv.person_id) == mv.post_id else 0)
+
+
+def solve_decomposed(inst: Instance, base_policy: Policy, scn: Scenario | None = None, *,
+                     force: dict[str, str] | None = None) -> PlanResult:
+    """Solve each (subject, medium, level) group separately and merge.
+
+    Exact when no coverage floor couples groups: every move keeps its group, so each stage objective is a sum of
+    independent group objectives, and the lexicographic optimum of the sum is the combination of group optima.
+    Falls back to the single model when coverage floors are set.
+    """
+    from thula.solver.model import subinstance
+
+    scn = scn or Scenario()
+    if scn.coverage_floor:
+        return solve(inst, base_policy, scn, force=force)
+    policy = apply_overrides(base_policy, scn.policy_overrides) if scn.policy_overrides else base_policy
+    plain = Scenario(**{**scn.__dict__, "policy_overrides": {}})
+    keys = sorted({(p.subject, p.medium, p.level) for p in inst.posts.values()})
+    # Sequential on purpose: measured exact and fastest. Parallel lanes with fewer CP-SAT workers per group
+    # hit stage time limits and lost proven optimality (8 Dec run: 722 s, not optimal).
+    subs = [subinstance(inst, key) for key in keys]
+    t0 = time.perf_counter()
+    parts = []
+    for sub in subs:
+        f = {k: v for k, v in (force or {}).items() if v in sub.posts}
+        parts.append(solve(sub, policy, plain, force=f))
+    wall = time.perf_counter() - t0
+
+    names = [s.name for s in parts[0].stages] if parts else []
+    stages = [StageResult(n, parts[0].stages[i].sense, sum(p.stages[i].value for p in parts),
+                          all(p.stages[i].optimal for p in parts), sum(p.stages[i].wall_s for p in parts), "MERGED")
+              for i, n in enumerate(names)]
+    elig = Eligibility([m for p in parts for m in p.eligibility.moves],
+                       [r for p in parts for r in p.eligibility.ruled_out],
+                       set().union(*(p.eligibility.in_model for p in parts)),
+                       set().union(*(p.eligibility.fixed for p in parts)))
+    assignment: dict[str, str | None] = {}
+    chosen: dict[str, Move] = {}
+    for p in parts:
+        assignment.update(p.assignment)
+        chosen.update(p.chosen)
+    return PlanResult(
+        scenario_id=scn.id, assignment=assignment, chosen=chosen, stages=stages,
+        short={k: v for p in parts for k, v in p.short.items()},
+        excess={k: v for p in parts for k, v in p.excess.items()},
+        granted=set().union(*(p.granted for p in parts)), eligibility=elig, policy=policy,
+        priority={k: v for p in parts for k, v in p.priority.items()},
+        crit={k: v for p in parts for k, v in p.crit.items()},
+        meta={"groups": len(parts), "wall_s": round(wall, 2), "variables": sum(p.meta["variables"] for p in parts),
+              "applicants": len(elig.in_model), "recruits": len(inst.recruits), "posts": len(inst.posts),
+              "decomposed": True},
+    )

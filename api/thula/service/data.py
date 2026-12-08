@@ -1,0 +1,123 @@
+"""Demo data: seed synthetic people on the real school list, and load a solver Instance from the store.
+
+`requests` is the source of truth for transfer requests, so requests made through Sahaya / intake change the
+next plan. Teachers without a request (or with an unconfirmed one) stay where they are.
+"""
+
+from __future__ import annotations
+
+import json
+import threading
+from dataclasses import asdict
+from typing import Any
+
+from thula.config import REPO, settings
+from thula.solver.model import Instance, Post, Recruit, Request, School, Teacher
+from thula.store import Store, now_iso
+
+DEMO_COLLECTIONS = ("schools", "posts", "teachers", "recruits", "requests", "appeals", "plans", "plan_items",
+                    "plan_chains", "scenarios", "letters", "jobs", "rules", "rulebooks", "meta")
+ACTIVE_REQUEST = ("submitted", "confirmed")
+GOLD_RULEBOOK = REPO / "data" / "rulebooks" / "nttp-2007.gold.json"
+
+_cache: dict[str, Any] = {}
+_lock = threading.Lock()
+
+
+def seed_demo(store: Store, *, district: str | None = None, seed: int | None = None,
+              data: dict[str, Any] | None = None) -> dict[str, Any]:
+    from thula.service import rulebooks
+
+    s = settings()
+    district, seed = district or s.district, seed if seed is not None else s.seed
+    if data is None:
+        from thula import synth
+
+        data = synth.generate(district, seed)
+    district = data.get("district", district)
+    store.clear(DEMO_COLLECTIONS)
+    store.put_many("schools", {x["id"]: x for x in data["schools"]})
+    store.put_many("posts", {Post(**x).id: x for x in data["posts"]})
+    teachers, reqs = {}, {}
+    for t in data["teachers"]:
+        t = dict(t)
+        r = t.pop("request")
+        teachers[t["id"]] = t
+        if r:
+            reqs[t["id"]] = r | {"teacher_id": t["id"], "status": "confirmed", "source": "synthetic",
+                                 "language": "ta" if t["post_id"].split("|")[2] == "ta" else "si",
+                                 "created_at": now_iso()}
+    store.put_many("teachers", teachers)
+    store.put_many("requests", reqs)
+    store.put_many("recruits", {r["id"]: r for r in data["recruits"]})
+    rulebooks.seed_gold(store)
+    store.put("meta", "demo", {"district": district, "seed": seed, "seeded_at": now_iso(), "synthetic": True,
+                               "data_version": now_iso()})
+    store.audit("system", "seed_demo", f"district:{district}", {"seed": seed})
+    invalidate()
+    return {"district": district, "seed": seed, "schools": len(data["schools"]), "posts": len(data["posts"]),
+            "teachers": len(teachers), "requests": len(reqs), "recruits": len(data["recruits"])}
+
+
+def ensure_seeded(store: Store) -> None:
+    if store.get("meta", "demo") is None:
+        seed_demo(store)
+
+
+def invalidate() -> None:
+    with _lock:
+        _cache.clear()
+
+
+def data_version(store: Store) -> str:
+    m = store.get("meta", "demo") or {}
+    return m.get("data_version", "none")
+
+
+def bump_version(store: Store) -> None:
+    store.put("meta", "demo", {"data_version": now_iso()}, merge=True)
+    invalidate()
+
+
+def load_instance(store: Store) -> Instance:
+    ensure_seeded(store)
+    ver = data_version(store)
+    with _lock:
+        hit = _cache.get("instance")
+        if hit and hit[0] == ver:
+            return hit[1]
+    schools = {d["id"]: School(**{k: v for k, v in d.items() if k in School.__dataclass_fields__})
+               for d in store.query("schools")}
+    posts = {}
+    for d in store.query("posts"):
+        p = Post(**{k: v for k, v in d.items() if k in Post.__dataclass_fields__})
+        posts[p.id] = p
+    reqs = {d["teacher_id"]: d for d in store.query("requests") if d.get("status") in ACTIVE_REQUEST}
+    teachers = []
+    for d in sorted(store.query("teachers"), key=lambda x: x["id"]):
+        f = {k: v for k, v in d.items() if k in Teacher.__dataclass_fields__ and k != "request"}
+        f["home"] = tuple(f["home"])
+        r = reqs.get(d["id"])
+        req = Request(tuple(r["preferred_schools"][:5]), r.get("reason", "other"), bool(r.get("evidence_ok", True)),
+                      float(r.get("years_waited", 0.0))) if r else None
+        teachers.append(Teacher(**f, request=req))
+    recruits = []
+    for d in sorted(store.query("recruits"), key=lambda x: x["id"]):
+        f = {k: v for k, v in d.items() if k in Recruit.__dataclass_fields__}
+        f["home"] = tuple(f["home"])
+        recruits.append(Recruit(**f))
+    meta = store.get("meta", "demo") or {}
+    inst = Instance(meta.get("district", settings().district), schools, posts, teachers, recruits)
+    with _lock:
+        _cache["instance"] = (ver, inst)
+    return inst
+
+
+def teacher_json(t: Teacher) -> dict[str, Any]:
+    d = asdict(t)
+    d.pop("audit", None)  # protected attributes never leave the server
+    return d
+
+
+def gold_rules() -> list[dict[str, Any]]:
+    return json.loads(GOLD_RULEBOOK.read_text("utf-8"))["rules"]
