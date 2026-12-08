@@ -1,0 +1,601 @@
+{
+ "generated_at": "2026-12-08T22:12:16+00:00",
+ "runs": [],
+ "results": {
+  "compiler": {
+   "at": "2026-12-08T17:03:51+00:00",
+   "mode": "stub",
+   "warning": "STUB: the compiler returned gold labels; these numbers test the pipeline, not a model.",
+   "model": null,
+   "ocr_engine": "fixture",
+   "circular": "20/2007 (en)",
+   "clauses": 37,
+   "compiled": 14,
+   "gold": 14,
+   "true_positive": 14,
+   "precision": 1.0,
+   "recall": 1.0,
+   "missed": [],
+   "extra": [],
+   "citation_verified_rate": 1.0,
+   "needs_interpretation": 4,
+   "rejected_candidates": 0
+  },
+  "letters": {
+   "eval": "letters",
+   "ai_mode": "stub",
+   "note": "Fixtures are hand-built from synthetic people and real MoE school names; this measures the composer + Auditor pipeline, not language quality. Sinhala/Tamil templates are machine-drafted (needs_native_review). In stub mode back-translation is a pass-through and is not measured.",
+   "sources": {
+    "fixtures": 8,
+    "plan_people": 0,
+    "plan_id": null
+   },
+   "rephrase": false,
+   "faithfulness": {
+    "letters": 24,
+    "passed_audit": 24,
+    "rate": 1.0,
+    "failure_checks": {},
+    "examples": []
+   },
+   "auditor_recall": {
+    "injected": 180,
+    "caught": 180,
+    "rate": 1.0,
+    "by_mutation": {
+     "wrong_school_name": {
+      "injected": 21,
+      "caught": 21
+     },
+     "wrong_school_claim": {
+      "injected": 21,
+      "caught": 21
+     },
+     "wrong_number": {
+      "injected": 24,
+      "caught": 24
+     },
+     "wrong_rule_id": {
+      "injected": 21,
+      "caught": 21
+     },
+     "altered_quote": {
+      "injected": 21,
+      "caught": 21
+     },
+     "promise": {
+      "injected": 24,
+      "caught": 24
+     },
+     "tampered_claim_value": {
+      "injected": 24,
+      "caught": 24
+     },
+     "extra_school": {
+      "injected": 24,
+      "caught": 24
+     }
+    }
+   },
+   "seconds": 0.05,
+   "generated_at": "2026-12-08T22:31:56+0530"
+  },
+  "plan": {
+   "vacancies": {
+    "before": {
+     "mean": 1939.3333,
+     "sd": 60.9945
+    },
+    "baseline": {
+     "mean": 667,
+     "sd": 15.6205
+    },
+    "thula": {
+     "mean": 660.6667,
+     "sd": 12.741
+    }
+   },
+   "critical_vacancies": {
+    "before": {
+     "mean": 530.3333,
+     "sd": 49.521
+    },
+    "baseline": {
+     "mean": 148.3333,
+     "sd": 20.232
+    },
+    "thula": {
+     "mean": 66,
+     "sd": 22.9129
+    }
+   },
+   "critical_fill_rate": {
+    "before": {
+     "mean": 0.8184,
+     "sd": 0.0153
+    },
+    "baseline": {
+     "mean": 0.9492,
+     "sd": 0.0069
+    },
+    "thula": {
+     "mean": 0.9773,
+     "sd": 0.0081
+    }
+   },
+   "weighted_shortfall": {
+    "before": {
+     "mean": 7496.13,
+     "sd": 291.1738
+    },
+    "baseline": {
+     "mean": 2492.2667,
+     "sd": 161.9148
+    },
+    "thula": {
+     "mean": 1945.72,
+     "sd": 163.9826
+    }
+   },
+   "granted": {
+    "before": {
+     "mean": 0,
+     "sd": 0.0
+    },
+    "baseline": {
+     "mean": 780.6667,
+     "sd": 16.0416
+    },
+    "thula": {
+     "mean": 1188.6667,
+     "sd": 85.0078
+    }
+   },
+   "released_10plus": {
+    "before": {
+     "mean": 0,
+     "sd": 0.0
+    },
+    "baseline": {
+     "mean": 319,
+     "sd": 20.0
+    },
+    "thula": {
+     "mean": 368.6667,
+     "sd": 30.6649
+    }
+   },
+   "top3_rate": {
+    "before": {
+     "mean": 0.0,
+     "sd": 0.0
+    },
+    "baseline": {
+     "mean": 0.3787,
+     "sd": 0.0107
+    },
+    "thula": {
+     "mean": 0.5494,
+     "sd": 0.0219
+    }
+   },
+   "first_choice": {
+    "before": {
+     "mean": 0,
+     "sd": 0.0
+    },
+    "baseline": {
+     "mean": 419.3333,
+     "sd": 19.7569
+    },
+    "thula": {
+     "mean": 506.6667,
+     "sd": 43.0968
+    }
+   },
+   "mean_commute_km_movers": {
+    "before": {
+     "mean": null,
+     "sd": null
+    },
+    "baseline": {
+     "mean": 2.6333,
+     "sd": 0.1155
+    },
+    "thula": {
+     "mean": 3.0333,
+     "sd": 0.0577
+    }
+   },
+   "recruits_placed": {
+    "before": {
+     "mean": 0,
+     "sd": 0.0
+    },
+    "baseline": {
+     "mean": 1257.3333,
+     "sd": 48.2321
+    },
+    "thula": {
+     "mean": 1257.3333,
+     "sd": 48.2321
+    }
+   },
+   "surplus_teachers": {
+    "before": {
+     "mean": 44.6667,
+     "sd": 5.1316
+    },
+    "baseline": {
+     "mean": 29.6667,
+     "sd": 3.0551
+    },
+    "thula": {
+     "mean": 23.3333,
+     "sd": 0.5774
+    }
+   },
+   "medium_gap_si_ta": {
+    "before": {
+     "mean": 0.063,
+     "sd": 0.0028
+    },
+    "baseline": {
+     "mean": 0.0257,
+     "sd": 0.003
+    },
+    "thula": {
+     "mean": 0.0271,
+     "sd": 0.0022
+    }
+   }
+  },
+  "retrieval": {
+   "at": "2026-12-08T17:01:32+00:00",
+   "mode": "stub",
+   "warning": "STUB: hashed bag-of-words vectors, not Gemini Embedding. Not a reportable number.",
+   "embedding_model": "hashed-bow-768",
+   "skipped_needs_native_review": 40,
+   "k": 5,
+   "questions": 22,
+   "hit_rate_at_k": {
+    "en": 1.0
+   },
+   "mrr": 0.6758,
+   "rows": [
+    {
+     "id": "en-01",
+     "hit": true,
+     "rank": 1,
+     "gold": [
+      "3.4 (i)"
+     ],
+     "top": [
+      "3.4 (i)",
+      "2.4 (i)",
+      "3.4 (ii)",
+      "3.4 (vi)",
+      "1.8"
+     ]
+    },
+    {
+     "id": "en-02",
+     "hit": true,
+     "rank": 1,
+     "gold": [
+      "3.2"
+     ],
+     "top": [
+      "3.2",
+      "3.3",
+      "3.4 (i)",
+      "2.4 (i)",
+      "1.5"
+     ]
+    },
+    {
+     "id": "en-03",
+     "hit": true,
+     "rank": 1,
+     "gold": [
+      "3.2"
+     ],
+     "top": [
+      "3.2",
+      "3.3",
+      "3.4 (iii)",
+      "1.5",
+      "3.4 (vi)"
+     ]
+    },
+    {
+     "id": "en-04",
+     "hit": true,
+     "rank": 1,
+     "gold": [
+      "3.2"
+     ],
+     "top": [
+      "3.2",
+      "2.4 (i)",
+      "3.3",
+      "3.4 (vi)",
+      "2.3"
+     ]
+    },
+    {
+     "id": "en-05",
+     "hit": true,
+     "rank": 2,
+     "gold": [
+      "3.4 (iii)"
+     ],
+     "top": [
+      "3.4 (i)",
+      "3.4 (iii)",
+      "1.1",
+      "2.2",
+      "1.7"
+     ]
+    },
+    {
+     "id": "en-06",
+     "hit": true,
+     "rank": 2,
+     "gold": [
+      "3.4 (ii)"
+     ],
+     "top": [
+      "2.4 (i)",
+      "3.4 (ii)",
+      "3.4 (vi)",
+      "3.4 (i)",
+      "1.8"
+     ]
+    },
+    {
+     "id": "en-07",
+     "hit": true,
+     "rank": 3,
+     "gold": [
+      "3.4 (ii)"
+     ],
+     "top": [
+      "2.4 (i)",
+      "1.3",
+      "3.4 (ii)",
+      "3.4 (iii)",
+      "3.4 (iv)"
+     ]
+    },
+    {
+     "id": "en-08",
+     "hit": true,
+     "rank": 2,
+     "gold": [
+      "3.4 (ii)"
+     ],
+     "top": [
+      "2.4 (i)",
+      "3.4 (ii)",
+      "2.3",
+      "preamble",
+      "2.2"
+     ]
+    },
+    {
+     "id": "en-09",
+     "hit": true,
+     "rank": 1,
+     "gold": [
+      "2.5"
+     ],
+     "top": [
+      "2.5",
+      "3.4 (vi)",
+      "2.4 (ii)",
+      "3.4 (v)",
+      "2.2"
+     ]
+    },
+    {
+     "id": "en-10",
+     "hit": true,
+     "rank": 3,
+     "gold": [
+      "3.4 (vi)"
+     ],
+     "top": [
+      "3.4 (i)",
+      "3.1",
+      "3.4 (vi)",
+      "3.2",
+      "2.1"
+     ]
+    },
+    {
+     "id": "en-11",
+     "hit": true,
+     "rank": 1,
+     "gold": [
+      "3.4 (vi)"
+     ],
+     "top": [
+      "3.4 (vi)",
+      "2.4 (i)",
+      "2.5",
+      "3.4 (iii)",
+      "2.4 (ii)"
+     ]
+    },
+    {
+     "id": "en-12",
+     "hit": true,
+     "rank": 2,
+     "gold": [
+      "3.4 (vii)",
+      "3.4 (v)"
+     ],
+     "top": [
+      "3.4 (i)",
+      "3.4 (vii)",
+      "3.4 (v)",
+      "1.5",
+      "3.2"
+     ]
+    },
+    {
+     "id": "en-13",
+     "hit": true,
+     "rank": 5,
+     "gold": [
+      "3.4 (vii)"
+     ],
+     "top": [
+      "3.2",
+      "3.3",
+      "1.5",
+      "2.4 (i)",
+      "3.4 (vii)"
+     ]
+    },
+    {
+     "id": "en-14",
+     "hit": true,
+     "rank": 2,
+     "gold": [
+      "4.1"
+     ],
+     "top": [
+      "1.1",
+      "4.1",
+      "1.5",
+      "2.2",
+      "1.3"
+     ]
+    },
+    {
+     "id": "en-15",
+     "hit": true,
+     "rank": 2,
+     "gold": [
+      "4.1"
+     ],
+     "top": [
+      "2",
+      "4.1",
+      "2.4",
+      "1.5",
+      "3.4 (iv)"
+     ]
+    },
+    {
+     "id": "en-16",
+     "hit": true,
+     "rank": 2,
+     "gold": [
+      "3.1"
+     ],
+     "top": [
+      "2.2",
+      "3.1",
+      "2.3",
+      "preamble",
+      "2.4 (i)"
+     ]
+    },
+    {
+     "id": "en-17",
+     "hit": true,
+     "rank": 1,
+     "gold": [
+      "3.3"
+     ],
+     "top": [
+      "3.3",
+      "3.2",
+      "3.1",
+      "1.6",
+      "2.4 (iv)"
+     ]
+    },
+    {
+     "id": "en-18",
+     "hit": true,
+     "rank": 2,
+     "gold": [
+      "2.1"
+     ],
+     "top": [
+      "2",
+      "2.1",
+      "2.4",
+      "3.4 (iv)",
+      "4.1"
+     ]
+    },
+    {
+     "id": "en-19",
+     "hit": true,
+     "rank": 1,
+     "gold": [
+      "2.2"
+     ],
+     "top": [
+      "2.2",
+      "2.3",
+      "2.4 (i)",
+      "preamble",
+      "7"
+     ]
+    },
+    {
+     "id": "en-20",
+     "hit": true,
+     "rank": 1,
+     "gold": [
+      "7"
+     ],
+     "top": [
+      "7",
+      "1",
+      "1.8",
+      "preamble",
+      "1.5"
+     ]
+    },
+    {
+     "id": "en-21",
+     "hit": true,
+     "rank": 2,
+     "gold": [
+      "2.4 (iii)"
+     ],
+     "top": [
+      "4.1",
+      "2.4 (iii)",
+      "3.4 (vii)",
+      "1.3",
+      "1.5"
+     ]
+    },
+    {
+     "id": "en-22",
+     "hit": true,
+     "rank": 2,
+     "gold": [
+      "1.1"
+     ],
+     "top": [
+      "4",
+      "1.1",
+      "3.4 (ii)",
+      "1.3",
+      "2.4 (i)"
+     ]
+    }
+   ]
+  }
+ },
+ "note": "Targets are in the project doc \u00a78; these are the measured values. Synthetic data is labelled per eval."
+}

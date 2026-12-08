@@ -1,0 +1,115 @@
+{
+ "seed": 2030,
+ "size": {
+  "schools": 543,
+  "posts": 2762,
+  "places": 10874,
+  "teachers": 9088,
+  "applicants": 2028,
+  "recruits": 1197,
+  "groups_solved": 30
+ },
+ "metrics": {
+  "before": {
+   "vacancies": 1821,
+   "fill_rate": 0.8325363251793269,
+   "critical_places": 2897,
+   "critical_vacancies": 461,
+   "critical_fill_rate": 0.8408698653779773,
+   "weighted_shortfall": 6819.4,
+   "applicants": 2028,
+   "granted": 0,
+   "released_10plus": 0,
+   "waiting_10plus": 494,
+   "top3_rate": 0.0,
+   "first_choice": 0,
+   "mean_commute_km_movers": null,
+   "recruits": 1197,
+   "recruits_placed": 0,
+   "surplus_teachers": 35,
+   "fill_rate_by_medium": {
+    "en": 0.898,
+    "si": 0.8625,
+    "ta": 0.816
+   },
+   "medium_gap_si_ta": 0.0465
+  },
+  "baseline": {
+   "vacancies": 615,
+   "fill_rate": 0.9434430752253081,
+   "critical_places": 2897,
+   "critical_vacancies": 144,
+   "critical_fill_rate": 0.9502934069727305,
+   "weighted_shortfall": 2362.61,
+   "applicants": 2028,
+   "granted": 815,
+   "released_10plus": 328,
+   "waiting_10plus": 494,
+   "top3_rate": 0.371301775147929,
+   "first_choice": 419,
+   "mean_commute_km_movers": 2.6,
+   "recruits": 1197,
+   "recruits_placed": 1196,
+   "surplus_teachers": 25,
+   "fill_rate_by_medium": {
+    "en": 0.9388,
+    "si": 0.9534,
+    "ta": 0.9383
+   },
+   "medium_gap_si_ta": 0.015
+  },
+  "thula": {
+   "vacancies": 607,
+   "fill_rate": 0.9441787750597757,
+   "critical_places": 2897,
+   "critical_vacancies": 63,
+   "critical_fill_rate": 0.9782533655505695,
+   "weighted_shortfall": 1793.17,
+   "applicants": 2028,
+   "granted": 1220,
+   "released_10plus": 382,
+   "waiting_10plus": 494,
+   "top3_rate": 0.5379684418145957,
+   "first_choice": 544,
+   "mean_commute_km_movers": 3.0,
+   "recruits": 1197,
+   "recruits_placed": 1197,
+   "surplus_teachers": 18,
+   "fill_rate_by_medium": {
+    "en": 0.949,
+    "si": 0.9544,
+    "ta": 0.9388
+   },
+   "medium_gap_si_ta": 0.0157
+  }
+ },
+ "chains": {
+  "total": 1473,
+  "recruit_chains_releasing": 519,
+  "longest": 8,
+  "teachers_released_via_chains": 833
+ },
+ "timing": {
+  "thula_by_group_wall_s": 3.17,
+  "stage_wall_s": {
+   "place_recruits": 0.35,
+   "fill_classrooms": 0.39,
+   "release_teachers": 0.44,
+   "respect_people": 0.62
+  },
+  "all_stages_optimal": true,
+  "baseline_wall_s": 0.49,
+  "why_not": {
+   "n": 20,
+   "mean_s": 0.514,
+   "median_s": 0.049,
+   "max_s": 6.692,
+   "answers": {
+    "ruled_out": 4,
+    "cost": 8,
+    "blocked_capacity": 8
+   },
+   "errors": []
+  }
+ }
+}

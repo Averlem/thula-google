@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-08T17:03:51+00:00",
+ "mode": "stub",
+ "warning": "STUB: the compiler returned gold labels; these numbers test the pipeline, not a model.",
+ "model": null,
+ "ocr_engine": "fixture",
+ "circular": "20/2007 (en)",
+ "clauses": 37,
+ "compiled": 14,
+ "gold": 14,
+ "true_positive": 14,
+ "precision": 1.0,
+ "recall": 1.0,
+ "missed": [],
+ "extra": [],
+ "citation_verified_rate": 1.0,
+ "needs_interpretation": 4,
+ "rejected_candidates": 0
+}
