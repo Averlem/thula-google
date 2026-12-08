@@ -1,5 +1,211 @@
-"""Router owned by the ask worker (see docs/api.md). Placeholder until that part lands."""
+"""Ask Thula, fairness, and the assistants' chat endpoint (agents worker; see docs/api.md).
 
-from fastapi import APIRouter
+POST /ask                          {question, plan_id?, zone?} -> {question, sql, columns, rows, map_layer, explanation}
+GET  /fairness/{plan_id}           -> equity report (audit only)
+POST /assistant/{agent}/query      {session_id?, message, language} -> {session_id, reply, agents, tool_calls}
 
-router = APIRouter()
+Roles: /ask and /fairness for board, ministry, admin. /assistant for any signed-in role; which assistants a role
+may reach is enforced again inside the agents (role guard).
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import os
+import sys
+import uuid
+from dataclasses import dataclass
+from typing import Any
+
+from fastapi import APIRouter, Depends, HTTPException, Request
+from pydantic import BaseModel, Field
+
+from thula.analytics.ask import UnsafeSQL, ask
+from thula.analytics.bundle import PlanNotAvailable, get_plan_bundle
+from thula.analytics.export import export_plan, get_mirror
+from thula.analytics.fairness import fairness_report
+from thula.config import REPO, settings
+
+log = logging.getLogger("thula.api.ask")
+router = APIRouter(tags=["ask"])
+
+ANALYST_ROLES = {"board", "ministry", "admin"}
+ASSISTANTS = {"orchestrator", "sahaya", "policy_compiler", "intake", "planner", "explainer", "auditor", "sandbox",
+              "appeals", "fairness", "ask_thula"}
+
+
+# ----------------------------------------------------------------------------- caller identity
+
+
+@dataclass
+class Caller:
+    role: str
+    uid: str
+    teacher_id: str | None = None
+    school_id: str | None = None
+    zone: str | None = None
+
+
+def caller(request: Request) -> Caller:
+    """Shared deps (thula.api.deps.get_principal) when present; local demo headers otherwise."""
+    try:
+        from thula.api import deps  # type: ignore[attr-defined]
+
+        p = deps.get_principal(request)
+        return Caller(role=p.role, uid=getattr(p, "uid", p.role), teacher_id=getattr(p, "teacher_id", None),
+                      school_id=getattr(p, "school_id", None), zone=getattr(p, "zone", None))
+    except (ImportError, AttributeError):
+        pass
+    if settings().mode == "cloud":
+        raise HTTPException(503, "authentication is not configured")
+    h = request.headers
+    role = h.get("X-Demo-Role", "public")
+    tid, sid = h.get("X-Demo-Teacher"), h.get("X-Demo-School")
+    return Caller(role=role, uid=tid or sid or f"demo-{role}", teacher_id=tid, school_id=sid, zone=h.get("X-Demo-Zone"))
+
+
+def _require(c: Caller, roles: set[str]) -> None:
+    if c.role not in roles:
+        raise HTTPException(403, f"role '{c.role}' may not use this endpoint")
+
+
+# ----------------------------------------------------------------------------- plans in the analytics store
+
+_exported: list[str] = []
+
+
+def ensure_exported(plan_id: str) -> None:
+    if plan_id in get_mirror().plans and settings().mode != "cloud":
+        return
+    if plan_id in _exported:
+        return
+    try:
+        bundle = get_plan_bundle(plan_id)
+    except PlanNotAvailable as e:
+        raise HTTPException(503, str(e)) from e
+    except KeyError as e:
+        raise HTTPException(404, f"plan {plan_id} not found") from e
+    export_plan(bundle)
+    _exported.append(plan_id)
+
+
+class AskBody(BaseModel):
+    question: str = Field(min_length=3, max_length=500)
+    plan_id: str | None = None
+    zone: str | None = None
+
+
+@router.post("/ask")
+def post_ask(body: AskBody, c: Caller = Depends(caller)) -> dict[str, Any]:
+    _require(c, ANALYST_ROLES)
+    plan_id = body.plan_id or (_exported[-1] if _exported else None)
+    if plan_id:
+        ensure_exported(plan_id)
+    try:
+        return ask(body.question, plan_id=plan_id, zone=body.zone or c.zone)
+    except UnsafeSQL as e:
+        raise HTTPException(422, f"the generated query was refused: {e}") from e
+
+
+@router.get("/fairness/{plan_id}")
+def get_fairness(plan_id: str, c: Caller = Depends(caller)) -> dict[str, Any]:
+    _require(c, ANALYST_ROLES)
+    try:
+        b = get_plan_bundle(plan_id)
+    except PlanNotAvailable as e:
+        raise HTTPException(503, str(e)) from e
+    except KeyError as e:
+        raise HTTPException(404, f"plan {plan_id} not found") from e
+    return {"plan_id": plan_id, **fairness_report(b.inst, b.assignment, b.granted)}
+
+
+# ----------------------------------------------------------------------------- assistants
+
+
+class AssistantBody(BaseModel):
+    message: str = Field(min_length=1, max_length=4000)
+    session_id: str | None = None
+    language: str = Field(default="en", pattern="^(si|ta|en)$")
+
+
+@router.post("/assistant/{agent}/query")
+async def assistant_query(agent: str, body: AssistantBody, c: Caller = Depends(caller)) -> dict[str, Any]:
+    if agent not in ASSISTANTS:
+        raise HTTPException(404, f"unknown assistant {agent}")
+    if c.role == "public":
+        raise HTTPException(401, "sign in to use the assistants")
+    session_id = body.session_id or uuid.uuid4().hex
+    if settings().mode == "cloud" and os.environ.get("THULA_AGENT_ENGINE"):
+        return _agent_engine_query(agent, body, c, session_id)
+    local = _local_agents()
+    out = await local.chat(body.message, user_id=c.uid, session_id=session_id, role=c.role, agent=agent,
+                           teacher_id=c.teacher_id, school_id=c.school_id, language=body.language)
+    if out.get("error"):
+        raise HTTPException(out.get("status", 400), out.get("detail"))
+    return out
+
+
+def _local_agents():
+    path = str(REPO / "agents")
+    if path not in sys.path:
+        sys.path.insert(0, path)
+    from thula_agents import local  # noqa: PLC0415
+
+    return local
+
+
+# Agent Engine REST (ADK app on Agent Engine): sessions via :query async_create_session, turns via
+# :streamQuery?alt=sse with class_method async_stream_query and input {user_id, session_id, message}.
+
+
+def _engine_session():
+    import google.auth
+    from google.auth.transport.requests import AuthorizedSession
+
+    creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+    return AuthorizedSession(creds)
+
+
+def _agent_engine_query(agent: str, body: AssistantBody, c: Caller, session_id: str) -> dict[str, Any]:
+    if agent != "orchestrator":
+        raise HTTPException(400, "the deployed engine exposes the orchestrator; it routes by role")
+    name = os.environ["THULA_AGENT_ENGINE"]  # projects/{p}/locations/{loc}/reasoningEngines/{id}
+    loc = name.split("/")[3]
+    base = f"https://{loc}-aiplatform.googleapis.com/v1/{name}"
+    http = _engine_session()
+    state = {"user:role": c.role, "user:language": body.language}
+    if c.teacher_id:
+        state["user:teacher_id"] = c.teacher_id
+    if c.school_id:
+        state["user:school_id"] = c.school_id
+    if not body.session_id:
+        r = http.post(f"{base}:query", json={"class_method": "async_create_session",
+                                             "input": {"user_id": c.uid, "state": state}}, timeout=30)
+        if r.status_code >= 400:
+            raise HTTPException(502, f"agent engine session: {r.text[:300]}")
+        session_id = (r.json().get("output") or {}).get("id") or session_id
+    r = http.post(f"{base}:streamQuery?alt=sse", json={
+        "class_method": "async_stream_query",
+        "input": {"user_id": c.uid, "session_id": session_id, "message": body.message}}, timeout=120, stream=True)
+    if r.status_code >= 400:
+        raise HTTPException(502, f"agent engine query: {r.text[:300]}")
+    reply, agents, tools = [], [], []
+    for line in r.iter_lines(decode_unicode=True):
+        if not line:
+            continue
+        payload = line[5:].strip() if line.startswith("data:") else line.strip()
+        try:
+            ev = json.loads(payload)
+        except ValueError:
+            continue
+        author = ev.get("author")
+        if author and author not in agents and author != "user":
+            agents.append(author)
+        for part in ((ev.get("content") or {}).get("parts") or []):
+            if part.get("text") and not part.get("thought"):
+                reply.append(part["text"])
+            if part.get("function_call"):
+                tools.append({"agent": author, "tool": part["function_call"].get("name"),
+                              "args": part["function_call"].get("args", {})})
+    return {"session_id": session_id, "reply": "".join(reply).strip(), "agents": agents, "tool_calls": tools}
