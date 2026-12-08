@@ -1,0 +1,32 @@
+server {
+  listen ${PORT};
+  server_name _;
+  root /usr/share/nginx/html;
+  index index.html;
+
+  gzip on;
+  gzip_types text/plain text/css application/javascript application/json image/svg+xml application/manifest+json;
+  gzip_min_length 512;
+
+  add_header X-Content-Type-Options nosniff always;
+  add_header Referrer-Policy strict-origin-when-cross-origin always;
+  add_header Permissions-Policy "microphone=(self), camera=(self), geolocation=()" always;
+
+  # Hashed build assets: cache for a year.
+  location /_next/static/ {
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    try_files $uri =404;
+  }
+
+  # The service worker must always be revalidated.
+  location = /sw.js {
+    add_header Cache-Control "no-cache";
+    try_files $uri =404;
+  }
+
+  # Static export uses trailingSlash: /board/ -> /board/index.html. Unknown paths fall back to the app shell.
+  location / {
+    add_header Cache-Control "no-cache";
+    try_files $uri $uri/ $uri.html /index.html;
+  }
+}

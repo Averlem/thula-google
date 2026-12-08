@@ -56,7 +56,7 @@ def _archive_search(query: str, language: str = "en", tool_context: ToolContext 
       language: si, ta or en.
     Returns: {answer, citations:[{document, clause, page, uri, snippet}]}. Quote only what is returned.
     """
-    return call("GET", "/search/archive", _state(tool_context), params={"q": query, "lang": language})
+    return call("GET", "/search/archive", _state(tool_context), params={"q": query, "language": language})
 
 
 def _sahaya_intake(text: str, language: str = "en", confirmed: bool = False,
@@ -128,7 +128,7 @@ def _clause_search(query: str, language: str = "en", circular: str | None = None
       language: si, ta or en.
       circular: Optional circular number filter, e.g. "20/2007".
     """
-    return call("GET", "/search/clauses", _state(tool_context), params={"q": query, "lang": language, "circular": circular})
+    return call("GET", "/search/clauses", _state(tool_context), params={"q": query, "language": language, "circular_id": circular})
 
 
 def _schema_validate(rule: dict, tool_context: ToolContext | None = None) -> dict:

@@ -1,0 +1,7 @@
+# Used by BuildKit for `docker build -f web/Dockerfile .` (paths relative to the repo root).
+**
+!web/**
+web/node_modules
+web/.next
+web/out
+web/.env*.local

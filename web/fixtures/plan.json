@@ -1,0 +1,15 @@
+{
+  "_note": "Fixture for component/unit tests only. Synthetic ids; numbers are placeholders, not measurements.",
+  "chain": {
+    "plan_id": "fixture",
+    "chain_id": "c1",
+    "kind": "recruit_chain",
+    "teachers_released": 2,
+    "people_placed": 3,
+    "links": [
+      { "person_id": "R0001", "kind": "recruit", "from_school": null, "to_school": "SA", "from_post": null, "to_post": "SA|al_maths|ta|al", "replaces": "T00001" },
+      { "person_id": "T00001", "kind": "teacher", "from_school": "SA", "to_school": "SB", "from_post": "SA|al_maths|ta|al", "to_post": "SB|al_maths|ta|al", "replaces": "T00002" },
+      { "person_id": "T00002", "kind": "teacher", "from_school": "SB", "to_school": "SC", "from_post": "SB|al_maths|ta|al", "to_post": "SC|al_maths|ta|al", "replaces": null }
+    ]
+  }
+}
