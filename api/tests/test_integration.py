@@ -1,0 +1,93 @@
+"""Seams between workers: /api prefix, forwarded identity from the agents service, agent tool endpoints,
+fairness and Ask Thula on a real plan."""
+
+import pytest
+from fastapi.testclient import TestClient
+
+from thula.api import deps
+from thula.api.app import app
+from thula.service import data as data_svc
+from thula.store import MemoryStore, set_store
+from test_core_api import BOARD, TINY
+
+
+@pytest.fixture()
+def client():
+    st = MemoryStore()
+    set_store(st)
+    data_svc.seed_demo(st, data=TINY)
+    return TestClient(app)
+
+
+def test_api_prefix_serves_same_routes(client):
+    assert client.get("/api/health").json()["ok"] is True
+    assert client.get("/api/district").json() == client.get("/district").json()
+    assert client.post("/api/plans", json={}).status_code == 403
+
+
+def test_forwarded_identity_only_from_agents_service(client, monkeypatch):
+    def fake(token):
+        return {"agents": deps.Principal("service", "thula-agents@p.iam.gserviceaccount.com"),
+                "pipeline": deps.Principal("service", "thula-pipeline@p.iam.gserviceaccount.com")}[token]
+
+    monkeypatch.setattr(deps, "_verify_bearer", fake)
+    as_teacher = {"X-Thula-Role": "teacher", "X-Thula-Teacher": "kavitha"}
+    r = client.get("/teachers/suresh", headers={"Authorization": "Bearer agents", **as_teacher})
+    assert r.status_code == 403  # the agent acts with the end user's rights, not its own
+    assert client.get("/teachers/kavitha", headers={"Authorization": "Bearer agents", **as_teacher}).status_code == 200
+    escalate = {"Authorization": "Bearer agents", "X-Thula-Role": "admin"}
+    assert client.post("/admin/reset-demo", headers=escalate).status_code == 400
+    # any other service account ignores the headers and keeps its own (service) role
+    r = client.get("/teachers/suresh", headers={"Authorization": "Bearer pipeline", **as_teacher})
+    assert r.status_code == 200
+
+
+def test_agent_tool_endpoints(client):
+    rb = client.get("/rulebooks/nttp-2007", headers=BOARD).json()
+    rule = next(r for r in rb["rules"] if r["rule_id"] == "NTTP2007-3.2-min-service-difficult")
+    v = client.post("/compiler/validate", json={"rule": {"rule_id": "x"}}, headers=BOARD).json()
+    assert v["valid"] is False and v["errors"]
+    clean = {k: v for k, v in rule.items() if k not in ("id", "rulebook_id", "origin")}
+    assert client.post("/compiler/validate", json={"rule": clean}, headers=BOARD).json() == {"valid": True, "errors": []}
+    q = client.post("/compiler/quote-check", json={"rulebook_id": "nttp-2007", "rule_id": rule["rule_id"]},
+                    headers=BOARD).json()
+    assert q["checked"] and q["verified"], q
+    assert client.post("/compiler/validate", json={"rule": clean}).status_code == 403
+
+    g = client.post("/intake/guard", json={"text": "My NIC is 199012345678, call 0771234567", "language": "en"},
+                    headers={"X-Demo-Role": "teacher", "X-Demo-Teacher": "kavitha"}).json()
+    assert "199012345678" not in g["redacted_text"] and g["pii_found"]["NIC"] == 1
+    assert client.post("/intake/ocr", json={"uri": "gs://elsewhere/x"}, headers=BOARD).status_code == 422
+
+    t = client.get("/letters/glossary", params={"term": "Transfer Board", "lang": "si"}).json()
+    assert t["found"] and t["si"] and t["review"] == "needs_native_review"
+    bt = client.post("/letters/back-translate", json={"text": "abc", "language": "ta"}, headers=BOARD)
+    assert bt.status_code == 200 and "abc" in bt.json()["english"]
+    assert client.post("/letters/back-translate", json={"text": "abc", "language": "ta"}).status_code == 403
+
+
+def test_fairness_and_ask_on_a_real_plan(client):
+    pid = client.post("/plans", json={}, headers=BOARD).json()["plan_id"]
+    f = client.get(f"/fairness/{pid}", headers=BOARD)
+    assert f.status_code == 200, f.text
+    assert f.json()["plan_id"] == pid
+    a = client.post("/ask", json={"question": "Which Tamil-medium A/L Science posts are still empty in this zone?",
+                                  "plan_id": pid}, headers=BOARD)
+    assert a.status_code == 200, a.text
+
+
+def test_letters_end_to_end_on_a_real_plan(client):
+    pid = client.post("/plans", json={}, headers=BOARD).json()["plan_id"]
+    r = client.post("/letters/generate", json={"plan_id": pid, "languages": ["en", "si", "ta"]}, headers=BOARD)
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["letters"] == 4 * 3 and body["audit_failed"] == 0, body["failed"]  # 3 teachers + 1 recruit
+    kav = client.get(f"/letters/kavitha?lang=en&plan_id={pid}", headers=BOARD).json()
+    text = str(kav)
+    assert "School B" in text and "15" in text  # new school, appeal window from NTTP 4.1
+    t = {"X-Demo-Role": "teacher", "X-Demo-Teacher": "kavitha"}
+    assert client.get("/letters/kavitha?lang=en", headers=t).status_code in (403, 404)  # not released yet
+    client.post(f"/plans/{pid}/approve", json={"note": "ok"}, headers=BOARD)
+    assert client.post("/letters/release", json={"plan_id": pid}, headers=BOARD).status_code == 200
+    assert client.get("/letters/kavitha?lang=en", headers=t).status_code == 200
+    assert client.get("/letters/suresh?lang=en", headers=t).status_code == 403

@@ -160,7 +160,12 @@ def test_routes_text_upload_status_confirm(store):
     again = c.post(f"/intake/jobs/{up.json()['id']}/confirm", headers=teacher,
                    json={"preferred_schools": prefs, "reason": "spouse"})
     assert again.status_code == 409
-    principal = {"X-Demo-Role": "principal"}
+    from thula.service import data as data_svc
+
+    home = data_svc.load_instance(store).teacher_by_id["T00042"].post_id.split("|")[0]
+    other = {"X-Demo-Role": "principal", "X-Demo-School": "NOT-" + home}
+    assert c.post("/intake/text", json={"teacher_id": "T00042", "text": TEXT}, headers=other).status_code == 403
+    principal = {"X-Demo-Role": "principal", "X-Demo-School": home}
     assert c.post("/intake/text", json={"teacher_id": "T00042", "text": TEXT}, headers=principal).status_code == 200
 
 

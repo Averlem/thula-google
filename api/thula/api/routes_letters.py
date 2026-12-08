@@ -8,24 +8,27 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Query, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from pydantic import BaseModel, Field
 
+from thula.api.deps import Principal, principal
 from thula.letters import service
 
 router = APIRouter(prefix="/letters", tags=["letters"])
 
-STAFF = {"board", "admin"}
+STAFF = {"board", "admin", "service"}
 
 
 @dataclass
 class Caller:
     role: str
     person_id: str | None
+    actor: str = ""
 
 
-def caller(x_demo_role: str | None = Header(default=None), x_demo_teacher: str | None = Header(default=None)) -> Caller:
-    return Caller((x_demo_role or "public").lower(), x_demo_teacher)
+def caller(p: Principal = Depends(principal)) -> Caller:
+    """Shared auth (thula.api.deps). A recruit signs in with the teacher claim carrying their recruit id."""
+    return Caller(p.role, p.teacher_id, p.actor)
 
 
 def _require_staff(c: Caller) -> None:
@@ -83,9 +86,40 @@ def generate_letters(body: GenerateBody, c: Caller = Depends(caller)) -> dict:
 def release_letters(body: ReleaseBody, c: Caller = Depends(caller)) -> dict:
     _require_staff(c)
     try:
-        return service.release(body.plan_id, actor=f"{c.role}:{c.person_id or 'demo'}")
+        return service.release(body.plan_id, actor=c.actor)
     except service.NotReleasable as e:
         raise HTTPException(409, str(e)) from e
+
+
+# ------------------------------------------------------------------ used by the explainer and auditor agents
+
+
+@router.get("/glossary")
+def glossary_term(term: str, lang: str = Query(pattern="^(si|ta|en)$")) -> dict:
+    """Official term for an English word or phrase, or a glossary key (subject_*, medium_*, ...)."""
+    from thula.letters import glossary
+
+    q = term.strip()
+    rows = glossary.terms()
+    row = rows.get(q) or next((r for r in rows.values() if r["en"].lower() == q.lower()), None)
+    if row is None:
+        hits = [r for r in rows.values() if q.lower() in r["en"].lower()][:5]
+        return {"term": q, "found": False, "suggestions": [{"en": r["en"], lang: r.get(lang) or r["en"]} for r in hits]}
+    return {"term": q, "found": True, "key": row["key"], "en": row["en"], lang: row.get(lang) or row["en"],
+            "review": glossary.review_status(lang)}
+
+
+class BackTranslateBody(BaseModel):
+    text: str = Field(min_length=1, max_length=20000)
+    language: str = Field(pattern="^(si|ta)$")
+
+
+@router.post("/back-translate")
+def back_translate(body: BackTranslateBody, c: Caller = Depends(caller)) -> dict:
+    _require_staff(c)
+    from thula.ai import get_ai
+
+    return {"language": body.language, "english": get_ai().translate([body.text], "en", source=body.language)[0]}
 
 
 @router.get("/{person_id}")
@@ -103,3 +137,4 @@ def read_aloud(person_id: str, plan_id: str | None = Query(default=None), lang: 
     except service.ReadAloudUnavailable as e:
         raise HTTPException(503, f"{e}; please read the letter on screen") from e
     return Response(content=data, media_type=mime)
+

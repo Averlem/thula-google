@@ -17,6 +17,23 @@ app = FastAPI(title="Thula API", version="0.1.0",
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 
+class StripApiPrefix:
+    """Firebase Hosting forwards /api/** to Cloud Run with the full path; serve the same routes under /api."""
+
+    def __init__(self, inner) -> None:
+        self.inner = inner
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] in ("http", "websocket"):
+            path = scope.get("path", "")
+            if path == "/api" or path.startswith("/api/"):
+                scope = dict(scope, path=path[4:] or "/", root_path=scope.get("root_path", "") + "/api")
+        await self.inner(scope, receive, send)
+
+
+app.add_middleware(StripApiPrefix)
+
+
 @app.get("/health")
 def health() -> dict:
     s = settings()

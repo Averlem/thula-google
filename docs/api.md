@@ -90,6 +90,25 @@ LetterFacts {
   deciding_rules:[{rule_id, title, clause, quote, document}],      // rules that ruled out or shaped the outcome
   why_not_first:  WhyNot|null,                                      // for not_granted / lower-rank outcomes
   chain:{chain_id, position, length, teachers_released}|null,
-  appeal:{deadline_days: 14, route: "Appeal Board via the zonal office", rule_ref: "NTTP 20/2007 2.5, 3.4(vi)"}
+  appeal:{deadline_days: 15, route: "Appeal Board via the zonal office", rule_ref: "NTTP 20/2007 2.5, 4.1 (appeals 1-15 October)"}
 }
 ```
+
+## Integration notes (orchestrator, 9 Dec)
+
+- Every route is also served under `/api/...` (Firebase Hosting forwards `/api/**` with the full path).
+- The agents service account (`thula-agents@`) may send `X-Thula-Role`, `X-Thula-Teacher`, `X-Thula-School` to act
+  with the signed-in end user's rights; the headers are ignored from any other caller, and `admin`/`service` are refused.
+- Endpoints added for the ADK agent tools:
+
+| Method | Path | Roles | Body / query | Returns |
+|---|---|---|---|---|
+| POST | /compiler/validate | board, ministry | `{rule}` | `{valid, errors[]}` |
+| POST | /compiler/quote-check | board, ministry | `{rulebook_id, rule_id}` | `{checked, verified, score, page, quote, against}` |
+| POST | /intake/ocr | owner teacher, principal (own school), board | `{uri: gs://<uploads>/uploads/<teacher>/..., language}` | `{text (redacted), pii_found}` |
+| POST | /intake/stt | same | same | same |
+| POST | /intake/guard | signed in | `{text, language}` | `{redacted_text, reason_category, pii_found, guard}` |
+| GET | /letters/glossary | public | `?term=&lang=` | `{found, key, en, <lang>, review}` or `{found:false, suggestions}` |
+| POST | /letters/back-translate | board | `{text, language: si\|ta}` | `{language, english}` |
+
+- `/fairness/{plan_id}` and `/ask` read plans through `thula.service.plans.plan_bundle`.

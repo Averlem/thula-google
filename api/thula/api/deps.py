@@ -65,9 +65,20 @@ def principal(
     x_demo_teacher: str | None = Header(default=None),
     x_demo_school: str | None = Header(default=None),
     x_demo_user: str | None = Header(default=None),
+    x_thula_role: str | None = Header(default=None),
+    x_thula_teacher: str | None = Header(default=None),
+    x_thula_school: str | None = Header(default=None),
 ) -> Principal:
     if authorization and authorization.lower().startswith("bearer "):
-        return _verify_bearer(authorization.split(" ", 1)[1])
+        p = _verify_bearer(authorization.split(" ", 1)[1])
+        # The agents service acts for the signed-in end user and forwards who that is. These headers are trusted
+        # only from that one service account (Agent Engine verified the user's Firebase token before calling).
+        if p.role == "service" and p.uid.startswith("thula-agents@") and x_thula_role:
+            if x_thula_role not in ROLES or x_thula_role in ("service", "admin"):
+                raise HTTPException(400, f"agents may not act as role {x_thula_role}")
+            return Principal(x_thula_role, f"agent-for:{x_thula_teacher or x_thula_school or x_thula_role}",
+                             x_thula_teacher, x_thula_school)
+        return p
     if settings().mode == "local" and x_demo_role:
         if x_demo_role not in ROLES:
             raise HTTPException(400, f"unknown role {x_demo_role}")
@@ -91,7 +102,8 @@ def principal_from_request(request) -> Principal:
     """For routers that read headers off the raw Request (compiler worker)."""
     h = request.headers
     return principal(h.get("authorization"), h.get("x-demo-role"), h.get("x-demo-teacher"),
-                     h.get("x-demo-school"), h.get("x-demo-user"))
+                     h.get("x-demo-school"), h.get("x-demo-user"), h.get("x-thula-role"),
+                     h.get("x-thula-teacher"), h.get("x-thula-school"))
 
 
 def get_principal(request) -> Principal:

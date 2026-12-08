@@ -12,9 +12,10 @@ from __future__ import annotations
 import uuid
 from typing import Any
 
-from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 
+from thula.api.deps import Principal, principal
 from thula.config import settings
 from thula.intake.jobs import confirm_job, job_id_for, kind_of, run_job
 from thula.store import get_store
@@ -24,21 +25,21 @@ router = APIRouter(prefix="/intake", tags=["intake"])
 MAX_UPLOAD = 10 * 1024 * 1024
 
 
-class Caller(BaseModel):
-    role: str
-    teacher_id: str | None = None
+Caller = Principal  # shared auth (thula.api.deps): Firebase token, agents service, or local demo headers
+caller = principal
 
 
-def caller(x_demo_role: str | None = Header(default=None), x_demo_teacher: str | None = Header(default=None)) -> Caller:
-    """Local role helper; the orchestrator replaces this with the shared Firebase-token dependency."""
-    return Caller(role=(x_demo_role or "public"), teacher_id=x_demo_teacher)
-
-
-def _can_act_for(c: Caller, teacher_id: str) -> None:
+def _can_act_for(c: Principal, teacher_id: str) -> None:
+    if c.role in ("admin", "service", "board"):
+        return
     if c.role == "teacher" and c.teacher_id == teacher_id:
         return
-    if c.role in ("principal", "admin"):  # principals may file on a teacher's behalf (project doc §10)
-        return
+    if c.role == "principal":  # principals may file on a teacher's behalf (project doc §10), own school only
+        from thula.service import data as data_svc
+
+        t = data_svc.load_instance(get_store()).teacher_by_id.get(teacher_id)
+        if t and c.school_id and t.post_id.startswith(f"{c.school_id}|"):
+            return
     raise HTTPException(403, "you can only submit your own request")
 
 
@@ -116,3 +117,64 @@ def intake_confirm(job_id: str, body: ConfirmIn, c: Caller = Depends(caller)) ->
         raise HTTPException(403, str(e)) from None
     except ValueError as e:
         raise HTTPException(409, str(e)) from None
+
+
+# ------------------------------------------------------------------ single steps (used by the ADK intake agent)
+
+
+class UriIn(BaseModel):
+    uri: str
+    language: str = Field(default="en", pattern="^(si|ta|en)$")
+
+
+def _read_upload(uri: str, c: Principal) -> tuple[bytes, str]:
+    """Only objects in our own uploads bucket, under uploads/{teacher_id}/..., readable by that teacher or staff."""
+    s = settings()
+    prefix = f"gs://{s.uploads_bucket}/uploads/"
+    if not s.uploads_bucket or not uri.startswith(prefix):
+        raise HTTPException(422, "uri must be an object in the uploads bucket (upload it with /intake/upload first)")
+    path = uri[len(f"gs://{s.uploads_bucket}/"):]
+    _can_act_for(c, path.split("/")[1])
+    from google.cloud import storage
+
+    blob = storage.Client(project=s.project).bucket(s.uploads_bucket).get_blob(path)
+    if blob is None:
+        raise HTTPException(404, "no such upload")
+    if (blob.size or 0) > MAX_UPLOAD:
+        raise HTTPException(413, "file too large (10 MB max)")
+    return blob.download_as_bytes(), blob.content_type or "application/octet-stream"
+
+
+@router.post("/ocr")
+def intake_ocr(body: UriIn, c: Principal = Depends(caller)) -> dict[str, Any]:
+    from thula.intake.redact import redact
+    from thula.intake.services import get_services
+
+    data, mime = _read_upload(body.uri, c)
+    r = redact(get_services().ocr(data, mime, body.language), body.language)
+    return {"text": r.text, "pii_found": r.counts}  # redacted: raw OCR text never leaves the service
+
+
+@router.post("/stt")
+def intake_stt(body: UriIn, c: Principal = Depends(caller)) -> dict[str, Any]:
+    from thula.intake.redact import redact
+    from thula.intake.services import get_services
+
+    data, mime = _read_upload(body.uri, c)
+    r = redact(get_services().stt(data, mime, body.language), body.language)
+    return {"text": r.text, "pii_found": r.counts}
+
+
+class GuardIn(BaseModel):
+    text: str = Field(min_length=1, max_length=8000)
+    language: str = Field(default="en", pattern="^(si|ta|en)$")
+
+
+@router.post("/guard")
+def intake_guard(body: GuardIn, c: Principal = Depends(caller)) -> dict[str, Any]:
+    if c.role == "public":
+        raise HTTPException(403, "sign in first")
+    from thula.intake.redact import redact
+
+    r = redact(body.text, body.language)
+    return {"redacted_text": r.text, "reason_category": r.reason_category, "pii_found": r.counts, "guard": r.guard}

@@ -404,3 +404,20 @@ def public_results(store: Store, zone: str | None = None) -> dict[str, Any]:
                      "lon": s.get("lon"), **agg})
     rows.sort(key=lambda r: (r["zone"] or "", r["name"] or ""))
     return {"plan_id": plan["plan_id"], "plan_status": plan["status"], "synthetic": True, "schools": rows}
+
+
+def plan_bundle(pid: str):
+    """What analytics (Ask Thula export, fairness audit) needs from a plan. Registered via get_plan_bundle."""
+    from thula.analytics.bundle import PlanBundle
+    from thula.solver.chains import extract_chains
+    from thula.solver.metrics import critical_posts
+    from thula.store import get_store
+
+    store = get_store()
+    plan = get_plan(store, pid)
+    res, inst, scn = result_for(store, pid)
+    return PlanBundle(plan_id=pid, inst=inst, assignment=dict(res.assignment), granted=set(res.granted),
+                      scenario_id=plan.get("scenario_id") or "default",
+                      rulebook_id=plan.get("snapshot", {}).get("rulebook_id", ""),
+                      chains=extract_chains(inst, res.assignment, res.priority), metrics=plan.get("metrics", {}),
+                      critical_posts=critical_posts(inst, res.policy, scn))

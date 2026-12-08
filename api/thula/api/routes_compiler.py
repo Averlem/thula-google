@@ -22,21 +22,16 @@ LANGS = ("en", "si", "ta")
 
 
 def _principal(request: Request) -> dict[str, Any]:
-    """Shared auth (thula.api.deps) when present, else the local demo headers (docs/api.md)."""
-    try:
-        from thula.api import deps  # type: ignore[attr-defined]
+    """Shared auth (thula.api.deps): Firebase token, our service accounts, or local demo headers."""
+    from thula.api import deps
 
-        p = deps.principal_from_request(request)  # orchestrator's shared helper, when it lands
-        return {"role": p.role, "uid": getattr(p, "uid", None)}
-    except (ImportError, AttributeError):
-        if settings().mode == "cloud":
-            raise HTTPException(503, "auth not configured")
-        return {"role": request.headers.get("X-Demo-Role", "public"), "uid": request.headers.get("X-Demo-User")}
+    p = deps.principal_from_request(request)
+    return {"role": p.role, "uid": p.uid, "actor": p.actor}
 
 
 def _require(request: Request, *roles: str) -> dict[str, Any]:
     p = _principal(request)
-    if p["role"] not in roles + ("admin",):
+    if p["role"] not in roles + ("admin", "service"):
         raise HTTPException(403, f"role '{p['role']}' may not do this")
     return p
 
@@ -142,3 +137,56 @@ def clauses_search(q: str = Query(min_length=2, max_length=500), language: str |
 def archive(q: str = Query(min_length=2, max_length=500), language: str | None = None,
             k: int = Query(5, ge=1, le=10)) -> dict[str, Any]:
     return archive_search(q, language=language, k=k)
+
+
+# --------------------------------------------------------------------------- checks used by the agents
+
+
+class ValidateIn(BaseModel):
+    rule: dict[str, Any]
+
+
+@router.post("/compiler/validate")
+def validate(request: Request, body: ValidateIn) -> dict[str, Any]:
+    _require(request, "board", "ministry")
+    from thula.rules.rulebook import validate_rule
+
+    errors = validate_rule(body.rule)
+    return {"valid": not errors, "errors": errors}
+
+
+class QuoteCheckIn(BaseModel):
+    rulebook_id: str
+    rule_id: str
+
+
+def _page_text(language: str, page: int) -> tuple[str | None, str]:
+    """Text of one page of the circular transcription/OCR kept in the repo (data/circulars/*.pages.json)."""
+    import json
+
+    from thula.config import REPO
+
+    for f in sorted((REPO / "data" / "circulars").glob(f"*-{language}.pages.json")):
+        doc = json.loads(f.read_text(encoding="utf-8"))
+        for pg in doc.get("pages", []):
+            if pg.get("page") == page:
+                return " ".join(ln["text"] for ln in pg.get("lines", [])), f.name
+    return None, ""
+
+
+@router.post("/compiler/quote-check")
+def quote_check(request: Request, body: QuoteCheckIn) -> dict[str, Any]:
+    _require(request, "board", "ministry")
+    from thula.compiler.compile import verify_quote
+    from thula.service import rulebooks as rb_svc
+
+    rule = next((r for r in rb_svc.latest(get_store(), body.rulebook_id) if r["rule_id"] == body.rule_id), None)
+    if rule is None:
+        raise HTTPException(404, "rule not found")
+    src = rule.get("source", {})
+    text, origin = _page_text(src.get("language", "en"), int(src.get("page", 0)))
+    if text is None:
+        return {"rule_id": body.rule_id, "checked": False, "reason": "no page text for this source page"}
+    ok, score = verify_quote(src.get("quote", ""), text)
+    return {"rule_id": body.rule_id, "checked": True, "verified": ok, "score": score, "page": src.get("page"),
+            "quote": src.get("quote"), "against": origin}

@@ -41,7 +41,7 @@ def letter_id(plan_id: str, person_id: str, lang: str) -> str:
 def _default_facts(plan_id: str, person_id: str) -> dict[str, Any]:
     from thula.service.plans import letter_facts  # orchestrator-owned; imported lazily
 
-    return letter_facts(plan_id, person_id)
+    return letter_facts(get_store(), plan_id, person_id)
 
 
 def _people(plan_id: str) -> list[str]:
