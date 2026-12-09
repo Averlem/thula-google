@@ -36,6 +36,8 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import uuid
+from pathlib import Path
 
 ROLES = ("public", "teacher", "principal", "board", "ministry", "admin")
 REGION = "asia-south1"
@@ -476,6 +478,71 @@ def agent_checks(s: Smoke) -> None:
     s.check(R, "Memory Bank: case facts only, scoped to the teacher", memory, ai=True)
 
 
+SAMPLES = Path(__file__).resolve().parents[1] / "data" / "samples"
+# Expected drafts for data/samples (see data/samples/README.md): teacher T00042, medical reason, two schools in order.
+SAMPLE_CASES = [("transfer-request-form-en.jpg", "image/jpeg", "en"), ("voice-request-si.wav", "audio/wav", "si")]
+EXPECT_REASON, EXPECT_SCHOOLS = "medical", ["S5539", "S5009"]
+
+
+def multipart(fields: dict, file_field: str, filename: str, mime: str, data: bytes) -> tuple[bytes, str]:
+    boundary = "thula" + uuid.uuid4().hex
+    out = b""
+    for k, v in fields.items():
+        out += f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+    out += (f'--{boundary}\r\nContent-Disposition: form-data; name="{file_field}"; filename="{filename}"\r\n'
+            f"Content-Type: {mime}\r\n\r\n").encode() + data + f"\r\n--{boundary}--\r\n".encode()
+    return out, f"multipart/form-data; boundary={boundary}"
+
+
+def upload_checks(s: Smoke) -> None:
+    """Stage 4: a photographed paper form and a Sinhala voice note, end to end (cloud: Cloud Storage -> Eventarc ->
+    pipeline -> Document AI / Speech-to-Text -> Gemma guard -> Gemini extraction), as the teacher."""
+    R = "teacher"
+    me = s.teacher_id()
+
+    def run(fname, mime, lang):
+        def fn():
+            if me != "T00042":
+                raise Skip(f"the samples are for T00042; the teacher persona is {me}")
+            body, ctype = multipart({"teacher_id": me, "language": lang}, "file", fname, mime,
+                                    (SAMPLES / fname).read_bytes())
+            p = s.personas[R]
+            r = http_raw("POST", s.api + "/intake/upload", p["headers"] | {"Content-Type": ctype}, body, SLOW)
+            job = expect(r, 200).json()
+            t0 = time.perf_counter()
+            while job.get("status") not in ("awaiting_teacher_confirmation", "blocked", "failed", "confirmed"):
+                if time.perf_counter() - t0 > 300:
+                    raise Fail(f"job {job.get('id')} still {job.get('status')} after 5 min")
+                time.sleep(5)
+                job = expect(s.get(R, f"/intake/jobs/{job['id']}"), 200).json()
+            if job["status"] != "awaiting_teacher_confirmation":
+                raise Fail(f"job ended {job['status']}: {str(job.get('error') or job.get('steps'))[:160]}")
+            d = job.get("result") or {}
+            schools = [x.get("school_id") if isinstance(x, dict) else x for x in d.get("preferred_schools") or []]
+            reason = d.get("reason") if isinstance(d.get("reason"), str) else (d.get("reason") or {}).get("category")
+            red = next((st for st in job.get("steps") or [] if st.get("name") == "redact"), {})
+            got = (f"reason={reason}, schools={schools}, redacted={red.get('counts')}, guard={red.get('guard')}, "
+                   f"{time.perf_counter() - t0:.0f}s in the pipeline")
+            if s.stub:  # no OCR / speech / model: the canned text cannot match the sample
+                return f"stub pipeline ran end to end ({got})"
+            if reason != EXPECT_REASON or schools[:2] != EXPECT_SCHOOLS:
+                raise Fail(f"draft differs from the sample's expected answer: {got}")
+            return got
+        return fn
+
+    for fname, mime, lang in SAMPLE_CASES:
+        s.check(R, f"upload {fname} -> draft request", run(fname, mime, lang), ai=True)
+
+
+def http_raw(method: str, url: str, headers: dict, data: bytes, timeout: float) -> Resp:
+    req = urllib.request.Request(url, data=data, method=method, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return Resp(r.status, r.read(), dict(r.headers))
+    except urllib.error.HTTPError as e:
+        return Resp(e.code, e.read(), dict(e.headers or {}))
+
+
 def raise_skip(why: str):
     raise Skip(why)
 
@@ -893,6 +960,7 @@ def main() -> int:
     ap.add_argument("--reset", action="store_true", help="local mode only: POST /admin/reset-demo first")
     ap.add_argument("--only", help="comma-separated roles: " + ",".join(ROLES))
     ap.add_argument("--skip-ai", action="store_true", help="skip checks that need Gemini / TTS / Translation / Search")
+    ap.add_argument("--uploads", action="store_true", help="also upload data/samples (photo form, Sinhala voice note)")
     args = ap.parse_args()
 
     roles = [r.strip() for r in (args.only or ",".join(ROLES)).split(",") if r.strip()]
@@ -928,6 +996,8 @@ def main() -> int:
         order[role](s)
     if "teacher" in roles and "principal" in roles:
         agent_checks(s)
+    if args.uploads and "teacher" in roles:
+        upload_checks(s)
     if "board" in roles:
         after_approval_checks(s, roles)
 
