@@ -31,26 +31,39 @@ GUARD_MODEL = os.environ.get("GUARD_MODEL", "gemma4:e4b")
 TIMEOUT = float(os.environ.get("GUARD_TIMEOUT", "60"))
 REASONS = ["medical", "spouse", "hardship_service", "children_schooling", "other"]
 
+# Health details get their own field, filled first. With one mixed list and thinking off, Gemma listed names and
+# NIC numbers and left out the medical words while still calling the request medical (held-out set, 9 Dec 2026:
+# MEDICAL recall 0.05, reason accuracy 0.93). The examples below are deliberately not words from the held-out set.
 SYSTEM = (
     "You are a privacy filter for Sri Lankan teacher transfer requests written in Sinhala, Tamil, English or a mix. "
-    "List every piece of personal data exactly as it appears in the text (copy the characters, do not translate): "
-    "NAME = names of people (not schools, towns or offices); ADDRESS = home or postal addresses; "
-    "MEDICAL = any illness, disease, disability, injury, pregnancy, surgery or treatment, even a single word such "
-    "as 'asthma' or 'diabetes'; NIC = national identity card numbers; "
-    "PHONE = phone numbers; EMAIL = email addresses. Then give the main reason for the transfer request: "
-    "medical, spouse, hardship_service, children_schooling or other. School names are not personal data."
+    "Copy personal data exactly as it appears in the text (copy the characters, do not translate or correct). "
+    "First, in 'medical', list every word or phrase about anyone's health: an illness, disease, condition, "
+    "injury, disability, pregnancy, operation or surgery, treatment, therapy, medicine or medical test (for "
+    "example 'asthma', 'a broken leg', 'chemotherapy', 'insulin', 'high blood pressure'). "
+    "Then, in 'entities', list the other personal data: NAME = names of people (not schools, towns or offices); "
+    "ADDRESS = home or postal addresses; NIC = national identity card numbers; PHONE = phone numbers; "
+    "EMAIL = email addresses. Then give the main reason for the transfer request: medical, spouse, "
+    "hardship_service, children_schooling or other. School names are not personal data."
 )
 
 SCHEMA = {
     "type": "object",
     "properties": {
+        "medical": {"type": "array", "items": {"type": "string"}},
         "entities": {"type": "array", "items": {"type": "object", "properties": {
             "text": {"type": "string"}, "label": {"type": "string", "enum": list(LABELS)}},
             "required": ["text", "label"]}},
         "reason_category": {"type": "string", "enum": REASONS},
     },
-    "required": ["entities", "reason_category"],
+    "required": ["medical", "entities", "reason_category"],
 }
+
+
+def model_entities(out: dict) -> list[tuple[str, str]]:
+    """(text, label) pairs from the model's answer: the medical list plus the other entities."""
+    pairs = [(m, "MEDICAL") for m in out.get("medical") or [] if isinstance(m, str)]
+    pairs += [(e.get("text", ""), e["label"]) for e in out.get("entities") or [] if e.get("label") in LABELS]
+    return pairs
 
 app = FastAPI(title="thula-guard")
 
@@ -90,9 +103,8 @@ def redact_endpoint(body: RedactIn) -> dict:
     reason, model = classify_reason_keywords(body.text), "fallback:rules"
     try:
         out = ask_model(body.text, body.language)
-        for e in out.get("entities", []):
-            if e.get("label") in LABELS:
-                spans += locate(body.text, e.get("text", ""), e["label"])
+        for value, label in model_entities(out):
+            spans += locate(body.text, value, label)
         if out.get("reason_category") in REASONS:
             reason = out["reason_category"]
         model = GUARD_MODEL

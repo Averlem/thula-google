@@ -50,12 +50,12 @@ def predict(mode: str, text: str, language: str, guard_url: str | None) -> tuple
         return [Span(s["start"], s["end"], s["label"]) for s in g["spans"]], g["reason_category"], g.get("model", "?")
     if mode == "gemini":
         sys.path.insert(0, str(REPO / "guard"))
-        from app import SCHEMA, SYSTEM  # same instructions as the guard, for a fair zero-shot baseline
+        from app import SCHEMA, SYSTEM, model_entities  # same instructions as the guard: a fair zero-shot baseline
 
         from thula.ai import get_ai
 
         out = get_ai().generate_json("guard_zero_shot", f"Language: {language}\nText:\n{text}", SCHEMA, system=SYSTEM)
-        spans = [s for e in out.get("entities", []) if e.get("label") in LABELS for s in locate(text, e["text"], e["label"])]
+        spans = [s for value, label in model_entities(out) for s in locate(text, value, label)]
         return merge_spans(spans), out.get("reason_category", "other"), get_ai().last_model or "?"  # who answered
     raise SystemExit(f"unknown mode {mode}")
 

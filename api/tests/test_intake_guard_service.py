@@ -55,3 +55,15 @@ def test_model_request_turns_thinking_off(monkeypatch):
     assert sent["think"] is False and sent["keep_alive"] == -1
     assert sent["options"]["temperature"] == 0 and sent["options"]["num_predict"] <= 512
     assert sent["format"] == guard.SCHEMA and sent["timeout"] == guard.TIMEOUT
+
+
+
+def test_medical_details_have_their_own_field_filled_first(monkeypatch):
+    """Held-out set, 9 Dec 2026: with one mixed list Gemma left out medical words (recall 0.05)."""
+    assert list(guard.SCHEMA["properties"])[0] == "medical" and "medical" in guard.SCHEMA["required"]
+    monkeypatch.setattr(guard, "ask_model", lambda text, lang: {
+        "medical": ["kidney stones"], "entities": [{"text": "Nimal Perera", "label": "NAME"}],
+        "reason_category": "medical"})
+    out = guard.redact_endpoint(guard.RedactIn(text="Nimal Perera has kidney stones.", language="en"))
+    labels = {(o["start"], o["label"]) for o in out["spans"]}
+    assert (0, "NAME") in labels and (17, "MEDICAL") in labels and out["model"] == guard.GUARD_MODEL
