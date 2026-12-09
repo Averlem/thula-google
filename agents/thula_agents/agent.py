@@ -14,7 +14,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from typing import AsyncGenerator
+import time
+from typing import AsyncGenerator, ClassVar
 
 import httpx
 from google.adk.agents import BaseAgent, LlmAgent
@@ -73,8 +74,16 @@ class FallbackGemini(BaseLlm):
 
     primary: BaseLlm
     fallback: BaseLlm
+    # After a capacity failure the primary is skipped for this long (shared by every agent in the process): a turn
+    # makes several model calls, and each would otherwise wait out the primary's timeout first.
+    breaker_s: float = 120.0
+    _open_until: ClassVar[float] = 0.0
 
     async def generate_content_async(self, llm_request, stream: bool = False):
+        if time.monotonic() < FallbackGemini._open_until:
+            async for r in self._from_fallback(llm_request, stream):
+                yield r
+            return
         started = False
         try:
             async for r in self.primary.generate_content_async(llm_request, stream):
@@ -84,8 +93,13 @@ class FallbackGemini(BaseLlm):
         except Exception as e:
             if started or not model_unavailable(e):
                 raise
-            log.warning("primary model %s unavailable (%s); answering with %s", self.primary.model,
-                        getattr(e, "code", type(e).__name__), self.fallback.model)
+            FallbackGemini._open_until = time.monotonic() + self.breaker_s
+            log.warning("primary model %s unavailable (%s); answering with %s for %.0f s", self.primary.model,
+                        getattr(e, "code", type(e).__name__), self.fallback.model, self.breaker_s)
+        async for r in self._from_fallback(llm_request, stream):
+            yield r
+
+    async def _from_fallback(self, llm_request, stream: bool):
         request = llm_request.model_copy(deep=True)
         request.model = self.fallback.model
         async for r in self.fallback.generate_content_async(request, stream):

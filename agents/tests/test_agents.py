@@ -377,10 +377,15 @@ def test_fallback_model_answers_when_the_primary_is_out_of_capacity(primary_fail
     async def run():
         return [r async for r in m.generate_content_async(req)]
 
+    FallbackGemini._open_until = 0.0
     out = asyncio.run(run())
     assert out[0].content.parts[0].text == expect
     if primary_fails:
         assert b.seen == ["backup"] and req.model == "primary"  # the fallback got its own name; the request is intact
+        # breaker open: the next call skips the primary entirely
+        p.seen.clear()
+        assert asyncio.run(run())[0].content.parts[0].text == "from backup" and p.seen == []
+    FallbackGemini._open_until = 0.0
 
 
 def test_fallback_is_not_used_for_a_bad_request():
@@ -388,6 +393,7 @@ def test_fallback_is_not_used_for_a_bad_request():
 
     from thula_agents.agent import FallbackGemini
 
+    FallbackGemini._open_until = 0.0
     b = _Model(model="backup", seen=[])
     m = FallbackGemini(model="primary", primary=_Model(model="primary", fail=400, seen=[]), fallback=b)
     req = LlmRequest(model="primary", contents=[types.Content(role="user", parts=[types.Part(text="hi")])])
