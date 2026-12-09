@@ -23,7 +23,7 @@ def index_clauses(clauses: list[dict[str, Any]], *, circular_id: str, store: Sto
     store = store or get_store()
     body = [c for c in clauses if c.get("text")]
     vectors = get_ai().embed([_embed_text(c) for c in body], task_type="RETRIEVAL_DOCUMENT")
-    for c, v in zip(body, vectors):
+    for c, v in zip(body, vectors, strict=True):
         doc = {k: c.get(k) for k in _PUBLIC if k != "circular_id"} | {"circular_id": circular_id, "embedding": v}
         store.put("clauses", f"{circular_id}:{c['clause']}", doc)
     return len(body)

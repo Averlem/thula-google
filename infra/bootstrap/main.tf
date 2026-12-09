@@ -44,8 +44,25 @@ variable "deletion_policy" {
   description = "Set to DELETE to allow terraform destroy to delete the whole project."
 }
 
+variable "allow_public_access" {
+  type        = bool
+  default     = true
+  description = <<-EOT
+    Many organizations restrict IAM members to their own domain (iam.allowedPolicyMemberDomains). The public web app
+    and API need allUsers as Cloud Run invoker, so this sets a project-level exception (needs Org Policy Admin).
+  EOT
+}
+
 provider "google" {
   region = var.region
+}
+
+# Calls billed to the new project (the Org Policy API needs a quota project).
+provider "google" {
+  alias                 = "in_project"
+  region                = var.region
+  user_project_override = true
+  billing_project       = var.project_id
 }
 
 resource "google_project" "thula" {
@@ -59,7 +76,7 @@ resource "google_project" "thula" {
 }
 
 resource "google_project_service" "bootstrap" {
-  for_each                   = toset(["storage.googleapis.com", "serviceusage.googleapis.com", "cloudresourcemanager.googleapis.com", "cloudbilling.googleapis.com"])
+  for_each                   = toset(["storage.googleapis.com", "serviceusage.googleapis.com", "cloudresourcemanager.googleapis.com", "cloudbilling.googleapis.com", "orgpolicy.googleapis.com", "billingbudgets.googleapis.com"])
   project                    = google_project.thula.project_id
   service                    = each.value
   disable_on_destroy         = false
@@ -77,6 +94,17 @@ resource "google_storage_bucket" "tfstate" {
   lifecycle_rule {
     condition { num_newer_versions = 20 }
     action { type = "Delete" }
+  }
+  depends_on = [google_project_service.bootstrap]
+}
+
+resource "google_org_policy_policy" "public_members" {
+  count    = var.allow_public_access && var.org_id != null ? 1 : 0
+  provider = google.in_project
+  name     = "projects/${google_project.thula.project_id}/policies/iam.allowedPolicyMemberDomains"
+  parent   = "projects/${google_project.thula.project_id}"
+  spec {
+    rules { allow_all = "TRUE" }
   }
   depends_on = [google_project_service.bootstrap]
 }

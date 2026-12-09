@@ -53,7 +53,7 @@ resource "google_monitoring_alert_policy" "uptime" {
 
 resource "google_logging_metric" "run_5xx" {
   name   = "thula_run_5xx"
-  filter = "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=starts_with(\"thula-\") AND httpRequest.status>=500"
+  filter = "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=~\"^thula-\" AND httpRequest.status>=500"
   metric_descriptor {
     metric_kind = "DELTA"
     value_type  = "INT64"

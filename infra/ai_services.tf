@@ -78,9 +78,7 @@ resource "google_model_armor_template" "default" {
       filter_enforcement = "ENABLED"
       confidence_level   = "MEDIUM_AND_ABOVE"
     }
-    malicious_uri_filter_settings {
-      filter_enforcement = "ENABLED"
-    }
+    # Malicious URI filter: not offered in asia-south1 (CAPABILITY_NOT_SUPPORTED, Dec 2026).
     sdp_settings {
       basic_config {
         filter_enforcement = "ENABLED"

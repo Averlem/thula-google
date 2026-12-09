@@ -14,7 +14,7 @@ resource "google_billing_budget" "credit" {
     }
   }
   dynamic "threshold_rules" {
-    for_each = [0.25, 0.5, 0.9]
+    for_each = [0.1, 0.25, 0.5, 0.9]
     content {
       threshold_percent = threshold_rules.value
     }

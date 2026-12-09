@@ -90,6 +90,15 @@ resource "google_cloud_run_v2_service_iam_member" "api_public" {
   member   = "allUsers"
 }
 
+# The nightly reset (Cloud Scheduler, signed as the pipeline account) must reach the API even where an
+# organization forbids allUsers.
+resource "google_cloud_run_v2_service_iam_member" "pipeline_invoke_api" {
+  name     = google_cloud_run_v2_service.api.name
+  location = google_cloud_run_v2_service.api.location
+  role     = "roles/run.invoker"
+  member   = "serviceAccount:${google_service_account.sa["pipeline"].email}"
+}
+
 # --------------------------------------------------------------------------- web (static PWA behind nginx)
 resource "google_cloud_run_v2_service" "web" {
   count               = local.has.web ? 1 : 0

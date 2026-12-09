@@ -102,14 +102,21 @@ class AI:
         dim = self.s.embed_dim
         if not self.live:
             return [hashed_embedding(t, dim) for t in texts]
+        from concurrent.futures import ThreadPoolExecutor
+
         from google.genai import types
 
-        out: list[list[float]] = []
-        for i in range(0, len(texts), 50):
-            r = self.client.models.embed_content(
-                model=self.s.model_embed, contents=texts[i:i + 50],
-                config=types.EmbedContentConfig(task_type=task_type, output_dimensionality=dim))
-            out.extend(_normalise(e.values) for e in r.embeddings)
+        cfg = types.EmbedContentConfig(task_type=task_type, output_dimensionality=dim)
+
+        # gemini-embedding-2 merges a list of contents into ONE embedding, so each text is its own request.
+        def one(t: str) -> list[float]:
+            r = self.client.models.embed_content(model=self.s.model_embed, contents=t, config=cfg)
+            return _normalise(r.embeddings[0].values)
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            out = list(pool.map(one, texts))
+        if len(out) != len(texts):
+            raise RuntimeError(f"embedding count mismatch: {len(out)} vectors for {len(texts)} texts")
         return out
 
     # ------------------------------------------------------------------ translation + speech

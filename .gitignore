@@ -16,3 +16,6 @@ web/out/
 data/local/
 eval/results/*.stub.json
 *.zip
+
+# Terraform plan files can hold secret values
+*.plan

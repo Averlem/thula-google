@@ -15,6 +15,11 @@ resource "google_firestore_index" "clause_vectors" {
     field_path = "language"
     order      = "ASCENDING"
   }
+  # Firestore adds __name__ to every composite index; declaring it keeps plans clean.
+  fields {
+    field_path = "__name__"
+    order      = "ASCENDING"
+  }
   fields {
     field_path = "embedding"
     vector_config {
