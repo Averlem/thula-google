@@ -185,3 +185,19 @@ def test_board_reads_staffing_confirmations(client):
     assert client.get("/schools/B/staffing-confirmation", headers=BOARD).json()["status"] == "pending"
     # the board reads but does not confirm on a principal's behalf
     assert client.post("/schools/B/staffing-confirmation", json={}, headers=BOARD).status_code == 403
+
+
+def test_overrides_reach_analytics_and_why_not(client):
+    """A board override replaces the solver's choice in the analytics bundle and is reported by why-not."""
+    from thula.service import plans as plan_svc
+
+    pid = client.post("/plans", json={}, headers=BOARD).json()["plan_id"]
+    items = client.get(f"/plans/{pid}/items", headers=BOARD).json()
+    it = next(i for i in items if i.get("from_post") and i.get("to_post") and i["from_post"] != i["to_post"])
+    r = client.post(f"/plans/{pid}/override", headers=BOARD,
+                    json={"person_id": it["person_id"], "post_id": it["from_post"], "reason": "test: keep in place"})
+    assert r.status_code == 200
+    bundle = plan_svc.plan_bundle(pid)
+    assert bundle.assignment[it["person_id"]] == it["from_post"] and it["person_id"] not in bundle.granted
+    w = client.get(f"/plans/{pid}/why-not/{it['person_id']}", headers=BOARD).json()
+    assert w["board_override"]["to"] == it["from_post"] and w["board_override"]["reason"] == "test: keep in place"

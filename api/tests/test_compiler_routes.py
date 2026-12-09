@@ -34,7 +34,10 @@ def test_full_flow(client):
     cid = r.json()["circular_id"]
     r = client.post("/compiler/run", headers=BOARD, json={"circular_id": cid, "rulebook_id": "nttp-2007"})
     assert r.status_code == 202
-    job = client.get(f"/compiler/jobs/{r.json()['job_id']}").json()
+    jid = r.json()["job_id"]
+    assert client.get(f"/compiler/jobs/{jid}").status_code == 403  # board only (jobs also hold intake documents)
+    assert client.get(f"/compiler/jobs/{jid}", headers={"X-Demo-Role": "teacher"}).status_code == 403
+    job = client.get(f"/compiler/jobs/{jid}", headers=BOARD).json()
     assert job["status"] == "done" and job["counts"]["accepted"] == 14
     page = client.get(f"/circulars/{cid}/pages/5").json()
     assert any("further excess" in ln["text"] for ln in page["lines"])

@@ -116,3 +116,27 @@ Everything scales to zero; maximum instances are capped on every service. Budget
 
 To tear down: `make destroy` (main stack). The project itself is protected; set `deletion_policy = "DELETE"`
 in the bootstrap variables to allow deleting it.
+
+## Live smoke test
+
+`scripts/live_smoke.py` exercises every user-facing feature end to end, once per demo role (public, teacher,
+principal, board, ministry, admin), and prints one PASS / FAIL / SKIP line per check with its latency, then a
+summary. Exit code 1 on any FAIL. Standard library only.
+
+```bash
+python3 scripts/live_smoke.py --project <project_id>            # cloud: gcloud as a project owner
+python3 scripts/live_smoke.py --local http://127.0.0.1:8000 --reset   # local API, X-Demo-* headers, no Google calls
+```
+
+Cloud mode reads the `thula-api` URL, the `demo-accounts` secret and the Firebase web API key with `gcloud`, signs
+each persona in, and sends the operator's identity token in `Authorization` (Cloud Run IAM) with the persona's
+Firebase ID token in `X-Firebase-Auth`. Passwords and tokens are never printed. `--only teacher,board` limits the
+roles; `--skip-ai` skips checks that need Gemini, TTS, Translation or Vertex AI Search. On the deployment an AI
+check fails if it falls back to stub or offline output (for example archive search not served by Vertex AI Search).
+With `THULA_APPCHECK=enforce` the signed-in checks fail (a script cannot obtain an App Check token).
+
+It changes demo state: it solves and approves a plan labelled `live-smoke ...` (which becomes the public results),
+runs a 5 km policy-lab scenario, makes a no-op board override on that plan, generates and releases the demo
+teacher's letters, records a staffing confirmation for the demo principal's school and leaves an unconfirmed intake
+draft. It never confirms or edits teacher requests, so the data version is unchanged. The nightly demo reset
+clears all of it except the (append-only) audit log entries.

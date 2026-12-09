@@ -258,6 +258,17 @@ def why_not(plan_id: str, teacher_id: str, school_id: str | None = None,
             p: Principal = Depends(require("board", "teacher", "principal"))) -> dict:
     if p.role == "teacher" and p.teacher_id != teacher_id:
         raise HTTPException(403, "teachers can only ask about their own case")
+    if p.role in ("teacher", "principal"):
+        st = get_store()
+        plan = st.get("plans", plan_id)
+        if plan is None:
+            raise HTTPException(404, "plan not found")
+        if plan.get("status") != "approved":  # same rule as plan items: drafts are for the board
+            raise HTTPException(403, "only approved plans can be queried")
+        if p.role == "principal":
+            t = data_svc.load_instance(st).teacher_by_id.get(teacher_id)
+            if t is None or t.post_id.split("|")[0] != p.school_id:
+                raise HTTPException(403, "principals can only ask about their own school's teachers")
     return plan_svc.why_not(get_store(), plan_id, teacher_id, school_id)
 
 

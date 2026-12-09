@@ -118,9 +118,11 @@ def _run_safely(job_id: str, engine: str | None) -> None:
 
 
 @router.get("/compiler/jobs/{job_id}")
-def compile_job(job_id: str) -> dict[str, Any]:
+def compile_job(job_id: str, request: Request) -> dict[str, Any]:
+    _require(request, "board")
     j = get_store().get("jobs", job_id)
-    if j is None:
+    # `jobs` also holds teachers' intake jobs: only compile jobs are served here (intake has its own scoped route).
+    if j is None or j.get("type") != "compile":
         raise HTTPException(404, "unknown job")
     return j
 

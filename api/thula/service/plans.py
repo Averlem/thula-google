@@ -222,7 +222,11 @@ def why_not(store: Store, pid: str, teacher_id: str, school_id: str | None = Non
     res, inst, scn = result_for(store, pid)
     if teacher_id not in inst.teacher_by_id:
         raise HTTPException(404, f"teacher {teacher_id} not found")
-    return _clean_cf(cf_why_not(inst, res, scn, teacher_id, school_id))
+    out = _clean_cf(cf_why_not(inst, res, scn, teacher_id, school_id))
+    item = store.get("plan_items", f"{pid}:{teacher_id}") or {}
+    if item.get("overridden"):  # the explanation is the solver's; the board then changed the outcome (logged)
+        out["board_override"] = {k: item["overridden"].get(k) for k in ("from", "to", "reason", "at")}
+    return out
 
 
 def simulate_appeal(store: Store, pid: str, teacher_id: str, school_id: str) -> dict[str, Any]:
@@ -410,6 +414,21 @@ def public_results(store: Store, zone: str | None = None) -> dict[str, Any]:
     return {"plan_id": plan["plan_id"], "plan_status": plan["status"], "synthetic": True, "schools": rows}
 
 
+def _with_overrides(plan: dict[str, Any], inst: Instance, assignment: dict[str, str],
+                    granted: set[str]) -> tuple[dict[str, str], set[str]]:
+    """The board's logged overrides replace the solver's choice, so analytics describe the decision actually made."""
+    for rec in plan.get("overrides", []):
+        pid_, to = rec["person_id"], rec["to"]
+        assignment[pid_] = to
+        t = inst.teacher_by_id.get(pid_)
+        if t is not None:
+            if to != t.post_id and t.request is not None:
+                granted.add(pid_)
+            else:
+                granted.discard(pid_)
+    return assignment, granted
+
+
 def plan_bundle(pid: str):
     """What analytics (Ask Thula export, fairness audit) needs from a plan. Registered via get_plan_bundle."""
     from thula.analytics.bundle import PlanBundle
@@ -420,8 +439,9 @@ def plan_bundle(pid: str):
     store = get_store()
     plan = get_plan(store, pid)
     res, inst, scn = result_for(store, pid)
-    return PlanBundle(plan_id=pid, inst=inst, assignment=dict(res.assignment), granted=set(res.granted),
+    assignment, granted = _with_overrides(plan, inst, dict(res.assignment), set(res.granted))
+    return PlanBundle(plan_id=pid, inst=inst, assignment=assignment, granted=granted,
                       scenario_id=plan.get("scenario_id") or "default",
-                      rulebook_id=plan.get("snapshot", {}).get("rulebook_id", ""),
-                      chains=extract_chains(inst, res.assignment, res.priority), metrics=plan.get("metrics", {}),
+                      rulebook_id=plan.get("rulebook_id") or plan.get("snapshot", {}).get("rulebook_id", ""),
+                      chains=extract_chains(inst, assignment, res.priority), metrics=plan.get("metrics", {}),
                       critical_posts=critical_posts(inst, res.policy, scn))

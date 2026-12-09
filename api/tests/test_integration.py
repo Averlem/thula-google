@@ -162,3 +162,23 @@ def test_school_lookup_follows_reseeding():
     assert {r.id for r in district_schools("Test")} == {"A", "B", "C"}
     data_svc.seed_demo(st, data=TINY | {"schools": TINY["schools"][:2]})
     assert {r.id for r in district_schools("Test")} == {"A", "B"}
+
+
+def test_job_and_why_not_access_is_scoped(client):
+    """Regression (live smoke test findings): intake jobs are not readable through the compiler route, and
+    why-not follows the plan-items rules (teachers/principals: approved plans only; principals: own school)."""
+    t = {"X-Demo-Role": "teacher", "X-Demo-Teacher": "T00042"}
+    job = client.post("/intake/text", json={"teacher_id": "T00042", "text": "I request a transfer to a school near Hatton.",
+                                            "language": "en"}, headers=t).json()
+    assert client.get(f"/compiler/jobs/{job['id']}", headers=BOARD).status_code == 404  # not a compile job
+    assert client.get(f"/compiler/jobs/{job['id']}").status_code == 403
+    plan = client.post("/plans", json={}, headers=BOARD).json()
+    pid = plan["plan_id"] if "plan_id" in plan else plan["id"]
+    tid = client.get(f"/plans/{pid}/items", headers=BOARD).json()[0]["person_id"]
+    mine = {"X-Demo-Role": "teacher", "X-Demo-Teacher": tid}
+    assert client.get(f"/plans/{pid}/why-not/{tid}", headers=mine).status_code == 403  # draft plan
+    assert client.get(f"/plans/{pid}/why-not/{tid}", headers=BOARD).status_code == 200
+    other_school = {"X-Demo-Role": "principal", "X-Demo-School": "S-nowhere"}
+    assert client.post(f"/plans/{pid}/approve", json={"note": "ok"}, headers=BOARD).status_code == 200
+    assert client.get(f"/plans/{pid}/why-not/{tid}", headers=mine).status_code == 200  # approved: own case
+    assert client.get(f"/plans/{pid}/why-not/{tid}", headers=other_school).status_code == 403
