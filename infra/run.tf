@@ -318,7 +318,8 @@ resource "google_eventarc_trigger" "uploads" {
       path    = "/"
     }
   }
-  retry_policy { max_attempts = 3 }
+  # No retry_policy: Eventarc accepts only max_attempts = 1 for this trigger; Pub/Sub redelivers failed pushes,
+  # and the pipeline skips jobs it has already processed.
 
   depends_on = [
     google_project_iam_member.gcs_pubsub,

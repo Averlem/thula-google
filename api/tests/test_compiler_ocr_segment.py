@@ -37,8 +37,10 @@ def test_fixture_mode_ocr():
     out = ocr_circular(REPO / "data/raw/circulars/NTTP-20-2007-en.pdf", language="en", circular_no="20/2007",
                        document="NTTP", engine="fixture")
     assert len(out["pages"]) == 6 and out["engine"] == "fixture"
+    si = ocr_circular(Path("x.pdf"), language="si", circular_no="20/2007", document="NTTP", engine="fixture")
+    assert len(si["pages"]) == 5 and not si["legacy_font"]["legacy"]  # Document AI output kept in the repo
     with pytest.raises(FileNotFoundError):
-        ocr_circular(Path("x.pdf"), language="si", circular_no="20/2007", document="NTTP", engine="fixture")
+        ocr_circular(Path("x.pdf"), language="si", circular_no="99/2030", document="NTTP", engine="fixture")
 
 
 def test_document_ai_conversion_uses_layout_and_tables():

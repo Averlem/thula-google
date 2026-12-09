@@ -7,7 +7,9 @@ host="discoveryengine.googleapis.com"
 [ "$location" != "global" ] && host="${location}-discoveryengine.googleapis.com"
 token="$(gcloud auth print-access-token)"
 url="https://${host}/v1/projects/${project}/locations/${location}/collections/default_collection/dataStores/${store}/branches/default_branch/documents:import"
-body=$(printf '{"gcsSource":{"inputUris":["%s"],"dataSchema":"content"},"reconciliationMode":"INCREMENTAL"}' "$uri")
+# Import errors go next to the PDFs (gs://<bucket>/search-import-errors/), so the service needs no bucket of its own.
+bucket="${uri#gs://}"; bucket="${bucket%%/*}"
+body=$(printf '{"gcsSource":{"inputUris":["%s"],"dataSchema":"content"},"reconciliationMode":"INCREMENTAL","errorConfig":{"gcsPrefix":"gs://%s/search-import-errors/"}}' "$uri" "$bucket")
 resp=$(curl -sS -X POST "$url" -H "Authorization: Bearer ${token}" -H "X-Goog-User-Project: ${project}" \
   -H "Content-Type: application/json" -d "$body")
 echo "$resp"

@@ -101,7 +101,13 @@ def _params_schema(kind: str, raw: dict[str, Any], defs: dict[str, Any]) -> dict
 
 @lru_cache(maxsize=1)
 def gemini_rule_schema() -> dict[str, Any]:
-    """Response schema for Gemini: {"rules": [anyOf one object per rule kind]}. No if/then/const/$ref."""
+    """Response schema for Gemini: {"rules": [one flat rule object]}. No if/then/const/$ref.
+
+    One object with `kind` as an enum and the union of every kind's params (all optional), not an anyOf of one
+    object per kind: Vertex AI rejects the 15-way anyOf as too complex (400 INVALID_ARGUMENT), although each
+    variant alone is accepted. The strict per-kind schema is still enforced on our side (validate_rule in
+    postprocess), so a rule with the wrong params for its kind is rejected, never stored.
+    """
     raw = rule_schema()
     defs = raw["$defs"]
     props = raw["properties"]
@@ -109,26 +115,30 @@ def gemini_rule_schema() -> dict[str, Any]:
     source["properties"].pop("bbox", None)
     source["properties"].pop("quote_verified", None)
     source["properties"].pop("document_uri", None)
-    variants = []
+    params: dict[str, Any] = {}
     for kind in defs["kind"]["enum"]:
-        variants.append({
-            "type": "object",
-            "properties": {
-                "rule_id": {"type": "string"},
-                "kind": {"type": "string", "enum": [kind]},
-                "title": {"type": "string"},
-                "applies_to": _resolve(defs["applies_to"], defs),
-                "params": _params_schema(kind, raw, defs),
-                "strength": _resolve(props["strength"], defs),
-                "weight": _resolve(props["weight"], defs),
-                "source": source,
-                "interpretation_note": {"type": "string"},
-                "status": {"type": "string", "enum": ["draft", "needs_interpretation"]},
-            },
-            "required": ["rule_id", "kind", "title", "applies_to", "params", "strength", "source", "status"],
-        })
-    return {"type": "object", "properties": {"rules": {"type": "array", "items": {"anyOf": variants}}},
-            "required": ["rules"]}
+        for name, prop in _params_schema(kind, raw, defs).get("properties", {}).items():
+            # the same name with two shapes (max_km) keeps the looser one; validate_rule applies the strict one
+            if name not in params or len(json.dumps(prop)) < len(json.dumps(params[name])):
+                params[name] = prop
+    rule = {
+        "type": "object",
+        "properties": {
+            "rule_id": {"type": "string"},
+            "kind": {"type": "string", "enum": list(defs["kind"]["enum"])},
+            "title": {"type": "string"},
+            "applies_to": _resolve(defs["applies_to"], defs),
+            "params": {"type": "object", "properties": params,
+                       "description": "only the parameters of this rule's kind (see the instructions)"},
+            "strength": _resolve(props["strength"], defs),
+            "weight": _resolve(props["weight"], defs),
+            "source": source,
+            "interpretation_note": {"type": "string"},
+            "status": {"type": "string", "enum": ["draft", "needs_interpretation"]},
+        },
+        "required": ["rule_id", "kind", "title", "applies_to", "params", "strength", "source", "status"],
+    }
+    return {"type": "object", "properties": {"rules": {"type": "array", "items": rule}}, "required": ["rules"]}
 
 
 # --------------------------------------------------------------------------- quote verification
@@ -176,6 +186,32 @@ def _overlaps(line: str, quote: str) -> bool:
 
 
 # --------------------------------------------------------------------------- compile
+
+
+@lru_cache(maxsize=1)
+def _kind_param_names() -> dict[str, set[str]]:
+    raw = rule_schema()
+    defs = raw["$defs"]
+    return {k: set(_params_schema(k, raw, defs).get("properties", {})) for k in defs["kind"]["enum"]}
+
+
+@lru_cache(maxsize=1)
+def kind_params_guide() -> str:
+    """'kind: param (required), ...' lines from the strict schema: the flat Gemini schema cannot say which params
+    belong to which kind, so the system prompt does."""
+    raw = rule_schema()
+    defs = raw["$defs"]
+    lines = []
+    for kind in defs["kind"]["enum"]:
+        p = _params_schema(kind, raw, defs)
+        req = set(p.get("required", []))
+        names = [f"{n}{' (required)' if n in req else ''}" for n in p.get("properties", {})]
+        lines.append(f"- {kind}: {', '.join(names) or 'no params'}")
+    return "params allowed for each kind (use only these; anything else is rejected):\n" + "\n".join(lines)
+
+
+def _system() -> str:
+    return SYSTEM + "\n\n" + kind_params_guide()
 
 
 def _prompt(prefix: str, meta: dict[str, Any], batch: list[dict[str, Any]]) -> str:
@@ -230,6 +266,20 @@ def postprocess(cands: Iterable[dict[str, Any]], clauses: dict[str, dict[str, An
             r["interpretation_note"] = "Flagged by the compiler; no reason given."
         if r.get("kind") == "procedural":
             r["strength"] = "informational"
+        # The flat response schema offers every kind's params; keep only this kind's (the strict schema allows no
+        # others) and say what was dropped, so the reviewer sees it.
+        allowed = _kind_param_names().get(r.get("kind"))
+        if allowed is not None and isinstance(r.get("params"), dict):
+            extra = sorted(set(r["params"]) - allowed)
+            if extra:
+                r["params"] = {k: v for k, v in r["params"].items() if k in allowed}
+                note = f"Compiler dropped params that {r['kind']} does not use: {', '.join(extra)}."
+                r["interpretation_note"] = (r.get("interpretation_note", "") + " " + note).strip()
+        if (r.get("kind") == "no_involuntary_transfer" and (r.get("params") or {}).get("condition") == "age_over"
+                and "age" not in r["params"]):  # the schema cannot say "age is required for age_over"
+            r["status"] = "needs_interpretation"
+            note = "The age limit is missing: read it from the quoted clause."
+            r["interpretation_note"] = (r.get("interpretation_note", "") + " " + note).strip()
         errs = validate_rule(r)
         if errs:
             rejected.append({"candidate": c, "errors": errs})
@@ -247,7 +297,7 @@ def compile_clauses(clauses: list[dict[str, Any]], ocr: dict[str, Any], *, prefi
     cands: list[dict[str, Any]] = []
     for i in range(0, len(body), batch_size):
         batch = body[i:i + batch_size]
-        out = ai.generate_json("compile_rules", _prompt(prefix, meta, batch), gemini_rule_schema(), system=SYSTEM)
+        out = ai.generate_json("compile_rules", _prompt(prefix, meta, batch), gemini_rule_schema(), system=_system())
         cands.extend((out or {}).get("rules", []))
     accepted, rejected = postprocess(cands, by_id, ocr, prefix)
     return {"rules": accepted, "rejected": rejected, "candidates": len(cands),

@@ -1,0 +1,1974 @@
+{
+ "what": "Live compile of the Sinhala and Tamil NTTP 20/2007 circulars: Document AI OCR (us) -> clause segmenter -> gemini-3.8-flash -> postprocess (verbatim quote check, page bbox, strict schema). Run 2026-12-09 from the operator's machine with the project's processor; not stub.",
+ "gold_comparison_note": "Values compared by hand with the team's English gold rules (eval/compiler gold). si: min service difficult 3, non-congenial 4, max service congenial 8, more congenial 6 all match; the age-55 rule came back without its age (now flagged needs_interpretation by the compiler). ta: the service-period table's cells are reordered by OCR, giving min service difficult 4 (gold 3) and a 3-year rule on the wrong class; both are drafts that the board must review; age 55 missing.",
+ "runs": {
+  "si": {
+   "model": "gemini-3.8-flash",
+   "engine": "gemini",
+   "candidates": 36,
+   "accepted": 36,
+   "rejected": 0,
+   "quote_verified": 36,
+   "with_bbox": 36,
+   "rules": [
+    {
+     "rule_id": "TSI-1.1-student-needs-priority",
+     "kind": "procedural",
+     "title": "Priority to student needs in teacher transfers",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Teacher transfers must prioritize student needs as education should always be student-centered."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "1.1",
+      "page": 1,
+      "quote": "ගුරු භවතුන්ගේ ස්ථාන මාරු ලබා දීමේ දී ශිෂ්‍යයන්ගේ අවශ්‍යතා මුඛ්‍ය ස්ථානයෙහි ලා සැලකිය යුතු ය.",
+      "quote_verified": true,
+      "bbox": [
+       0.1327,
+       0.5624,
+       0.9096,
+       0.5994
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-1.2-professional-development-opportunities",
+     "kind": "procedural",
+     "title": "Opportunity for professional development through transfers",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "The transfer policy must provide opportunities for teachers to enhance their knowledge, skills, and attitudes."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "1.2",
+      "page": 1,
+      "quote": "ගුරු ස්ථාන මාරු ප්‍රතිපත්තිය තුළින් ගුරුභවතුන්ට සිය දැනුම, කුසලතා හා ආකල්ප වර්ධනය කර ගැනීම සඳහා අවකාශ සැලසිය යුතුය.",
+      "quote_verified": true,
+      "bbox": [
+       0.1648,
+       0.6175,
+       0.9096,
+       0.6536
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-1.3-job-security-and-academic-freedom",
+     "kind": "procedural",
+     "title": "Ensuring job security and academic freedom",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Transfer policy must ensure job security, academic freedom, and high job satisfaction without fear of unfair transfers."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "1.3",
+      "page": 1,
+      "quote": "ගුරු භවතුන්ට වෘත්තීය සුරක්ෂිත භාවය පිළිබඳ විශ්වාසය තහවුරු වන ආකාරයට සහ ශාස්ත්‍රීය නිදහස ආරක්ෂා වන ආකාරයට අසාධාරණ ගුරු මාරු පිළිබඳ අනිසි බියකින් තොරව සේවය කළ හැකි වන පරිද්දෙන් සහ සේවා තෘප්තිය උපරිම අයුරින් හිමි කර ගත හැකි වන ආකාරයෙන් ද ගුරු ස්ථානමාරු ප්‍රතිපත්තිය සකස් විය යුතුය.",
+      "quote_verified": true,
+      "bbox": [
+       0.1333,
+       0.6549,
+       0.9084,
+       0.7112
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-1.4-minimise-regional-disparities",
+     "kind": "procedural",
+     "title": "Minimising regional disparities and ensuring continuous learning",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Transfer policy must aim to minimize regional disparities in education and maintain uninterrupted student-centered learning."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "1.4",
+      "page": 1,
+      "quote": "අධ්‍යාපනය සම්බන්ධයෙන් ප්‍රදේශගතව දක්නට ලැබෙන විෂමතා හැකිතාක් දුරට අවම කරලීම මෙන්ම ශිෂ්‍ය මූලික ඉගෙනුම්-ඉගැන්වීම් ක්‍රියාවලිය බාධාවකින් තොරව හා අඛන්ඩව සිදුවීම ගුරු ස්ථානමාරු ප්‍රතිපත්තියේ මූලික අරමුණක් විය යුතු ය.",
+      "quote_verified": true,
+      "bbox": [
+       0.1297,
+       0.7112,
+       0.9078,
+       0.7629
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-1.5-equitable-distribution-of-teachers",
+     "kind": "procedural",
+     "title": "Equitable distribution of teaching human resources",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Transfer policy must ensure teaching human resources are equitably distributed across all areas of the island."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "1.5",
+      "page": 1,
+      "quote": "ගුරු සේවයේ නියුතු මානව සම්පත් සාධාරණ පරිද්දෙන් බෙදී යන බවට ගුරු ස්ථාන මාරු ප්‍රතිපත්තිය තුළින් වග බලා ගත යුතුය.",
+      "quote_verified": true,
+      "bbox": [
+       0.1636,
+       0.7827,
+       0.9072,
+       0.8184
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-1.6-diverse-school-exposure",
+     "kind": "procedural",
+     "title": "Opportunity to serve in diverse socio-economic and cultural environments",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "All teachers should have opportunities to serve in diverse environments to avoid monotony and build efficiency."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "1.6",
+      "page": 1,
+      "quote": "විවිධ ප්‍රදේශවල, විවිධ සමාජ ආර්ථීක හා සංස්කෘතික පරිසරවල ඇති විදුහල්වල සේවය සඳහා අවකාශ සැලසීමටත් නොයෙකුත් අත් දැකීම් ලබාගනිමින් තම කාර්යක්ෂමතාවය වර්ධනය කර ගැනීමටත් සියලුම ගුරුවරුන්ට අවස්ථා ලැබිය යුත්තේ ය.",
+      "quote_verified": true,
+      "bbox": [
+       0.1642,
+       0.8373,
+       0.9066,
+       0.8916
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-1.7-human-resource-management-efficiency",
+     "kind": "procedural",
+     "title": "Efficient human resource management in education",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "The policy should facilitate maximum efficiency through systematic management of human resources in the field."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "1.7",
+      "page": 1,
+      "quote": "ක්ෂේත්‍රයේ මානව සම්පත් විධිමත් කළමනා කරණය තුළින් උපරිම කාර්යක්ෂමතාවය කෙරෙහි යොමු කරලීම සඳහා මෙම ප්‍රතිපත්තිය මගින් අවකාශ සලස්වා දිය යුතු ය.",
+      "quote_verified": true,
+      "bbox": [
+       0.1297,
+       0.8916,
+       0.9072,
+       0.9256
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-1.8-board-implementation",
+     "kind": "procedural",
+     "title": "Implementation of Transfer Policy by Transfer Board",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "The national teacher transfer policy must be implemented formally and transparently by the Teacher Transfer Board itself."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "1.8",
+      "page": 1,
+      "quote": "ජාතික ගුරුමාරු ප්‍රතිපත්තිය විධිමත් ව හා විනිවිද භාවයකින් යුක්තව ගුරු මාරු මණ්ඩලය මගින් ම ක්‍රියාත්මක කළ යුතු ය.",
+      "quote_verified": true,
+      "bbox": [
+       0.1309,
+       0.9277,
+       0.9072,
+       0.9601
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-2.1-board-establishment",
+     "kind": "procedural",
+     "title": "Establishment of Teacher Transfer Boards",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Teacher Transfer Boards must be established and operated at Zonal Education Office, Provincial Education Office, and Line Ministry levels."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "2.1",
+      "page": 2,
+      "quote": "පහත සඳහන් මට්ටම්වල දී ගුරුමාරු මණ්ඩල ස්ථාපනය කොට ක්‍රියාත්මක කළ යුතු ය. i. කලාපීය අධ්‍යාපන කාර්යාලය ii. පළාත් අධ්‍යාපන කාර්යාලය 11i. රේඛීය අමාත්‍යාංශය",
+      "quote_verified": true,
+      "bbox": [
+       0.1684,
+       0.1555,
+       0.9108,
+       0.248
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-2.2-inter-provincial-determination-board",
+     "kind": "procedural",
+     "title": "Inter-Provincial Transfer Cadre Determination Board",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "provincial"
+     },
+     "params": {
+      "summary": "The board determines the exchangeable number of teacher transfers between provinces by category and submits recommendations to the Provincial Public Service Commission."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "2.2",
+      "page": 2,
+      "quote": "එක් එක් පළාත අතර හුවමාරු කරගත හැකි ගුරු සංඛ්‍යාවන් ඒ ඒ වර්ග අනුව නිශ්චය කිරීම මෙම මණ්ඩලය විසින් සිදු කළ යුතු ය.",
+      "quote_verified": true,
+      "bbox": [
+       0.1749,
+       0.2909,
+       0.9179,
+       0.5174
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-2.3-board-composition-management",
+     "kind": "procedural",
+     "title": "Teacher Transfer Board Management Composition",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Transfer Board composition must conform to Establishments Code Chapter III §3.5, comprising two management representatives (Senior Deputy Head and Staff Officer in charge of establishments) excluding Transfer Appeals Board nominees."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "2.3",
+      "page": 2,
+      "quote": "ගුරු මාරු මණ්ඩල සංයුතිය ආයතන සංග්‍රහයේ iii වන පරිච්ඡේදයේ 3.5 ඡේදයෙහි සඳහන් විධිවිධානවලට අනුකූල විය යුතු ය.",
+      "quote_verified": true,
+      "bbox": [
+       0.135,
+       0.5313,
+       0.9209,
+       0.57
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-2.3.i-union-rep-15-percent",
+     "kind": "procedural",
+     "title": "Transfer Board Union Representation - 15% Membership",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Teacher Transfer Board must include a representative from each trade union representing 15% or more of the total officers in the department or relevant service."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "2.3 (i)",
+      "page": 2,
+      "quote": "දෙපාර්තමේන්තුවේ හෝ ප්‍රස්තුත සේවයේ නියුක්ත මුළු නිලධාරී සංඛ්‍යාවෙන් 15% ක හෝ ඊට වැඩි සාමාජික පිරිසක් සිටින යථෝක්ත දෙපාර්තමේන්තුවට නොහොත් සේවාවට අදාළ එක් එක් වෘත්තීය සංගමයෙන් හෝ,",
+      "quote_verified": true,
+      "bbox": [
+       0.2576,
+       0.6423,
+       0.928,
+       0.7201
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-2.3.ii-union-rep-released-officer",
+     "kind": "procedural",
+     "title": "Transfer Board Union Representation - Full-time Released Officer",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Teacher Transfer Board must include a representative from each trade union that has an officer released full-time for trade union activities."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "2.3 (ii)",
+      "page": 2,
+      "quote": "පුර්ණ කාලීන ව වෘත්තීය සමිති කටයුතු සඳහා නිලධාරියෙකු මුදාහැර ඇති එක් එක් වෘත්තීය සංගමයේ හෝ, නියෝජිතයෙකුගෙන් ද සමන්විත විය යුතු ය.",
+      "quote_verified": true,
+      "bbox": [
+       0.26,
+       0.7209,
+       0.9268,
+       0.7923
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-2.4-i-transfer-board-procedure",
+     "kind": "procedural",
+     "title": "Transfer Board Operations under Establishments Code",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Transfer Board operations must be conducted in accordance with Sections 3.1 and 3.2 of Chapter III of the Establishments Code."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "2.4 (i)",
+      "page": 2,
+      "quote": "ජාතික ගුරුමාරු ප්‍රතිපත්තිය ක්‍රියාත්මක කිරීමේ දී මාරු මණ්ඩල ක්‍රියාකාරීත්වය ආයතන සංග්‍රහයේ iii වන පරිච්ඡේදයේ 3.1 හා 3.2 වගන්ති ප්‍රකාර ව සිදුකිරීම අවශ්‍ය වේ.",
+      "quote_verified": true,
+      "bbox": [
+       0.2403,
+       0.8167,
+       0.9292,
+       0.8541
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-2.4-i-exigency-transfer-notice",
+     "kind": "procedural",
+     "title": "Notification of Service Exigency Transfers",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Transfers effected due to exigencies of service must be notified to the Transfer Board within two weeks."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "2.4 (i)",
+      "page": 2,
+      "quote": "සේවයේ අවශ්‍යතාව මත කරනු ලබන ගුරුවරුන්ගේ ස්ථාන මාරු සම්බන්ධයෙන් වූව ද සති 2 ක් ඇතුළත ඒ පිළිබඳ ගුරුමාරු මණ්ඩලය දැනුවත් කළ යුතු ය.",
+      "quote_verified": true,
+      "bbox": [
+       0.2427,
+       0.9008,
+       0.9322,
+       0.9546
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-2.4-ii-more-congenial-criteria",
+     "kind": "procedural",
+     "title": "Criteria for Placement in More Congenial Schools",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "The code of procedure for placement in more congenial schools must consider teacher creativity, field research, and performance serving the school community."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "2.4 (ii)",
+      "page": 3,
+      "quote": "වඩාත් පහසු පාසල් වර්ගයකට අයත් පාසලකට ගුරුභවතුන් ස්ථානගත කිරීමේ දී ඔවුන්ගේ නිර්මානශීලීත්වය විවිධ ක්‍ෂේත්‍රවල දී සිදු කරන ලද පරීක්ෂණ හා පාසල් ප්‍රජාවට සිදුකරන ලද කාර්ය සාධනය පදනම් කරගත හැකි අයුරින් කාර්ය පටිපාටි සංග්‍රහය සකස් කළ යුතුය.",
+      "quote_verified": true,
+      "bbox": [
+       0.1559,
+       0.0832,
+       0.8923,
+       0.1341
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-2.5-appeals-board-composition",
+     "kind": "procedural",
+     "title": "Composition of Appeals Board",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "The Appeals Board consists of one transfer board representative, two non-transfer board staff officers nominated by the Head of Department, and trade union representatives."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "2.5",
+      "page": 3,
+      "quote": "අභියාචනා මණ්ඩලයක සංයුතිය මාරු මණ්ඩලය නියෝජනය කරන ලද එක් නිලධාරියෙකුගෙන් ද, දෙපාර්තමේන්තු ප්‍රධානියා විසින් නම් කරන ලද මාරු මණ්ඩලය නියෝජනය නොකළ මාණ්ඩලික නිලධාරීන් දෙදෙනෙකුගෙන් ද, වෘත්තීය සමිති නියෝජිතයන්ගෙන් ද සමන්විත විය යුතු ය.",
+      "quote_verified": true,
+      "bbox": [
+       0.1095,
+       0.1446,
+       0.8941,
+       0.2152
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-3.1-i-school-classification",
+     "kind": "school_classification",
+     "title": "School Classification Categories",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "classes": [
+       "very_difficult",
+       "difficult",
+       "popular"
+      ]
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "3.1 (i)",
+      "page": 3,
+      "quote": "අති දුෂ්කර පාසල් වර්ගය දුෂ්කර පාසල් වර්ගය අපහසු නොවන පාසල් වර්ගය",
+      "quote_verified": true,
+      "bbox": [
+       0.1933,
+       0.3485,
+       0.4646,
+       0.3981
+      ]
+     },
+     "status": "needs_interpretation",
+     "interpretation_note": "The clause references Circular 2005/1 §3 listing three categories: very difficult (අති දුෂ්කර), difficult (දුෂ්කර), and non-difficult (අපහසු නොවන). 'අපහසු නොවන' is mapped to 'popular' (congenial) in the classification schema.",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-3.1.iv-classification-updates",
+     "kind": "procedural",
+     "title": "Application of Periodic School Classifications",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Periodic school classifications carried out by the transfer board must be applied as needed."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "3.1 (iv)",
+      "page": 3,
+      "quote": "ජාතික ගුරුමාරු ප්‍රතිපත්තිය ක්‍රියාත්මක කිරීමේ අවශ්‍යතාවය මත කාලීන ව මාරු මණ්ඩලය මගින් සිදු කෙරෙන පාසල් වර්ගීකරණයන් ඒ ඒ අවස්ථාවන්හි දී අදාළ කරගත යුතු වේ.",
+      "quote_verified": true,
+      "bbox": [
+       0.1624,
+       0.4481,
+       0.8995,
+       0.4838
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-3.2-min-service-difficult",
+     "kind": "min_service_before_transfer",
+     "title": "Minimum Service in Difficult or Very Difficult School",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any",
+      "school_classes": [
+       "very_difficult",
+       "difficult"
+      ]
+     },
+     "params": {
+      "years": 3
+     },
+     "strength": "hard",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "3.2",
+      "page": 3,
+      "quote": "අති දුෂ්කර පාසලක හෝ දුෂ්කර පාසලක (අවුරුදු 03 අවම)",
+      "quote_verified": true,
+      "bbox": [
+       0.238,
+       0.5725,
+       0.7912,
+       0.5881
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-3.2-min-service-non-popular",
+     "kind": "min_service_before_transfer",
+     "title": "Minimum Service in Non-Congenial School",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any",
+      "school_classes": [
+       "non_popular"
+      ]
+     },
+     "params": {
+      "years": 4
+     },
+     "strength": "hard",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "3.2",
+      "page": 3,
+      "quote": "අපහසු නොවන පාසල් වර්ගයට අයත් පාසලක (අවුරුදු 04 අවම)",
+      "quote_verified": true,
+      "bbox": [
+       0.191,
+       0.5881,
+       0.7924,
+       0.6402
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-3.2-max-service-popular",
+     "kind": "max_service_at_station",
+     "title": "Maximum Service in Congenial School",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any",
+      "school_classes": [
+       "popular"
+      ]
+     },
+     "params": {
+      "years": 8
+     },
+     "strength": "hard",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "3.2",
+      "page": 3,
+      "quote": "පහසු පාසල් වර්ගයට අයත් පාසලක (අවුරුදු 08 උපරිම)",
+      "quote_verified": true,
+      "bbox": [
+       0.191,
+       0.5893,
+       0.8025,
+       0.6402
+      ]
+     },
+     "status": "draft",
+     "version": 1,
+     "interpretation_note": "Compiler dropped params that max_service_at_station does not use: zone_overrides."
+    },
+    {
+     "rule_id": "TSI-3.2-max-service-more-popular",
+     "kind": "max_service_at_station",
+     "title": "Maximum Service in More Congenial School",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any",
+      "school_classes": [
+       "more_popular"
+      ]
+     },
+     "params": {
+      "years": 6
+     },
+     "strength": "hard",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "3.2",
+      "page": 3,
+      "quote": "වඩාත් පහසු පාසල් වර්ගයට අයත් පාසලක (අවුරුදු 06 උපරිම)",
+      "quote_verified": true,
+      "bbox": [
+       0.191,
+       0.5893,
+       0.8043,
+       0.6402
+      ]
+     },
+     "status": "draft",
+     "version": 1,
+     "interpretation_note": "Compiler dropped params that max_service_at_station does not use: zone_overrides."
+    },
+    {
+     "rule_id": "TSI-3.2-school-based-recruitment",
+     "kind": "procedural",
+     "title": "Service Obligation for School-Based Recruits",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Teachers appointed under school-based recruitments must complete the consecutive years specified in their letter of appointment at the designated school."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "3.2",
+      "page": 3,
+      "quote": "පාසල් පාදක ගුරු බඳවා ගැනීම් ප්‍රතිපත්තිමය වශයෙන් පිළිගන්නා අවස්ථාවල දී පත්වීම් ලිපියේ සඳහන් වන කොන්දේසි අනුව පත්කරන ලද පාසලේ එක දිගට සේවය කළ යුතු වසර ගණන සම්පූර්ණ කළ යුතු ය.",
+      "quote_verified": true,
+      "bbox": [
+       0.1695,
+       0.6856,
+       0.9072,
+       0.7385
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-3.4.ii-no-involuntary-transfer-age-55",
+     "kind": "no_involuntary_transfer",
+     "title": "Exemption from Involuntary Transfer for Teachers over 55",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "condition": "age_over"
+     },
+     "strength": "hard",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "3.4 (ii)",
+      "page": 4,
+      "quote": "වයස අවුරුදු 55 ඉක්මවා ඇති ගුරු භවතුන් ඔවුන්ගේ ඉල්ලීමට හැර ස්ථාන මාරු නොකළ යුතුය.",
+      "quote_verified": true,
+      "bbox": [
+       0.2481,
+       0.1013,
+       0.9155,
+       0.1148
+      ]
+     },
+     "status": "draft",
+     "version": 1,
+     "interpretation_note": "Compiler dropped params that no_involuntary_transfer does not use: order_by, points."
+    },
+    {
+     "rule_id": "TSI-3.4.ii-no-involuntary-transfer-pregnant",
+     "kind": "no_involuntary_transfer",
+     "title": "Exemption from Involuntary Transfer for Pregnant Teachers",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "condition": "pregnant"
+     },
+     "strength": "hard",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "3.4 (ii)",
+      "page": 4,
+      "quote": "ගර්භණී මාතාවක් සම්බන්ධයෙන් වූ කළ ඇයගේ අභිමතයෙන් තොර ව ස්ථාන මාරු නොකළ යුතු ය.",
+      "quote_verified": true,
+      "bbox": [
+       0.2481,
+       0.1013,
+       0.9155,
+       0.1652
+      ]
+     },
+     "status": "draft",
+     "version": 1,
+     "interpretation_note": "Compiler dropped params that no_involuntary_transfer does not use: order_by, points."
+    },
+    {
+     "rule_id": "TSI-3.4.ii-medical-transfer-board",
+     "kind": "procedural",
+     "title": "Medical Board Recommendation for Health Grounds Transfer",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Transfer requests based on medical reasons require recommendations from a government medical board."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "3.4 (ii)",
+      "page": 4,
+      "quote": "සෞඛ්‍ය හේතූන් මත කිසියම් ගුරු භවතකු විසින් ස්ථාන මාරුවක් ඉල්ලා සිටින විටක දී තම සෞඛ්‍ය තත්ත්වය තහවුරු කිරීම පිණිස රජයේ වෛද්‍ය මණ්ඩලයක නිර්දේශය ලබාගත යුතු ය.",
+      "quote_verified": true,
+      "bbox": [
+       0.2487,
+       0.1173,
+       0.9161,
+       0.182
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-3.4.ii-post-childbirth-attachment",
+     "kind": "procedural",
+     "title": "Temporary Attachment Near Residence Following Childbirth",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Mothers who have given birth may be granted temporary attachment to a school close to their permanent residence for up to one year upon formal appeal."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "3.4 (ii)",
+      "page": 4,
+      "quote": "දරුවෙකු ලැබූ මාතාවකට එම දරුවා ලැබී වසරක් යන තෙක් තමාගේ ස්ථිර පදිංචියට ආසන්න පාසලකට තාවකාලික සේවා අනුයුක්ත කිරීමක් ලබාගැනීමේ හිමිකම් ලබා දිය හැකිය.",
+      "quote_verified": true,
+      "bbox": [
+       0.2493,
+       0.2009,
+       0.9155,
+       0.2346
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-3.4.iii-first-appointment-difficult",
+     "kind": "first_appointment_school_class",
+     "title": "First Appointment to Difficult or Very Difficult School",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "school_classes": [
+       "very_difficult",
+       "difficult"
+      ]
+     },
+     "strength": "hard",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "3.4 (iii)",
+      "page": 4,
+      "quote": "මුල් පත්වීම අති දුෂ්කර හෝ දුෂ්කර යන ගණයට අයත් පාසලක අදාළ අවම කාල සීමාවකට යටත් කොට එබඳු පාසලකට ලබා දිය යුතු අතර",
+      "quote_verified": true,
+      "bbox": [
+       0.2504,
+       0.3569,
+       0.9197,
+       0.4056
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-3.4.iv-no-excess-creation",
+     "kind": "no_excess_creation",
+     "title": "Prohibition of Teacher Excess Creation",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {},
+     "strength": "hard",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "3.4 (iv)",
+      "page": 4,
+      "quote": "පාසල්වල තවදුරටත් ගුරු අතිරික්තයක් ඇතිවන පරිදි ගුරු ස්ථානගත කිරීම් සිදු නොකළ යුතු ය.",
+      "quote_verified": true,
+      "bbox": [
+       0.257,
+       0.7663,
+       0.9239,
+       0.7995
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-3.4.iv-excess-identification",
+     "kind": "excess_identification_order",
+     "title": "Excess Identification Order Based on Service Period",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "order_by": [
+       "years_at_station_desc"
+      ]
+     },
+     "strength": "hard",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "3.4 (iv)",
+      "page": 4,
+      "quote": "අතිරික්තය හඳුනාගැනීම 3.2 වගන්තියේ සඳහන් සේවා කාලය පදනම් කරගනිමින් සිදු කළ යුතු අතර",
+      "quote_verified": true,
+      "bbox": [
+       0.2582,
+       0.7482,
+       0.9239,
+       0.7659
+      ]
+     },
+     "status": "needs_interpretation",
+     "interpretation_note": "Clause 3.4 (iv) requires excess identification based on station service duration referenced in clause 3.2; mapped to years_at_station_desc since clause 3.2 specifies maximum allowable stay at popular schools.",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-3.4.iv-appeal-stay-transfer",
+     "kind": "procedural",
+     "title": "Retention at Current School Pending Transfer Appeal",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "A teacher appealing against a transfer must be allowed to remain at the current school until a response is received from the Appeals Board within one month."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "3.4 (iv)",
+      "page": 4,
+      "quote": "ස්ථාන මාරුවක් ලද ගුරුභවතෙකු එම ස්ථාන මාරුවට එරෙහිව අභියාචනයක් ඉදිරිපත් කළ අවස්ථාවක, එම අභියාචනයට අභියාචනා මණ්ඩලයෙන් පිළිතුරක් ලැබෙන තෙක් දැනට සේවය කරන පාසලේ සේවය කිරීමට ඉඩ සළසා දිය යුතු ය.",
+      "quote_verified": true,
+      "bbox": [
+       0.2546,
+       0.6814,
+       0.9233,
+       0.7306
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-4-transfer-period",
+     "kind": "procedural",
+     "title": "Annual teacher transfer implementation period",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "The annual teacher transfer process commences on May 31, concludes by November 01, and takes effect on January 01 of the following year."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "4",
+      "page": 4,
+      "quote": "ගුරුමාරු ක්‍රියාවලිය සෑම වර්ෂයක ම මැයි මස 31 වැනි දින ආරම්භ කොට නොවැම්බර් මස 01 වැනි දින අවසන් කළ යුතු වේ. ( ඊළඟ වර්ෂයේ ජනවාරි මස 01 සිට ක්‍රියාත්මක කළ යුතු වේ.)",
+      "quote_verified": true,
+      "bbox": [
+       0.141,
+       0.8663,
+       0.9256,
+       0.9012
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-4.1-timetable",
+     "kind": "procedural",
+     "title": "Timetable for the annual teacher transfer process",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Schedule of key dates for data gathering, applications, transfer board meetings, recommendations, transfer letters, and appeals."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "4.1",
+      "page": 5,
+      "quote": "ගුරු මාරු කිරීමේ ක්‍රියාවලියට අදාළ කාලරාමුව වාර්ෂික ගුරු ස්ථාන මාරු සිදු කිරීමට අදාළ දින වකවානු පහත පරිදි වේ.",
+      "quote_verified": true,
+      "bbox": [
+       0.1368,
+       0.1152,
+       0.8751,
+       0.4023
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-4.1-establishments-code-applicability",
+     "kind": "procedural",
+     "title": "Adherence to Establishments Code provisions",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Teacher transfers must adhere to the provisions of Chapter III of the Establishments Code, except where otherwise stated in this policy."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "4.1",
+      "page": 5,
+      "quote": "මෙම ප්‍රතිපත්තියෙහි වෙනස් ව සඳහන් කර ඇති අවස්ථාවන්හි දී හැර අනෙකුත් සෑම අවස්ථාවක දීම ගුරුවරුන්ගේ ස්ථාන මාරු සම්බන්ධයෙන් ආයතන සංග්‍රහයේ 111 පරිච්ඡේදයේ විධිවිධානවලට අනුකුලව කටයුතු කිරීම ප්‍රතිපත්තිමය වශයෙන් පිළිගත යුතු ය.",
+      "quote_verified": true,
+      "bbox": [
+       0.1333,
+       0.4464,
+       0.8763,
+       0.4981
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TSI-4.1-national-policy-supremacy",
+     "kind": "procedural",
+     "title": "Supremacy of national teacher transfer policy over provincial policies",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "provincial"
+     },
+     "params": {
+      "summary": "No provision in any teacher transfer policy formulated at the provincial level shall override the national teacher transfer policy."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-si",
+      "circular_no": "2007/20",
+      "language": "si",
+      "clause": "4.1",
+      "page": 5,
+      "quote": "පළාත් මට්ටමින් ප්‍රාදේශීය අවශ්‍යතා සැලකිල්ලට ගෙන යම් ගුරුමාරු ප්‍රතිපත්තියක් සකස් කර ගන්නේ නම් එකී ප්‍රතිපත්තියේ කිසිඳු කරුණක් ජාතික ගුරුමාරු ප්‍රතිපත්තියේ කරුණු අභිබවා නොයා යුතු ය.",
+      "quote_verified": true,
+      "bbox": [
+       0.1362,
+       0.5813,
+       0.8769,
+       0.6145
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    }
+   ],
+   "rejected_candidates": []
+  },
+  "ta": {
+   "model": "gemini-3.8-flash",
+   "engine": "gemini",
+   "candidates": 27,
+   "accepted": 27,
+   "rejected": 0,
+   "quote_verified": 27,
+   "with_bbox": 27,
+   "rules": [
+    {
+     "rule_id": "TTA-1.4-policy-principles",
+     "kind": "procedural",
+     "title": "Principles of National Teacher Transfer Policy",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "The transfer policy must prioritize student needs, professional development of teachers, and reduction of regional disparities."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "1.4",
+      "page": 1,
+      "quote": "தேசீய ஆசிரிய இடமாற்றக் கொள்கை கீழ்க் குறிப்பிடப்பட்டுள்ள விடயங்களை அடிப்படையாகக் கொண்டதாக இருக்க வேண்டும்.",
+      "quote_verified": true,
+      "bbox": [
+       0.1505,
+       0.5805,
+       0.9114,
+       0.8945
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-1.5-equitable-resource-distribution",
+     "kind": "procedural",
+     "title": "Equitable Distribution of Human Resources",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "The transfer policy must ensure equitable distribution of teacher service human resources across all regions and schools."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "1.5",
+      "page": 2,
+      "quote": "ஆசிரிய சேவையிலுள்ள மனித வளங்களை நியாயமான முறையில் பகிரப்படுவதாக ஆசிரிய இடமாற்றக் கொள்கையின் மூலம் உறுதிப்படுத்த வேண்டும்.",
+      "quote_verified": true,
+      "bbox": [
+       0.1779,
+       0.0858,
+       0.881,
+       0.119
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-1.6-diverse-school-exposure",
+     "kind": "procedural",
+     "title": "Opportunity for Service in Diverse Environments",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Teachers must be given opportunities to serve in various socio-economic and cultural environments to prevent stagnation and develop competencies."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "1.6",
+      "page": 2,
+      "quote": "பல்வேறுபட்ட பிரதேசங்கள் பல்வேறுபட்ட சமூக பொருளாதார மற்றும் கலாச்சார சூழல்களில் உள்ள கல்லூரிகளின் சேவைக்கான சந்தர்ப்பத்தை வழங்குதற்கும் பல்வேறுபட்ட அநுபவங்களை பெற்றுக்கொண்டு தமது செயற்றிறனை விருத்திசெய்வதற்கும் சகல ஆசிரியர்களுக்கும் சந்தர்ப்பம் வழங்கப்பட வேண்டும்.",
+      "quote_verified": true,
+      "bbox": [
+       0.1743,
+       0.148,
+       0.8804,
+       0.2081
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-1.7-human-resource-efficiency",
+     "kind": "procedural",
+     "title": "Human Resource Management for Maximum Efficiency",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "The policy must provide opportunities for systematic human resource management based on achieving maximum efficiency."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "1.7",
+      "page": 2,
+      "quote": "இத்துறையில் மனிதவளத்தை முறையான முகாமைத்துவத்தின் கீழ் உயர்ந்தபட்ச செயற்றிறனை அடிப்படையாகக் கொண்டு மேற்கொள்வதற்காக இக்கொள்கையின் மூலம் சந்தர்ப்பம் வழங்கப்பட வேண்டும்.",
+      "quote_verified": true,
+      "bbox": [
+       0.1719,
+       0.2106,
+       0.8798,
+       0.2577
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-1.8-transfer-board-implementation",
+     "kind": "procedural",
+     "title": "Implementation through Teacher Transfer Boards",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "The National Teacher Transfer Policy must be implemented comprehensively and flexibly through the Teacher Transfer Board."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "1.8",
+      "page": 2,
+      "quote": "தேசிய ஆசிரிய இடமாற்றக் கொள்கையை விரிவாக மற்றும் நெகிழ்வுத் தன்மையுடன் ஆசிரிய இடமாற்ற சபையின் மூலம் அமுல்படுத்த வேண்டும்.",
+      "quote_verified": true,
+      "bbox": [
+       0.1267,
+       0.2598,
+       0.8798,
+       0.33
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-2.1-transfer-board-levels",
+     "kind": "procedural",
+     "title": "Establishment of Teacher Transfer Boards at Various Levels",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Teacher Transfer Boards must be established and implemented at zonal, provincial, and line ministry levels."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "2.1",
+      "page": 2,
+      "quote": "மேற்கூறப்பட்ட நோக்கங்கள் மற்றும் எதிர்பார்ப்புகளை நிறைவேற்றுவதற்காக கீழ்க் குறிப்பிடப்பட்ட மட்டங்களில் ஆசிரிய இடமாற்ற சபைகளை உருவாக்கி அமுல்படுத்த வேண்டும்.",
+      "quote_verified": true,
+      "bbox": [
+       0.1255,
+       0.3611,
+       0.8822,
+       0.4077
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-2.3-inter-provincial-board",
+     "kind": "procedural",
+     "title": "Board to Determine Inter-Provincial Transfer Quotas",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "A board comprising Provincial PSC Secretaries, Provincial Directors, National Schools Director, and trade union representatives determines inter-provincial teacher transfer numbers."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "2.3",
+      "page": 2,
+      "quote": "அவ்வவ் மாகாணங்களுக்கிடையிலான இடமாற்றம் மேற்கொள்ள முடியுமான ஆசிரிய இடமாற்ற எண்ணிக்கை குறித்து இணக்கப்பாட்டைப் பெற்றுக்கொள்வதற்காக கல்வி அமைச்சின் ஆசிரிய சேவைக் குழுவினால் நிறுவப்படும் கீழ்க் குறிப்பிடப்பட்ட பிரதிநிதிகள் கொண்ட சபையாகும்.",
+      "quote_verified": true,
+      "bbox": [
+       0.1225,
+       0.4918,
+       0.8786,
+       0.7154
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-2.4-i-tu-representation",
+     "kind": "procedural",
+     "title": "Transfer Board Trade Union Representation Threshold",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Trade unions must represent at least 15% of officers in the relevant department or service to have representation on the transfer board."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "2.4 (i)",
+      "page": 3,
+      "quote": "உரிய (i) திணைக்களத்தின் உத்தியோகத்தர்களின் மொத்த எண்ணிக்கையில் 15% அல்லது அதனை விட சேவையிலுள்ள மொத்த அதிகமான உறுப்பினர்கள் கொண்ட மேற்கூறப்பட்ட திணைக்களத்திற்கு அல்லது சேவைக்குரிய அவ்வவ் தொழிற்சங்கங்கள் மூலம்",
+      "quote_verified": true,
+      "bbox": [
+       0.2457,
+       0.058,
+       0.9179,
+       0.1366
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-2.4-ii-tu-fulltime-rep",
+     "kind": "procedural",
+     "title": "Transfer Board Trade Union Representation with Full-Time Release",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Transfer board representation includes a representative from trade unions whose officers have been released full-time for trade union activities."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "2.4 (ii)",
+      "page": 3,
+      "quote": "முழுமையான காலம் தொழிற்சங்க நடவடிக்கைகளுக்கான உத்தியோகத்தர் விடுவிக்கப்பட்டுள்ள அவ்வவ் தொழிற்சங்கங்களின் அல்லது பிரதிநிதி ஒருவரையும் கொண்டதாக இருக்கவேண்டும்.",
+      "quote_verified": true,
+      "bbox": [
+       0.2106,
+       0.132,
+       0.912,
+       0.198
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-3.1-service-need-reporting",
+     "kind": "procedural",
+     "title": "Reporting of Service-Requirement Transfers to the Board",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Transfers effected urgently on service exigencies must be notified to the Teacher Transfer Board within two weeks."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "3.1",
+      "page": 3,
+      "quote": "தேவையின் அடிப்படையில் மேற்கொள்ளப்படும் ஆசிரியர்களின் இடமாற்றம் தொடர்பாக இரு வாரத்திற்குள் அது குறித்து ஆசிரிய இடமாற்ற சபைக்கு அறிவிக்க வேண்டும்.",
+      "quote_verified": true,
+      "bbox": [
+       0.1071,
+       0.33,
+       0.8959,
+       0.8407
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-3.1-appeals-board-composition",
+     "kind": "procedural",
+     "title": "Composition of the Transfer Appeals Board",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Transfer Appeals Board comprises one officer representing the transfer board, two non-transfer-board staff officers appointed by the head of department, and one trade union representative."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "3.1",
+      "page": 3,
+      "quote": "மேன்முறையிட்டுச் சபையின் உள்ளடக்கம் பாடசாலை சமூகத்திற்கு மேற்கூறப்பட்ட இடமாற்றச் சபையை பிரதிநிதித்துவப்படுத்தும் ஒரு உத்தியோகத்தரையும், திணைக்களப் பொறுப்பாளரினால் பெயரிடப்படும் இடமாற்றச் சபையை பிரதிநிதித்துவப்படுத்தாக இரண்டு பதவிநிலை உத்தியோகத்தர்களையும் தொழிற்சங்க பிரதிநிதி ஒருவரையும் உள்ளடக்கி இருக்க வேண்டும்.",
+      "quote_verified": true,
+      "bbox": [
+       0.116,
+       0.4258,
+       0.8923,
+       0.6461
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-3.1-school-classification",
+     "kind": "school_classification",
+     "title": "Five-Fold Classification of Schools",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "classes": [
+       "more_popular",
+       "popular",
+       "non_popular",
+       "difficult",
+       "very_difficult"
+      ]
+     },
+     "strength": "hard",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "3.1",
+      "page": 3,
+      "quote": "பாடசாலைகள் (i) மிகச் சிறந்த பாடசாலை (ii) சிறந்த பாடசாலை (iii) விருப்பமற்ற பாடசாலை (iv) கஷ்டப் பாடசாலை (v) அதிகஷ்டப் பாடசாலை என 5 வகையின் கீழ் வகைப்படுத்தப்பட்டுள்ளதாக கருத்திற்கொள்ள வேண்டும்.",
+      "quote_verified": true,
+      "bbox": [
+       0.1065,
+       0.4258,
+       0.8792,
+       0.8272
+      ]
+     },
+     "status": "needs_interpretation",
+     "interpretation_note": "Mapped Tamil school classification terms (மிகச் சிறந்த பாடசாலை, சிறந்த பாடசாலை, விருப்பமற்ற பாடசாலை, கஷ்டப் பாடசாலை, அதிகஷ்டப் பாடசாலை) to schema classes (more_popular, popular, non_popular, difficult, very_difficult). Compiler dropped params that school_classification does not use: scope, summary, years, zone_overrides.",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-3.2-min-service-principle",
+     "kind": "procedural",
+     "title": "Requirement to Complete Minimum Service at a School",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "All teachers specified must complete the minimum period of service at a school before being eligible for transfer."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "3.2",
+      "page": 4,
+      "quote": "இலங்கை ஆசிரியர் சேவை பிரமாணக் குறிப்பில் குறிப்பிடப்பட்டுள்ளவாறு ஆசிரிய சேவை பிரமாணக் குறிப்பில் உள்ளடக்கப்பட்டுள்ள நிலையியற் குழுவினால் பெயரிடப்படும் சகல ஆசிரியர்களும் பாடசாலை ஒன்றில் குறைந்தபட்ச சேவைக்காலம் சேவையாற்றியிருக்கவேண்டும்.",
+      "quote_verified": true,
+      "bbox": [
+       0.1344,
+       0.0761,
+       0.8888,
+       0.145
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-3.2-i-min-service-difficult",
+     "kind": "min_service_before_transfer",
+     "title": "Minimum Service in Difficult or Very Difficult Schools",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any",
+      "school_classes": [
+       "difficult",
+       "very_difficult"
+      ]
+     },
+     "params": {
+      "years": 4
+     },
+     "strength": "hard",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "3.2 (i)",
+      "page": 4,
+      "quote": "அதிகஷ்ட பாடசாலை அல்லது கஷ்ட பாடசாலை 04 வருடங்கள் (குறைந்த பட்சம்)",
+      "quote_verified": true,
+      "bbox": [
+       0.1172,
+       0.1467,
+       0.8798,
+       0.1807
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-3.2-i-max-service-congenial",
+     "kind": "max_service_at_station",
+     "title": "Maximum Service at Congenial School",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any",
+      "school_classes": [
+       "popular"
+      ]
+     },
+     "params": {
+      "years": 8
+     },
+     "strength": "hard",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "3.2 (i)",
+      "page": 4,
+      "quote": "விருப்பமான பாடசாலை 08 வருடங்கள் (ஆகக் கூடிய)",
+      "quote_verified": true,
+      "bbox": [
+       0.6151,
+       0.1803,
+       0.856,
+       0.1971
+      ]
+     },
+     "status": "needs_interpretation",
+     "interpretation_note": "Interpreted 'விருப்பமான பாடசாலை' as congenial/popular school (சிறந்த பாடசாலை). Compiler dropped params that max_service_at_station does not use: zone_overrides.",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-3.2-i-min-service-congenial",
+     "kind": "min_service_before_transfer",
+     "title": "Minimum Service at Congenial School",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any",
+      "school_classes": [
+       "popular"
+      ]
+     },
+     "params": {
+      "years": 3
+     },
+     "strength": "hard",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "3.2 (i)",
+      "page": 4,
+      "quote": "விருப்பமான பாடசாலை 08 வருடங்கள் (ஆகக் கூடிய) 03 வருடங்கள் (குறைந்த பட்சம்)",
+      "quote_verified": true,
+      "bbox": [
+       0.6145,
+       0.1467,
+       0.8798,
+       0.1971
+      ]
+     },
+     "status": "needs_interpretation",
+     "interpretation_note": "Interpreted 'விருப்பமான பாடசாலை' as congenial/popular school (சிறந்த பாடசாலை).",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-3.2.ii-max-service-more-popular",
+     "kind": "max_service_at_station",
+     "title": "Maximum service period at more popular schools",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any",
+      "school_classes": [
+       "more_popular"
+      ]
+     },
+     "params": {
+      "years": 6
+     },
+     "strength": "hard",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "3.2 (ii)",
+      "page": 4,
+      "quote": "மிக விருப்பமான பாடசாலை 06 வருடங்கள் (ஆகக் கூடிய)",
+      "quote_verified": true,
+      "bbox": [
+       0.0767,
+       0.1967,
+       0.8554,
+       0.224
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-3.3-hardship-incentive",
+     "kind": "procedural",
+     "title": "Monthly incentive allowance for service in difficult and very difficult schools",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any",
+      "school_classes": [
+       "difficult",
+       "very_difficult"
+      ]
+     },
+     "params": {
+      "summary": "Teachers serving beyond the compulsory service period in difficult or very difficult schools are paid monthly allowances of Rs. 1500 and Rs. 2500 respectively."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "3.3",
+      "page": 4,
+      "quote": "அதிகஷ்ட பாடசாலை ஒன்றின் சேவைக்காக ஆசிரியர் ஒருவருக்கு மாதாந்தம் 2500 ஊக்குவிப்புக் கொடுப்பனவும் கஷ்டப் பாடசாலை ஒன்றின் சேவைக்காக மாதாந்தம் ரூ.1500/- கொடுப்பனவும் செலுத்த வேண்டும்",
+      "quote_verified": true,
+      "bbox": [
+       0.1386,
+       0.3628,
+       0.8941,
+       0.5469
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-3.4.ii-no-involuntary-age-55",
+     "kind": "no_involuntary_transfer",
+     "title": "Exemption from involuntary transfer for teachers over 55",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "condition": "age_over"
+     },
+     "strength": "hard",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "3.4 (ii)",
+      "page": 4,
+      "quote": "55 வயதை தாண்டியுள்ள ஆசிரியர்களுக்கு அவர்களின் கோரிக்கையை தவிர் இடமாற்றங்களை மேற்கொள்ளக்கூடாது.",
+      "quote_verified": true,
+      "bbox": [
+       0.1868,
+       0.5813,
+       0.8977,
+       0.7785
+      ]
+     },
+     "status": "draft",
+     "version": 1,
+     "interpretation_note": "Compiler dropped params that no_involuntary_transfer does not use: points, points_per_year, points_per_year_waited, requires_evidence, school_classes, scope, summary, years, zone_overrides."
+    },
+    {
+     "rule_id": "TTA-3.4.ii-no-involuntary-pregnant",
+     "kind": "no_involuntary_transfer",
+     "title": "Exemption from involuntary transfer for pregnant teachers",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "condition": "pregnant"
+     },
+     "strength": "hard",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "3.4 (ii)",
+      "page": 4,
+      "quote": "கர்ப்பிணித் தாய்மார்கள் தொடர்பாக அவரின் விருப்பின்றி இடமாற்றம் செய்யக்கூடாது.",
+      "quote_verified": true,
+      "bbox": [
+       0.188,
+       0.6389,
+       0.8977,
+       0.8117
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-3.4.v-first-appointment-difficult",
+     "kind": "first_appointment_school_class",
+     "title": "First appointment must be to a difficult or very difficult school",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "school_classes": [
+       "difficult",
+       "very_difficult"
+      ]
+     },
+     "strength": "hard",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "3.4 (v)",
+      "page": 5,
+      "quote": "முதல் நியமனம் கஷ்ட, அதிகஷ்ட, வகைக்குரிய பாடசாலையில் உரிய குறைந்தபட்ச கால எல்லையின் கீழ் அவ்வாறான பாடசாலை வழங்கப்பட வேண்டியதுடன்",
+      "quote_verified": true,
+      "bbox": [
+       0.2183,
+       0.0748,
+       0.9221,
+       0.1181
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-3.4.v-excess-balancing-procedure",
+     "kind": "procedural",
+     "title": "Balancing excess and co-curricular teachers via subject directors committee",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Subject directors committees make recommendations for balancing excess and co-curricular teachers, to be executed by the teacher transfer board."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "3.4 (v)",
+      "page": 5,
+      "quote": "மேலதிக மற்றும் பாட இணை செயற்பாடுகள் கொண்ட ஆசிரியர் சமநிலைப்படுத்தும் பணிகளுக்காக பரிந்துரைகளைப் பெற்றுக்கொள்ள வேண்டியதுடன் அச்சமநிலைப் பணிகள் ஆசிரிய இடமாற்ற சபையினால் மேற்கொள்ள வேண்டும்.",
+      "quote_verified": true,
+      "bbox": [
+       0.1975,
+       0.1307,
+       0.9108,
+       0.4149
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-3.4-vi-appeal-stay",
+     "kind": "procedural",
+     "title": "Teacher remains at current school pending appeal decision",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Transferred teachers who appeal must be allowed to remain at their current school until the appeals board responds, and the appeals board's decision must be issued within one month of the transfer date."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "3.4 (vi)",
+      "page": 5,
+      "quote": "இடமாற்றம் பெற்ற ஆசிரியர் அவ்விடமாற்றத்திற்கு எதிராக முறைப்பாடு சமர்ப்பித்த சந்தர்ப்பத்தில் அம்முறைப்பாட்டுக்கு முறைப்பாட்டு சபையினால் பதில் கிடைக்கும்வரை தற்பொழுது சேவையாற்றும் பாடசாலையில் சேவையாற்ற சந்தர்ப்பம் வழங்கப்பட வேண்டும். மேன்முறையீட்டு சபையின் தீர்மானம் இடமாற்றம் பெற்ற தினம் தொடக்கம் ஒரு மாதத்திற்குள் உரிய ஆசிரியருக்கு வழங்கப்பட வேண்டும்.",
+      "quote_verified": true,
+      "bbox": [
+       0.1315,
+       0.4405,
+       0.8965,
+       0.5275
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-3.4-vii-no-excess-creation",
+     "kind": "no_excess_creation",
+     "title": "Prohibition of creating excess teachers through transfers",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {},
+     "strength": "hard",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "3.4 (vii)",
+      "page": 5,
+      "quote": "பாடசாலைகளில் தொடர்ந்தும் மேலதிக ஆசிரிய எண்ணிக்கை ஏற்படக்கூடியவாறு ஆசிரியர்களை நியமிக்கக்கூடாது.",
+      "quote_verified": true,
+      "bbox": [
+       0.1844,
+       0.5431,
+       0.8888,
+       0.5834
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-4-transfer-timeline",
+     "kind": "procedural",
+     "title": "Annual transfer operational period",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Transfer process must start on May 31 and conclude by November 01 each year, taking effect on January 01 of the following year (except for special circumstances in 2.4)."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "4",
+      "page": 5,
+      "quote": "ஆசிரிய இடமாற்ற செயற்பாடுகள் சகல ஆண்டுகளிலும் மே மாதம் 31ம் திகதி ஆரம்பித்து நவம்பர் மாதம் 01ம் திகதி முடிவுறுத்த வேண்டும். (அடுத்த ஆண்டின் ஜனவரி 01ம் திகதி தொடக்கம் அமுல்படுத்த வேண்டும்)",
+      "quote_verified": true,
+      "bbox": [
+       0.113,
+       0.6263,
+       0.8828,
+       0.6877
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-4.1-annual-transfer-schedule",
+     "kind": "procedural",
+     "title": "Annual teacher transfer schedule and timeline",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Prescribes calendar stages for the annual teacher transfer cycle (data collection, calling applications, transfer board meetings, recommendations, transfer letters, appeals, and appeal decisions)."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "4.1",
+      "page": 5,
+      "quote": "வருடாந்த ஆசிரிய இடமாற்றம் மேற்கொள்ள உரிய கால எல்லை கீழ்க் குறிப்பிடப்பட்டவாறு அமைகின்றது.",
+      "quote_verified": true,
+      "bbox": [
+       0.1142,
+       0.7137,
+       0.8763,
+       0.7709
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    },
+    {
+     "rule_id": "TTA-5-compliance-and-provincial-alignment",
+     "kind": "procedural",
+     "title": "Establishments Code compliance and national policy supremacy",
+     "applies_to": {
+      "service": "Sri Lanka Teachers' Service",
+      "school_scope": "any"
+     },
+     "params": {
+      "summary": "Transfer procedures must align with Chapter III of the Establishments Code and provincial transfer policies must not violate this national policy, effective 2008-01-01."
+     },
+     "strength": "informational",
+     "source": {
+      "document": "NTTP-20-2007-ta",
+      "circular_no": "2007/20",
+      "language": "ta",
+      "clause": "5",
+      "page": 6,
+      "quote": "தாபன விதிக்கோவையின் 03வது வாசகத்தின் ஒழுங்கு விதிகளுக்கமைவாக செயற்பட கொள்கை அடிப்படையில் பின்பற்ற வேண்டும்.",
+      "quote_verified": true,
+      "bbox": [
+       0.0964,
+       0.1358,
+       0.8959,
+       0.1976
+      ]
+     },
+     "status": "draft",
+     "version": 1
+    }
+   ],
+   "rejected_candidates": []
+  }
+ }
+}

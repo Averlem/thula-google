@@ -58,6 +58,15 @@ resource "google_discovery_engine_search_engine" "circulars" {
   }
 }
 
+# The Vertex AI Search service agent reads the PDFs and writes import error reports under search-import-errors/.
+# Granted on this bucket only; without an error location the import tries to create its own bucket.
+resource "google_storage_bucket_iam_member" "search_agent_circulars" {
+  for_each = var.components.search ? toset(["roles/storage.objectViewer", "roles/storage.objectCreator"]) : toset([])
+  bucket   = google_storage_bucket.circulars.name
+  role     = each.value
+  member   = "serviceAccount:${google_project_service_identity.agents["discoveryengine.googleapis.com"].email}"
+}
+
 resource "terraform_data" "search_import" {
   count            = var.components.search ? 1 : 0
   triggers_replace = [for k, o in google_storage_bucket_object.circulars : o.md5hash]
@@ -65,7 +74,7 @@ resource "terraform_data" "search_import" {
   provisioner "local-exec" {
     command = "bash ${local.repo_root}/scripts/search-import.sh ${var.project_id} ${local.loc.vertex_search} ${google_discovery_engine_data_store.circulars[0].data_store_id} gs://${google_storage_bucket.circulars.name}/circulars/*.pdf"
   }
-  depends_on = [google_discovery_engine_search_engine.circulars, google_project_service_identity.agents]
+  depends_on = [google_discovery_engine_search_engine.circulars, google_storage_bucket_iam_member.search_agent_circulars]
 }
 
 # --------------------------------------------------------------------------- Model Armor (prompt, response, upload screening)

@@ -45,15 +45,29 @@ def _keys(node, acc):
 
 
 def test_gemini_schema_is_gemini_friendly():
+    """Flat (no per-kind anyOf): Vertex AI rejected the 15-way union with 400 INVALID_ARGUMENT (found live)."""
+    import json
+
     sch = gemini_rule_schema()
     keys = _keys(sch, set())
-    assert not keys & {"if", "then", "const", "$ref", "$defs", "allOf", "propertyNames", "$schema", "pattern"}
-    variants = sch["properties"]["rules"]["items"]["anyOf"]
-    assert len(variants) == 15
-    hard = next(v for v in variants if v["properties"]["kind"]["enum"] == ["hardship_credit"])
-    assert set(hard["properties"]["params"]["properties"]["points_per_year"]["properties"]) == {
+    assert not keys & {"if", "then", "const", "$ref", "$defs", "allOf", "anyOf", "propertyNames", "$schema", "pattern"}
+    rule = sch["properties"]["rules"]["items"]
+    assert len(rule["properties"]["kind"]["enum"]) == 15
+    params = rule["properties"]["params"]["properties"]
+    assert set(params["points_per_year"]["properties"]) == {
         "more_popular", "popular", "non_popular", "difficult", "very_difficult"}
-    assert all("type" in v["properties"]["strength"] for v in variants)
+    assert "type" in rule["properties"]["strength"]
+    assert len(json.dumps(sch)) < 12000
+
+
+def test_params_of_another_kind_are_dropped_not_rejected(ocr_and_clauses):
+    """The flat schema lets the model fill params of other kinds; they are dropped (and noted), never stored."""
+    ocr, clauses = ocr_and_clauses
+    g = next(x for x in GOLD if x["kind"] == "max_service_at_station")
+    cand = {**g, "params": {**g["params"], "zone_overrides": {}}}
+    accepted, rejected = postprocess([cand], clauses, ocr, "T")
+    assert not rejected and "zone_overrides" not in accepted[0]["params"]
+    assert "zone_overrides" in accepted[0]["interpretation_note"]
 
 
 def test_every_gold_rule_quote_verifies(ocr_and_clauses):
@@ -110,3 +124,11 @@ def test_compile_error_is_recorded(store):
     with pytest.raises(FileNotFoundError):
         run_compile(job, store=store)
     assert store.get("jobs", job)["status"] == "error"
+
+
+def test_age_rule_without_an_age_needs_interpretation(ocr_and_clauses):
+    ocr, clauses = ocr_and_clauses
+    g = next(x for x in GOLD if x["kind"] == "no_involuntary_transfer" and x["params"].get("condition") == "age_over")
+    cand = {**g, "status": "draft", "params": {"condition": "age_over"}}
+    accepted, _ = postprocess([cand], clauses, ocr, "T")
+    assert accepted[0]["status"] == "needs_interpretation" and "age limit" in accepted[0]["interpretation_note"]

@@ -17,10 +17,13 @@ from typing import Any
 
 ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"]
 
-_TOP = re.compile(r"^(\d{1,2})\s*\.\s*(?=[A-Z(])")
+# A clause starts with its number followed by a capital letter, or by a Sinhala or Tamil letter (no case there):
+# the same circular is issued in English, Sinhala and Tamil, and Document AI returns Unicode for all three.
+_START = "A-Z\u0D80-\u0DFF\u0B80-\u0BFF"
+_TOP = re.compile(rf"^(\d{{1,2}})\s*\.\s*(?=[{_START}(])")
 _SUB = re.compile(r"^(\d{1,2})\.(\d{1,2})\.?(?=\s|$)")
-_ROMAN = re.compile(r"^\(?(" + "|".join(sorted(ROMAN, key=len, reverse=True)) + r")\)?(?:\s+|$)(?=[A-Z]|$)")
-_ENUM = re.compile(r"^\d{1,2}\s*\.?\s*[A-Z]")
+_ROMAN = re.compile(r"^\(?(" + "|".join(sorted(ROMAN, key=len, reverse=True)) + rf")\)?\.?(?:\s+|$)(?=[{_START}]|$)")
+_ENUM = re.compile(rf"^\d{{1,2}}\s*\.?\s*[{_START}]")
 _END = re.compile(r"^(copies|copy to)\s*:", re.I)
 
 
