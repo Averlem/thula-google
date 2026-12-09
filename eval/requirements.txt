@@ -1,0 +1,7 @@
+# Extra dependencies for the live evaluations (stub runs need only the API package: pip install -e "api[dev]").
+# Install into the repo venv:  .venv/bin/pip install -r eval/requirements.txt
+#
+# Vertex AI Gen AI evaluation service client (eval/assistant_grounding). Same pin as google-adk 2.16's own "eval"
+# extra (google-cloud-aiplatform[evaluation]>=2.2,<3); 2.2+ ships the agentplatform client whose evals.evaluate the
+# script calls.
+google-cloud-aiplatform[evaluation]>=2.2,<3

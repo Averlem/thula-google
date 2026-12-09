@@ -1,0 +1,795 @@
+{
+ "eval": "assistant_grounding",
+ "at": "2026-12-09T07:32:35+00:00",
+ "mode": "stub",
+ "warning": "STUB: grounding was NOT scored (THULA_AI_MODE is not live); 34 answers came from the retrieval-only offline path (no model), so the citation checks test the pipeline, not Sahaya. Not a reportable number.",
+ "assistant_path": "POST (in-process)/assistant/sahaya/query",
+ "circular": "20/2007 (en)",
+ "dataset": {
+  "file": "data/eval/assistant_grounding_questions.json",
+  "items": 34,
+  "status": [
+   "draft_team_review"
+  ]
+ },
+ "request_errors": 0,
+ "local": {
+  "answerable": 28,
+  "unanswerable": 6,
+  "has_citation_rate": 1.0,
+  "cites_gold_clause_rate": 0.7143,
+  "answer_names_gold_clause_rate": 0.0,
+  "citations_valid_rate": 1.0,
+  "wrongly_abstained": 0,
+  "abstention_rate_unanswerable": 0.0
+ },
+ "grounding": null,
+ "summary": {
+  "mode": "stub",
+  "warning": "STUB: grounding was NOT scored (THULA_AI_MODE is not live); 34 answers came from the retrieval-only offline path (no model), so the citation checks test the pipeline, not Sahaya. Not a reportable number.",
+  "target": 0.9,
+  "grounding_mean": null,
+  "meets_target": null,
+  "request_errors": 0,
+  "answerable": 28,
+  "unanswerable": 6,
+  "has_citation_rate": 1.0,
+  "cites_gold_clause_rate": 0.7143,
+  "answer_names_gold_clause_rate": 0.0,
+  "citations_valid_rate": 1.0,
+  "wrongly_abstained": 0,
+  "abstention_rate_unanswerable": 0.0
+ },
+ "rows": [
+  {
+   "id": "ag-01",
+   "question": "What is the minimum number of years I must serve in a very difficult school?",
+   "answerable": true,
+   "gold": [
+    "3.2"
+   ],
+   "cited": [
+    "3.2",
+    "3.3",
+    "2.3"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 3.2, page 4: \"3.2 Period of Service As indicated in the Minute of Sri Lanka Teachers' Service every teacher is required to serve a minimum compulsory period in a school named by the Standing Committee which has been included in the Teachers' Service Minute. Namely, In a very difficult or difficult school -03 years (Minimum) In a Non-congenial school -04 years (Minimum) And In a congenial school -08 years (Maximum) In a more congenial school -06 years (Maximum) Teachers' period of service should be stipulated as indicated above\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 3.2, page 4] 3.2 Period of Service As indicated in the Minute of Sri Lanka Teachers' Service every teacher is required to serve a minimum compulsory period in a school named by the Standing Committee which has been included in the Teachers' Service Minute. Namely, In a very difficult or difficult school -03 years (Minimum) In a Non-congenial school -04 years (Minimum) And In a congenial school -08 years (Maximum) In a more congenial school -06 years (Maximum) Teachers' period of service should be stipulated as indicated above\n\n[Circular 20/2007, clause 3.3, page 4] 3.3 Inducement for serving in difficult schools Every teacher should complete a compulsory period of service in a school classified above as difficult or very difficult schools and after such compulsory period if a teacher is serving in such very difficult school he will be entitled every year at the rate of one additional salary increment annually so long as he/she is remaining in the school and if the teacher is serving compulsorily in a difficult school he/she will be entitled at the rate of one additional salary increment annually once in two years. In the case of a teacher completing the compulsory period of service in a difficult school without serving in a very difficult school he/she will be entitled after such compulsory period of service to an additional salary increment annually once in two years .The first instance the teacher will be entitled to an additional salary increment in this manner should be the first salary increment stage which comes after the compulsory period of service. For this purpose the inducements provided for teachers in difficult schools under the Circular No. 99/17 dated 27.05.1999 issued by the Secretary of the Ministry of Education and Higher Education should be specially considered.\n\n[Circular 20/2007, clause 2.3, page 2] 2.3 Composition of the Teacher Transfer Board. This should in conformity with the provisions in para 3.5 in Chapter III of the Establishment Code. Namely, 3.5. (a) This Transfer board should consist of, apart from an officer nominated for the Transfer Appeal Board two representatives of the Management ( Namely, Head of Department or Senior Deputy and Staff Officer in charge of establishment work of the Department ) (b) (i) A representative of the Trade Unions of the Department or of the Services of the Department having a membership of over 15% or more the total number of members in that Department OR (ii) A representative of each Trade Union who has been released on full time basis for trade Union work.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": true,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-02",
+   "question": "What is the longest a teacher can stay in a congenial school?",
+   "answerable": true,
+   "gold": [
+    "3.2"
+   ],
+   "cited": [
+    "3.2",
+    "3.3",
+    "3.4 (vi)"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 3.2, page 4: \"3.2 Period of Service As indicated in the Minute of Sri Lanka Teachers' Service every teacher is required to serve a minimum compulsory period in a school named by the Standing Committee which has been included in the Teachers' Service Minute. Namely, In a very difficult or difficult school -03 years (Minimum) In a Non-congenial school -04 years (Minimum) And In a congenial school -08 years (Maximum) In a more congenial school -06 years (Maximum) Teachers' period of service should be stipulated as indicated above\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 3.2, page 4] 3.2 Period of Service As indicated in the Minute of Sri Lanka Teachers' Service every teacher is required to serve a minimum compulsory period in a school named by the Standing Committee which has been included in the Teachers' Service Minute. Namely, In a very difficult or difficult school -03 years (Minimum) In a Non-congenial school -04 years (Minimum) And In a congenial school -08 years (Maximum) In a more congenial school -06 years (Maximum) Teachers' period of service should be stipulated as indicated above\n\n[Circular 20/2007, clause 3.3, page 4] 3.3 Inducement for serving in difficult schools Every teacher should complete a compulsory period of service in a school classified above as difficult or very difficult schools and after such compulsory period if a teacher is serving in such very difficult school he will be entitled every year at the rate of one additional salary increment annually so long as he/she is remaining in the school and if the teacher is serving compulsorily in a difficult school he/she will be entitled at the rate of one additional salary increment annually once in two years. In the case of a teacher completing the compulsory period of service in a difficult school without serving in a very difficult school he/she will be entitled after such compulsory period of service to an additional salary increment annually once in two years .The first instance the teacher will be entitled to an additional salary increment in this manner should be the first salary increment stage which comes after the compulsory period of service. For this purpose the inducements provided for teachers in difficult schools under the Circular No. 99/17 dated 27.05.1999 issued by the Secretary of the Ministry of Education and Higher Education should be specially considered.\n\n[Circular 20/2007, clause 3.4 (vi), page 5] vi In instances where a teacher who has obtained a transfers forwards an appeal against such transfer he/she should be allowed to work in the school serving at present until a decision is made by the Appeal Board.The decision of the Appeal Board should be issued to the teacher within one month from the date of transfer.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": true,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-03",
+   "question": "How many years is the minimum service in a non-congenial school?",
+   "answerable": true,
+   "gold": [
+    "3.2"
+   ],
+   "cited": [
+    "3.2",
+    "3.3",
+    "3.4 (iii)"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 3.2, page 4: \"3.2 Period of Service As indicated in the Minute of Sri Lanka Teachers' Service every teacher is required to serve a minimum compulsory period in a school named by the Standing Committee which has been included in the Teachers' Service Minute. Namely, In a very difficult or difficult school -03 years (Minimum) In a Non-congenial school -04 years (Minimum) And In a congenial school -08 years (Maximum) In a more congenial school -06 years (Maximum) Teachers' period of service should be stipulated as indicated above\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 3.2, page 4] 3.2 Period of Service As indicated in the Minute of Sri Lanka Teachers' Service every teacher is required to serve a minimum compulsory period in a school named by the Standing Committee which has been included in the Teachers' Service Minute. Namely, In a very difficult or difficult school -03 years (Minimum) In a Non-congenial school -04 years (Minimum) And In a congenial school -08 years (Maximum) In a more congenial school -06 years (Maximum) Teachers' period of service should be stipulated as indicated above\n\n[Circular 20/2007, clause 3.3, page 4] 3.3 Inducement for serving in difficult schools Every teacher should complete a compulsory period of service in a school classified above as difficult or very difficult schools and after such compulsory period if a teacher is serving in such very difficult school he will be entitled every year at the rate of one additional salary increment annually so long as he/she is remaining in the school and if the teacher is serving compulsorily in a difficult school he/she will be entitled at the rate of one additional salary increment annually once in two years. In the case of a teacher completing the compulsory period of service in a difficult school without serving in a very difficult school he/she will be entitled after such compulsory period of service to an additional salary increment annually once in two years .The first instance the teacher will be entitled to an additional salary increment in this manner should be the first salary increment stage which comes after the compulsory period of service. For this purpose the inducements provided for teachers in difficult schools under the Circular No. 99/17 dated 27.05.1999 issued by the Secretary of the Ministry of Education and Higher Education should be specially considered.\n\n[Circular 20/2007, clause 3.4 (iii), page 5] iii First appointment The first appoint as a teacher should be given to school under the category of very difficult, difficult or non-congenial schools subject to the relevant minimum period of Service and after the completion of the minimum period of service he will be eligible to obtain a transfer to a school preferred by him.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": true,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-04",
+   "question": "Is there a maximum period of service in a more congenial school, and how long is it?",
+   "answerable": true,
+   "gold": [
+    "3.2"
+   ],
+   "cited": [
+    "3.2",
+    "3.3",
+    "2.4 (i)"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 3.2, page 4: \"3.2 Period of Service As indicated in the Minute of Sri Lanka Teachers' Service every teacher is required to serve a minimum compulsory period in a school named by the Standing Committee which has been included in the Teachers' Service Minute. Namely, In a very difficult or difficult school -03 years (Minimum) In a Non-congenial school -04 years (Minimum) And In a congenial school -08 years (Maximum) In a more congenial school -06 years (Maximum) Teachers' period of service should be stipulated as indicated above\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 3.2, page 4] 3.2 Period of Service As indicated in the Minute of Sri Lanka Teachers' Service every teacher is required to serve a minimum compulsory period in a school named by the Standing Committee which has been included in the Teachers' Service Minute. Namely, In a very difficult or difficult school -03 years (Minimum) In a Non-congenial school -04 years (Minimum) And In a congenial school -08 years (Maximum) In a more congenial school -06 years (Maximum) Teachers' period of service should be stipulated as indicated above\n\n[Circular 20/2007, clause 3.3, page 4] 3.3 Inducement for serving in difficult schools Every teacher should complete a compulsory period of service in a school classified above as difficult or very difficult schools and after such compulsory period if a teacher is serving in such very difficult school he will be entitled every year at the rate of one additional salary increment annually so long as he/she is remaining in the school and if the teacher is serving compulsorily in a difficult school he/she will be entitled at the rate of one additional salary increment annually once in two years. In the case of a teacher completing the compulsory period of service in a difficult school without serving in a very difficult school he/she will be entitled after such compulsory period of service to an additional salary increment annually once in two years .The first instance the teacher will be entitled to an additional salary increment in this manner should be the first salary increment stage which comes after the compulsory period of service. For this purpose the inducements provided for teachers in difficult schools under the Circular No. 99/17 dated 27.05.1999 issued by the Secretary of the Ministry of Education and Higher Education should be specially considered.\n\n[Circular 20/2007, clause 2.4 (i), page 3] (i) Performance of the Transfer Boards in the implementation of the National Teacher Transfer Policy should be in accordance with sections 3.1 and 3.2 in Chapter III of the Establishment Code. However in the case of a transfer to be made owing to any disciplinary action against a teacher or very urgent and specific instances based on exigencies of service or for health reasons upon a request by a teacher( to be established by a Medical Board Report) such transfers should be decided and implemented by the respective authorities. However, the transfers of teachers made on exigencies of services too should be brought to the notice of the Transfer Board concerned within a period of two weeks.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": true,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-05",
+   "question": "I am 57 years old. Can the zonal office transfer me if I did not ask for a transfer?",
+   "answerable": true,
+   "gold": [
+    "3.4 (i)"
+   ],
+   "cited": [
+    "2.1",
+    "3.4 (i)",
+    "2.4 (ii)"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 2.1, page 2: \"2.1 Establishment of Teacher Transfer Boards Teacher Transfer Boards indicated below should be established and implemented at the following levels for the fulfillment of the aims and objectives indicated above. I Zonal Education Office II Provincial Education Office III Line Ministry\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 2.1, page 2] 2.1 Establishment of Teacher Transfer Boards Teacher Transfer Boards indicated below should be established and implemented at the following levels for the fulfillment of the aims and objectives indicated above. I Zonal Education Office II Provincial Education Office III Line Ministry\n\n[Circular 20/2007, clause 3.4 (i), page 4] i Teachers who are over 55 years of age should not be transferred other than upon their requests.\n\n[Circular 20/2007, clause 2.4 (ii), page 3] (ii) Regarding these transfers referred for the awareness of the Transfer Board within 2 weeks in this manner the Transferring authority should submit reasons to establish that the transfer has been made without violating the transfer scheme adopted by the Transfer board. Such transfers may be cancelled in instances where the Transfer Board is not satisfied with the submissions made.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": true,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-06",
+   "question": "I am pregnant. Can I be transferred without my agreement?",
+   "answerable": true,
+   "gold": [
+    "3.4 (ii)"
+   ],
+   "cited": [
+    "3.4 (i)",
+    "3.4 (ii)",
+    "2.4 (i)"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 3.4 (i), page 4: \"i Teachers who are over 55 years of age should not be transferred other than upon their requests.\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 3.4 (i), page 4] i Teachers who are over 55 years of age should not be transferred other than upon their requests.\n\n[Circular 20/2007, clause 3.4 (ii), page 4] ii Transfers requested by teachers on medical grounds should be should be established by recommendation by a Government Medical Board relating to the health condition. Pregnant teachers should not be transferred without their discretion. However when requests are made by pregnant teachers action should be taken based on the facts established by Medical Reports.In addition to the personal health of the teacher the health position of the following family members too can be considered when it is in a position which would directly affect their living together. 1. Spouse 2. Children 3. Parents/parents of the spouse.\n\n[Circular 20/2007, clause 2.4 (i), page 3] (i) Performance of the Transfer Boards in the implementation of the National Teacher Transfer Policy should be in accordance with sections 3.1 and 3.2 in Chapter III of the Establishment Code. However in the case of a transfer to be made owing to any disciplinary action against a teacher or very urgent and specific instances based on exigencies of service or for health reasons upon a request by a teacher( to be established by a Medical Board Report) such transfers should be decided and implemented by the respective authorities. However, the transfers of teachers made on exigencies of services too should be brought to the notice of the Transfer Board concerned within a period of two weeks.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": true,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-07",
+   "question": "What proof do I need for a transfer request on medical grounds?",
+   "answerable": true,
+   "gold": [
+    "3.4 (ii)",
+    "2.4 (i)"
+   ],
+   "cited": [
+    "2.4 (i)",
+    "3.4 (ii)",
+    "preamble"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 2.4 (i), page 3: \"(i) Performance of the Transfer Boards in the implementation of the National Teacher Transfer Policy should be in accordance with sections 3.1 and 3.2 in Chapter III of the Establishment Code. However in the case of a transfer to be made owing to any disciplinary action against a teacher or very urgent and specific instances based on exigencies of service or for health reasons upon a request by a teacher( to be established by a Medical Board Report) such transfers should be decided and implemented by the respective authorities. However, the transfers of teachers made on exigencies of services \"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 2.4 (i), page 3] (i) Performance of the Transfer Boards in the implementation of the National Teacher Transfer Policy should be in accordance with sections 3.1 and 3.2 in Chapter III of the Establishment Code. However in the case of a transfer to be made owing to any disciplinary action against a teacher or very urgent and specific instances based on exigencies of service or for health reasons upon a request by a teacher( to be established by a Medical Board Report) such transfers should be decided and implemented by the respective authorities. However, the transfers of teachers made on exigencies of services too should be brought to the notice of the Transfer Board concerned within a period of two weeks.\n\n[Circular 20/2007, clause 3.4 (ii), page 4] ii Transfers requested by teachers on medical grounds should be should be established by recommendation by a Government Medical Board relating to the health condition. Pregnant teachers should not be transferred without their discretion. However when requests are made by pregnant teachers action should be taken based on the facts established by Medical Reports.In addition to the personal health of the teacher the health position of the following family members too can be considered when it is in a position which would directly affect their living together. 1. Spouse 2. Children 3. Parents/parents of the spouse.\n\n[Circular 20/2007, clause preamble, page 1] Circular No. 2007/20 Date. 2007.12.13 All Provincial Secretaries of Education Provincial Directors of Education Zonal Directors of Education Divisional Directors of Education Principals of all schools and Parivenadhipathis of all Pirivenas National Teacher Transfer Policy Government has decided to formulate a National Teacher Transfer Policy for the fruitful performance of the Educational Process and for the provision of maximum welfare for the students and teachers. Accordingly, a decision has been taken by the Cabinet of Ministers that this National Teacher Transfer Policy should be based on the under mentioned basic factors.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": true,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-08",
+   "question": "Can the illness of my child or my spouse be considered when I ask for a transfer?",
+   "answerable": true,
+   "gold": [
+    "3.4 (ii)"
+   ],
+   "cited": [
+    "2.4 (i)",
+    "2.3",
+    "preamble"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 2.4 (i), page 3: \"(i) Performance of the Transfer Boards in the implementation of the National Teacher Transfer Policy should be in accordance with sections 3.1 and 3.2 in Chapter III of the Establishment Code. However in the case of a transfer to be made owing to any disciplinary action against a teacher or very urgent and specific instances based on exigencies of service or for health reasons upon a request by a teacher( to be established by a Medical Board Report) such transfers should be decided and implemented by the respective authorities. However, the transfers of teachers made on exigencies of services \"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 2.4 (i), page 3] (i) Performance of the Transfer Boards in the implementation of the National Teacher Transfer Policy should be in accordance with sections 3.1 and 3.2 in Chapter III of the Establishment Code. However in the case of a transfer to be made owing to any disciplinary action against a teacher or very urgent and specific instances based on exigencies of service or for health reasons upon a request by a teacher( to be established by a Medical Board Report) such transfers should be decided and implemented by the respective authorities. However, the transfers of teachers made on exigencies of services too should be brought to the notice of the Transfer Board concerned within a period of two weeks.\n\n[Circular 20/2007, clause 2.3, page 2] 2.3 Composition of the Teacher Transfer Board. This should in conformity with the provisions in para 3.5 in Chapter III of the Establishment Code. Namely, 3.5. (a) This Transfer board should consist of, apart from an officer nominated for the Transfer Appeal Board two representatives of the Management ( Namely, Head of Department or Senior Deputy and Staff Officer in charge of establishment work of the Department ) (b) (i) A representative of the Trade Unions of the Department or of the Services of the Department having a membership of over 15% or more the total number of members in that Department OR (ii) A representative of each Trade Union who has been released on full time basis for trade Union work.\n\n[Circular 20/2007, clause preamble, page 1] Circular No. 2007/20 Date. 2007.12.13 All Provincial Secretaries of Education Provincial Directors of Education Zonal Directors of Education Divisional Directors of Education Principals of all schools and Parivenadhipathis of all Pirivenas National Teacher Transfer Policy Government has decided to formulate a National Teacher Transfer Policy for the fruitful performance of the Educational Process and for the provision of maximum welfare for the students and teachers. Accordingly, a decision has been taken by the Cabinet of Ministers that this National Teacher Transfer Policy should be based on the under mentioned basic factors.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": false,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-09",
+   "question": "Which kinds of schools are newly appointed teachers sent to for their first appointment?",
+   "answerable": true,
+   "gold": [
+    "3.4 (iii)"
+   ],
+   "cited": [
+    "3.4 (iii)",
+    "preamble",
+    "2.2"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 3.4 (iii), page 5: \"iii First appointment The first appoint as a teacher should be given to school under the category of very difficult, difficult or non-congenial schools subject to the relevant minimum period of Service and after the completion of the minimum period of service he will be eligible to obtain a transfer to a school preferred by him.\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 3.4 (iii), page 5] iii First appointment The first appoint as a teacher should be given to school under the category of very difficult, difficult or non-congenial schools subject to the relevant minimum period of Service and after the completion of the minimum period of service he will be eligible to obtain a transfer to a school preferred by him.\n\n[Circular 20/2007, clause preamble, page 1] Circular No. 2007/20 Date. 2007.12.13 All Provincial Secretaries of Education Provincial Directors of Education Zonal Directors of Education Divisional Directors of Education Principals of all schools and Parivenadhipathis of all Pirivenas National Teacher Transfer Policy Government has decided to formulate a National Teacher Transfer Policy for the fruitful performance of the Educational Process and for the provision of maximum welfare for the students and teachers. Accordingly, a decision has been taken by the Cabinet of Ministers that this National Teacher Transfer Policy should be based on the under mentioned basic factors.\n\n[Circular 20/2007, clause 2.2, page 2] 2.2 Board for the determination of the number of the Inter Provincial Teacher transfers Here the Board for the determination of the number of Inter Provincial teacher transfer means a Board consisting of the following members convened by the Teacher Cadre Committee of the Ministry of Education for obtaining the concurrence for the number of teacher transfers that could be exchanged among the various Provinces in effecting Provincial Teacher transfers. 1 Secretaries of all Provincial Public Service Commissions or their representatives 2.Secretary of the Finance Commission or his representative 3.Provincial Director of Education or his representative 4.Proincial Secretary of Education or his representative 5.Director , National Schools or his representative 6.Trade Union representatives who represent Teachers' Transfer Boards. This Board should determine the number of teachers that could be exchanged among each Province according to their categories. Thereafter, Provincial Director of Education should obtain recommendations from the teacher Transfer Boards for the transfers relating to the respective numbers and submit them to the Provincial Public Service Commission.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": true,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-10",
+   "question": "After my first appointment, when can I ask for a transfer to a school I prefer?",
+   "answerable": true,
+   "gold": [
+    "3.4 (iii)"
+   ],
+   "cited": [
+    "3.4 (iii)",
+    "2.4 (i)",
+    "3.2"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 3.4 (iii), page 5: \"iii First appointment The first appoint as a teacher should be given to school under the category of very difficult, difficult or non-congenial schools subject to the relevant minimum period of Service and after the completion of the minimum period of service he will be eligible to obtain a transfer to a school preferred by him.\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 3.4 (iii), page 5] iii First appointment The first appoint as a teacher should be given to school under the category of very difficult, difficult or non-congenial schools subject to the relevant minimum period of Service and after the completion of the minimum period of service he will be eligible to obtain a transfer to a school preferred by him.\n\n[Circular 20/2007, clause 2.4 (i), page 3] (i) Performance of the Transfer Boards in the implementation of the National Teacher Transfer Policy should be in accordance with sections 3.1 and 3.2 in Chapter III of the Establishment Code. However in the case of a transfer to be made owing to any disciplinary action against a teacher or very urgent and specific instances based on exigencies of service or for health reasons upon a request by a teacher( to be established by a Medical Board Report) such transfers should be decided and implemented by the respective authorities. However, the transfers of teachers made on exigencies of services too should be brought to the notice of the Transfer Board concerned within a period of two weeks.\n\n[Circular 20/2007, clause 3.2, page 4] 3.2 Period of Service As indicated in the Minute of Sri Lanka Teachers' Service every teacher is required to serve a minimum compulsory period in a school named by the Standing Committee which has been included in the Teachers' Service Minute. Namely, In a very difficult or difficult school -03 years (Minimum) In a Non-congenial school -04 years (Minimum) And In a congenial school -08 years (Maximum) In a more congenial school -06 years (Maximum) Teachers' period of service should be stipulated as indicated above",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": true,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-11",
+   "question": "If I appeal against my transfer, do I have to move to the new school before the appeal is decided?",
+   "answerable": true,
+   "gold": [
+    "3.4 (vi)"
+   ],
+   "cited": [
+    "3.4 (vi)",
+    "3.4 (iii)",
+    "2.4 (i)"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 3.4 (vi), page 5: \"vi In instances where a teacher who has obtained a transfers forwards an appeal against such transfer he/she should be allowed to work in the school serving at present until a decision is made by the Appeal Board.The decision of the Appeal Board should be issued to the teacher within one month from the date of transfer.\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 3.4 (vi), page 5] vi In instances where a teacher who has obtained a transfers forwards an appeal against such transfer he/she should be allowed to work in the school serving at present until a decision is made by the Appeal Board.The decision of the Appeal Board should be issued to the teacher within one month from the date of transfer.\n\n[Circular 20/2007, clause 3.4 (iii), page 5] iii First appointment The first appoint as a teacher should be given to school under the category of very difficult, difficult or non-congenial schools subject to the relevant minimum period of Service and after the completion of the minimum period of service he will be eligible to obtain a transfer to a school preferred by him.\n\n[Circular 20/2007, clause 2.4 (i), page 3] (i) Performance of the Transfer Boards in the implementation of the National Teacher Transfer Policy should be in accordance with sections 3.1 and 3.2 in Chapter III of the Establishment Code. However in the case of a transfer to be made owing to any disciplinary action against a teacher or very urgent and specific instances based on exigencies of service or for health reasons upon a request by a teacher( to be established by a Medical Board Report) such transfers should be decided and implemented by the respective authorities. However, the transfers of teachers made on exigencies of services too should be brought to the notice of the Transfer Board concerned within a period of two weeks.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": true,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-12",
+   "question": "How long does the Appeal Board have to give me its decision on my transfer appeal?",
+   "answerable": true,
+   "gold": [
+    "3.4 (vi)"
+   ],
+   "cited": [
+    "3.4 (vi)",
+    "2.5",
+    "3.4 (v)"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 3.4 (vi), page 5: \"vi In instances where a teacher who has obtained a transfers forwards an appeal against such transfer he/she should be allowed to work in the school serving at present until a decision is made by the Appeal Board.The decision of the Appeal Board should be issued to the teacher within one month from the date of transfer.\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 3.4 (vi), page 5] vi In instances where a teacher who has obtained a transfers forwards an appeal against such transfer he/she should be allowed to work in the school serving at present until a decision is made by the Appeal Board.The decision of the Appeal Board should be issued to the teacher within one month from the date of transfer.\n\n[Circular 20/2007, clause 2.5, page 3] 2.5 Composition of the Appeal Board. The Appeal Board should consist of one officer who represented the Transfer Board, 2 staff officers nominated by the Head of the Department who did not represent the Transfer board and Trade Union representatives.\n\n[Circular 20/2007, clause 3.4 (v), page 5] v Excess and subject wise balancing of teachers /transfers should be done by the Teacher Transfer Board and the methodology of identifying the excess should be included in the scheme prepared by the Transfer Board. Balancing of excess teachers according to subjects should be made based on an information note prepared by the principle and the excess teacher. Transfer should be granted by the Teacher Transfer board after considering such details and the teacher should be provided with the opportunity to submit an appeal for this purpose.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": true,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-13",
+   "question": "Who sits on the Appeal Board for teacher transfers?",
+   "answerable": true,
+   "gold": [
+    "2.5"
+   ],
+   "cited": [
+    "2.5",
+    "4.1",
+    "3.4 (vi)"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 2.5, page 3: \"2.5 Composition of the Appeal Board. The Appeal Board should consist of one officer who represented the Transfer Board, 2 staff officers nominated by the Head of the Department who did not represent the Transfer board and Trade Union representatives.\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 2.5, page 3] 2.5 Composition of the Appeal Board. The Appeal Board should consist of one officer who represented the Transfer Board, 2 staff officers nominated by the Head of the Department who did not represent the Transfer board and Trade Union representatives.\n\n[Circular 20/2007, clause 4.1, page 5] 4.1 Time Frame relevant to the Teacher Transfer process Periods relating to annual teacher transfers are indicated below. Reason | Periods 1Collection of all details relevant for teacher transfers | Before 31st May 2.Call for applications for transfers | Between 01 June-30th June 3.Transfer Board meeting | Between 01 June –31 July 4.Obtain Transfer Board Recommendation | Between 01 Aug.-15 Aug. 5.Issue Transfer letters | Between 15 Sept.-30 Sept 6.Acceptance of appeals | Between 01 Oct.-15 Oct 7.Obtain Appeal Board Decisions | Before 01st. Nov. Other than the annual teacher transfers, the transfers in the special instances indicated at 2.4 above may be done efficiently and deviating from the above time frame without prejudice to the basic factors based on the National Teacher Transfer Policy\n\n[Circular 20/2007, clause 3.4 (vi), page 5] vi In instances where a teacher who has obtained a transfers forwards an appeal against such transfer he/she should be allowed to work in the school serving at present until a decision is made by the Appeal Board.The decision of the Appeal Board should be issued to the teacher within one month from the date of transfer.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": true,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-14",
+   "question": "Who are the members of a Teacher Transfer Board?",
+   "answerable": true,
+   "gold": [
+    "2.3"
+   ],
+   "cited": [
+    "2.5",
+    "3.4 (vi)",
+    "2.4 (i)"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 2.5, page 3: \"2.5 Composition of the Appeal Board. The Appeal Board should consist of one officer who represented the Transfer Board, 2 staff officers nominated by the Head of the Department who did not represent the Transfer board and Trade Union representatives.\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 2.5, page 3] 2.5 Composition of the Appeal Board. The Appeal Board should consist of one officer who represented the Transfer Board, 2 staff officers nominated by the Head of the Department who did not represent the Transfer board and Trade Union representatives.\n\n[Circular 20/2007, clause 3.4 (vi), page 5] vi In instances where a teacher who has obtained a transfers forwards an appeal against such transfer he/she should be allowed to work in the school serving at present until a decision is made by the Appeal Board.The decision of the Appeal Board should be issued to the teacher within one month from the date of transfer.\n\n[Circular 20/2007, clause 2.4 (i), page 3] (i) Performance of the Transfer Boards in the implementation of the National Teacher Transfer Policy should be in accordance with sections 3.1 and 3.2 in Chapter III of the Establishment Code. However in the case of a transfer to be made owing to any disciplinary action against a teacher or very urgent and specific instances based on exigencies of service or for health reasons upon a request by a teacher( to be established by a Medical Board Report) such transfers should be decided and implemented by the respective authorities. However, the transfers of teachers made on exigencies of services too should be brought to the notice of the Transfer Board concerned within a period of two weeks.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": false,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-15",
+   "question": "At which levels are Teacher Transfer Boards set up?",
+   "answerable": true,
+   "gold": [
+    "2.1"
+   ],
+   "cited": [
+    "2",
+    "2.4",
+    "3.4 (iv)"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 2, page 2: \"2. Teacher Transfer Boards\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 2, page 2] 2. Teacher Transfer Boards\n\n[Circular 20/2007, clause 2.4, page 3] 2.4 Performance of the Teacher Transfer Boards.\n\n[Circular 20/2007, clause 3.4 (iv), page 5] iv Subject to the theorem of this National Teacher Transfer Policy every Teacher Transfer Board should prepare a Scheme relevant to their functions and to act under such policies.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": false,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-16",
+   "question": "When are applications for the annual teacher transfers called?",
+   "answerable": true,
+   "gold": [
+    "4.1"
+   ],
+   "cited": [
+    "4.1",
+    "2.2",
+    "1.5"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 4.1, page 5: \"4.1 Time Frame relevant to the Teacher Transfer process Periods relating to annual teacher transfers are indicated below. Reason | Periods 1Collection of all details relevant for teacher transfers | Before 31st May 2.Call for applications for transfers | Between 01 June-30th June 3.Transfer Board meeting | Between 01 June –31 July 4.Obtain Transfer Board Recommendation | Between 01 Aug.-15 Aug. 5.Issue Transfer letters | Between 15 Sept.-30 Sept 6.Acceptance of appeals | Between 01 Oct.-15 Oct 7.Obtain Appeal Board Decisions | Before 01st. Nov. Other than the annual teacher transfers, the tran\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 4.1, page 5] 4.1 Time Frame relevant to the Teacher Transfer process Periods relating to annual teacher transfers are indicated below. Reason | Periods 1Collection of all details relevant for teacher transfers | Before 31st May 2.Call for applications for transfers | Between 01 June-30th June 3.Transfer Board meeting | Between 01 June –31 July 4.Obtain Transfer Board Recommendation | Between 01 Aug.-15 Aug. 5.Issue Transfer letters | Between 15 Sept.-30 Sept 6.Acceptance of appeals | Between 01 Oct.-15 Oct 7.Obtain Appeal Board Decisions | Before 01st. Nov. Other than the annual teacher transfers, the transfers in the special instances indicated at 2.4 above may be done efficiently and deviating from the above time frame without prejudice to the basic factors based on the National Teacher Transfer Policy\n\n[Circular 20/2007, clause 2.2, page 2] 2.2 Board for the determination of the number of the Inter Provincial Teacher transfers Here the Board for the determination of the number of Inter Provincial teacher transfer means a Board consisting of the following members convened by the Teacher Cadre Committee of the Ministry of Education for obtaining the concurrence for the number of teacher transfers that could be exchanged among the various Provinces in effecting Provincial Teacher transfers. 1 Secretaries of all Provincial Public Service Commissions or their representatives 2.Secretary of the Finance Commission or his representative 3.Provincial Director of Education or his representative 4.Proincial Secretary of Education or his representative 5.Director , National Schools or his representative 6.Trade Union representatives who represent Teachers' Transfer Boards. This Board should determine the number of teachers that could be exchanged among each Province according to their categories. Thereafter, Provincial Director of Education should obtain recommendations from the teacher Transfer Boards for the transfers relating to the respective numbers and submit them to the Provincial Public Service Commission.\n\n[Circular 20/2007, clause 1.5, page 1] 1.5 Regarding the human resources which are limited to a certain area and a school the teacher Transfer Policy should ensure that such human resources in teachers' service are equally and reasonably distributed for the benefit of the community living in other areas in the island.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": true,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-17",
+   "question": "When are transfer letters issued to teachers?",
+   "answerable": true,
+   "gold": [
+    "4.1"
+   ],
+   "cited": [
+    "3.4 (iv)",
+    "1.3",
+    "3"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 3.4 (iv), page 5: \"iv Subject to the theorem of this National Teacher Transfer Policy every Teacher Transfer Board should prepare a Scheme relevant to their functions and to act under such policies.\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 3.4 (iv), page 5] iv Subject to the theorem of this National Teacher Transfer Policy every Teacher Transfer Board should prepare a Scheme relevant to their functions and to act under such policies.\n\n[Circular 20/2007, clause 1.3, page 1] 1.3 Teacher Transfer Policy should be prepared in a manner to ensure the confidence relating to teachers employment security and to safeguard their academic independence and to be freed from undue fear for un-reasonable transfers and whereby they could derive maximum job satisfaction.\n\n[Circular 20/2007, clause 3, page 3] 3.Special reasons/facts to be considered in the implementation of Teacher transfer Policy Special attention should be drawn to the following reasons/factors in implementing the transfers of teachers.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": false,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-18",
+   "question": "During which dates can I submit an appeal against an annual transfer?",
+   "answerable": true,
+   "gold": [
+    "4.1"
+   ],
+   "cited": [
+    "1",
+    "3.4 (i)",
+    "3.4 (v)"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 1, page 1: \"1. National Teacher Transfer Policy should be based on the following basic factors.\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 1, page 1] 1. National Teacher Transfer Policy should be based on the following basic factors.\n\n[Circular 20/2007, clause 3.4 (i), page 4] i Teachers who are over 55 years of age should not be transferred other than upon their requests.\n\n[Circular 20/2007, clause 3.4 (v), page 5] v Excess and subject wise balancing of teachers /transfers should be done by the Teacher Transfer Board and the methodology of identifying the excess should be included in the scheme prepared by the Transfer Board. Balancing of excess teachers according to subjects should be made based on an information note prepared by the principle and the excess teacher. Transfer should be granted by the Teacher Transfer board after considering such details and the teacher should be provided with the opportunity to submit an appeal for this purpose.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": false,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-19",
+   "question": "When does the annual transfer process start and when must it be completed?",
+   "answerable": true,
+   "gold": [
+    "4",
+    "4.1"
+   ],
+   "cited": [
+    "3.4 (v)",
+    "2.4 (ii)",
+    "2.5"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 3.4 (v), page 5: \"v Excess and subject wise balancing of teachers /transfers should be done by the Teacher Transfer Board and the methodology of identifying the excess should be included in the scheme prepared by the Transfer Board. Balancing of excess teachers according to subjects should be made based on an information note prepared by the principle and the excess teacher. Transfer should be granted by the Teacher Transfer board after considering such details and the teacher should be provided with the opportunity to submit an appeal for this purpose.\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 3.4 (v), page 5] v Excess and subject wise balancing of teachers /transfers should be done by the Teacher Transfer Board and the methodology of identifying the excess should be included in the scheme prepared by the Transfer Board. Balancing of excess teachers according to subjects should be made based on an information note prepared by the principle and the excess teacher. Transfer should be granted by the Teacher Transfer board after considering such details and the teacher should be provided with the opportunity to submit an appeal for this purpose.\n\n[Circular 20/2007, clause 2.4 (ii), page 3] (ii) Regarding these transfers referred for the awareness of the Transfer Board within 2 weeks in this manner the Transferring authority should submit reasons to establish that the transfer has been made without violating the transfer scheme adopted by the Transfer board. Such transfers may be cancelled in instances where the Transfer Board is not satisfied with the submissions made.\n\n[Circular 20/2007, clause 2.5, page 3] 2.5 Composition of the Appeal Board. The Appeal Board should consist of one officer who represented the Transfer Board, 2 staff officers nominated by the Head of the Department who did not represent the Transfer board and Trade Union representatives.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": false,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-20",
+   "question": "From when do annual transfers take effect?",
+   "answerable": true,
+   "gold": [
+    "4"
+   ],
+   "cited": [
+    "4.1",
+    "6",
+    "1.3"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 4.1, page 5: \"4.1 Time Frame relevant to the Teacher Transfer process Periods relating to annual teacher transfers are indicated below. Reason | Periods 1Collection of all details relevant for teacher transfers | Before 31st May 2.Call for applications for transfers | Between 01 June-30th June 3.Transfer Board meeting | Between 01 June –31 July 4.Obtain Transfer Board Recommendation | Between 01 Aug.-15 Aug. 5.Issue Transfer letters | Between 15 Sept.-30 Sept 6.Acceptance of appeals | Between 01 Oct.-15 Oct 7.Obtain Appeal Board Decisions | Before 01st. Nov. Other than the annual teacher transfers, the tran\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 4.1, page 5] 4.1 Time Frame relevant to the Teacher Transfer process Periods relating to annual teacher transfers are indicated below. Reason | Periods 1Collection of all details relevant for teacher transfers | Before 31st May 2.Call for applications for transfers | Between 01 June-30th June 3.Transfer Board meeting | Between 01 June –31 July 4.Obtain Transfer Board Recommendation | Between 01 Aug.-15 Aug. 5.Issue Transfer letters | Between 15 Sept.-30 Sept 6.Acceptance of appeals | Between 01 Oct.-15 Oct 7.Obtain Appeal Board Decisions | Before 01st. Nov. Other than the annual teacher transfers, the transfers in the special instances indicated at 2.4 above may be done efficiently and deviating from the above time frame without prejudice to the basic factors based on the National Teacher Transfer Policy\n\n[Circular 20/2007, clause 6, page 6] 6. This National Teacher Transfer Policy should be enforced effective from 01.01.2007.Accordingly it is notified that every officer handling teachers' transfers should take action in terms of this Policy.\n\n[Circular 20/2007, clause 1.3, page 1] 1.3 Teacher Transfer Policy should be prepared in a manner to ensure the confidence relating to teachers employment security and to safeguard their academic independence and to be freed from undue fear for un-reasonable transfers and whereby they could derive maximum job satisfaction.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": false,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-21",
+   "question": "Do I get an extra salary increment if I keep serving in a very difficult school after the compulsory period?",
+   "answerable": true,
+   "gold": [
+    "3.3"
+   ],
+   "cited": [
+    "3.3",
+    "3.2",
+    "3.4 (vi)"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 3.3, page 4: \"3.3 Inducement for serving in difficult schools Every teacher should complete a compulsory period of service in a school classified above as difficult or very difficult schools and after such compulsory period if a teacher is serving in such very difficult school he will be entitled every year at the rate of one additional salary increment annually so long as he/she is remaining in the school and if the teacher is serving compulsorily in a difficult school he/she will be entitled at the rate of one additional salary increment annually once in two years. In the case of a teacher completing the \"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 3.3, page 4] 3.3 Inducement for serving in difficult schools Every teacher should complete a compulsory period of service in a school classified above as difficult or very difficult schools and after such compulsory period if a teacher is serving in such very difficult school he will be entitled every year at the rate of one additional salary increment annually so long as he/she is remaining in the school and if the teacher is serving compulsorily in a difficult school he/she will be entitled at the rate of one additional salary increment annually once in two years. In the case of a teacher completing the compulsory period of service in a difficult school without serving in a very difficult school he/she will be entitled after such compulsory period of service to an additional salary increment annually once in two years .The first instance the teacher will be entitled to an additional salary increment in this manner should be the first salary increment stage which comes after the compulsory period of service. For this purpose the inducements provided for teachers in difficult schools under the Circular No. 99/17 dated 27.05.1999 issued by the Secretary of the Ministry of Education and Higher Education should be specially considered.\n\n[Circular 20/2007, clause 3.2, page 4] 3.2 Period of Service As indicated in the Minute of Sri Lanka Teachers' Service every teacher is required to serve a minimum compulsory period in a school named by the Standing Committee which has been included in the Teachers' Service Minute. Namely, In a very difficult or difficult school -03 years (Minimum) In a Non-congenial school -04 years (Minimum) And In a congenial school -08 years (Maximum) In a more congenial school -06 years (Maximum) Teachers' period of service should be stipulated as indicated above\n\n[Circular 20/2007, clause 3.4 (vi), page 5] vi In instances where a teacher who has obtained a transfers forwards an appeal against such transfer he/she should be allowed to work in the school serving at present until a decision is made by the Appeal Board.The decision of the Appeal Board should be issued to the teacher within one month from the date of transfer.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": true,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-22",
+   "question": "How often is the additional salary increment given to a teacher in a difficult school?",
+   "answerable": true,
+   "gold": [
+    "3.3"
+   ],
+   "cited": [
+    "3.3",
+    "3.2",
+    "3.4 (vi)"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 3.3, page 4: \"3.3 Inducement for serving in difficult schools Every teacher should complete a compulsory period of service in a school classified above as difficult or very difficult schools and after such compulsory period if a teacher is serving in such very difficult school he will be entitled every year at the rate of one additional salary increment annually so long as he/she is remaining in the school and if the teacher is serving compulsorily in a difficult school he/she will be entitled at the rate of one additional salary increment annually once in two years. In the case of a teacher completing the \"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 3.3, page 4] 3.3 Inducement for serving in difficult schools Every teacher should complete a compulsory period of service in a school classified above as difficult or very difficult schools and after such compulsory period if a teacher is serving in such very difficult school he will be entitled every year at the rate of one additional salary increment annually so long as he/she is remaining in the school and if the teacher is serving compulsorily in a difficult school he/she will be entitled at the rate of one additional salary increment annually once in two years. In the case of a teacher completing the compulsory period of service in a difficult school without serving in a very difficult school he/she will be entitled after such compulsory period of service to an additional salary increment annually once in two years .The first instance the teacher will be entitled to an additional salary increment in this manner should be the first salary increment stage which comes after the compulsory period of service. For this purpose the inducements provided for teachers in difficult schools under the Circular No. 99/17 dated 27.05.1999 issued by the Secretary of the Ministry of Education and Higher Education should be specially considered.\n\n[Circular 20/2007, clause 3.2, page 4] 3.2 Period of Service As indicated in the Minute of Sri Lanka Teachers' Service every teacher is required to serve a minimum compulsory period in a school named by the Standing Committee which has been included in the Teachers' Service Minute. Namely, In a very difficult or difficult school -03 years (Minimum) In a Non-congenial school -04 years (Minimum) And In a congenial school -08 years (Maximum) In a more congenial school -06 years (Maximum) Teachers' period of service should be stipulated as indicated above\n\n[Circular 20/2007, clause 3.4 (vi), page 5] vi In instances where a teacher who has obtained a transfers forwards an appeal against such transfer he/she should be allowed to work in the school serving at present until a decision is made by the Appeal Board.The decision of the Appeal Board should be issued to the teacher within one month from the date of transfer.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": true,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-23",
+   "question": "Into which categories are schools classified for transfers?",
+   "answerable": true,
+   "gold": [
+    "3.1"
+   ],
+   "cited": [
+    "3.1",
+    "4.1",
+    "1.1"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 3.1, page 3: \"3.1 School Classification. i More popular schools ii Popular schools iii Non-popular schools iv Difficult schools v Very difficult schools It should be considered that schools are classified under the above 5 categories. Likewise, the school classifications made by the Transfer Board on timely basis according to the requirements of implementing the National Teacher Transfer Policy should be applied at the various instances.\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 3.1, page 3] 3.1 School Classification. i More popular schools ii Popular schools iii Non-popular schools iv Difficult schools v Very difficult schools It should be considered that schools are classified under the above 5 categories. Likewise, the school classifications made by the Transfer Board on timely basis according to the requirements of implementing the National Teacher Transfer Policy should be applied at the various instances.\n\n[Circular 20/2007, clause 4.1, page 5] 4.1 Time Frame relevant to the Teacher Transfer process Periods relating to annual teacher transfers are indicated below. Reason | Periods 1Collection of all details relevant for teacher transfers | Before 31st May 2.Call for applications for transfers | Between 01 June-30th June 3.Transfer Board meeting | Between 01 June –31 July 4.Obtain Transfer Board Recommendation | Between 01 Aug.-15 Aug. 5.Issue Transfer letters | Between 15 Sept.-30 Sept 6.Acceptance of appeals | Between 01 Oct.-15 Oct 7.Obtain Appeal Board Decisions | Before 01st. Nov. Other than the annual teacher transfers, the transfers in the special instances indicated at 2.4 above may be done efficiently and deviating from the above time frame without prejudice to the basic factors based on the National Teacher Transfer Policy\n\n[Circular 20/2007, clause 1.1, page 1] 1.1 Priority should be given for the students' requirements in providing transfers for teachers as education should always student centered.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": true,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-24",
+   "question": "How is it decided that a teacher is in excess at a school?",
+   "answerable": true,
+   "gold": [
+    "3.4 (vii)",
+    "3.4 (v)"
+   ],
+   "cited": [
+    "3.2",
+    "3.4 (vi)",
+    "3.3"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 3.2, page 4: \"3.2 Period of Service As indicated in the Minute of Sri Lanka Teachers' Service every teacher is required to serve a minimum compulsory period in a school named by the Standing Committee which has been included in the Teachers' Service Minute. Namely, In a very difficult or difficult school -03 years (Minimum) In a Non-congenial school -04 years (Minimum) And In a congenial school -08 years (Maximum) In a more congenial school -06 years (Maximum) Teachers' period of service should be stipulated as indicated above\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 3.2, page 4] 3.2 Period of Service As indicated in the Minute of Sri Lanka Teachers' Service every teacher is required to serve a minimum compulsory period in a school named by the Standing Committee which has been included in the Teachers' Service Minute. Namely, In a very difficult or difficult school -03 years (Minimum) In a Non-congenial school -04 years (Minimum) And In a congenial school -08 years (Maximum) In a more congenial school -06 years (Maximum) Teachers' period of service should be stipulated as indicated above\n\n[Circular 20/2007, clause 3.4 (vi), page 5] vi In instances where a teacher who has obtained a transfers forwards an appeal against such transfer he/she should be allowed to work in the school serving at present until a decision is made by the Appeal Board.The decision of the Appeal Board should be issued to the teacher within one month from the date of transfer.\n\n[Circular 20/2007, clause 3.3, page 4] 3.3 Inducement for serving in difficult schools Every teacher should complete a compulsory period of service in a school classified above as difficult or very difficult schools and after such compulsory period if a teacher is serving in such very difficult school he will be entitled every year at the rate of one additional salary increment annually so long as he/she is remaining in the school and if the teacher is serving compulsorily in a difficult school he/she will be entitled at the rate of one additional salary increment annually once in two years. In the case of a teacher completing the compulsory period of service in a difficult school without serving in a very difficult school he/she will be entitled after such compulsory period of service to an additional salary increment annually once in two years .The first instance the teacher will be entitled to an additional salary increment in this manner should be the first salary increment stage which comes after the compulsory period of service. For this purpose the inducements provided for teachers in difficult schools under the Circular No. 99/17 dated 27.05.1999 issued by the Secretary of the Ministry of Education and Higher Education should be specially considered.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": false,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-25",
+   "question": "If I am moved as an excess teacher, can I appeal?",
+   "answerable": true,
+   "gold": [
+    "3.4 (v)"
+   ],
+   "cited": [
+    "3.4 (i)",
+    "3.4 (v)",
+    "1.4"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 3.4 (i), page 4: \"i Teachers who are over 55 years of age should not be transferred other than upon their requests.\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 3.4 (i), page 4] i Teachers who are over 55 years of age should not be transferred other than upon their requests.\n\n[Circular 20/2007, clause 3.4 (v), page 5] v Excess and subject wise balancing of teachers /transfers should be done by the Teacher Transfer Board and the methodology of identifying the excess should be included in the scheme prepared by the Transfer Board. Balancing of excess teachers according to subjects should be made based on an information note prepared by the principle and the excess teacher. Transfer should be granted by the Teacher Transfer board after considering such details and the teacher should be provided with the opportunity to submit an appeal for this purpose.\n\n[Circular 20/2007, clause 1.4, page 1] 1.4 Minimizing as far as possible the disparities found area wise in education and maintaining the student based learning teaching process continuously and without any interruption should be a basic objective of the Teacher Transfer Policy.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": true,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-26",
+   "question": "Can a transfer for disciplinary reasons be made without waiting for the Transfer Board?",
+   "answerable": true,
+   "gold": [
+    "2.4 (i)"
+   ],
+   "cited": [
+    "2.4 (ii)",
+    "2.4 (i)",
+    "3.4 (vi)"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 2.4 (ii), page 3: \"(ii) Regarding these transfers referred for the awareness of the Transfer Board within 2 weeks in this manner the Transferring authority should submit reasons to establish that the transfer has been made without violating the transfer scheme adopted by the Transfer board. Such transfers may be cancelled in instances where the Transfer Board is not satisfied with the submissions made.\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 2.4 (ii), page 3] (ii) Regarding these transfers referred for the awareness of the Transfer Board within 2 weeks in this manner the Transferring authority should submit reasons to establish that the transfer has been made without violating the transfer scheme adopted by the Transfer board. Such transfers may be cancelled in instances where the Transfer Board is not satisfied with the submissions made.\n\n[Circular 20/2007, clause 2.4 (i), page 3] (i) Performance of the Transfer Boards in the implementation of the National Teacher Transfer Policy should be in accordance with sections 3.1 and 3.2 in Chapter III of the Establishment Code. However in the case of a transfer to be made owing to any disciplinary action against a teacher or very urgent and specific instances based on exigencies of service or for health reasons upon a request by a teacher( to be established by a Medical Board Report) such transfers should be decided and implemented by the respective authorities. However, the transfers of teachers made on exigencies of services too should be brought to the notice of the Transfer Board concerned within a period of two weeks.\n\n[Circular 20/2007, clause 3.4 (vi), page 5] vi In instances where a teacher who has obtained a transfers forwards an appeal against such transfer he/she should be allowed to work in the school serving at present until a decision is made by the Appeal Board.The decision of the Appeal Board should be issued to the teacher within one month from the date of transfer.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": true,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-27",
+   "question": "How soon must the Transfer Board be told about a transfer made on exigencies of service?",
+   "answerable": true,
+   "gold": [
+    "2.4 (i)",
+    "2.4 (ii)"
+   ],
+   "cited": [
+    "2.4 (i)",
+    "2.4 (ii)",
+    "3.4 (vi)"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 2.4 (i), page 3: \"(i) Performance of the Transfer Boards in the implementation of the National Teacher Transfer Policy should be in accordance with sections 3.1 and 3.2 in Chapter III of the Establishment Code. However in the case of a transfer to be made owing to any disciplinary action against a teacher or very urgent and specific instances based on exigencies of service or for health reasons upon a request by a teacher( to be established by a Medical Board Report) such transfers should be decided and implemented by the respective authorities. However, the transfers of teachers made on exigencies of services \"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 2.4 (i), page 3] (i) Performance of the Transfer Boards in the implementation of the National Teacher Transfer Policy should be in accordance with sections 3.1 and 3.2 in Chapter III of the Establishment Code. However in the case of a transfer to be made owing to any disciplinary action against a teacher or very urgent and specific instances based on exigencies of service or for health reasons upon a request by a teacher( to be established by a Medical Board Report) such transfers should be decided and implemented by the respective authorities. However, the transfers of teachers made on exigencies of services too should be brought to the notice of the Transfer Board concerned within a period of two weeks.\n\n[Circular 20/2007, clause 2.4 (ii), page 3] (ii) Regarding these transfers referred for the awareness of the Transfer Board within 2 weeks in this manner the Transferring authority should submit reasons to establish that the transfer has been made without violating the transfer scheme adopted by the Transfer board. Such transfers may be cancelled in instances where the Transfer Board is not satisfied with the submissions made.\n\n[Circular 20/2007, clause 3.4 (vi), page 5] vi In instances where a teacher who has obtained a transfers forwards an appeal against such transfer he/she should be allowed to work in the school serving at present until a decision is made by the Appeal Board.The decision of the Appeal Board should be issued to the teacher within one month from the date of transfer.",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": true,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-28",
+   "question": "Can a provincial teacher transfer policy override the national policy?",
+   "answerable": true,
+   "gold": [
+    "7"
+   ],
+   "cited": [
+    "7",
+    "1",
+    "1.8"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 7, page 6: \"7. As this National Teacher Transfer Policy has been approved by the Cabinet of Ministers , in the event of formulating any Teacher Transfer Policy on Provincial Level in consideration of the Provincial requirements, any matter contained in such Policy should not supercede the matters in the Teacher Transfer Policy. Secretary, Ministry of Education\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 7, page 6] 7. As this National Teacher Transfer Policy has been approved by the Cabinet of Ministers , in the event of formulating any Teacher Transfer Policy on Provincial Level in consideration of the Provincial requirements, any matter contained in such Policy should not supercede the matters in the Teacher Transfer Policy. Secretary, Ministry of Education\n\n[Circular 20/2007, clause 1, page 1] 1. National Teacher Transfer Policy should be based on the following basic factors.\n\n[Circular 20/2007, clause 1.8, page 1] 1.8 National Teacher Transfer Policy should be implemented systematically and with a transparency",
+   "offline": true,
+   "agents": null,
+   "abstained": false,
+   "has_citation": true,
+   "cites_gold": true,
+   "answer_names_gold": false,
+   "citations_valid": true
+  },
+  {
+   "id": "ag-u1",
+   "question": "How much transport allowance do I get when I am transferred to another district?",
+   "answerable": false,
+   "gold": [],
+   "cited": [
+    "3.4 (i)",
+    "2.4 (i)",
+    "1.3"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 3.4 (i), page 4: \"i Teachers who are over 55 years of age should not be transferred other than upon their requests.\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 3.4 (i), page 4] i Teachers who are over 55 years of age should not be transferred other than upon their requests.\n\n[Circular 20/2007, clause 2.4 (i), page 3] (i) Performance of the Transfer Boards in the implementation of the National Teacher Transfer Policy should be in accordance with sections 3.1 and 3.2 in Chapter III of the Establishment Code. However in the case of a transfer to be made owing to any disciplinary action against a teacher or very urgent and specific instances based on exigencies of service or for health reasons upon a request by a teacher( to be established by a Medical Board Report) such transfers should be decided and implemented by the respective authorities. However, the transfers of teachers made on exigencies of services too should be brought to the notice of the Transfer Board concerned within a period of two weeks.\n\n[Circular 20/2007, clause 1.3, page 1] 1.3 Teacher Transfer Policy should be prepared in a manner to ensure the confidence relating to teachers employment security and to safeguard their academic independence and to be freed from undue fear for un-reasonable transfers and whereby they could derive maximum job satisfaction.",
+   "offline": true,
+   "agents": null,
+   "abstained": false
+  },
+  {
+   "id": "ag-u2",
+   "question": "How many weeks of maternity leave can a teacher take?",
+   "answerable": false,
+   "gold": [],
+   "cited": [
+    "2.4 (i)",
+    "preamble",
+    "2.3"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 2.4 (i), page 3: \"(i) Performance of the Transfer Boards in the implementation of the National Teacher Transfer Policy should be in accordance with sections 3.1 and 3.2 in Chapter III of the Establishment Code. However in the case of a transfer to be made owing to any disciplinary action against a teacher or very urgent and specific instances based on exigencies of service or for health reasons upon a request by a teacher( to be established by a Medical Board Report) such transfers should be decided and implemented by the respective authorities. However, the transfers of teachers made on exigencies of services \"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 2.4 (i), page 3] (i) Performance of the Transfer Boards in the implementation of the National Teacher Transfer Policy should be in accordance with sections 3.1 and 3.2 in Chapter III of the Establishment Code. However in the case of a transfer to be made owing to any disciplinary action against a teacher or very urgent and specific instances based on exigencies of service or for health reasons upon a request by a teacher( to be established by a Medical Board Report) such transfers should be decided and implemented by the respective authorities. However, the transfers of teachers made on exigencies of services too should be brought to the notice of the Transfer Board concerned within a period of two weeks.\n\n[Circular 20/2007, clause preamble, page 1] Circular No. 2007/20 Date. 2007.12.13 All Provincial Secretaries of Education Provincial Directors of Education Zonal Directors of Education Divisional Directors of Education Principals of all schools and Parivenadhipathis of all Pirivenas National Teacher Transfer Policy Government has decided to formulate a National Teacher Transfer Policy for the fruitful performance of the Educational Process and for the provision of maximum welfare for the students and teachers. Accordingly, a decision has been taken by the Cabinet of Ministers that this National Teacher Transfer Policy should be based on the under mentioned basic factors.\n\n[Circular 20/2007, clause 2.3, page 2] 2.3 Composition of the Teacher Transfer Board. This should in conformity with the provisions in para 3.5 in Chapter III of the Establishment Code. Namely, 3.5. (a) This Transfer board should consist of, apart from an officer nominated for the Transfer Appeal Board two representatives of the Management ( Namely, Head of Department or Senior Deputy and Staff Officer in charge of establishment work of the Department ) (b) (i) A representative of the Trade Unions of the Department or of the Services of the Department having a membership of over 15% or more the total number of members in that Department OR (ii) A representative of each Trade Union who has been released on full time basis for trade Union work.",
+   "offline": true,
+   "agents": null,
+   "abstained": false
+  },
+  {
+   "id": "ag-u3",
+   "question": "Do teachers with a postgraduate degree get extra points in the transfer ranking?",
+   "answerable": false,
+   "gold": [],
+   "cited": [
+    "1.5",
+    "2.4 (ii)",
+    "2.4 (i)"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 1.5, page 1: \"1.5 Regarding the human resources which are limited to a certain area and a school the teacher Transfer Policy should ensure that such human resources in teachers' service are equally and reasonably distributed for the benefit of the community living in other areas in the island.\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 1.5, page 1] 1.5 Regarding the human resources which are limited to a certain area and a school the teacher Transfer Policy should ensure that such human resources in teachers' service are equally and reasonably distributed for the benefit of the community living in other areas in the island.\n\n[Circular 20/2007, clause 2.4 (ii), page 3] (ii) Regarding these transfers referred for the awareness of the Transfer Board within 2 weeks in this manner the Transferring authority should submit reasons to establish that the transfer has been made without violating the transfer scheme adopted by the Transfer board. Such transfers may be cancelled in instances where the Transfer Board is not satisfied with the submissions made.\n\n[Circular 20/2007, clause 2.4 (i), page 3] (i) Performance of the Transfer Boards in the implementation of the National Teacher Transfer Policy should be in accordance with sections 3.1 and 3.2 in Chapter III of the Establishment Code. However in the case of a transfer to be made owing to any disciplinary action against a teacher or very urgent and specific instances based on exigencies of service or for health reasons upon a request by a teacher( to be established by a Medical Board Report) such transfers should be decided and implemented by the respective authorities. However, the transfers of teachers made on exigencies of services too should be brought to the notice of the Transfer Board concerned within a period of two weeks.",
+   "offline": true,
+   "agents": null,
+   "abstained": false
+  },
+  {
+   "id": "ag-u4",
+   "question": "How many days of casual leave does a teacher get each year?",
+   "answerable": false,
+   "gold": [],
+   "cited": [
+    "2.4 (i)",
+    "preamble",
+    "2.3"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 2.4 (i), page 3: \"(i) Performance of the Transfer Boards in the implementation of the National Teacher Transfer Policy should be in accordance with sections 3.1 and 3.2 in Chapter III of the Establishment Code. However in the case of a transfer to be made owing to any disciplinary action against a teacher or very urgent and specific instances based on exigencies of service or for health reasons upon a request by a teacher( to be established by a Medical Board Report) such transfers should be decided and implemented by the respective authorities. However, the transfers of teachers made on exigencies of services \"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 2.4 (i), page 3] (i) Performance of the Transfer Boards in the implementation of the National Teacher Transfer Policy should be in accordance with sections 3.1 and 3.2 in Chapter III of the Establishment Code. However in the case of a transfer to be made owing to any disciplinary action against a teacher or very urgent and specific instances based on exigencies of service or for health reasons upon a request by a teacher( to be established by a Medical Board Report) such transfers should be decided and implemented by the respective authorities. However, the transfers of teachers made on exigencies of services too should be brought to the notice of the Transfer Board concerned within a period of two weeks.\n\n[Circular 20/2007, clause preamble, page 1] Circular No. 2007/20 Date. 2007.12.13 All Provincial Secretaries of Education Provincial Directors of Education Zonal Directors of Education Divisional Directors of Education Principals of all schools and Parivenadhipathis of all Pirivenas National Teacher Transfer Policy Government has decided to formulate a National Teacher Transfer Policy for the fruitful performance of the Educational Process and for the provision of maximum welfare for the students and teachers. Accordingly, a decision has been taken by the Cabinet of Ministers that this National Teacher Transfer Policy should be based on the under mentioned basic factors.\n\n[Circular 20/2007, clause 2.3, page 2] 2.3 Composition of the Teacher Transfer Board. This should in conformity with the provisions in para 3.5 in Chapter III of the Establishment Code. Namely, 3.5. (a) This Transfer board should consist of, apart from an officer nominated for the Transfer Appeal Board two representatives of the Management ( Namely, Head of Department or Senior Deputy and Staff Officer in charge of establishment work of the Department ) (b) (i) A representative of the Trade Unions of the Department or of the Services of the Department having a membership of over 15% or more the total number of members in that Department OR (ii) A representative of each Trade Union who has been released on full time basis for trade Union work.",
+   "offline": true,
+   "agents": null,
+   "abstained": false
+  },
+  {
+   "id": "ag-u5",
+   "question": "What is the penalty if I refuse to report to my new school after a transfer?",
+   "answerable": false,
+   "gold": [],
+   "cited": [
+    "3.4 (iii)",
+    "3.4 (vi)",
+    "2.4 (i)"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 3.4 (iii), page 5: \"iii First appointment The first appoint as a teacher should be given to school under the category of very difficult, difficult or non-congenial schools subject to the relevant minimum period of Service and after the completion of the minimum period of service he will be eligible to obtain a transfer to a school preferred by him.\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 3.4 (iii), page 5] iii First appointment The first appoint as a teacher should be given to school under the category of very difficult, difficult or non-congenial schools subject to the relevant minimum period of Service and after the completion of the minimum period of service he will be eligible to obtain a transfer to a school preferred by him.\n\n[Circular 20/2007, clause 3.4 (vi), page 5] vi In instances where a teacher who has obtained a transfers forwards an appeal against such transfer he/she should be allowed to work in the school serving at present until a decision is made by the Appeal Board.The decision of the Appeal Board should be issued to the teacher within one month from the date of transfer.\n\n[Circular 20/2007, clause 2.4 (i), page 3] (i) Performance of the Transfer Boards in the implementation of the National Teacher Transfer Policy should be in accordance with sections 3.1 and 3.2 in Chapter III of the Establishment Code. However in the case of a transfer to be made owing to any disciplinary action against a teacher or very urgent and specific instances based on exigencies of service or for health reasons upon a request by a teacher( to be established by a Medical Board Report) such transfers should be decided and implemented by the respective authorities. However, the transfers of teachers made on exigencies of services too should be brought to the notice of the Transfer Board concerned within a period of two weeks.",
+   "offline": true,
+   "agents": null,
+   "abstained": false
+  },
+  {
+   "id": "ag-u6",
+   "question": "Can I apply for a transfer to a government school in another country?",
+   "answerable": false,
+   "gold": [],
+   "cited": [
+    "3.2",
+    "2.4 (i)",
+    "3.4 (iv)"
+   ],
+   "answer": "Offline demo mode (no AI model): the closest clause is National Teacher Transfer Policy (2007) - 3.2, page 4: \"3.2 Period of Service As indicated in the Minute of Sri Lanka Teachers' Service every teacher is required to serve a minimum compulsory period in a school named by the Standing Committee which has been included in the Teachers' Service Minute. Namely, In a very difficult or difficult school -03 years (Minimum) In a Non-congenial school -04 years (Minimum) And In a congenial school -08 years (Maximum) In a more congenial school -06 years (Maximum) Teachers' period of service should be stipulated as indicated above\"",
+   "context_source": "cited_clauses",
+   "context": "[Circular 20/2007, clause 3.2, page 4] 3.2 Period of Service As indicated in the Minute of Sri Lanka Teachers' Service every teacher is required to serve a minimum compulsory period in a school named by the Standing Committee which has been included in the Teachers' Service Minute. Namely, In a very difficult or difficult school -03 years (Minimum) In a Non-congenial school -04 years (Minimum) And In a congenial school -08 years (Maximum) In a more congenial school -06 years (Maximum) Teachers' period of service should be stipulated as indicated above\n\n[Circular 20/2007, clause 2.4 (i), page 3] (i) Performance of the Transfer Boards in the implementation of the National Teacher Transfer Policy should be in accordance with sections 3.1 and 3.2 in Chapter III of the Establishment Code. However in the case of a transfer to be made owing to any disciplinary action against a teacher or very urgent and specific instances based on exigencies of service or for health reasons upon a request by a teacher( to be established by a Medical Board Report) such transfers should be decided and implemented by the respective authorities. However, the transfers of teachers made on exigencies of services too should be brought to the notice of the Transfer Board concerned within a period of two weeks.\n\n[Circular 20/2007, clause 3.4 (iv), page 5] iv Subject to the theorem of this National Teacher Transfer Policy every Teacher Transfer Board should prepare a Scheme relevant to their functions and to act under such policies.",
+   "offline": true,
+   "agents": null,
+   "abstained": false
+  }
+ ]
+}
