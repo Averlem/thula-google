@@ -33,6 +33,16 @@ export interface SchoolDetail extends School {
   posts: PostRow[];
 }
 
+/** Principal's confirmation of the school's staffing needs (GET /schools/{id}/staffing-confirmation). */
+export interface StaffingConfirmation {
+  school_id: string;
+  status: "pending" | "confirmed" | "flagged";
+  note?: string;
+  by?: string;
+  at?: string;
+  vacancies?: number;
+}
+
 export interface TeacherRequest {
   teacher_id: string;
   preferred_schools: string[];

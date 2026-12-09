@@ -19,7 +19,7 @@ from thula.store import Store, now_iso
 
 DEMO_COLLECTIONS = ("schools", "posts", "teachers", "recruits", "requests", "appeals", "plans", "plan_items",
                     "plan_chains", "scenarios", "letters", "jobs", "rules", "rulebooks", "meta", "circulars",
-                    "circular_pages", "clauses")
+                    "circular_pages", "clauses", "staffing_confirmations")
 ACTIVE_REQUEST = ("submitted", "confirmed")
 GOLD_RULEBOOK = REPO / "data" / "rulebooks" / "nttp-2007.gold.json"
 

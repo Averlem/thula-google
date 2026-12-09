@@ -4,9 +4,9 @@ import { useMemo, useState } from "react";
 import { useApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { chainPath, estimateAfter } from "@/lib/util";
-import type { AskResult, Chain, District, PlanItem, PlanSummary, PublicResults, Rule, Rulebook, WhyNot } from "@/lib/types";
+import type { AskResult, Chain, District, PlanItem, PlanSummary, PublicResults, Rule, Rulebook, StaffingConfirmation, WhyNot } from "@/lib/types";
 import { DistrictMap } from "./DistrictMap";
-import { DataTable, KeyValues, MetricsTable, SchoolName, StagesView, WhyNotView } from "./shared";
+import { DataTable, KeyValues, MetricsTable, SchoolName, StaffingStatus, StagesView, WhyNotView } from "./shared";
 import { ErrorBox, Loading, Section, StatusChip, useLoad } from "./ui";
 
 // ------------------------------------------------------------------ rulebook studio
@@ -278,6 +278,7 @@ export function PlanPanel() {
         }
       >
         <ErrorBox error={err || plans.error} />
+        <StaffingIndicator total={district.data?.totals?.schools} names={names} />
         {plans.loading && <Loading />}
         {plan && (
           <div className="grid gap-4 xl:grid-cols-2">
@@ -340,6 +341,34 @@ export function PlanPanel() {
         </Section>
       )}
     </div>
+  );
+}
+
+/** Small indicator: how many principals confirmed (or flagged) their school's staffing needs before planning. */
+function StaffingIndicator({ total, names }: { total?: number; names: Record<string, string> }) {
+  const { t } = useI18n();
+  const api = useApi();
+  const rows = useLoad(() => api<StaffingConfirmation[]>("/staffing-confirmations"), []);
+  if (rows.error) return <ErrorBox error={rows.error} onRetry={rows.reload} />;
+  if (!rows.data) return null;
+  const flagged = rows.data.filter((r) => r.status === "flagged");
+  const confirmed = rows.data.filter((r) => r.status === "confirmed");
+  return (
+    <details className="mb-3 text-xs text-slate-600">
+      <summary className="cursor-pointer">
+        {t("staffing_by_principals")}: {confirmed.length}
+        {total ? ` / ${total}` : ""} {t("staffing_schools")}
+        {flagged.length > 0 && <span className="text-amber-800"> · ⚑ {flagged.length} {t("staffing_flagged")}</span>}
+      </summary>
+      <ul className="mt-1 max-h-48 space-y-1 overflow-y-auto pl-4">
+        {[...flagged, ...confirmed].map((r) => (
+          <li key={r.school_id}>
+            <SchoolName id={r.school_id} names={names} />
+            <StaffingStatus c={r} />
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 

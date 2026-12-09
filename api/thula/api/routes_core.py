@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from thula.api.deps import Principal, principal, require
+from thula.api.ratelimit import rate_limit
 from thula.service import data as data_svc
 from thula.service import plans as plan_svc
 from thula.service import rulebooks as rb_svc
@@ -35,17 +36,66 @@ def district() -> dict[str, Any]:
                        "vacancies": sum(max(0, p.required - counts[pid]) for pid, p in inst.posts.items())}}
 
 
+def _school_posts(inst: Any, school_id: str) -> list[dict[str, Any]]:
+    counts = inst.initial_count()
+    return [{"post_id": pid, "subject": q.subject, "medium": q.medium, "level": q.level, "required": q.required,
+             "staffed": counts[pid]} for pid, q in inst.posts.items() if q.school_id == school_id]
+
+
 @router.get("/schools/{school_id}")
 def school(school_id: str, p: Principal = Depends(principal)) -> dict[str, Any]:
     inst = data_svc.load_instance(get_store())
     s = inst.schools.get(school_id)
     if not s:
         raise HTTPException(404, "school not found")
-    counts = inst.initial_count()
-    posts = [{"post_id": pid, "subject": q.subject, "medium": q.medium, "level": q.level, "required": q.required,
-              "staffed": counts[pid]} for pid, q in inst.posts.items() if q.school_id == school_id]
     return {"id": s.id, "name": s.name, "zone": s.zone, "division": s.division, "school_class": s.school_class,
-            "lat": s.lat, "lon": s.lon, "students": s.students, "posts": posts}
+            "lat": s.lat, "lon": s.lon, "students": s.students, "posts": _school_posts(inst, school_id)}
+
+
+# ----------------------------------------------------------------- staffing confirmation
+# Before the board plans, each principal confirms the school's staffing needs (posts by subject, medium and level)
+# or flags a problem with a short note. Stored in staffing_confirmations/{school_id}; one current record per school.
+
+
+class StaffingIn(BaseModel):
+    status: Literal["confirmed", "flagged"] = "confirmed"
+    note: str = Field(default="", max_length=500)
+
+
+def _own_school(p: Principal, school_id: str) -> None:
+    if p.role == "principal" and p.school_id != school_id:
+        raise HTTPException(403, "principals can only act for their own school")
+
+
+@router.post("/schools/{school_id}/staffing-confirmation")
+def confirm_staffing(school_id: str, body: StaffingIn, p: Principal = Depends(require("principal"))) -> dict:
+    _own_school(p, school_id)
+    st = get_store()
+    inst = data_svc.load_instance(st)
+    if school_id not in inst.schools:
+        raise HTTPException(404, "school not found")
+    note = body.note.strip()
+    if body.status == "flagged" and not note:
+        raise HTTPException(422, "a note is required to flag staffing needs")
+    posts = _school_posts(inst, school_id)
+    doc = {"school_id": school_id, "status": body.status, "note": note, "by": p.actor, "at": now_iso(),
+           # what the principal saw when confirming (subject|medium|level -> required, staffed)
+           "posts": [{"post_id": x["post_id"], "required": x["required"], "staffed": x["staffed"]} for x in posts],
+           "vacancies": sum(max(0, x["required"] - x["staffed"]) for x in posts)}
+    st.put("staffing_confirmations", school_id, doc)
+    st.audit(p.actor, f"{body.status}_staffing", f"school:{school_id}", {"note": note, "vacancies": doc["vacancies"]})
+    return st.get("staffing_confirmations", school_id) or {}
+
+
+@router.get("/schools/{school_id}/staffing-confirmation")
+def get_staffing_confirmation(school_id: str, p: Principal = Depends(require("principal", "board"))) -> dict:
+    _own_school(p, school_id)
+    return get_store().get("staffing_confirmations", school_id) or {"school_id": school_id, "status": "pending"}
+
+
+@router.get("/staffing-confirmations")
+def list_staffing_confirmations(p: Principal = Depends(require("board"))) -> list[dict]:
+    return sorted(get_store().query("staffing_confirmations"), key=lambda d: d["school_id"])
 
 
 @router.get("/teachers/{teacher_id}")
@@ -145,7 +195,7 @@ class PlanIn(BaseModel):
     label: str | None = None
 
 
-@router.post("/plans")
+@router.post("/plans", dependencies=[Depends(rate_limit("solve"))])
 def create_plan(body: PlanIn, p: Principal = Depends(require("board"))) -> dict:
     plan = plan_svc.create_plan(get_store(), p.actor, body.rulebook_id, body.scenario, body.label)
     return plan_svc.summary_view(plan)
@@ -216,7 +266,7 @@ class AppealIn(BaseModel):
     school_id: str
 
 
-@router.post("/plans/{plan_id}/appeals/simulate")
+@router.post("/plans/{plan_id}/appeals/simulate", dependencies=[Depends(rate_limit("solve"))])
 def simulate_appeal(plan_id: str, body: AppealIn, p: Principal = Depends(require("board"))) -> dict:
     out = plan_svc.simulate_appeal(get_store(), plan_id, body.teacher_id, body.school_id)
     get_store().audit(p.actor, "simulate_appeal", f"plan:{plan_id}", body.model_dump())
@@ -250,7 +300,7 @@ class ScenarioIn(BaseModel):
     scenario: dict[str, Any] | None = None
 
 
-@router.post("/scenarios")
+@router.post("/scenarios", dependencies=[Depends(rate_limit("solve"))])
 def create_scenario(body: ScenarioIn, p: Principal = Depends(require("ministry", "board"))) -> dict:
     return plan_svc.scenario(get_store(), body.base_plan_id, p.actor, body.label, body.overrides, body.scenario)
 

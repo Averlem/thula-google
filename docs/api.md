@@ -29,6 +29,9 @@ Each router lives in `api/thula/api/routes_<name>.py`. The orchestrator includes
 GET  /health                                   -> {ok, mode, ai_live}
 GET  /district                                 -> {district, zones[], schools:[{id,name,zone,school_class,lat,lon,students}], totals}
 GET  /schools/{id}                             -> school + posts:[{post_id,subject,medium,level,required,staffed}]
+POST /schools/{id}/staffing-confirmation       -> principal (own school): {status:"confirmed"|"flagged", note (required to flag)} -> record (audit logged)
+GET  /schools/{id}/staffing-confirmation       -> principal (own school) / board: record, or {school_id, status:"pending"}
+GET  /staffing-confirmations                   -> board: [{school_id,status,note,by,at,posts:[{post_id,required,staffed}],vacancies}]
 GET  /teachers/{id}                            -> teacher (teacher role: only self) incl. request
 POST /requests                                 -> create/replace a teacher's request {teacher_id, preferred_schools[<=5], reason, evidence_ok, source:"chat|voice|scan|form", language}
 GET  /requests?status=&school_id=              -> list (principal: own school)

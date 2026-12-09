@@ -1,12 +1,12 @@
 "use client";
 import { useState } from "react";
 import { RoleGate } from "@/components/Shell";
-import { SchoolName, useSchoolNames } from "@/components/shared";
+import { SchoolName, StaffingStatus, useSchoolNames } from "@/components/shared";
 import { ErrorBox, Loading, Section, useLoad } from "@/components/ui";
 import { useApi } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
-import type { SchoolDetail, TeacherRequest } from "@/lib/types";
+import type { SchoolDetail, StaffingConfirmation, TeacherRequest } from "@/lib/types";
 
 export default function PrincipalPage() {
   return (
@@ -107,7 +107,56 @@ function Principal() {
             </tbody>
           </table>
         )}
+        <StaffingConfirm schoolId={schoolId} />
       </Section>
+    </div>
+  );
+}
+
+/** Principal confirms the school's staffing needs (or flags a problem) before the Transfer Board plans. */
+function StaffingConfirm({ schoolId }: { schoolId: string }) {
+  const { t } = useI18n();
+  const api = useApi();
+  const path = `/schools/${encodeURIComponent(schoolId)}/staffing-confirmation`;
+  const conf = useLoad(() => api<StaffingConfirmation>(path), [schoolId]);
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<unknown>(null);
+
+  async function send(status: "confirmed" | "flagged") {
+    setBusy(true);
+    setErr(null);
+    try {
+      conf.setData(await api<StaffingConfirmation>(path, { body: { status, note } }));
+      setNote("");
+    } catch (e) {
+      setErr(e);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="mt-4 space-y-2 border-t border-slate-100 pt-3 text-sm">
+      <StaffingStatus c={conf.data} />
+      <ErrorBox error={conf.error || err} onRetry={conf.error ? conf.reload : undefined} />
+      <p className="text-xs text-slate-500">{t("staffing_confirm_hint")}</p>
+      <div className="flex flex-wrap gap-2">
+        <input
+          className="input min-w-0 flex-1"
+          placeholder={t("staffing_flag_note")}
+          aria-label={t("staffing_flag_note")}
+          maxLength={500}
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+        />
+        <button className="btn" disabled={busy || conf.loading} onClick={() => void send("confirmed")}>
+          {t("staffing_confirm")}
+        </button>
+        <button className="btn-danger" disabled={busy || conf.loading || !note.trim()} onClick={() => void send("flagged")}>
+          {t("staffing_flag")}
+        </button>
+      </div>
     </div>
   );
 }

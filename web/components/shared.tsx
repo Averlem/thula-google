@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import type { DictKey } from "@/lib/i18n/en";
-import type { District, Metrics, StageResult, WhyNot } from "@/lib/types";
+import type { District, Metrics, StaffingConfirmation, StageResult, WhyNot } from "@/lib/types";
 import { fmt } from "./ui";
 
 // School names from /district (school list only, no personal data), loaded once per page and shared.
@@ -191,4 +191,15 @@ export function DataTable({ rows, columns }: { rows: Array<Record<string, unknow
 
 export function useT() {
   return useI18n().t;
+}
+
+/** "Confirmed by principal on <date>" / flagged with note / not yet confirmed (principal and board views). */
+export function StaffingStatus({ c }: { c: StaffingConfirmation | null }) {
+  const { t } = useI18n();
+  if (!c) return null;
+  if (c.status === "confirmed")
+    return <p className="text-xs text-green-800">✓ {t("staffing_confirmed_on")} {c.at?.slice(0, 10)}{c.note ? ` · ${c.note}` : ""}</p>;
+  if (c.status === "flagged")
+    return <p className="text-xs text-amber-800">⚑ {t("staffing_flagged_on")} {c.at?.slice(0, 10)}: {c.note}</p>;
+  return <p className="text-xs text-slate-500">{t("staffing_not_confirmed")}</p>;
 }

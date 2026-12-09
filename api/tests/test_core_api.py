@@ -138,3 +138,50 @@ def test_rulebook_approval_flow(client):
     # Lowering the minimum to 2 years breaks the rule's own embedded test ("2 years in a difficult school ->
     # blocked"), so approval is refused until the officer also updates the tests.
     assert r.status_code == 422 and "failing_rule_tests" in r.text
+
+
+PRINCIPAL_A = {"X-Demo-Role": "principal", "X-Demo-School": "A", "X-Demo-User": "head-a"}
+
+
+def test_principal_confirms_own_school_staffing(client):
+    assert client.get("/schools/A/staffing-confirmation", headers=PRINCIPAL_A).json()["status"] == "pending"
+    r = client.post("/schools/A/staffing-confirmation", json={"status": "confirmed"}, headers=PRINCIPAL_A)
+    assert r.status_code == 200, r.text
+    doc = r.json()
+    assert doc["status"] == "confirmed" and doc["by"] == "principal:head-a" and doc["at"]
+    assert {x["post_id"] for x in doc["posts"]} == {"A|al_maths|ta|al", "A|science|ta|secondary"}
+    assert client.get("/schools/A/staffing-confirmation", headers=PRINCIPAL_A).json()["status"] == "confirmed"
+    # flag with a note replaces the record; a flag without a note is refused
+    assert client.post("/schools/A/staffing-confirmation", json={"status": "flagged"},
+                       headers=PRINCIPAL_A).status_code == 422
+    r = client.post("/schools/A/staffing-confirmation", json={"status": "flagged", "note": "science post vacant"},
+                    headers=PRINCIPAL_A)
+    assert r.status_code == 200 and r.json()["note"] == "science post vacant"
+    log = [e for e in client.get("/audit", headers=BOARD).json() if e["target"] == "school:A"]
+    assert sorted(e["action"] for e in log) == ["confirmed_staffing", "flagged_staffing"]
+    assert {e["actor"] for e in log} == {"principal:head-a"}
+
+
+def test_principal_cannot_confirm_other_school_staffing(client):
+    r = client.post("/schools/B/staffing-confirmation", json={"status": "confirmed"}, headers=PRINCIPAL_A)
+    assert r.status_code == 403
+    assert client.get("/schools/B/staffing-confirmation", headers=PRINCIPAL_A).status_code == 403
+    assert client.get("/staffing-confirmations", headers=PRINCIPAL_A).status_code == 403
+
+
+def test_teacher_and_public_cannot_confirm_staffing(client):
+    t = {"X-Demo-Role": "teacher", "X-Demo-Teacher": "kavitha"}
+    assert client.post("/schools/A/staffing-confirmation", json={}, headers=t).status_code == 403
+    assert client.get("/schools/A/staffing-confirmation", headers=t).status_code == 403
+    assert client.post("/schools/A/staffing-confirmation", json={}).status_code == 403
+    assert client.get("/staffing-confirmations").status_code == 403
+
+
+def test_board_reads_staffing_confirmations(client):
+    client.post("/schools/A/staffing-confirmation", json={"status": "confirmed", "note": "ok"}, headers=PRINCIPAL_A)
+    rows = client.get("/staffing-confirmations", headers=BOARD).json()
+    assert [(x["school_id"], x["status"]) for x in rows] == [("A", "confirmed")]
+    assert client.get("/schools/A/staffing-confirmation", headers=BOARD).json()["note"] == "ok"
+    assert client.get("/schools/B/staffing-confirmation", headers=BOARD).json()["status"] == "pending"
+    # the board reads but does not confirm on a principal's behalf
+    assert client.post("/schools/B/staffing-confirmation", json={}, headers=BOARD).status_code == 403

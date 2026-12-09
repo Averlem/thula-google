@@ -66,7 +66,8 @@ export function Shell({ children }: { children: ReactNode }) {
       </header>
       <main className="mx-auto max-w-7xl px-4 py-5">{children}</main>
       <footer className="mx-auto max-w-7xl px-4 pb-6 text-xs text-slate-500">
-        {t("ai_proposes")} · {FIREBASE_ENABLED ? "" : `${t("demo_mode")} · `}Thula · AI Kasthiram 2026
+        {t("ai_proposes")} · {FIREBASE_ENABLED ? "" : `${t("demo_mode")} · `}Thula · AI Kasthiram 2026 ·{" "}
+        <Link href="/privacy/" className="underline hover:text-teal-800">{t("privacy")}</Link>
       </footer>
     </>
   );
