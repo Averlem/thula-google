@@ -97,6 +97,19 @@ def test_model_comes_from_env(monkeypatch):
         assert a.model.client_kwargs["location"] == "global"  # the latest Gemini models 404 in asia-south1
 
 
+def test_every_agent_bounds_gemini_latency():
+    """LOW thinking and a per-attempt timeout with retries (the measured tail is the service, not the prompt)."""
+    r = build_root_agent().sub_agents[0]
+    for a in [r, *r.sub_agents]:
+        http = a.model.client_kwargs["http_options"]
+        assert http.timeout == 25_000 and http.retry_options.attempts == 3
+        assert a.generate_content_config.thinking_config.thinking_level == types.ThinkingLevel.LOW
+    # the client ADK builds keeps both (ADK merges its own headers into the caller's http_options)
+    client = r.model.api_client
+    assert client._api_client._http_options.timeout == 25_000
+    assert client._api_client._http_options.retry_options.attempts == 3
+
+
 # ----------------------------------------------------------------------------- role routing
 
 

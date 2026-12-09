@@ -66,10 +66,21 @@ def build_root_agent(model: str | None = None) -> EntryRouter:
                        sub_agents=[build_orchestrator(model)])
 
 
+# Gemini latency from this project is heavy-tailed (gemini-3.8-flash, 12 Sahaya-sized calls per setting, 9 Dec 2026):
+# median ~4.7 s with default or LOW thinking, but calls over 15 s were 4/12 by default (max 47 s) and 1/12 at LOW
+# (max 35 s); a two-call Sahaya turn took 74 s. So thinking is LOW, and each attempt gives up after 25 s and is retried:
+# the slow tail is the service, and a fresh attempt is usually fast.
+THINKING = types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW)
+ATTEMPT_TIMEOUT_MS = 25_000
+RETRY = types.HttpRetryOptions(attempts=3, initial_delay=0.5, max_delay=2.0)
+
+
 def gemini(name: str) -> Gemini:
     """The model with an explicit Vertex AI location (settings.gemini_location), whatever region the runtime is in."""
     s = agent_settings()
-    return Gemini(model=name, client_kwargs={"vertexai": True, "project": s.project, "location": s.gemini_location})
+    return Gemini(model=name, client_kwargs={
+        "vertexai": True, "project": s.project, "location": s.gemini_location,
+        "http_options": types.HttpOptions(timeout=ATTEMPT_TIMEOUT_MS, retry_options=RETRY)})
 
 
 def build_orchestrator(model=None) -> LlmAgent:
@@ -77,7 +88,7 @@ def build_orchestrator(model=None) -> LlmAgent:
     if isinstance(model, str):
         model = gemini(model)
     tools = toolsets()
-    gen = types.GenerateContentConfig(temperature=0.1)
+    gen = types.GenerateContentConfig(temperature=0.1, thinking_config=THINKING)
     subs = []
     for name, (desc, instruction) in SPECIALISTS.items():
         before_agent = [guards.role_guard]
