@@ -34,7 +34,9 @@ locals {
     }
     guard = {
       dockerfile = "guard/Dockerfile"
-      paths      = ["guard", "api/thula/__init__.py", "api/thula/config.py", "api/thula/intake"]
+      # Exactly what guard/Dockerfile copies: a 20-minute build (Gemma weights) only when the guard really changes.
+      paths = ["guard/Dockerfile", "guard/requirements.txt", "guard/app.py", "guard/entrypoint.sh",
+      "api/thula/__init__.py", "api/thula/config.py", "api/thula/intake/__init__.py", "api/thula/intake/redact.py"]
       enabled    = var.components.guard && fileexists("${local.repo_root}/guard/Dockerfile")
       build_args = {}
     }
