@@ -16,3 +16,9 @@ data/synthetic/out/
 research/
 eval/out/
 *.zip
+# local settings and secrets never leave the machine
+**/terraform.tfvars
+**/*.auto.tfvars
+**/.env
+**/.env.local
+**/.env.*.local
