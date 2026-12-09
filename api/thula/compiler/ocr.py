@@ -145,8 +145,64 @@ def document_to_pages(doc) -> dict[str, Any]:
             if b and any(_inside(b, t) for t in table_boxes):
                 item["kind"] = "table_row"
             lines.append(item)
-        pages.append({"page": int(pg.page_number), "width": w, "height": h, "lines": lines})
+        pages.append({"page": int(pg.page_number), "width": w, "height": h, "lines": join_split_rows(lines)})
     return {"pages": pages, "source": "Document AI OCR"}
+
+
+_MARKER = re.compile(r"^(\(?[ivxIVX]{1,4}\)?\.?|\d{1,2}\s*\.|\d{1,2}\.\d{1,2}\.?)$")
+_ROMAN_MARK = re.compile(r"^\(?[ivxIVX]{1,4}\)?\.?$")
+FRAGMENT_CHARS = 40
+
+
+def join_split_rows(lines: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Rebuild rows that Document AI read as separate columns.
+
+    Document AI reads a column as its own block. In circular 20/2007 that split the clause numbers in the left margin
+    from their paragraphs ("iii / iv / V / vi / vii", then five paragraphs: the segmenter merged 3.4 (iv)-(vii) and
+    lost 5-7) and the years from the school categories in 3.2 ("very difficult ... more congenial", then "-03 -04
+    -08 -06"). Live run, 9 Dec 2026.
+
+    Two lines are one row when they overlap vertically by at least half the shorter one's height, one lies wholly to
+    the right of the other, and one of them is a fragment (a clause number, or at most FRAGMENT_CHARS characters):
+    two columns of prose are never joined. A bare clause number is only ever the left part (a stray mark in the right
+    margin, such as an "i" beside clause 1.7, is not a row). Each line joins at most one other (nearest vertical centre first); the
+    joined line takes the later of the two reading positions, which keeps the rows in top-to-bottom order. Table
+    rows are left alone.
+    """
+    def centre(b):
+        return (b[1] + b[3]) / 2
+
+    def fragment(ln):
+        return bool(_MARKER.match(ln["text"])) or len(ln["text"]) <= FRAGMENT_CHARS
+
+    idx = [i for i, ln in enumerate(lines) if ln.get("bbox") and ln.get("kind") != "table_row"]
+    pairs = []
+    for i in idx:
+        for j in idx:
+            a, b = lines[i]["bbox"], lines[j]["bbox"]
+            if i == j or b[0] < a[2] - 0.005:  # j must lie to the right of i
+                continue
+            if _MARKER.match(lines[j]["text"]):  # a clause number labels the line to its right, never the reverse
+                continue
+            h = max(min(a[3] - a[1], b[3] - b[1]), 1e-6)
+            if min(a[3], b[3]) - max(a[1], b[1]) < 0.5 * h:
+                continue
+            if not (fragment(lines[i]) or fragment(lines[j])):
+                continue
+            pairs.append((abs(centre(a) - centre(b)), i, j))
+    used, at = set(), {}
+    for _, i, j in sorted(pairs):
+        if i in used or j in used:
+            continue
+        used |= {i, j}
+        left, right = lines[i], lines[j]
+        mark = left["text"]
+        if _ROMAN_MARK.match(mark.replace(" ", "")):
+            mark = mark.replace(" ", "").lower()
+        a, b = left["bbox"], right["bbox"]
+        at[max(i, j)] = {**right, "text": f"{mark} {right['text']}",
+                         "bbox": [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3])]}
+    return [at[k] if k in at else ln for k, ln in enumerate(lines) if k in at or k not in used]
 
 
 def _inside(b: list[float], outer: list[float], tol: float = 0.005) -> bool:

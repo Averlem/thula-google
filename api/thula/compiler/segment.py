@@ -22,7 +22,8 @@ ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii
 _START = "A-Z\u0D80-\u0DFF\u0B80-\u0BFF"
 _TOP = re.compile(rf"^(\d{{1,2}})\s*\.\s*(?=[{_START}(])")
 _SUB = re.compile(r"^(\d{1,2})\.(\d{1,2})\.?(?=\s|$)")
-_ROMAN = re.compile(r"^\(?(" + "|".join(sorted(ROMAN, key=len, reverse=True)) + rf")\)?\.?(?:\s+|$)(?=[{_START}]|$)")
+# A roman item may also start with a number ("(i) 55 வயதை..." = "(i) teachers over 55", Tamil 3.4).
+_ROMAN = re.compile(r"^\(?(" + "|".join(sorted(ROMAN, key=len, reverse=True)) + rf")\)?\.?(?:\s+|$)(?=[{_START}0-9]|$)")
 _ENUM = re.compile(rf"^\d{{1,2}}\s*\.?\s*[{_START}]")
 _END = re.compile(r"^(copies|copy to)\s*:", re.I)
 
