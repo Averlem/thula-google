@@ -1,7 +1,7 @@
 """Shared request dependencies: who is calling, and what they may do.
 
-Cloud: Firebase ID token (Authorization: Bearer) with custom claims role / teacher_id / school_id, or a
-Google-signed OIDC token from one of our own service accounts (Cloud Scheduler, agents).
+Cloud: Firebase ID token (X-Firebase-Auth: Bearer, preferred; or Authorization: Bearer) with custom claims role /
+teacher_id / school_id, or a Google-signed OIDC token from one of our own service accounts (Cloud Scheduler, agents).
 Local: X-Demo-Role / X-Demo-Teacher / X-Demo-School headers. No credentials -> public.
 
 App Check: requests signed in with a Firebase *user* token (browser traffic) may also carry X-Firebase-AppCheck,

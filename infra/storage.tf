@@ -17,12 +17,7 @@ resource "google_storage_bucket" "uploads" {
     condition { age = 30 }
     action { type = "Delete" }
   }
-  cors {
-    origin          = ["*"] # tightened to the Hosting domain once it exists
-    method          = ["PUT", "GET"]
-    response_header = ["Content-Type"]
-    max_age_seconds = 3600
-  }
+  # No CORS: browsers never call Cloud Storage directly (uploads go through the API).
   depends_on = [google_project_service.apis]
 }
 

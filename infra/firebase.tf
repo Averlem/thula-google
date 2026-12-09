@@ -1,4 +1,4 @@
-# Firebase: project, web app, Auth (Identity Platform), App Check, Hosting in front of Cloud Run.
+# Firebase: project, web app, Auth (Identity Platform), App Check; Hosting in front of Cloud Run only when public_access.
 locals {
   fb           = var.components.firebase
   hosting_site = "${var.project_id}-app"
@@ -48,7 +48,7 @@ resource "google_identity_platform_config" "auth" {
   }
   client {
     permissions {
-      disabled_user_signup   = true # demo accounts only; no self sign-up on the live link
+      disabled_user_signup   = true # demo accounts only; no self sign-up
       disabled_user_deletion = true
     }
   }

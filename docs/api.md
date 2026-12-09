@@ -4,7 +4,7 @@ Base URL: Cloud Run `thula-api` (cloud) or `http://localhost:8080` (local). JSON
 
 ## Auth
 
-- **Cloud:** `Authorization: Bearer <Firebase ID token>`. Custom claims: `role` (one of `teacher | principal | board | ministry | admin`) and optionally `teacher_id` or `school_id`. AI endpoints also need an `X-Firebase-AppCheck` header.
+- **Cloud:** the signed-in user's Firebase ID token in `X-Firebase-Auth: Bearer <token>` (preferred: `Authorization` belongs to Identity-Aware Proxy or Cloud Run IAM in front), or `Authorization: Bearer <token>`. Custom claims: `role` (one of `teacher | principal | board | ministry | admin`) and optionally `teacher_id` or `school_id`. Browser requests also send `X-Firebase-AppCheck`; the API verifies it on every Firebase-user request (`THULA_APPCHECK`: off, monitor (default in cloud: log and allow), enforce). Service accounts (Cloud Scheduler, agents) send a Google OIDC token in `Authorization`.
 - **Local:** `X-Demo-Role: board` and, optionally, `X-Demo-Teacher: T00042` / `X-Demo-School: S5001`.
 - No header means the public role.
 
@@ -99,7 +99,9 @@ LetterFacts {
 
 ## Integration notes (orchestrator, 9 Dec)
 
-- Every route is also served under `/api/...` (Firebase Hosting forwards `/api/**` with the full path).
+- Every route is also served under `/api/...`. In the default deployment nginx in `thula-web` forwards `/api/` with the
+  full path to the API sidecar on 127.0.0.1:8081, behind Identity-Aware Proxy (one origin). Firebase Hosting forwards
+  `/api/**` the same way only when `public_access = true`.
 - The agents service account (`thula-agents@`) may send `X-Thula-Role`, `X-Thula-Teacher`, `X-Thula-School` to act
   with the signed-in end user's rights; the headers are ignored from any other caller, and `admin`/`service` are refused.
 - Endpoints added for the ADK agent tools:

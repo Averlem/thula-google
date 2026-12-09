@@ -22,7 +22,7 @@ written to an append-only audit log.
 | Teacher | Apply by chat, form, photo of a paper form or voice note (si/ta/en). After OCR or speech-to-text, personal data is redacted (rules plus a Gemma guard) before Gemini sees the text. Follow the request, read the decision letter, hear it read aloud, ask "why not my first choice?" |
 | Principal | Confirm requests from their own school; see staffing by subject and medium. |
 | Transfer Board | Rulebook studio (rules drafted from the circular, each with a verified quote and page), run the plan, see replacement chains, why-not answers, appeal simulation, logged overrides, approve and release letters. |
-| Ministry | Policy lab: try a rule change (e.g. a 30 km limit) in a sandbox and compare outcomes; fairness audit; Ask Thula (questions in plain language, answered with checked read-only SQL). |
+| Ministry | Policy lab: try a rule change in a sandbox (e.g. a 30 km limit; distance limits exist only as policy-lab scenarios, and distances are straight-line) and compare outcomes; fairness audit; Ask Thula (questions in plain language, answered with checked read-only SQL). |
 | Public | Aggregate results per school. No names. |
 
 ## How it works
@@ -65,6 +65,15 @@ make deploy      # APIs, IAM, Firestore, BigQuery, AI services, image builds, Cl
 Details, region choices and cost notes are in `infra/README.md`. Default region is `asia-south1`; services
 not offered there run in the nearest supported location, and each exception is listed in `infra/regions.tf`.
 
+## Access and security
+
+Nothing is public by default. The web app runs behind Identity-Aware Proxy, so only listed Google accounts reach it;
+inside, each person signs in with a demo account whose role (teacher, principal, board, ministry, admin) comes from
+server-set claims, and the API checks that role on every request. The standalone API service has no public
+invoker: only the pipeline and agents service accounts may call it. Details, limits and a read-only check (`scripts/access-check.sh <project_id>`) are in
+[docs/security.md](docs/security.md) and [infra/README.md](infra/README.md#access). Demo logins:
+`gcloud secrets versions access latest --secret=demo-accounts --project <project_id>`.
+
 ## Repository
 
 | Path | Contents |
@@ -97,3 +106,7 @@ not offered there run in the nearest supported location, and each exception is l
   `needs_native_review`.
 - Circular 20/2007 has no distance rule; distance limits exist only as policy-lab scenarios.
 - Results on synthetic teachers show how the method behaves; they are not a claim about real districts.
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE). Copyright 2026 Team Averlem.

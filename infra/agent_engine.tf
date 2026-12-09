@@ -69,8 +69,7 @@ resource "google_vertex_ai_reasoning_engine" "agents" {
   depends_on = [google_project_iam_member.sa, google_project_service_identity.agents]
 }
 
-# The agents call thula-api; the API is public at the Cloud Run layer, but an explicit invoker grant keeps
-# working if the API is ever made private.
+# The agents call thula-api, which is private (IAM only) unless public_access = true: they need this invoker grant.
 resource "google_cloud_run_v2_service_iam_member" "agents_invoke_api" {
   name     = google_cloud_run_v2_service.api.name
   location = google_cloud_run_v2_service.api.location

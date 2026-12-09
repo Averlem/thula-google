@@ -1,5 +1,6 @@
 // Build-time public configuration (NEXT_PUBLIC_* are inlined by Next.js at build).
-// Cloud builds leave NEXT_PUBLIC_API_BASE empty: Firebase Hosting rewrites /api/** to the API (same origin).
+// Cloud builds set NEXT_PUBLIC_API_BASE=/api: nginx in thula-web forwards /api/ to the API sidecar on 127.0.0.1:8081
+// (same origin, behind Identity-Aware Proxy); Firebase Hosting rewrites /api/** only when public_access = true.
 // Local development keeps http://localhost:8080.
 const DEFAULT_API_BASE = process.env.NODE_ENV === "production" ? "/api" : "http://localhost:8080";
 export const API_BASE = (process.env.NEXT_PUBLIC_API_BASE || DEFAULT_API_BASE).replace(/\/$/, "");

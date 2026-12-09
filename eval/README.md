@@ -2,7 +2,7 @@
 
 Every AI step and the placement engine has an evaluation here. `python eval/run_all.py` runs each
 `eval/<name>/run.py` and collects `eval/results/*.json` into `eval/results/summary.json`. In cloud mode, `--bigquery`
-appends the results to `thula.eval_runs`, which the dashboards read.
+also appends the results to the BigQuery table `thula.eval_runs`.
 
 ## Honesty rule
 

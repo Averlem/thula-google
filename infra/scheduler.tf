@@ -1,4 +1,4 @@
-# Nightly demo reset (01:30 Colombo): re-seed synthetic data so the live link stays clean until 3 January.
+# Nightly demo reset (01:30 Colombo): re-seed synthetic data so the demo stays clean until 3 January.
 resource "google_cloud_scheduler_job" "demo_reset" {
   name      = "thula-demo-reset"
   region    = local.loc.scheduler

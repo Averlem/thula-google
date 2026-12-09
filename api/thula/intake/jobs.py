@@ -1,6 +1,6 @@
 """The intake pipeline (project doc Figure 4): screen -> read -> redact -> extract -> resolve -> draft request.
 
-Every step writes its status to `jobs/{job_id}` so the teacher sees progress live (Firestore listener in the PWA).
+Every step writes its status to `jobs/{job_id}` so the teacher sees progress (the PWA polls the job).
 Idempotent: a job id is derived from bucket/object#generation (uploads) or from a caller-supplied key, and a job
 that already reached a terminal state is not run again. Transient errors are retried with backoff; anything that
 still fails is recorded in `dead_letter` (with no document content) and the job is marked failed.
