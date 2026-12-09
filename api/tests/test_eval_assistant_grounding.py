@@ -110,3 +110,15 @@ def test_vertex_grounding_with_a_fake_sdk(monkeypatch):
     assert rows[0]["grounding"]["score"] == 1.0 and rows[1]["grounding"]["score"] == 0.0  # uncited answer scores 0
     assert "grounding" not in rows[2] and rows[2]["abstained"]
     assert g["grounding_mean"] == 0.5 and g["meets_target"] is False and g["target"] == 0.9
+
+
+def test_abstention_phrasings_seen_live():
+    m = ag
+    assert m.abstains("I do not know the specific penalty for refusing to report to a new school after a transfer, "
+                      "as the circular archive returned no matching policy rules or citations on this topic.")
+    assert not m.abstains("Teachers over 55 should not be transferred other than upon their requests (clause 3.4 (i)).")
+    ctx = m.retrieved_snippets({"tool_results": [{"tool": "archive_search", "response": {"results": [
+        {"title": "NTTP-20-2007-en", "page": 4, "snippets": ["<b>Pregnant</b> teachers should not be&nbsp;moved"],
+         "extractive_answers": []},
+        {"title": "NTTP-20-2007-si", "page": 2, "snippets": ["No snippet is available for this page."]}]}}]})
+    assert ctx == ["[NTTP-20-2007-en page 4] Pregnant teachers should not be moved"]

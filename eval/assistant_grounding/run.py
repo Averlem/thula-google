@@ -44,6 +44,8 @@ CIRCULAR = REPO / "data" / "circulars" / "NTTP-20-2007-en.pages.json"
 OUT = REPO / "eval" / "results" / "assistant_grounding.json"
 TARGET = 0.90
 DEFAULT_METRICS = ("GROUNDING",)  # attribute names on vertexai.types.RubricMetric / PrebuiltMetric
+# The service's default judge (gemini-2.5-flash) answered 404 in Dec 2026, so the judge is named explicitly.
+JUDGE_MODEL = os.environ.get("THULA_EVAL_JUDGE_MODEL", "gemini-3.5-flash")
 
 # ----------------------------------------------------------------------------- the circular
 
@@ -97,7 +99,8 @@ _ABSTAIN = re.compile(
     r"(?:say|mention|cover|address|specify|state|include|contain|deal|answer|provide|give|set)"
     rf"|\bnot\s+(?:\w+\s+)?(?:covered|mentioned|addressed|specified|stated|found|included|answered)\s+(?:in|by)\s+"
     rf"(?:the\s+|this\s+|that\s+)?{_SRC}"
-    r"|\bno (?:matching |relevant )?(?:clause|rule|provision|information|answer)\b"
+    r"|\bno (?:matching |relevant )?(?:policy )?(?:clauses?|rules?|provisions?|information|answer)\b"
+    r"|\bI (?:do not|don't) know\b"
     r"|\b(?:could not|couldn't|cannot|can't|did not|didn't|was unable to|am unable to) find\b"
     rf"|\b{_SRC}\s+(?:\w+\s+)?is silent\b",
     re.IGNORECASE)
@@ -121,21 +124,48 @@ def cited_clauses(resp: dict[str, Any]) -> list[str]:
     return list(dict.fromkeys(out))
 
 
+_NO_SNIPPET = "No snippet is available for this page."
+
+
+def _clean(text: str) -> str:
+    import html
+
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", text))).strip()
+
+
 def retrieved_snippets(resp: dict[str, Any]) -> list[str]:
-    """Text the assistant's search tools returned (fallback context when the answer cites no clause number)."""
-    out = [c["snippet"] for c in resp.get("citations") or [] if isinstance(c, dict) and c.get("snippet")]
+    """Text the assistant's search tools returned (fallback context when the answer cites no clause number), each
+    labelled with the document title and page the tool returned with it: the provenance the assistant saw, so the
+    judge can check an answer's "Circular NTTP-20-2007-en, page 4" instead of marking it unsupported."""
+    out = [_clean(c["snippet"]) for c in resp.get("citations") or [] if isinstance(c, dict) and c.get("snippet")]
     for tr in resp.get("tool_results") or []:
         r = tr.get("response") or {}
         r = r.get("result", r) if isinstance(r, dict) else {}
         for hit in (r.get("results") or []) if isinstance(r, dict) else []:
-            out += [s for s in (hit.get("extractive_answers") or []) + (hit.get("snippets") or []) if s]
+            label = " ".join(x for x in (str(hit.get("title") or ""),
+                                         f"page {hit['page']}" if hit.get("page") else "") if x)
+            for text in (hit.get("extractive_answers") or []) + (hit.get("snippets") or []):
+                if text and text != _NO_SNIPPET:
+                    out.append(f"[{label}] {_clean(text)}" if label else _clean(text))
     return list(dict.fromkeys(out))
+
+
+def sources(resp: dict[str, Any]) -> list[dict[str, Any]]:
+    """Title and page of every search hit (saved per row, so --rescore can rebuild the judge's context)."""
+    out = []
+    for tr in resp.get("tool_results") or []:
+        r = tr.get("response") or {}
+        r = r.get("result", r) if isinstance(r, dict) else {}
+        for hit in (r.get("results") or []) if isinstance(r, dict) else []:
+            out.append({"title": hit.get("title"), "page": hit.get("page")})
+    return out
 
 
 def build_context(cited: list[str], resp: dict[str, Any], clauses: dict[str, dict]) -> tuple[str, str]:
     known = [c for c in cited if c in clauses]
     if known:
-        return "\n\n".join(f"[Circular 20/2007, clause {c}, page {clauses[c]['page']}] {clauses[c]['text']}"
+        return "\n\n".join(f"[Circular 20/2007 (NTTP-20-2007-en), clause {c}, page {clauses[c]['page']}] "
+                           f"{clauses[c]['text']}"
                            for c in known), "cited_clauses"
     snips = retrieved_snippets(resp)
     if snips:
@@ -149,7 +179,8 @@ def local_row(item: dict[str, Any], resp: dict[str, Any], clauses: dict[str, dic
     context, source = build_context(cited, resp, clauses)
     row = {"id": item["id"], "question": item["question"], "answerable": item["answerable"],
            "gold": item["gold_clauses"], "cited": cited, "answer": answer, "context_source": source,
-           "context": context, "offline": bool(resp.get("offline")), "agents": resp.get("agents"),
+           "context": context, "sources": sources(resp), "offline": bool(resp.get("offline")),
+           "agents": resp.get("agents"),
            "abstained": abstains(answer)}
     if item["answerable"]:
         in_text = clause_refs(answer)
@@ -216,13 +247,21 @@ def ask_http(items: list[dict], agent: str, api_url: str, headers: dict[str, str
     out = []
     with httpx.Client(timeout=timeout) as client:
         for it in items:
-            for _ in range(4):  # the API rate-limits the assistant (429 + Retry-After, thula.api.ratelimit)
-                r = client.post(f"{api_url.rstrip('/')}/assistant/{agent}/query", headers=headers,
-                                json={"message": it["question"], "language": it["language"]})
-                if r.status_code != 429:
+            r = None
+            for _ in range(4):  # 429: the API's rate limit; 503: the model is busy (both send Retry-After)
+                try:
+                    r = client.post(f"{api_url.rstrip('/')}/assistant/{agent}/query", headers=headers,
+                                    json={"message": it["question"], "language": it["language"]})
+                except httpx.TimeoutException:  # one slow answer is that question's error, not the end of the run
+                    r = None
+                    break
+                if r.status_code not in (429, 503):
                     break
                 time.sleep(min(float(r.headers.get("Retry-After") or 10), 60))
-            out.append(r.json() if r.status_code == 200 else {"error": r.status_code, "detail": r.text[:300]})
+            if r is None:
+                out.append({"error": "timeout", "detail": f"no answer within {timeout:.0f} s"})
+            else:
+                out.append(r.json() if r.status_code == 200 else {"error": r.status_code, "detail": r.text[:300]})
     return out
 
 
@@ -253,7 +292,7 @@ def _sdk():
     return vertexai, client_cls
 
 
-def resolve_metrics(names: tuple[str, ...] | list[str]) -> list[Any]:
+def resolve_metrics(names: tuple[str, ...] | list[str], judge_model: str | None = None) -> list[Any]:
     """Look up each name on RubricMetric, then PrebuiltMetric; fail loudly with what the installed SDK offers."""
     vertexai, _ = _sdk()
     out = []
@@ -268,7 +307,7 @@ def resolve_metrics(names: tuple[str, ...] | list[str]) -> list[Any]:
             avail = {holder: sorted(a for a in dir(getattr(vertexai.types, holder, object)) if a.isupper())
                      for holder in ("RubricMetric", "PrebuiltMetric")}
             raise SystemExit(f"metric {name} not in the installed SDK; available: {json.dumps(avail)}")
-        out.append(found)
+        out.append(found(judge_model=judge_model) if judge_model and callable(found) else found)
     return out
 
 
@@ -297,12 +336,16 @@ def parse_vertex_result(result: Any, n: int) -> tuple[list[dict[str, Any]], floa
     return per, (float(mean) if isinstance(mean, (int, float)) else None)
 
 
-def vertex_grounding(rows: list[dict], metric_names: list[str], project: str, location: str) -> dict[str, Any]:
+def vertex_grounding(rows: list[dict], metric_names: list[str], project: str, location: str,
+                     judge_model: str | None = JUDGE_MODEL) -> dict[str, Any]:
     """Score answerable rows that have context; rows without any context score 0 locally."""
     import pandas as pd
 
     vertexai, client_cls = _sdk()
-    metrics = resolve_metrics(metric_names)
+    if judge_model and "/" not in judge_model:  # the service wants a resource name; Gemini 3.x is served from global
+        loc = os.environ.get("THULA_EVAL_JUDGE_LOCATION", "global")
+        judge_model = f"projects/{project}/locations/{loc}/publishers/google/models/{judge_model}"
+    metrics = resolve_metrics(metric_names, judge_model)
     todo = [r for r in rows if r["answerable"] and r["context"]]
     for r in rows:
         if r["answerable"] and not r["context"]:
@@ -319,7 +362,9 @@ def vertex_grounding(rows: list[dict], metric_names: list[str], project: str, lo
     ans = [r for r in rows if r["answerable"]]
     scored = [r["grounding"]["score"] for r in ans if r.get("grounding", {}).get("score") is not None]
     mean = round(sum(scored) / len(scored), 4) if scored else None
-    return {"metric": metric_names, "project": project, "location": location,
+    errors = sorted({r["grounding"]["error"][:160] for r in ans if r.get("grounding", {}).get("error")})
+    return {"metric": metric_names, "judge_model": judge_model, "project": project, "location": location,
+            "judge_errors": errors[:5],
             "grounding_mean": mean, "scored": len(scored), "not_scored": len(ans) - len(scored),
             "service_mean_score_of_sent_cases": service_mean, "target": TARGET,
             "meets_target": (mean >= TARGET) if mean is not None else None}
@@ -379,6 +424,24 @@ def run(*, out: Path = OUT, api_url: str | None = None, headers: dict[str, str] 
     return result
 
 
+def rescore(out: Path = OUT, metrics: list[str] | None = None, location: str | None = None) -> dict[str, Any]:
+    """Judge the answers already saved in `out` again (no assistant calls): for a judge failure after a live run."""
+    result = json.loads(out.read_text("utf-8"))
+    if result.get("mode") != "live":
+        raise SystemExit("rescore needs a live result")
+    rows = [r for r in result["rows"] if "error" not in r]
+    for r in rows:
+        r.pop("grounding", None)
+    project = os.environ.get("GOOGLE_CLOUD_PROJECT") or settings().project
+    loc = location or os.environ.get("THULA_EVAL_LOCATION") or "us-central1"
+    result["grounding"] = vertex_grounding(rows, list(metrics or DEFAULT_METRICS), project, loc)
+    result["grounding"]["rescored_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    result["summary"]["grounding_mean"] = result["grounding"]["grounding_mean"]
+    result["summary"]["meets_target"] = result["grounding"]["meets_target"]
+    out.write_text(json.dumps(result, indent=1, ensure_ascii=False))
+    return result
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--api-url", default=os.environ.get("THULA_EVAL_API_URL"),
@@ -393,6 +456,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--location", default=None, help="Vertex AI location for the evaluation service")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--check-sdk", action="store_true", help="import the SDK, resolve the metrics, exit (no API call)")
+    ap.add_argument("--rescore", action="store_true", help="judge the answers saved in --out again; no assistant calls")
     ap.add_argument("--out", type=Path, default=OUT)
     a = ap.parse_args(argv)
     for name in ("httpx", "httpx2"):  # one INFO line per request otherwise
@@ -402,6 +466,9 @@ def main(argv: list[str] | None = None) -> None:
         ms = resolve_metrics(a.metric or list(DEFAULT_METRICS))
         print(json.dumps({"vertexai": getattr(vertexai, "__version__", "?"), "client": client_cls.__module__ + "."
                           + client_cls.__name__, "metrics": [repr(m) for m in ms]}, indent=1))
+        return
+    if a.rescore:
+        print(json.dumps(rescore(a.out, a.metric, a.location)["summary"], indent=1))
         return
     headers = dict(h.split(":", 1) for h in a.header)
     headers = {k.strip(): v.strip() for k, v in headers.items()}
