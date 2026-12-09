@@ -7,9 +7,11 @@ Modes:
 
 Metrics per label: recall (gold span covered >= 50 % by a prediction of the same label) and precision.
 "redaction recall" counts a gold span as hidden if ANY predicted span covers it: that is the privacy number.
-Results are SYNTHETIC-SET numbers and are written to eval/guard/results/.
+Results are SYNTHETIC-SET numbers and are written to eval/guard/results/<mode>-<dataset>-<date>.json.
+--data picks the set: the templated synthetic_guard_v1 (default) or the held-out heldout_guard_v1.
 
     python eval/guard/run.py --mode rules
+    python eval/guard/run.py --mode rules --data guard/train/data/heldout_guard_v1.jsonl
 """
 
 from __future__ import annotations
@@ -56,8 +58,8 @@ def predict(mode: str, text: str, language: str, guard_url: str | None) -> tuple
     raise SystemExit(f"unknown mode {mode}")
 
 
-def evaluate(mode: str, guard_url: str | None = None, limit: int | None = None) -> dict:
-    rows = [json.loads(line) for line in DATA.read_text("utf-8").splitlines()][:limit]
+def evaluate(mode: str, guard_url: str | None = None, limit: int | None = None, data: Path = DATA) -> dict:
+    rows = [json.loads(line) for line in data.read_text("utf-8").splitlines()][:limit]
     tp_r, fn_r, tp_p, fp_p = defaultdict(int), defaultdict(int), defaultdict(int), defaultdict(int)
     hidden = total = correct_reason = 0
     t0 = time.perf_counter()
@@ -84,7 +86,7 @@ def evaluate(mode: str, guard_url: str | None = None, limit: int | None = None) 
                               "precision": round(tp_p[lab] / pre_d, 4) if pre_d else None,
                               "gold": rec_d, "predicted": pre_d}
     return {
-        "dataset": "synthetic_guard_v1 (SYNTHETIC, templated; not real-world accuracy)",
+        "dataset": f"{data.stem} (SYNTHETIC{', templated' if data == DATA else ''}; not real-world accuracy)",
         "mode": mode, "examples": len(rows), "date": date.today().isoformat(),
         "redaction_recall_any_label": round(hidden / total, 4) if total else None,
         "reason_accuracy": round(correct_reason / len(rows), 4) if rows else None,
@@ -97,9 +99,11 @@ def main() -> None:
     ap.add_argument("--mode", choices=["rules", "guard", "gemini"], default="rules")
     ap.add_argument("--guard-url")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--data", type=Path, default=DATA)
     a = ap.parse_args()
-    res = evaluate(a.mode, a.guard_url, a.limit)
-    out = REPO / "eval/guard/results" / f"{a.mode}-{res['date']}.json"
+    data = a.data.resolve()
+    res = evaluate(a.mode, a.guard_url, a.limit, data)
+    out = REPO / "eval/guard/results" / f"{a.mode}-{data.stem}-{res['date']}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=2, ensure_ascii=False))
     print(json.dumps(res, indent=2, ensure_ascii=False))

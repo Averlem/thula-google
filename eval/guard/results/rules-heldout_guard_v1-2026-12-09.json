@@ -1,0 +1,47 @@
+{
+  "dataset": "heldout_guard_v1 (SYNTHETIC; not real-world accuracy)",
+  "mode": "rules",
+  "examples": 80,
+  "date": "2026-12-09",
+  "redaction_recall_any_label": 0.2755,
+  "reason_accuracy": 0.8125,
+  "per_label": {
+    "NIC": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "gold": 18,
+      "predicted": 18
+    },
+    "PHONE": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "gold": 31,
+      "predicted": 31
+    },
+    "EMAIL": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "gold": 14,
+      "predicted": 14
+    },
+    "NAME": {
+      "recall": 0.0317,
+      "precision": 1.0,
+      "gold": 126,
+      "predicted": 4
+    },
+    "ADDRESS": {
+      "recall": 0.3,
+      "precision": 1.0,
+      "gold": 20,
+      "predicted": 6
+    },
+    "MEDICAL": {
+      "recall": 0.0,
+      "precision": null,
+      "gold": 56,
+      "predicted": 0
+    }
+  },
+  "seconds": 0.0
+}

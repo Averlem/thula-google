@@ -2,7 +2,7 @@
   "dataset": "synthetic_guard_v1 (SYNTHETIC, templated; not real-world accuracy)",
   "mode": "rules",
   "examples": 200,
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "redaction_recall_any_label": 1.0,
   "reason_accuracy": 1.0,
   "per_label": {
@@ -37,5 +37,5 @@
       "predicted": 50
     }
   },
-  "seconds": 0.04
+  "seconds": 0.01
 }
