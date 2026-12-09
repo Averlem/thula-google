@@ -12,6 +12,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from pydantic import BaseModel, Field
 
 from thula.api.deps import Principal, principal
+from thula.api.ratelimit import rate_limit
 from thula.letters import service
 
 router = APIRouter(prefix="/letters", tags=["letters"])
@@ -114,7 +115,7 @@ class BackTranslateBody(BaseModel):
     language: str = Field(pattern="^(si|ta)$")
 
 
-@router.post("/back-translate")
+@router.post("/back-translate", dependencies=[Depends(rate_limit("ai"))])
 def back_translate(body: BackTranslateBody, c: Caller = Depends(caller)) -> dict:
     _require_staff(c)
     from thula.ai import get_ai
@@ -128,7 +129,7 @@ def read_letter(person_id: str, plan_id: str | None = Query(default=None), lang:
     return _view(_readable(plan_id, person_id, lang, c), c)
 
 
-@router.get("/{person_id}/audio")
+@router.get("/{person_id}/audio", dependencies=[Depends(rate_limit("ai"))])
 def read_aloud(person_id: str, plan_id: str | None = Query(default=None), lang: str = Query(default="en"),
                c: Caller = Depends(caller)) -> Response:
     doc = _readable(plan_id, person_id, lang, c)

@@ -11,6 +11,7 @@ import { AI_BACKEND, AI_LOCATION, FIREBASE_ENABLED, LIVE_MODEL, VOICE_SESSION_CA
 import { getFirebase } from "@/lib/firebase";
 import { useI18n } from "@/lib/i18n";
 import type { Citation } from "@/lib/types";
+import type { LiveSession } from "firebase/ai";
 import { citationHref } from "@/lib/util";
 
 type Line = { who: "you" | "sahaya"; text: string };
@@ -25,12 +26,16 @@ const SYSTEM = (lang: string) =>
 export function VoiceSession() {
   const { t, lang } = useI18n();
   const { headers } = useAuth();
-  const [active, setActive] = useState(false);
+  // idle -> connecting (Live session + mic permission) -> active; Stop works in both non-idle phases.
+  const [phase, setPhase] = useState<"idle" | "connecting" | "active">("idle");
   const [lines, setLines] = useState<Line[]>([]);
   const [cites, setCites] = useState<Citation[]>([]);
   const [err, setErr] = useState<string | null>(null);
   const [left, setLeft] = useState(VOICE_SESSION_CAP_MS);
+  const [capped, setCapped] = useState(false);
   const stopRef = useRef<(() => Promise<void>) | null>(null);
+  // Bumped by every start and stop (and unmount): a start still connecting when it changes closes what it opened.
+  const genRef = useRef(0);
 
   const append = useCallback((who: Line["who"], text?: string) => {
     if (!text) return;
@@ -42,29 +47,64 @@ export function VoiceSession() {
   }, []);
 
   const stop = useCallback(async () => {
+    genRef.current += 1;
     const s = stopRef.current;
     stopRef.current = null;
-    setActive(false);
+    setPhase("idle");
     if (s) await s().catch(() => undefined);
   }, []);
 
+  // Hard cap: the session (and the mic) end when the countdown reaches zero.
   useEffect(() => {
-    if (!active) return;
+    if (phase !== "active") return;
     const started = Date.now();
     const id = window.setInterval(() => {
       const rem = VOICE_SESSION_CAP_MS - (Date.now() - started);
-      setLeft(rem);
-      if (rem <= 0) void stop();
+      setLeft(Math.max(0, rem));
+      if (rem <= 0) {
+        setCapped(true);
+        void stop();
+      }
     }, 1000);
     return () => window.clearInterval(id);
-  }, [active, stop]);
+  }, [phase, stop]);
 
-  useEffect(() => () => void stopRef.current?.(), []);
+  // Never keep the mic open in the background: stop when the page is hidden or unloaded.
+  useEffect(() => {
+    if (phase === "idle") return;
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") void stop();
+    };
+    const onPageHide = () => void stop();
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", onPageHide);
+    };
+  }, [phase, stop]);
+
+  // Unmount: close the Live session and release the mic (also cancels a start still connecting).
+  useEffect(() => () => void stop(), [stop]);
 
   const start = useCallback(async () => {
+    if (stopRef.current) return;
+    const gen = ++genRef.current;
     setErr(null);
     setLines([]);
     setCites([]);
+    setCapped(false);
+    setPhase("connecting");
+    let session: LiveSession | null = null;
+    let ctl: { stop: () => Promise<void> } | null = null;
+    const close = async () => {
+      try {
+        await ctl?.stop(); // stops the mic tracks and the audio context
+      } finally {
+        await session?.close();
+      }
+    };
+    const stale = () => gen !== genRef.current; // stopped or unmounted meanwhile
     try {
       const fb = await getFirebase();
       if (!fb) throw new Error(t("voice_unavailable"));
@@ -91,18 +131,24 @@ export function VoiceSession() {
           },
         ],
       });
-      const session = await model.connect();
-      const orig = session.receive.bind(session);
-      (session as unknown as { receive: typeof orig }).receive = async function* () {
-        for await (const m of orig()) {
-          if (m.type === "serverContent") {
-            append("you", m.inputTranscription?.text);
-            append("sahaya", m.outputTranscription?.text);
+      const live = await model.connect();
+      session = live;
+      if (stale()) return void (await close());
+      const orig = live.receive.bind(live);
+      (live as unknown as { receive: typeof orig }).receive = async function* () {
+        try {
+          for await (const m of orig()) {
+            if (m.type === "serverContent") {
+              append("you", m.inputTranscription?.text);
+              append("sahaya", m.outputTranscription?.text);
+            }
+            yield m;
           }
-          yield m;
+        } finally {
+          if (!stale()) void stop(); // the server ended the session: release the mic and reset the UI
         }
       } as typeof orig;
-      const ctl = await ai.startAudioConversation(session, {
+      ctl = await ai.startAudioConversation(live, {
         functionCallingHandler: async (calls) => {
           const call = calls[0];
           const q = String((call.args as { query?: string }).query || "");
@@ -120,25 +166,28 @@ export function VoiceSession() {
           return { id: call.id, name: call.name, response: result as object };
         },
       });
-      stopRef.current = async () => {
-        await ctl.stop();
-        await session.close();
-      };
+      if (stale()) return void (await close());
+      stopRef.current = close;
       setLeft(VOICE_SESSION_CAP_MS);
-      setActive(true);
+      setPhase("active");
     } catch (e) {
-      setErr(e instanceof Error ? e.message : String(e));
-      await stop();
+      await close().catch(() => undefined);
+      if (!stale()) {
+        setErr(e instanceof Error ? e.message : String(e));
+        setPhase("idle");
+      }
     }
   }, [append, headers, lang, stop, t]);
 
+  const secs = Math.max(0, Math.ceil(left / 1000));
+  const clock = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
   if (!FIREBASE_ENABLED) {
     return <p className="text-sm text-slate-500">{t("voice_unavailable")}</p>;
   }
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-3">
-        {!active ? (
+        {phase === "idle" ? (
           <button className="btn" onClick={start}>
             🎙 {t("voice_start")}
           </button>
@@ -147,10 +196,20 @@ export function VoiceSession() {
             ■ {t("voice_stop")}
           </button>
         )}
-        <span className="text-xs text-slate-500">
-          {t("voice_cap")} {active && `(${Math.max(0, Math.ceil(left / 1000))} s)`}
+        <span className={`text-xs ${phase === "active" && secs <= 60 ? "font-semibold text-amber-700" : "text-slate-500"}`}>
+          {t("voice_cap")}{" "}
+          {phase === "active" && (
+            <span role="timer" aria-live={secs <= 60 ? "polite" : "off"} className="tabular-nums">
+              ({clock})
+            </span>
+          )}
         </span>
       </div>
+      {capped && phase === "idle" && (
+        <p className="text-sm text-amber-800" role="status">
+          ■ {t("voice_cap")}
+        </p>
+      )}
       {err && <p className="text-sm text-red-700" role="alert">{err}</p>}
       {lines.length > 0 && (
         <div aria-live="polite" className="max-h-64 space-y-1 overflow-y-auto rounded-lg bg-slate-50 p-3 text-sm">

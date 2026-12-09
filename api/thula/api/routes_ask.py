@@ -21,6 +21,7 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 
+from thula.api.ratelimit import rate_limit
 from thula.analytics.ask import UnsafeSQL, ask
 from thula.analytics.bundle import PlanNotAvailable, get_plan_bundle
 from thula.analytics.export import export_plan, get_mirror
@@ -96,7 +97,7 @@ class AskBody(BaseModel):
     zone: str | None = None
 
 
-@router.post("/ask")
+@router.post("/ask", dependencies=[Depends(rate_limit("ai"))])
 def post_ask(body: AskBody, c: Caller = Depends(caller)) -> dict[str, Any]:
     _require(c, ANALYST_ROLES)
     plan_id = body.plan_id or (_exported[-1] if _exported else None)
@@ -130,7 +131,7 @@ class AssistantBody(BaseModel):
     base_plan_id: str | None = None  # policy lab: the plan a sandbox scenario is compared against
 
 
-@router.post("/assistant/{agent}/query")
+@router.post("/assistant/{agent}/query", dependencies=[Depends(rate_limit("ai"))])
 async def assistant_query(agent: str, body: AssistantBody, c: Caller = Depends(caller)) -> dict[str, Any]:
     if agent not in ASSISTANTS:
         raise HTTPException(404, f"unknown assistant {agent}")

@@ -16,6 +16,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 
 from thula.api.deps import Principal, principal
+from thula.api.ratelimit import rate_limit
 from thula.config import settings
 from thula.intake.jobs import confirm_job, job_id_for, kind_of, run_job
 from thula.store import get_store
@@ -57,7 +58,7 @@ class ConfirmIn(BaseModel):
     needs_officer_judgement: bool | None = None
 
 
-@router.post("/text")
+@router.post("/text", dependencies=[Depends(rate_limit("intake"))])
 def intake_text(body: TextIn, c: Caller = Depends(caller)) -> dict[str, Any]:
     _can_act_for(c, body.teacher_id)
     jid = "j" + uuid.uuid4().hex[:24]
@@ -65,7 +66,7 @@ def intake_text(body: TextIn, c: Caller = Depends(caller)) -> dict[str, Any]:
                    source=body.source, text=body.text)
 
 
-@router.post("/upload")
+@router.post("/upload", dependencies=[Depends(rate_limit("intake"))])
 async def intake_upload(teacher_id: str = Form(...), language: str = Form("en"), file: UploadFile = File(...),
                         c: Caller = Depends(caller)) -> dict[str, Any]:
     _can_act_for(c, teacher_id)
@@ -145,7 +146,7 @@ def _read_upload(uri: str, c: Principal) -> tuple[bytes, str]:
     return blob.download_as_bytes(), blob.content_type or "application/octet-stream"
 
 
-@router.post("/ocr")
+@router.post("/ocr", dependencies=[Depends(rate_limit("intake"))])
 def intake_ocr(body: UriIn, c: Principal = Depends(caller)) -> dict[str, Any]:
     from thula.intake.redact import redact
     from thula.intake.services import get_services
@@ -155,7 +156,7 @@ def intake_ocr(body: UriIn, c: Principal = Depends(caller)) -> dict[str, Any]:
     return {"text": r.text, "pii_found": r.counts}  # redacted: raw OCR text never leaves the service
 
 
-@router.post("/stt")
+@router.post("/stt", dependencies=[Depends(rate_limit("intake"))])
 def intake_stt(body: UriIn, c: Principal = Depends(caller)) -> dict[str, Any]:
     from thula.intake.redact import redact
     from thula.intake.services import get_services

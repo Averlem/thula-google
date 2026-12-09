@@ -6,9 +6,10 @@ import re
 import uuid
 from typing import Any
 
-from fastapi import APIRouter, BackgroundTasks, File, Form, HTTPException, Query, Request, UploadFile
+from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, HTTPException, Query, Request, UploadFile
 from pydantic import BaseModel, Field
 
+from thula.api.ratelimit import rate_limit
 from thula.compiler.compile import new_job, run_compile
 from thula.config import settings
 from thula.retrieval.archive import archive_search
@@ -98,7 +99,7 @@ class CompileRequest(BaseModel):
     engine: str | None = Field(default=None, pattern="^(documentai|gemini|fixture)$")
 
 
-@router.post("/compiler/run", status_code=202)
+@router.post("/compiler/run", status_code=202, dependencies=[Depends(rate_limit("ai"))])
 def compile_run(body: CompileRequest, request: Request, tasks: BackgroundTasks) -> dict[str, Any]:
     p = _require(request, "board")
     store = get_store()

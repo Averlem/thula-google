@@ -29,7 +29,7 @@ class Settings:
     model_flash: str = field(default_factory=lambda: _env("THULA_MODEL_FLASH", "gemini-3.8-flash"))
     model_lite: str = field(default_factory=lambda: _env("THULA_MODEL_LITE", "gemini-3.5-flash-lite"))
     model_embed: str = field(default_factory=lambda: _env("THULA_MODEL_EMBED", "gemini-embedding-2"))
-    model_live: str = field(default_factory=lambda: _env("THULA_MODEL_LIVE", "gemini-3.8-live"))
+    model_live: str = field(default_factory=lambda: _env("THULA_MODEL_LIVE", "gemini-live-2.5-flash-native-audio"))
     model_tts: str = field(default_factory=lambda: _env("THULA_MODEL_TTS", "gemini-2.5-flash-tts"))
     embed_dim: int = field(default_factory=lambda: int(_env("THULA_EMBED_DIM", "768")))
 
@@ -43,6 +43,8 @@ class Settings:
     model_armor_location: str = field(default_factory=lambda: _env("THULA_MODEL_ARMOR_LOCATION", "asia-south1"))
     model_armor_template: str = field(default_factory=lambda: _env("THULA_MODEL_ARMOR_TEMPLATE", "thula-default"))
     guard_url: str = field(default_factory=lambda: _env("THULA_GUARD_URL", ""))
+    # off | monitor | enforce ("" = off in local mode, monitor in cloud mode); see thula.api.deps
+    appcheck: str = field(default_factory=lambda: _env("THULA_APPCHECK", ""))
 
     bq_dataset: str = field(default_factory=lambda: _env("THULA_BQ_DATASET", "thula"))
     bq_views: str = field(default_factory=lambda: _env("THULA_BQ_VIEWS", "thula_views"))

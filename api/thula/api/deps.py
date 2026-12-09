@@ -3,16 +3,25 @@
 Cloud: Firebase ID token (Authorization: Bearer) with custom claims role / teacher_id / school_id, or a
 Google-signed OIDC token from one of our own service accounts (Cloud Scheduler, agents).
 Local: X-Demo-Role / X-Demo-Teacher / X-Demo-School headers. No credentials -> public.
+
+App Check: requests signed in with a Firebase *user* token (browser traffic) may also carry X-Firebase-AppCheck,
+verified with firebase_admin.app_check. THULA_APPCHECK = off | monitor (verify, log failures, allow) | enforce
+(401 when missing or invalid); default off in local mode, monitor in cloud mode. Our service accounts (Google
+OIDC) and local demo headers are never checked.
 """
 
 from __future__ import annotations
 
+import logging
+import threading
 from dataclasses import dataclass
 from functools import lru_cache
 
 from fastapi import Depends, Header, HTTPException
 
 from thula.config import settings
+
+log = logging.getLogger("thula.api.deps")
 
 ROLES = ("public", "teacher", "principal", "board", "ministry", "admin", "service")
 
@@ -63,6 +72,67 @@ def _verify_bearer(token: str, host: str | None = None) -> Principal:
     raise HTTPException(401, "invalid credentials")
 
 
+APPCHECK_MODES = ("off", "monitor", "enforce")
+_FIREBASE_APP_NAME = "thula-appcheck"
+_firebase_lock = threading.Lock()
+_firebase_app_cache: list = []
+
+
+def appcheck_mode() -> str:
+    s = settings()
+    mode = (getattr(s, "appcheck", "") or "").strip().lower()
+    if mode in APPCHECK_MODES:
+        return mode
+    if mode:
+        log.warning("THULA_APPCHECK=%r is not one of %s; using the default for this mode", mode, APPCHECK_MODES)
+    return "monitor" if getattr(s, "mode", "local") == "cloud" else "off"
+
+
+def _firebase_app():
+    """One firebase_admin app per process (initialised on first use, reused after; thread-safe)."""
+    if _firebase_app_cache:
+        return _firebase_app_cache[0]
+    with _firebase_lock:
+        if not _firebase_app_cache:
+            import firebase_admin
+
+            try:
+                app = firebase_admin.get_app(_FIREBASE_APP_NAME)
+            except ValueError:  # not initialised yet
+                # App Check verification needs only the project id (no credential is used for it).
+                app = firebase_admin.initialize_app(options={"projectId": settings().project},
+                                                    name=_FIREBASE_APP_NAME)
+            _firebase_app_cache.append(app)
+    return _firebase_app_cache[0]
+
+
+def _verify_app_check(token: str) -> dict:
+    from firebase_admin import app_check
+
+    return app_check.verify_token(token, app=_firebase_app())
+
+
+def _check_app_check(token: str | None, p: Principal) -> None:
+    """Called only for Firebase user principals. Raises 401 in enforce mode; logs in monitor mode."""
+    mode = appcheck_mode()
+    if mode == "off":
+        return
+    reason = None
+    if not token:
+        reason = "missing"
+    else:
+        try:
+            _verify_app_check(token)
+        except Exception as e:  # noqa: BLE001 - ValueError for bad tokens, anything else for key fetch etc.
+            reason = f"invalid ({type(e).__name__})"
+    if reason is None:
+        return
+    if mode == "enforce":
+        log.warning("App Check token %s for %s: request refused", reason, p.actor)
+        raise HTTPException(401, "App Check token missing or invalid")
+    log.warning("App Check token %s for %s (monitor mode: allowed)", reason, p.actor)
+
+
 def principal(
     authorization: str | None = Header(default=None),
     x_demo_role: str | None = Header(default=None),
@@ -74,6 +144,7 @@ def principal(
     x_thula_school: str | None = Header(default=None),
     host: str | None = Header(default=None),
     x_firebase_auth: str | None = Header(default=None),
+    x_firebase_appcheck: str | None = Header(default=None),
 ) -> Principal:
     # Behind Identity-Aware Proxy the browser keeps Authorization free for IAP and sends its Firebase ID token in
     # X-Firebase-Auth instead; both are verified the same way.
@@ -81,6 +152,8 @@ def principal(
         authorization = x_firebase_auth if x_firebase_auth.lower().startswith("bearer ") else f"Bearer {x_firebase_auth}"
     if authorization and authorization.lower().startswith("bearer "):
         p = _verify_bearer(authorization.split(" ", 1)[1], host)
+        if p.role != "service":  # a Firebase user (browser); service accounts are exempt from App Check
+            _check_app_check(x_firebase_appcheck, p)
         # The agents service acts for the signed-in end user and forwards who that is. These headers are trusted
         # only from that one service account (Agent Engine verified the user's Firebase token before calling).
         if p.role == "service" and p.uid.startswith("thula-agents@") and x_thula_role:
@@ -109,11 +182,19 @@ def require(*roles: str):
 
 
 def principal_from_request(request) -> Principal:
-    """For routers that read headers off the raw Request (compiler worker)."""
+    """For routers that read headers off the raw Request (compiler worker). Reuses the principal already built
+    for this request (thula.api.ratelimit stores it on request.state) so a token is verified once."""
+    cached = getattr(getattr(request, "state", None), "thula_principal", None)
+    if isinstance(cached, Principal):
+        return cached
     h = request.headers
-    return principal(h.get("authorization"), h.get("x-demo-role"), h.get("x-demo-teacher"),
-                     h.get("x-demo-school"), h.get("x-demo-user"), h.get("x-thula-role"),
-                     h.get("x-thula-teacher"), h.get("x-thula-school"), h.get("host"), h.get("x-firebase-auth"))
+    p = principal(h.get("authorization"), h.get("x-demo-role"), h.get("x-demo-teacher"),
+                  h.get("x-demo-school"), h.get("x-demo-user"), h.get("x-thula-role"),
+                  h.get("x-thula-teacher"), h.get("x-thula-school"), h.get("host"), h.get("x-firebase-auth"),
+                  h.get("x-firebase-appcheck"))
+    if getattr(request, "state", None) is not None:
+        request.state.thula_principal = p
+    return p
 
 
 def get_principal(request) -> Principal:

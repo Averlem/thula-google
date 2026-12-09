@@ -24,6 +24,7 @@ dependencies = [
   "google-cloud-translate>=3.16",
   "google-cloud-texttospeech>=2.21",
   "google-cloud-speech>=2.27",
+  "firebase-admin>=6.5",
 ]
 
 [project.optional-dependencies]
