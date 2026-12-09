@@ -23,13 +23,24 @@ ABBREV = [  # order matters: longest first
     (r"\bT\.?\s?V\.?(?=\s|$)", " TAMIL VIDYALAYA "),
     (r"\bK\.?\s?V\.?(?=\s|$)", " KANISHTA VIDYALAYA "),
     (r"\bP\.?\s?V\.?(?=\s|$)", " PRIMARY VIDYALAYA "),
+    (r"\bP\.?\s?S\.?(?=\s|$)", " PRIMARY "),  # "Primary School" ("SCHOOL" is filler)
     (r"\bM\.?\s?V\.?(?=\s|$)", " MAHA VIDYALAYA "),
     (r"\bV\.(?=\s|$)", " VIDYALAYA "),
     (r"\bVIDYALAYAM\b", " VIDYALAYA "),
+    # Romanised Sinhala, as Gemini writes a spoken name: "Prathamika Vidyalaya" is a primary school.
+    (r"\bPRATHAMIKA\b|\bPRAATHAMIKA\b", " PRIMARY "),
+    (r"\bMAHAVIDYALAYA\b", " MAHA VIDYALAYA "),
     (r"\bVIDDYALAYA\b|\bVIDHYALAYA\b|\bVIDYALAYA\b", " VIDYALAYA "),
     (r"\bCOLLAGE\b", " COLLEGE "),
 ]
 FILLER = re.compile(r"\b(?:SCHOOL|THE|NO|NUMBER|OF)\b")
+# Words that say what kind of school it is, not which one. Medium words (TAMIL, SINHALA) stay: they tell apart
+# schools such as LINDULA SINHALA M.V. and LINDULA TAMIL V.
+TYPE_WORDS = re.compile(r"\b(?:PRIMARY|VIDYALAYA|MAHA|MADHYA|KANISHTA|COLLEGE)\b")
+# Share of the fuzzy score from the core; the full name (type words included) gives the rest. 0.5 measured best on
+# all 543 schools, spoken and misspelled (api/tests/test_intake_schools.py); at 0.6+ one romanised variant
+# ("Vidyasekara Vidyalaya") became a confident wrong match.
+CORE_WEIGHT = 0.5
 CONFIDENT_SCORE = 85.0  # clearly the same name ...
 CONFIDENT_MARGIN = 5.0
 CLEAR_LEAD_SCORE = 60.0  # ... or a typo'd name that is still far ahead of the next candidate
@@ -37,13 +48,24 @@ CLEAR_LEAD_MARGIN = 10.0
 
 
 def normalise(name: str) -> str:
-    s = " " + name.upper().replace("’", "'") + " "
+    s = " " + name.upper().replace("’", "'").replace(",", " ") + " "  # "M.V., NORWOOD": the comma blocks expansion
     for rx, rep in ABBREV:
         s = re.sub(rx, rep, s)
     s = re.sub(r"[^A-Z0-9 ]", " ", s)
     s = FILLER.sub(" ", s)
     s = re.sub(r"\b0+(\d)", r"\1", s)  # "NO 02" -> "2"
     return re.sub(r"\s+", " ", s).strip()
+
+
+def core(norm: str) -> str:
+    """The part of a normalised name that identifies the school ("VIDYASEKHARA" in VIDYASEKHARA PRIMARY)."""
+    return re.sub(r"\s+", " ", TYPE_WORDS.sub(" ", norm)).strip() or norm
+
+
+def name_score(q: str, ref_norm: str, **_: object) -> float:  # rapidfuzz passes score_cutoff
+    """0..100. Generic words ("Primary", "Maha Vidyalaya") are shared by hundreds of schools, so half the score
+    comes from the distinctive core alone; the full name still separates X M.V. from X P.V."""
+    return CORE_WEIGHT * fuzz.WRatio(core(q), core(ref_norm)) + (1 - CORE_WEIGHT) * fuzz.WRatio(q, ref_norm)
 
 
 @dataclass(frozen=True)
@@ -105,7 +127,7 @@ def school_lookup(name_text: str, district: str, k: int = 3) -> dict:
     q = normalise(name_text)
     if not q or not refs:
         return {"query": name_text, "candidates": [], "confident": False}
-    fuzzy = process.extract(q, [r.norm for r in refs], scorer=fuzz.WRatio, limit=max(15, k))
+    fuzzy = process.extract(q, [r.norm for r in refs], scorer=name_score, limit=max(15, k))
     qv = get_ai().embed([q], task_type="RETRIEVAL_QUERY")[0]
     vecs = _school_vectors(district)
     scored = []
