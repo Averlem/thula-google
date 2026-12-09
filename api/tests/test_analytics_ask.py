@@ -213,3 +213,45 @@ def test_route_assistant_role_checks(client):
     r = client.post("/assistant/ask_thula/query", json={"message": "hi"}, headers={"X-Demo-Role": "teacher"})
     assert r.status_code == 403
     assert client.post("/assistant/nope/query", json={"message": "hi"}, headers={"X-Demo-Role": "board"}).status_code == 404
+
+
+def test_cloud_export_skips_bigquery_when_rows_are_unchanged(monkeypatch):
+    """Ask Thula's first question per instance used to re-export the plan (ten BigQuery jobs, most of a 71 s
+    reply). The fingerprint in the store makes the export once per change of the plan's rows."""
+    from thula.config import settings
+    from thula.store import get_store
+
+    writes = []
+
+    class FakeExporter:
+        def __init__(self, *a, **k):
+            pass
+
+        def write(self, rows):
+            writes.append(sorted(rows))
+
+    monkeypatch.setattr(export_mod, "BigQueryExporter", FakeExporter)
+    monkeypatch.setenv("THULA_MODE", "cloud")
+    settings.cache_clear()
+    monkeypatch.setattr("thula.store.get_store", lambda: _MemStore())
+    try:
+        b = toy_bundle("p-fp")
+        export_mod.export_plan(b)
+        export_mod.export_plan(b)
+        assert len(writes) == 1  # unchanged rows: no second export
+        b.granted = set()  # a board override changes the rows
+        export_mod.export_plan(b)
+        assert len(writes) == 2
+    finally:
+        monkeypatch.delenv("THULA_MODE")
+        settings.cache_clear()
+
+
+class _MemStore:
+    docs: dict = {}
+
+    def get(self, coll, key):
+        return self.docs.get((coll, key))
+
+    def put(self, coll, key, doc, merge=False):
+        self.docs[(coll, key)] = doc

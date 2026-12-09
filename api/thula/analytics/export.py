@@ -198,8 +198,12 @@ class BigQueryExporter:
         self.project, self.dataset = project, dataset
 
     def write(self, rows: dict[str, list[dict[str, Any]]]) -> None:
+        """Replace the plans' rows, one thread per table: ten BigQuery jobs in about the time of two."""
+        from concurrent.futures import ThreadPoolExecutor
+
         plan_ids = sorted({r["plan_id"] for rs in rows.values() for r in rs})
-        for t, cols in TABLES.items():
+
+        def table(t: str, cols: list[tuple[str, str]]) -> None:
             ref = f"{self.project}.{self.dataset}.{t}"
             if plan_ids:
                 self.client.query(f"DELETE FROM `{ref}` WHERE plan_id IN UNNEST(@ids)", job_config=self.bq.QueryJobConfig(
@@ -208,6 +212,10 @@ class BigQueryExporter:
                 cfg = self.bq.LoadJobConfig(schema=[self.bq.SchemaField(c, ty) for c, ty in cols],
                                             write_disposition="WRITE_APPEND")
                 self.client.load_table_from_json(rows[t], ref, job_config=cfg).result()
+
+        with ThreadPoolExecutor(len(TABLES)) as pool:
+            for f in [pool.submit(table, t, cols) for t, cols in TABLES.items()]:
+                f.result()  # re-raise the first failure
 
 
 def export_plan(b: PlanBundle) -> dict[str, int]:
@@ -218,5 +226,19 @@ def export_plan(b: PlanBundle) -> dict[str, int]:
     get_mirror().load(rows)
     s = settings()
     if s.mode == "cloud":
-        BigQueryExporter(s.project, s.bq_dataset, s.region).write(rows)
+        from thula.store import get_store, now_iso
+
+        # Skip BigQuery when it already holds exactly these rows (another instance exported them); a board
+        # override changes the rows, so it changes the fingerprint and is exported again.
+        fp = rows_fingerprint(rows)
+        key, store = f"bq_export:{b.plan_id}", get_store()
+        if (store.get("meta", key) or {}).get("fingerprint") != fp:
+            BigQueryExporter(s.project, s.bq_dataset, s.region).write(rows)
+            store.put("meta", key, {"fingerprint": fp, "at": now_iso()})
     return {t: len(r) for t, r in rows.items()}
+
+
+def rows_fingerprint(rows: dict[str, list[dict[str, Any]]]) -> str:
+    import json
+
+    return hashlib.sha256(json.dumps(rows, sort_keys=True, default=str).encode()).hexdigest()[:32]
