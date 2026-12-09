@@ -91,3 +91,13 @@ variable "app_check_enforced_services" {
   default     = ["firebasevertexai.googleapis.com"]
   description = "Firebase services where App Check is enforced (Firebase AI Logic). The API verifies App Check tokens itself."
 }
+
+variable "public_access" {
+  type        = bool
+  default     = false
+  description = <<-EOT
+    false (default): nothing is reachable anonymously; Cloud Run services accept only callers with run.invoker
+    (team accounts, the pipeline and agent service accounts). true: grants allUsers run.invoker on the API and web
+    so Firebase Hosting can serve the live link (needs the org-policy exception in infra/bootstrap).
+  EOT
+}

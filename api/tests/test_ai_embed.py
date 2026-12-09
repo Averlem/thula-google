@@ -37,3 +37,23 @@ def test_one_vector_per_text(live_ai):
     assert len(vectors) == 37
     assert all(isinstance(c, str) for c in client.calls), "each request must carry a single text"
     assert len({tuple(v) for v in vectors}) == 37
+
+
+def test_client_created_once_under_concurrency(monkeypatch):
+    """Cloud Run starts with no client: worker threads must share one, not race to build several
+    (a discarded google-genai client closes its HTTP pool and breaks in-flight requests)."""
+    import google.genai as genai
+
+    made: list[_MergingClient] = []
+
+    def factory(**_kw):
+        c = _MergingClient()
+        made.append(c)
+        return c
+
+    monkeypatch.setattr(genai, "Client", factory)
+    ai = AI()
+    monkeypatch.setattr(ai, "live", True, raising=False)
+    vectors = ai.embed([f"school {i}" + "y" * i for i in range(60)])
+    assert len(vectors) == 60
+    assert len(made) == 1

@@ -81,9 +81,10 @@ resource "google_cloud_run_v2_service" "api" {
   depends_on = [google_secret_manager_secret_version.maps_server, google_secret_manager_secret_iam_member.api]
 }
 
-# Firebase Hosting proxies anonymously, so the API is public at the Cloud Run layer and enforces
-# Firebase Auth roles and App Check in the application (docs/api.md).
+# Firebase Hosting proxies anonymously, so a public live link needs allUsers at the Cloud Run layer; the
+# application still enforces Firebase Auth roles. Off unless var.public_access = true.
 resource "google_cloud_run_v2_service_iam_member" "api_public" {
+  count    = var.public_access ? 1 : 0
   name     = google_cloud_run_v2_service.api.name
   location = google_cloud_run_v2_service.api.location
   role     = "roles/run.invoker"
@@ -125,7 +126,7 @@ resource "google_cloud_run_v2_service" "web" {
 }
 
 resource "google_cloud_run_v2_service_iam_member" "web_public" {
-  count    = local.has.web ? 1 : 0
+  count    = local.has.web && var.public_access ? 1 : 0
   name     = google_cloud_run_v2_service.web[0].name
   location = google_cloud_run_v2_service.web[0].location
   role     = "roles/run.invoker"

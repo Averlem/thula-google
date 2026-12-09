@@ -15,6 +15,7 @@ import logging
 import math
 import re
 import struct
+import threading
 import time
 import wave
 from typing import Any, Callable
@@ -32,6 +33,9 @@ def register_stub(task: str, fn: StubHandler) -> None:
     _STUBS[task] = fn
 
 
+_CLIENT_LOCK = threading.Lock()
+
+
 class AIError(RuntimeError):
     pass
 
@@ -45,11 +49,14 @@ class AI:
     # ------------------------------------------------------------------ clients
     @property
     def client(self):
-        if self._client is None:
-            from google import genai
+        # Locked: a client built and discarded by a racing thread closes its HTTP pool on garbage collection,
+        # failing requests other threads are still sending ("client has been closed").
+        with _CLIENT_LOCK:
+            if self._client is None:
+                from google import genai
 
-            self._client = genai.Client(vertexai=True, project=self.s.project, location=self.s.gemini_location)
-        return self._client
+                self._client = genai.Client(vertexai=True, project=self.s.project, location=self.s.gemini_location)
+            return self._client
 
     # ------------------------------------------------------------------ generation
     def generate_json(self, task: str, prompt: str | list[Any], schema: dict[str, Any], *, system: str | None = None,
@@ -107,10 +114,11 @@ class AI:
         from google.genai import types
 
         cfg = types.EmbedContentConfig(task_type=task_type, output_dimensionality=dim)
+        client = self.client  # one client, created before the worker threads start
 
         # gemini-embedding-2 merges a list of contents into ONE embedding, so each text is its own request.
         def one(t: str) -> list[float]:
-            r = self.client.models.embed_content(model=self.s.model_embed, contents=t, config=cfg)
+            r = client.models.embed_content(model=self.s.model_embed, contents=t, config=cfg)
             return _normalise(r.embeddings[0].values)
 
         with ThreadPoolExecutor(max_workers=8) as pool:

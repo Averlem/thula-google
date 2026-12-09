@@ -12,7 +12,9 @@ locals {
   live_host      = local.fb ? "${local.hosting_site}.web.app" : trimprefix(google_cloud_run_v2_service.api.uri, "https://")
 }
 
+# Anonymous probe of the live link: only meaningful when the link is public.
 resource "google_monitoring_uptime_check_config" "live" {
+  count        = var.public_access ? 1 : 0
   display_name = "Thula live link"
   timeout      = "10s"
   period       = "300s"
@@ -30,13 +32,14 @@ resource "google_monitoring_uptime_check_config" "live" {
 }
 
 resource "google_monitoring_alert_policy" "uptime" {
+  count                 = var.public_access ? 1 : 0
   display_name          = "Thula live link down"
   combiner              = "OR"
   notification_channels = local.alert_channels
   conditions {
     display_name = "uptime check failing"
     condition_threshold {
-      filter          = "metric.type=\"monitoring.googleapis.com/uptime_check/check_passed\" AND resource.type=\"uptime_url\" AND metric.label.check_id=\"${google_monitoring_uptime_check_config.live.uptime_check_id}\""
+      filter          = "metric.type=\"monitoring.googleapis.com/uptime_check/check_passed\" AND resource.type=\"uptime_url\" AND metric.label.check_id=\"${google_monitoring_uptime_check_config.live[0].uptime_check_id}\""
       comparison      = "COMPARISON_GT"
       threshold_value = 1
       duration        = "600s"
