@@ -29,6 +29,7 @@ def _ai(models, fallback="gemini-3.5-flash"):
     a = ai_mod.AI.__new__(ai_mod.AI)
     a.s = SimpleNamespace(model_flash="gemini-3.8-flash", model_fallback=fallback, ai_live=True)
     a.live, a._client = True, SimpleNamespace(models=models)
+    a.usage, a.last_model = ai_mod.Counter(), None
     return a
 
 
@@ -89,3 +90,10 @@ def test_fallback_off():
     with pytest.raises(errors.ServerError):
         _ai(m, fallback="").generate_text("t", "p")
     assert len(m.calls) == 1
+
+
+def test_usage_records_the_model_that_actually_answered():
+    a = _ai(FakeModels(fail_on={"gemini-3.8-flash"}))
+    a.generate_text("t", "p")
+    a.generate_text("t", "p")
+    assert a.models_used() == {"gemini-3.5-flash": 2} and a.last_model == "gemini-3.5-flash"

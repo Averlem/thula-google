@@ -20,6 +20,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "api"))
 
+from thula.ai import get_ai  # noqa: E402
 from thula.config import settings  # noqa: E402
 from thula.intake.extract import extract_request, resolve_request  # noqa: E402
 from thula.intake.redact import redact  # noqa: E402
@@ -100,7 +101,9 @@ def main() -> None:
            "ai_live": settings().ai_live, "date": date.today().isoformat(),
            "f1_preferred_schools": round(s_f1 / n, 4), "acc_reason": round(reason_ok / n, 4),
            "acc_years": round(years_ok / n, 4),
-           "field_f1_mean": round((s_f1 + reason_ok + years_ok) / (3 * n), 4), "school_misses": misses[:10]}
+           "field_f1_mean": round((s_f1 + reason_ok + years_ok) / (3 * n), 4), "school_misses": misses[:10],
+           # answers per model: with the fallback, the configured model is not necessarily the one that answered
+           "models_used": get_ai().models_used()}
     dest = REPO / "eval/intake/results" / f"{'live' if out['ai_live'] else 'stub'}-{out['date']}.json"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(out, indent=2, ensure_ascii=False))

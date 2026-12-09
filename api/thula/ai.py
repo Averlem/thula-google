@@ -18,6 +18,7 @@ import struct
 import threading
 import time
 import wave
+from collections import Counter
 from typing import Any, Callable
 
 from thula.config import settings
@@ -87,6 +88,10 @@ class AI:
         self.s = settings()
         self.live = self.s.ai_live
         self._client = None
+        # Which model answered each generation (task, model) -> count. With the fallback, "gemini-3.8-flash" in the
+        # config does not mean every answer came from it: evaluations report this instead.
+        self.usage: Counter = Counter()
+        self.last_model: str | None = None
 
     # ------------------------------------------------------------------ clients
     @property
@@ -142,7 +147,14 @@ class AI:
             use, t0 = fallback, time.perf_counter()
             r = self.client.models.generate_content(model=use, contents=prompt, config=cfg)
         log.info("ai task=%s model=%s ms=%d", task, use, (time.perf_counter() - t0) * 1000)
+        with _CLIENT_LOCK:
+            self.usage[use] += 1
+        self.last_model = use
         return r
+
+    def models_used(self) -> dict[str, int]:
+        """Answers per model so far in this process (for evaluation results)."""
+        return dict(self.usage)
 
     def generate_text(self, task: str, prompt: str | list[Any], *, system: str | None = None,
                       model: str | None = None, temperature: float = 0.2) -> str:

@@ -82,6 +82,7 @@ def main() -> None:
     result = {
         "eval": "letters",
         "ai_mode": "live" if get_ai().live else "stub",
+        "models_used": get_ai().models_used(),
         "note": ("Fixtures are hand-built from synthetic people and real MoE school names; this measures the "
                  "composer + Auditor pipeline, not language quality. Sinhala/Tamil templates are machine-drafted "
                  "(needs_native_review). In stub mode back-translation is a pass-through and is not measured."),

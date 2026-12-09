@@ -83,7 +83,7 @@ def main() -> None:
         "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "mode": "live" if ai.live else "stub",
         "warning": None if ai.live else "STUB: the compiler returned gold labels; these numbers test the pipeline, not a model.",
-        "model": res["model"], "ocr_engine": ocr["engine"], "circular": "20/2007 (en)", "clauses": len(clauses),
+        "model": res["model"], "models_used": ai.models_used(), "ocr_engine": ocr["engine"], "circular": "20/2007 (en)", "clauses": len(clauses),
         **sc,
         "citation_verified_rate": round(sum(1 for r in rules if r["source"].get("quote_verified")) / len(rules), 4) if rules else None,
         "needs_interpretation": sum(1 for r in rules if r["status"] == "needs_interpretation"),

@@ -18,9 +18,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import statistics
 import sys
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
@@ -39,13 +40,14 @@ def _cover(a: dict | Span, b: dict | Span) -> float:
     return max(0, min(a1, b1) - max(a0, b0)) / max(1, a1 - a0)
 
 
-def predict(mode: str, text: str, language: str, guard_url: str | None) -> tuple[list[Span], str]:
+def predict(mode: str, text: str, language: str, guard_url: str | None) -> tuple[list[Span], str, str]:
+    """Spans, reason and what actually answered (the guard falls back to its rules when Gemma does not answer)."""
     if mode == "rules":
         r = redact(text, language, use_guard=False)
-        return r.spans, r.reason_category
+        return r.spans, r.reason_category, "rules"
     if mode == "guard":
-        g = call_guard(text, language, guard_url or "")
-        return [Span(s["start"], s["end"], s["label"]) for s in g["spans"]], g["reason_category"]
+        g = call_guard(text, language, guard_url or "", timeout=300.0)
+        return [Span(s["start"], s["end"], s["label"]) for s in g["spans"]], g["reason_category"], g.get("model", "?")
     if mode == "gemini":
         sys.path.insert(0, str(REPO / "guard"))
         from app import SCHEMA, SYSTEM  # same instructions as the guard, for a fair zero-shot baseline
@@ -54,7 +56,7 @@ def predict(mode: str, text: str, language: str, guard_url: str | None) -> tuple
 
         out = get_ai().generate_json("guard_zero_shot", f"Language: {language}\nText:\n{text}", SCHEMA, system=SYSTEM)
         spans = [s for e in out.get("entities", []) if e.get("label") in LABELS for s in locate(text, e["text"], e["label"])]
-        return merge_spans(spans), out.get("reason_category", "other")
+        return merge_spans(spans), out.get("reason_category", "other"), get_ai().last_model or "?"  # who answered
     raise SystemExit(f"unknown mode {mode}")
 
 
@@ -62,9 +64,14 @@ def evaluate(mode: str, guard_url: str | None = None, limit: int | None = None, 
     rows = [json.loads(line) for line in data.read_text("utf-8").splitlines()][:limit]
     tp_r, fn_r, tp_p, fp_p = defaultdict(int), defaultdict(int), defaultdict(int), defaultdict(int)
     hidden = total = correct_reason = 0
+    answered_by: Counter = Counter()
+    row_s: list[float] = []
     t0 = time.perf_counter()
     for r in rows:
-        pred, reason = predict(mode, r["text"], r["language"] if r["language"] != "mixed" else "si", guard_url)
+        t_row = time.perf_counter()
+        pred, reason, by = predict(mode, r["text"], r["language"] if r["language"] != "mixed" else "si", guard_url)
+        row_s.append(time.perf_counter() - t_row)
+        answered_by[by] += 1
         correct_reason += reason == r["reason_category"]
         for g in r["spans"]:
             total += 1
@@ -91,6 +98,12 @@ def evaluate(mode: str, guard_url: str | None = None, limit: int | None = None, 
         "redaction_recall_any_label": round(hidden / total, 4) if total else None,
         "reason_accuracy": round(correct_reason / len(rows), 4) if rows else None,
         "per_label": per_label, "seconds": round(time.perf_counter() - t0, 2),
+        # Who answered each row. In guard mode a row answered by "fallback:rules" is the rule layer, not Gemma.
+        "answered_by": dict(answered_by),
+        "seconds_per_row": {"median": round(statistics.median(row_s), 2), "max": round(max(row_s), 2)} if row_s else None,
+        **({"warning": f"{sum(n for k, n in answered_by.items() if k.startswith('fallback'))} of {len(rows)} rows were "
+                       "answered by the guard's rule fallback, not the model"}
+           if any(k.startswith("fallback") for k in answered_by) else {}),
     }
 
 
