@@ -2,56 +2,21 @@
   {
     "name": "run_id",
     "type": "STRING",
-    "mode": "REQUIRED"
+    "mode": "NULLABLE"
   },
   {
     "name": "created_at",
     "type": "TIMESTAMP",
-    "mode": "REQUIRED"
+    "mode": "NULLABLE"
   },
   {
     "name": "component",
     "type": "STRING",
-    "mode": "REQUIRED"
-  },
-  {
-    "name": "dataset",
-    "type": "STRING",
     "mode": "NULLABLE"
   },
   {
-    "name": "metric",
-    "type": "STRING",
-    "mode": "REQUIRED"
-  },
-  {
-    "name": "value",
-    "type": "FLOAT64",
-    "mode": "NULLABLE"
-  },
-  {
-    "name": "n",
-    "type": "INT64",
-    "mode": "NULLABLE"
-  },
-  {
-    "name": "target",
-    "type": "FLOAT64",
-    "mode": "NULLABLE"
-  },
-  {
-    "name": "passed",
-    "type": "BOOL",
-    "mode": "NULLABLE"
-  },
-  {
-    "name": "model",
-    "type": "STRING",
-    "mode": "NULLABLE"
-  },
-  {
-    "name": "notes",
-    "type": "STRING",
+    "name": "result",
+    "type": "JSON",
     "mode": "NULLABLE"
   }
 ]

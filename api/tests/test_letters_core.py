@@ -89,6 +89,25 @@ def test_back_translation_failure_blocks(monkeypatch):
     assert any(x["check"] == "back_translation" for x in r["failures"])
 
 
+def test_back_translation_ignores_punctuation_but_not_omissions(monkeypatch):
+    """Seen live: Cloud Translation rendered "LINDULA SINHALA M.V." as "LINDULA SINHALA MV"; that is not a loss."""
+    from thula.letters import audit
+
+    class FakeAI:
+        def __init__(self, out):
+            self.out = out
+
+        def translate(self, texts, target, *, source=None, glossary=None):
+            return [self.out] * len(texts)
+
+    seg = {"language": "si", "segments": [{"key": "decision", "text": "x"}]}
+    protected = {"decision": {"LINDULA SINHALA M.V."}}
+    monkeypatch.setattr(audit, "get_ai", lambda: FakeAI("You will remain on LINDULA SINHALA MV (Nuwara Eliya zone)."))
+    assert audit._back_translation(seg, protected)["pass"]
+    monkeypatch.setattr(audit, "get_ai", lambda: FakeAI("You will remain on LINDULA SINHALA (Nuwara Eliya zone)."))
+    assert audit._back_translation(seg, protected)["missing"] == ["decision:LINDULA SINHALA M.V."]
+
+
 def test_rephrase_keeps_tokens_and_rejects_lossy_rewrites(monkeypatch):
     from thula.ai import get_ai
 

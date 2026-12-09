@@ -2,17 +2,12 @@
   {
     "name": "plan_id",
     "type": "STRING",
-    "mode": "REQUIRED"
+    "mode": "NULLABLE"
   },
   {
-    "name": "created_at",
-    "type": "TIMESTAMP",
-    "mode": "REQUIRED"
-  },
-  {
-    "name": "post_id",
+    "name": "scenario_id",
     "type": "STRING",
-    "mode": "REQUIRED"
+    "mode": "NULLABLE"
   },
   {
     "name": "school_id",
@@ -65,28 +60,18 @@
     "mode": "NULLABLE"
   },
   {
-    "name": "short_before",
+    "name": "vacancies_before",
     "type": "INT64",
     "mode": "NULLABLE"
   },
   {
-    "name": "short_after",
+    "name": "vacancies_after",
     "type": "INT64",
     "mode": "NULLABLE"
   },
   {
     "name": "critical",
     "type": "BOOL",
-    "mode": "NULLABLE"
-  },
-  {
-    "name": "lat",
-    "type": "FLOAT64",
-    "mode": "NULLABLE"
-  },
-  {
-    "name": "lon",
-    "type": "FLOAT64",
     "mode": "NULLABLE"
   }
 ]

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 import time
@@ -45,14 +46,22 @@ def collect() -> dict:
     return out
 
 
+# BigQuery `<dataset>.eval_runs`: one row per eval per run. Terraform creates the table from this list
+# (scripts/gen_bq_schema.py -> infra/bq_schemas/eval_runs.json). `result` holds that eval's JSON as written.
+EVAL_RUNS = [("run_id", "STRING"), ("created_at", "TIMESTAMP"), ("component", "STRING"), ("result", "JSON")]
+
+
+def bq_rows(summary: dict) -> list[dict]:
+    at = summary["generated_at"]
+    run_id = "run-" + re.sub(r"[^0-9]", "", at)[:14]
+    return [{"run_id": run_id, "created_at": at, "component": name, "result": json.dumps(res)}
+            for name, res in sorted(summary["results"].items())]
+
+
 def to_bigquery(summary: dict, project: str, dataset: str) -> None:  # pragma: no cover - cloud only
     from google.cloud import bigquery
 
-    client = bigquery.Client(project=project)
-    table = f"{project}.{dataset}.eval_runs"
-    at = summary["generated_at"]
-    rows = [{"generated_at": at, "eval": name, "result_json": json.dumps(res)} for name, res in summary["results"].items()]
-    errors = client.insert_rows_json(table, rows)
+    errors = bigquery.Client(project=project).insert_rows_json(f"{project}.{dataset}.eval_runs", bq_rows(summary))
     if errors:
         raise RuntimeError(errors)
 

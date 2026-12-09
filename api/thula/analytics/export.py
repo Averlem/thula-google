@@ -187,21 +187,15 @@ def get_mirror() -> SqliteMirror:
 
 
 class BigQueryExporter:
-    def __init__(self, project: str, dataset: str, views_dataset: str, location: str) -> None:
+    """Loads a plan's rows. Terraform creates the tables and views (infra/bigquery.tf, from TABLES and views.sql via
+    scripts/gen_bq_schema.py), so the API's service account needs no DDL rights."""
+
+    def __init__(self, project: str, dataset: str, location: str) -> None:
         from google.cloud import bigquery
 
         self.bq = bigquery
         self.client = bigquery.Client(project=project, location=location)
-        self.project, self.dataset, self.views_dataset = project, dataset, views_dataset
-
-    def ensure_schema(self) -> None:
-        for t, cols in TABLES.items():
-            table = self.bq.Table(f"{self.project}.{self.dataset}.{t}",
-                                  schema=[self.bq.SchemaField(c, ty) for c, ty in cols])
-            self.client.create_table(table, exists_ok=True)
-        for stmt in view_statements("CREATE OR REPLACE VIEW", f"`{self.project}.{self.views_dataset}`.",
-                                    f"`{self.project}.{self.dataset}`."):
-            self.client.query(stmt).result()
+        self.project, self.dataset = project, dataset
 
     def write(self, rows: dict[str, list[dict[str, Any]]]) -> None:
         plan_ids = sorted({r["plan_id"] for rs in rows.values() for r in rs})
@@ -224,7 +218,5 @@ def export_plan(b: PlanBundle) -> dict[str, int]:
     get_mirror().load(rows)
     s = settings()
     if s.mode == "cloud":
-        exp = BigQueryExporter(s.project, s.bq_dataset, s.bq_views, s.region)
-        exp.ensure_schema()
-        exp.write(rows)
+        BigQueryExporter(s.project, s.bq_dataset, s.region).write(rows)
     return {t: len(r) for t, r in rows.items()}

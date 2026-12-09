@@ -14,6 +14,8 @@ resource "google_bigquery_dataset" "views" {
   depends_on  = [google_project_service.apis]
 }
 
+# Schemas and view queries are generated from the code that uses them (scripts/gen_bq_schema.py; drift test:
+# api/tests/test_bq_schema_sync.py). Terraform owns all DDL: in the cloud the API only loads rows.
 locals {
   bq_tables = { for f in fileset("${path.module}/bq_schemas", "*.json") : trimsuffix(f, ".json") => "${path.module}/bq_schemas/${f}" }
   bq_views  = { for f in fileset("${path.module}/bq_views", "*.sql") : trimsuffix(f, ".sql") => "${path.module}/bq_views/${f}" }
@@ -25,11 +27,15 @@ resource "google_bigquery_table" "t" {
   table_id            = each.key
   schema              = file(each.value)
   deletion_protection = false
-  time_partitioning {
-    type  = "DAY"
-    field = "created_at"
+  # Plan tables are small and always read or replaced per plan_id; eval runs accumulate, so they are partitioned.
+  dynamic "time_partitioning" {
+    for_each = each.key == "eval_runs" ? [1] : []
+    content {
+      type  = "DAY"
+      field = "created_at"
+    }
   }
-  clustering = contains(["eval_runs"], each.key) ? ["component"] : ["plan_id"]
+  clustering = each.key == "eval_runs" ? ["component"] : ["plan_id"]
 }
 
 resource "google_bigquery_table" "v" {

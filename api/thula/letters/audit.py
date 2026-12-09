@@ -134,6 +134,12 @@ def _num(v: float | int) -> str:
     return str(int(v)) if float(v).is_integer() else str(v)
 
 
+def _loose(text: str) -> str:
+    """Case, spacing and punctuation dropped: translation writes "M.V." as "MV", which is not an omission. The
+    letter itself must still carry every token exactly (the claim checks above)."""
+    return re.sub(r"[\W_]+", "", text.casefold())
+
+
 def _back_translation(d: dict[str, Any], protected: dict[str, set[str]]) -> dict[str, Any]:
     lang = d["language"]
     if lang == "en":
@@ -146,8 +152,8 @@ def _back_translation(d: dict[str, Any], protected: dict[str, set[str]]) -> dict
         return {"pass": False, "error": str(e), "missing": ["<translation failed>"], "segments": []}
     missing, per = [], []
     for s, en in zip(segs, back):
-        low = en.lower()
-        miss = sorted(tok for tok in protected.get(s["key"], set()) if tok.lower() not in low)
+        flat = _loose(en)
+        miss = sorted(tok for tok in protected.get(s["key"], set()) if _loose(tok) not in flat)
         per.append({"segment": s["key"], "pass": not miss, "missing": miss, "text_en": en})
         missing += [f"{s['key']}:{m}" for m in miss]
     return {"pass": not missing, "missing": missing, "segments": per}

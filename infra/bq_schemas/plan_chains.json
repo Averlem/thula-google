@@ -1,0 +1,32 @@
+[
+  {
+    "name": "plan_id",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "chain_id",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "kind",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "people_placed",
+    "type": "INT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "teachers_released",
+    "type": "INT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "start_zone",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  }
+]
