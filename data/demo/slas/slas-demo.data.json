@@ -1,0 +1,1848 @@
+{
+ "district": "SLAS scale demo (synthetic)",
+ "seed": 20261209,
+ "synthetic": true,
+ "meta": {
+  "service": "Sri Lanka Administrative Service (illustrative)",
+  "note": "Synthetic stations and officers; ids only; no real personal data. See docs/scale-demo.md.",
+  "mapping": {
+   "school": "station (divisional secretariat)",
+   "zone": "district",
+   "school_class": "station hardship class",
+   "subject": "post role",
+   "medium": "working language",
+   "level": "unused (constant 'na')",
+   "teacher": "officer",
+   "recruit": "new entrant"
+  }
+ },
+ "schools": [
+  {
+   "id": "ST-A1",
+   "name": "Station A1 (synthetic divisional secretariat)",
+   "zone": "District A (synthetic)",
+   "school_class": "more_popular",
+   "lat": 7.09977,
+   "lon": 80.39082,
+   "scope": "provincial",
+   "division": "",
+   "students": 0
+  },
+  {
+   "id": "ST-A2",
+   "name": "Station A2 (synthetic divisional secretariat)",
+   "zone": "District A (synthetic)",
+   "school_class": "difficult",
+   "lat": 7.21888,
+   "lon": 80.41627,
+   "scope": "provincial",
+   "division": "",
+   "students": 0
+  },
+  {
+   "id": "ST-A3",
+   "name": "Station A3 (synthetic divisional secretariat)",
+   "zone": "District A (synthetic)",
+   "school_class": "popular",
+   "lat": 6.87885,
+   "lon": 80.25648,
+   "scope": "provincial",
+   "division": "",
+   "students": 0
+  },
+  {
+   "id": "ST-A4",
+   "name": "Station A4 (synthetic divisional secretariat)",
+   "zone": "District A (synthetic)",
+   "school_class": "very_difficult",
+   "lat": 7.13782,
+   "lon": 80.43413,
+   "scope": "provincial",
+   "division": "",
+   "students": 0
+  },
+  {
+   "id": "ST-A5",
+   "name": "Station A5 (synthetic divisional secretariat)",
+   "zone": "District A (synthetic)",
+   "school_class": "non_popular",
+   "lat": 6.95284,
+   "lon": 80.25914,
+   "scope": "provincial",
+   "division": "",
+   "students": 0
+  },
+  {
+   "id": "ST-B1",
+   "name": "Station B1 (synthetic divisional secretariat)",
+   "zone": "District B (synthetic)",
+   "school_class": "more_popular",
+   "lat": 7.5243,
+   "lon": 80.58583,
+   "scope": "provincial",
+   "division": "",
+   "students": 0
+  },
+  {
+   "id": "ST-B2",
+   "name": "Station B2 (synthetic divisional secretariat)",
+   "zone": "District B (synthetic)",
+   "school_class": "difficult",
+   "lat": 7.50777,
+   "lon": 80.71236,
+   "scope": "provincial",
+   "division": "",
+   "students": 0
+  },
+  {
+   "id": "ST-B3",
+   "name": "Station B3 (synthetic divisional secretariat)",
+   "zone": "District B (synthetic)",
+   "school_class": "very_difficult",
+   "lat": 7.56794,
+   "lon": 80.71836,
+   "scope": "provincial",
+   "division": "",
+   "students": 0
+  },
+  {
+   "id": "ST-B4",
+   "name": "Station B4 (synthetic divisional secretariat)",
+   "zone": "District B (synthetic)",
+   "school_class": "popular",
+   "lat": 7.60283,
+   "lon": 80.72193,
+   "scope": "provincial",
+   "division": "",
+   "students": 0
+  },
+  {
+   "id": "ST-B5",
+   "name": "Station B5 (synthetic divisional secretariat)",
+   "zone": "District B (synthetic)",
+   "school_class": "non_popular",
+   "lat": 7.49506,
+   "lon": 80.73036,
+   "scope": "provincial",
+   "division": "",
+   "students": 0
+  },
+  {
+   "id": "ST-C1",
+   "name": "Station C1 (synthetic divisional secretariat)",
+   "zone": "District C (synthetic)",
+   "school_class": "popular",
+   "lat": 6.50588,
+   "lon": 80.7831,
+   "scope": "provincial",
+   "division": "",
+   "students": 0
+  },
+  {
+   "id": "ST-C2",
+   "name": "Station C2 (synthetic divisional secretariat)",
+   "zone": "District C (synthetic)",
+   "school_class": "non_popular",
+   "lat": 6.57783,
+   "lon": 81.0561,
+   "scope": "provincial",
+   "division": "",
+   "students": 0
+  },
+  {
+   "id": "ST-C3",
+   "name": "Station C3 (synthetic divisional secretariat)",
+   "zone": "District C (synthetic)",
+   "school_class": "difficult",
+   "lat": 6.5508,
+   "lon": 80.98141,
+   "scope": "provincial",
+   "division": "",
+   "students": 0
+  },
+  {
+   "id": "ST-C4",
+   "name": "Station C4 (synthetic divisional secretariat)",
+   "zone": "District C (synthetic)",
+   "school_class": "more_popular",
+   "lat": 6.43787,
+   "lon": 80.89261,
+   "scope": "provincial",
+   "division": "",
+   "students": 0
+  },
+  {
+   "id": "ST-C5",
+   "name": "Station C5 (synthetic divisional secretariat)",
+   "zone": "District C (synthetic)",
+   "school_class": "very_difficult",
+   "lat": 6.43826,
+   "lon": 80.97956,
+   "scope": "provincial",
+   "division": "",
+   "students": 0
+  },
+  {
+   "id": "ST-D1",
+   "name": "Station D1 (synthetic divisional secretariat)",
+   "zone": "District D (synthetic)",
+   "school_class": "very_difficult",
+   "lat": 8.72163,
+   "lon": 80.58074,
+   "scope": "provincial",
+   "division": "",
+   "students": 0
+  },
+  {
+   "id": "ST-D2",
+   "name": "Station D2 (synthetic divisional secretariat)",
+   "zone": "District D (synthetic)",
+   "school_class": "popular",
+   "lat": 8.79083,
+   "lon": 80.59533,
+   "scope": "provincial",
+   "division": "",
+   "students": 0
+  },
+  {
+   "id": "ST-D3",
+   "name": "Station D3 (synthetic divisional secretariat)",
+   "zone": "District D (synthetic)",
+   "school_class": "difficult",
+   "lat": 8.53036,
+   "lon": 80.4837,
+   "scope": "provincial",
+   "division": "",
+   "students": 0
+  },
+  {
+   "id": "ST-D4",
+   "name": "Station D4 (synthetic divisional secretariat)",
+   "zone": "District D (synthetic)",
+   "school_class": "non_popular",
+   "lat": 8.57053,
+   "lon": 80.57959,
+   "scope": "provincial",
+   "division": "",
+   "students": 0
+  },
+  {
+   "id": "ST-D5",
+   "name": "Station D5 (synthetic divisional secretariat)",
+   "zone": "District D (synthetic)",
+   "school_class": "more_popular",
+   "lat": 8.78052,
+   "lon": 80.53832,
+   "scope": "provincial",
+   "division": "",
+   "students": 0
+  }
+ ],
+ "posts": [
+  {
+   "school_id": "ST-A1",
+   "subject": "divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 1,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-A1",
+   "subject": "assistant_divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 2,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-A2",
+   "subject": "divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 1,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-A2",
+   "subject": "assistant_divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 2,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-A3",
+   "subject": "divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 1,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-A3",
+   "subject": "assistant_divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 2,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-A4",
+   "subject": "divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 1,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-A4",
+   "subject": "assistant_divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 2,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-A5",
+   "subject": "divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 1,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-A5",
+   "subject": "assistant_divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 2,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-B1",
+   "subject": "divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 1,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-B1",
+   "subject": "assistant_divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 2,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-B2",
+   "subject": "divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 1,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-B2",
+   "subject": "assistant_divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 2,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-B3",
+   "subject": "divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 1,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-B3",
+   "subject": "assistant_divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 2,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-B4",
+   "subject": "divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 1,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-B4",
+   "subject": "assistant_divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 2,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-B5",
+   "subject": "divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 1,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-B5",
+   "subject": "assistant_divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 2,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-C1",
+   "subject": "divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 1,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-C1",
+   "subject": "assistant_divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 2,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-C2",
+   "subject": "divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 1,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-C2",
+   "subject": "assistant_divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 2,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-C3",
+   "subject": "divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 1,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-C3",
+   "subject": "assistant_divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 2,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-C4",
+   "subject": "divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 1,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-C4",
+   "subject": "assistant_divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 2,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-C5",
+   "subject": "divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 1,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-C5",
+   "subject": "assistant_divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "required": 2,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-D1",
+   "subject": "divisional_secretary",
+   "medium": "ta",
+   "level": "na",
+   "required": 1,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-D1",
+   "subject": "assistant_divisional_secretary",
+   "medium": "ta",
+   "level": "na",
+   "required": 2,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-D2",
+   "subject": "divisional_secretary",
+   "medium": "ta",
+   "level": "na",
+   "required": 1,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-D2",
+   "subject": "assistant_divisional_secretary",
+   "medium": "ta",
+   "level": "na",
+   "required": 2,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-D3",
+   "subject": "divisional_secretary",
+   "medium": "ta",
+   "level": "na",
+   "required": 1,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-D3",
+   "subject": "assistant_divisional_secretary",
+   "medium": "ta",
+   "level": "na",
+   "required": 2,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-D4",
+   "subject": "divisional_secretary",
+   "medium": "ta",
+   "level": "na",
+   "required": 1,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-D4",
+   "subject": "assistant_divisional_secretary",
+   "medium": "ta",
+   "level": "na",
+   "required": 2,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-D5",
+   "subject": "divisional_secretary",
+   "medium": "ta",
+   "level": "na",
+   "required": 1,
+   "students_served": 0
+  },
+  {
+   "school_id": "ST-D5",
+   "subject": "assistant_divisional_secretary",
+   "medium": "ta",
+   "level": "na",
+   "required": 2,
+   "students_served": 0
+  }
+ ],
+ "teachers": [
+  {
+   "id": "O001",
+   "post_id": "ST-A1|divisional_secretary|si|na",
+   "years_at_station": 2.0,
+   "home": [
+    6.86465,
+    80.24129
+   ],
+   "age": 57,
+   "pregnant": false,
+   "hardship_years": {
+    "difficult": 3.5
+   },
+   "service_years": 9.6,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O002",
+   "post_id": "ST-A1|assistant_divisional_secretary|si|na",
+   "years_at_station": 5.5,
+   "home": [
+    7.11567,
+    80.47954
+   ],
+   "age": 44,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 17.2,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O003",
+   "post_id": "ST-A1|assistant_divisional_secretary|si|na",
+   "years_at_station": 4.0,
+   "home": [
+    6.90948,
+    80.23443
+   ],
+   "age": 50,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 17.0,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O004",
+   "post_id": "ST-A2|divisional_secretary|si|na",
+   "years_at_station": 2.0,
+   "home": [
+    7.49682,
+    80.6833
+   ],
+   "age": 38,
+   "pregnant": false,
+   "hardship_years": {
+    "difficult": 2.0,
+    "very_difficult": 1.0
+   },
+   "service_years": 6.1,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O005",
+   "post_id": "ST-A2|assistant_divisional_secretary|si|na",
+   "years_at_station": 6.0,
+   "home": [
+    7.50029,
+    80.57668
+   ],
+   "age": 44,
+   "pregnant": false,
+   "hardship_years": {
+    "difficult": 6.0
+   },
+   "service_years": 13.8,
+   "request": {
+    "preferred_schools": [
+     "ST-B3",
+     "ST-B5",
+     "ST-B2"
+    ],
+    "reason": "medical",
+    "evidence_ok": false,
+    "years_waited": 0.9
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O006",
+   "post_id": "ST-A2|assistant_divisional_secretary|si|na",
+   "years_at_station": 6.5,
+   "home": [
+    6.48937,
+    80.79764
+   ],
+   "age": 44,
+   "pregnant": false,
+   "hardship_years": {
+    "difficult": 6.5,
+    "very_difficult": 1.5
+   },
+   "service_years": 12.8,
+   "request": {
+    "preferred_schools": [
+     "ST-C1",
+     "ST-C2",
+     "ST-C4"
+    ],
+    "reason": "spouse",
+    "evidence_ok": true,
+    "years_waited": 1.5
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O007",
+   "post_id": "ST-A3|divisional_secretary|si|na",
+   "years_at_station": 6.5,
+   "home": [
+    6.98451,
+    80.21524
+   ],
+   "age": 33,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 10.7,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O008",
+   "post_id": "ST-A3|assistant_divisional_secretary|si|na",
+   "years_at_station": 1.5,
+   "home": [
+    6.93663,
+    80.28361
+   ],
+   "age": 52,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 16.2,
+   "request": {
+    "preferred_schools": [
+     "ST-A5",
+     "ST-A1",
+     "ST-A4"
+    ],
+    "reason": "spouse",
+    "evidence_ok": true,
+    "years_waited": 1.2
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O009",
+   "post_id": "ST-A4|divisional_secretary|si|na",
+   "years_at_station": 0.5,
+   "home": [
+    7.45629,
+    80.68064
+   ],
+   "age": 47,
+   "pregnant": false,
+   "hardship_years": {
+    "very_difficult": 0.5
+   },
+   "service_years": 12.3,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O010",
+   "post_id": "ST-A4|assistant_divisional_secretary|si|na",
+   "years_at_station": 1.0,
+   "home": [
+    7.54638,
+    80.59252
+   ],
+   "age": 55,
+   "pregnant": false,
+   "hardship_years": {
+    "very_difficult": 1.0
+   },
+   "service_years": 4.6,
+   "request": {
+    "preferred_schools": [
+     "ST-B2",
+     "ST-B3",
+     "ST-B1",
+     "ST-B5"
+    ],
+    "reason": "spouse",
+    "evidence_ok": true,
+    "years_waited": 2.4
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O011",
+   "post_id": "ST-A5|divisional_secretary|si|na",
+   "years_at_station": 3.0,
+   "home": [
+    6.5437,
+    80.74896
+   ],
+   "age": 34,
+   "pregnant": false,
+   "hardship_years": {
+    "very_difficult": 3.0
+   },
+   "service_years": 17.0,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O012",
+   "post_id": "ST-A5|assistant_divisional_secretary|si|na",
+   "years_at_station": 2.0,
+   "home": [
+    7.51952,
+    80.73567
+   ],
+   "age": 57,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 10.0,
+   "request": {
+    "preferred_schools": [
+     "ST-B2",
+     "ST-B4"
+    ],
+    "reason": "other",
+    "evidence_ok": true,
+    "years_waited": 1.2
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O013",
+   "post_id": "ST-A5|assistant_divisional_secretary|si|na",
+   "years_at_station": 5.0,
+   "home": [
+    6.53332,
+    80.82198
+   ],
+   "age": 47,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 18.5,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O014",
+   "post_id": "ST-B1|assistant_divisional_secretary|si|na",
+   "years_at_station": 1.5,
+   "home": [
+    6.44323,
+    80.96651
+   ],
+   "age": 39,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 13.3,
+   "request": {
+    "preferred_schools": [
+     "ST-C5",
+     "ST-C4"
+    ],
+    "reason": "spouse",
+    "evidence_ok": true,
+    "years_waited": 2.2
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O015",
+   "post_id": "ST-B1|assistant_divisional_secretary|si|na",
+   "years_at_station": 3.0,
+   "home": [
+    7.12737,
+    80.42965
+   ],
+   "age": 55,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 4.8,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O016",
+   "post_id": "ST-B1|assistant_divisional_secretary|si|na",
+   "years_at_station": 1.0,
+   "home": [
+    6.95073,
+    80.27481
+   ],
+   "age": 58,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 5.9,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O017",
+   "post_id": "ST-B2|divisional_secretary|si|na",
+   "years_at_station": 1.5,
+   "home": [
+    7.58582,
+    80.74307
+   ],
+   "age": 38,
+   "pregnant": false,
+   "hardship_years": {
+    "difficult": 1.5
+   },
+   "service_years": 4.7,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O018",
+   "post_id": "ST-B2|assistant_divisional_secretary|si|na",
+   "years_at_station": 1.0,
+   "home": [
+    7.49973,
+    80.56439
+   ],
+   "age": 50,
+   "pregnant": false,
+   "hardship_years": {
+    "difficult": 1.0,
+    "very_difficult": 3.5
+   },
+   "service_years": 2.0,
+   "request": {
+    "preferred_schools": [
+     "ST-B1",
+     "ST-B5"
+    ],
+    "reason": "hardship_service",
+    "evidence_ok": true,
+    "years_waited": 1.7
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O019",
+   "post_id": "ST-B3|divisional_secretary|si|na",
+   "years_at_station": 5.0,
+   "home": [
+    7.52482,
+    80.60821
+   ],
+   "age": 39,
+   "pregnant": false,
+   "hardship_years": {
+    "very_difficult": 5.0
+   },
+   "service_years": 9.1,
+   "request": {
+    "preferred_schools": [
+     "ST-B1",
+     "ST-B5"
+    ],
+    "reason": "spouse",
+    "evidence_ok": true,
+    "years_waited": 0.4
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O020",
+   "post_id": "ST-B3|assistant_divisional_secretary|si|na",
+   "years_at_station": 1.0,
+   "home": [
+    7.49387,
+    80.56119
+   ],
+   "age": 47,
+   "pregnant": false,
+   "hardship_years": {
+    "very_difficult": 1.0
+   },
+   "service_years": 4.8,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O021",
+   "post_id": "ST-B3|assistant_divisional_secretary|si|na",
+   "years_at_station": 3.0,
+   "home": [
+    7.07583,
+    80.34861
+   ],
+   "age": 48,
+   "pregnant": false,
+   "hardship_years": {
+    "very_difficult": 3.0
+   },
+   "service_years": 14.2,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O022",
+   "post_id": "ST-B4|divisional_secretary|si|na",
+   "years_at_station": 3.5,
+   "home": [
+    6.42316,
+    80.97252
+   ],
+   "age": 35,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 12.5,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O023",
+   "post_id": "ST-B4|assistant_divisional_secretary|si|na",
+   "years_at_station": 5.0,
+   "home": [
+    6.5392,
+    80.97038
+   ],
+   "age": 42,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 14.1,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O024",
+   "post_id": "ST-B5|divisional_secretary|si|na",
+   "years_at_station": 5.5,
+   "home": [
+    7.5173,
+    80.57785
+   ],
+   "age": 49,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 12.5,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O025",
+   "post_id": "ST-B5|assistant_divisional_secretary|si|na",
+   "years_at_station": 0.5,
+   "home": [
+    7.61836,
+    80.71761
+   ],
+   "age": 37,
+   "pregnant": false,
+   "hardship_years": {
+    "very_difficult": 3.0
+   },
+   "service_years": 8.8,
+   "request": {
+    "preferred_schools": [
+     "ST-B2"
+    ],
+    "reason": "hardship_service",
+    "evidence_ok": true,
+    "years_waited": 2.8
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O026",
+   "post_id": "ST-B5|assistant_divisional_secretary|si|na",
+   "years_at_station": 6.0,
+   "home": [
+    6.5299,
+    81.01032
+   ],
+   "age": 46,
+   "pregnant": false,
+   "hardship_years": {
+    "difficult": 2.5
+   },
+   "service_years": 16.7,
+   "request": {
+    "preferred_schools": [
+     "ST-C5",
+     "ST-C3",
+     "ST-C4"
+    ],
+    "reason": "other",
+    "evidence_ok": true,
+    "years_waited": 0.3
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O027",
+   "post_id": "ST-C1|divisional_secretary|si|na",
+   "years_at_station": 5.0,
+   "home": [
+    6.51064,
+    81.0308
+   ],
+   "age": 31,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 18.8,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O028",
+   "post_id": "ST-C1|assistant_divisional_secretary|si|na",
+   "years_at_station": 4.5,
+   "home": [
+    6.43185,
+    80.89389
+   ],
+   "age": 38,
+   "pregnant": false,
+   "hardship_years": {
+    "difficult": 2.0
+   },
+   "service_years": 11.0,
+   "request": {
+    "preferred_schools": [
+     "ST-C4",
+     "ST-C2",
+     "ST-C5",
+     "ST-C3"
+    ],
+    "reason": "other",
+    "evidence_ok": true,
+    "years_waited": 2.1
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O029",
+   "post_id": "ST-C1|assistant_divisional_secretary|si|na",
+   "years_at_station": 2.5,
+   "home": [
+    6.97127,
+    80.27968
+   ],
+   "age": 45,
+   "pregnant": false,
+   "hardship_years": {
+    "very_difficult": 3.0
+   },
+   "service_years": 9.1,
+   "request": {
+    "preferred_schools": [
+     "ST-A3"
+    ],
+    "reason": "spouse",
+    "evidence_ok": true,
+    "years_waited": 0.7
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O030",
+   "post_id": "ST-C1|assistant_divisional_secretary|si|na",
+   "years_at_station": 5.0,
+   "home": [
+    7.00179,
+    80.28297
+   ],
+   "age": 31,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 14.7,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O031",
+   "post_id": "ST-C2|divisional_secretary|si|na",
+   "years_at_station": 1.5,
+   "home": [
+    6.54734,
+    80.7632
+   ],
+   "age": 58,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 9.8,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O032",
+   "post_id": "ST-C2|assistant_divisional_secretary|si|na",
+   "years_at_station": 7.0,
+   "home": [
+    7.64131,
+    80.7429
+   ],
+   "age": 33,
+   "pregnant": false,
+   "hardship_years": {
+    "difficult": 2.5
+   },
+   "service_years": 12.7,
+   "request": {
+    "preferred_schools": [
+     "ST-B2"
+    ],
+    "reason": "children_schooling",
+    "evidence_ok": true,
+    "years_waited": 0.1
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O033",
+   "post_id": "ST-C2|assistant_divisional_secretary|si|na",
+   "years_at_station": 0.5,
+   "home": [
+    7.48721,
+    80.76215
+   ],
+   "age": 57,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 7.3,
+   "request": {
+    "preferred_schools": [
+     "ST-B5",
+     "ST-B4",
+     "ST-B3",
+     "ST-B2"
+    ],
+    "reason": "hardship_service",
+    "evidence_ok": true,
+    "years_waited": 0.8
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O034",
+   "post_id": "ST-C3|divisional_secretary|si|na",
+   "years_at_station": 4.0,
+   "home": [
+    7.57368,
+    80.67409
+   ],
+   "age": 48,
+   "pregnant": false,
+   "hardship_years": {
+    "difficult": 4.0
+   },
+   "service_years": 14.0,
+   "request": {
+    "preferred_schools": [
+     "ST-B3",
+     "ST-B5"
+    ],
+    "reason": "children_schooling",
+    "evidence_ok": true,
+    "years_waited": 1.3
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O035",
+   "post_id": "ST-C3|assistant_divisional_secretary|si|na",
+   "years_at_station": 2.5,
+   "home": [
+    7.52381,
+    80.54663
+   ],
+   "age": 53,
+   "pregnant": false,
+   "hardship_years": {
+    "difficult": 2.5
+   },
+   "service_years": 9.1,
+   "request": {
+    "preferred_schools": [
+     "ST-B1",
+     "ST-B3"
+    ],
+    "reason": "other",
+    "evidence_ok": true,
+    "years_waited": 1.5
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O036",
+   "post_id": "ST-C3|assistant_divisional_secretary|si|na",
+   "years_at_station": 2.0,
+   "home": [
+    7.51121,
+    80.74825
+   ],
+   "age": 34,
+   "pregnant": false,
+   "hardship_years": {
+    "difficult": 5.0
+   },
+   "service_years": 11.7,
+   "request": {
+    "preferred_schools": [
+     "ST-B5",
+     "ST-B2",
+     "ST-B3",
+     "ST-B1"
+    ],
+    "reason": "children_schooling",
+    "evidence_ok": true,
+    "years_waited": 1.3
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O037",
+   "post_id": "ST-C3|assistant_divisional_secretary|si|na",
+   "years_at_station": 4.0,
+   "home": [
+    6.5884,
+    81.09104
+   ],
+   "age": 47,
+   "pregnant": false,
+   "hardship_years": {
+    "difficult": 4.0,
+    "very_difficult": 4.0
+   },
+   "service_years": 9.9,
+   "request": {
+    "preferred_schools": [
+     "ST-C2",
+     "ST-C5"
+    ],
+    "reason": "other",
+    "evidence_ok": true,
+    "years_waited": 1.2
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O038",
+   "post_id": "ST-C4|divisional_secretary|si|na",
+   "years_at_station": 4.5,
+   "home": [
+    6.45097,
+    81.01621
+   ],
+   "age": 34,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 6.5,
+   "request": {
+    "preferred_schools": [
+     "ST-C5",
+     "ST-C3",
+     "ST-C2",
+     "ST-C1"
+    ],
+    "reason": "hardship_service",
+    "evidence_ok": true,
+    "years_waited": 1.5
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O039",
+   "post_id": "ST-C4|divisional_secretary|si|na",
+   "years_at_station": 2.5,
+   "home": [
+    7.09584,
+    80.36264
+   ],
+   "age": 55,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 13.6,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O040",
+   "post_id": "ST-C4|assistant_divisional_secretary|si|na",
+   "years_at_station": 4.5,
+   "home": [
+    6.9337,
+    80.26869
+   ],
+   "age": 54,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 13.3,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O041",
+   "post_id": "ST-C4|assistant_divisional_secretary|si|na",
+   "years_at_station": 5.0,
+   "home": [
+    6.51531,
+    80.78204
+   ],
+   "age": 45,
+   "pregnant": false,
+   "hardship_years": {
+    "difficult": 1.0
+   },
+   "service_years": 15.4,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O042",
+   "post_id": "ST-C5|assistant_divisional_secretary|si|na",
+   "years_at_station": 2.0,
+   "home": [
+    7.61155,
+    80.70203
+   ],
+   "age": 58,
+   "pregnant": false,
+   "hardship_years": {
+    "very_difficult": 2.0
+   },
+   "service_years": 5.2,
+   "request": {
+    "preferred_schools": [
+     "ST-B3",
+     "ST-B4",
+     "ST-B2"
+    ],
+    "reason": "medical",
+    "evidence_ok": true,
+    "years_waited": 1.6
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O043",
+   "post_id": "ST-C5|assistant_divisional_secretary|si|na",
+   "years_at_station": 2.5,
+   "home": [
+    7.52958,
+    80.75552
+   ],
+   "age": 40,
+   "pregnant": false,
+   "hardship_years": {
+    "very_difficult": 2.5
+   },
+   "service_years": 5.1,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O044",
+   "post_id": "ST-D1|divisional_secretary|ta|na",
+   "years_at_station": 5.5,
+   "home": [
+    8.55978,
+    80.54762
+   ],
+   "age": 32,
+   "pregnant": false,
+   "hardship_years": {
+    "very_difficult": 5.5
+   },
+   "service_years": 12.7,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O045",
+   "post_id": "ST-D1|assistant_divisional_secretary|ta|na",
+   "years_at_station": 4.5,
+   "home": [
+    8.5394,
+    80.62368
+   ],
+   "age": 52,
+   "pregnant": false,
+   "hardship_years": {
+    "very_difficult": 4.5
+   },
+   "service_years": 10.9,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O046",
+   "post_id": "ST-D1|assistant_divisional_secretary|ta|na",
+   "years_at_station": 2.0,
+   "home": [
+    8.52538,
+    80.52377
+   ],
+   "age": 30,
+   "pregnant": false,
+   "hardship_years": {
+    "very_difficult": 2.0
+   },
+   "service_years": 16.5,
+   "request": {
+    "preferred_schools": [
+     "ST-D3",
+     "ST-D4"
+    ],
+    "reason": "hardship_service",
+    "evidence_ok": true,
+    "years_waited": 0.5
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O047",
+   "post_id": "ST-D1|assistant_divisional_secretary|ta|na",
+   "years_at_station": 3.0,
+   "home": [
+    8.80463,
+    80.62477
+   ],
+   "age": 44,
+   "pregnant": false,
+   "hardship_years": {
+    "very_difficult": 3.0
+   },
+   "service_years": 6.2,
+   "request": {
+    "preferred_schools": [
+     "ST-D2",
+     "ST-D5",
+     "ST-D4",
+     "ST-D3"
+    ],
+    "reason": "hardship_service",
+    "evidence_ok": true,
+    "years_waited": 2.9
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O048",
+   "post_id": "ST-D2|divisional_secretary|ta|na",
+   "years_at_station": 6.5,
+   "home": [
+    8.78958,
+    80.56881
+   ],
+   "age": 56,
+   "pregnant": false,
+   "hardship_years": {
+    "difficult": 4.0
+   },
+   "service_years": 12.1,
+   "request": {
+    "preferred_schools": [
+     "ST-D5",
+     "ST-D4",
+     "ST-D1"
+    ],
+    "reason": "spouse",
+    "evidence_ok": true,
+    "years_waited": 2.3
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O049",
+   "post_id": "ST-D2|assistant_divisional_secretary|ta|na",
+   "years_at_station": 1.0,
+   "home": [
+    8.68605,
+    80.54107
+   ],
+   "age": 54,
+   "pregnant": false,
+   "hardship_years": {
+    "very_difficult": 2.5
+   },
+   "service_years": 10.8,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O050",
+   "post_id": "ST-D2|assistant_divisional_secretary|ta|na",
+   "years_at_station": 1.5,
+   "home": [
+    8.71349,
+    80.59068
+   ],
+   "age": 51,
+   "pregnant": false,
+   "hardship_years": {
+    "very_difficult": 3.5
+   },
+   "service_years": 13.4,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O051",
+   "post_id": "ST-D3|divisional_secretary|ta|na",
+   "years_at_station": 2.5,
+   "home": [
+    8.52757,
+    80.58799
+   ],
+   "age": 37,
+   "pregnant": false,
+   "hardship_years": {
+    "difficult": 2.5
+   },
+   "service_years": 5.1,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O052",
+   "post_id": "ST-D3|assistant_divisional_secretary|ta|na",
+   "years_at_station": 1.0,
+   "home": [
+    8.54336,
+    80.62753
+   ],
+   "age": 42,
+   "pregnant": false,
+   "hardship_years": {
+    "difficult": 1.0
+   },
+   "service_years": 8.2,
+   "request": {
+    "preferred_schools": [
+     "ST-D2",
+     "ST-D4",
+     "ST-D1"
+    ],
+    "reason": "children_schooling",
+    "evidence_ok": true,
+    "years_waited": 1.7
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O053",
+   "post_id": "ST-D3|assistant_divisional_secretary|ta|na",
+   "years_at_station": 2.5,
+   "home": [
+    8.76592,
+    80.59733
+   ],
+   "age": 55,
+   "pregnant": false,
+   "hardship_years": {
+    "difficult": 2.5
+   },
+   "service_years": 8.8,
+   "request": {
+    "preferred_schools": [
+     "ST-D2",
+     "ST-D5"
+    ],
+    "reason": "children_schooling",
+    "evidence_ok": true,
+    "years_waited": 1.8
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O054",
+   "post_id": "ST-D4|divisional_secretary|ta|na",
+   "years_at_station": 4.5,
+   "home": [
+    8.70246,
+    80.58144
+   ],
+   "age": 42,
+   "pregnant": false,
+   "hardship_years": {
+    "difficult": 3.5
+   },
+   "service_years": 19.0,
+   "request": {
+    "preferred_schools": [
+     "ST-D1"
+    ],
+    "reason": "hardship_service",
+    "evidence_ok": true,
+    "years_waited": 2.9
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O055",
+   "post_id": "ST-D4|assistant_divisional_secretary|ta|na",
+   "years_at_station": 1.0,
+   "home": [
+    8.81479,
+    80.56863
+   ],
+   "age": 50,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 3.6,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O056",
+   "post_id": "ST-D4|assistant_divisional_secretary|ta|na",
+   "years_at_station": 6.5,
+   "home": [
+    8.56102,
+    80.53863
+   ],
+   "age": 46,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 16.6,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O057",
+   "post_id": "ST-D5|divisional_secretary|ta|na",
+   "years_at_station": 5.0,
+   "home": [
+    8.76445,
+    80.5534
+   ],
+   "age": 42,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 15.7,
+   "request": {
+    "preferred_schools": [
+     "ST-D2"
+    ],
+    "reason": "other",
+    "evidence_ok": true,
+    "years_waited": 1.5
+   },
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O058",
+   "post_id": "ST-D5|assistant_divisional_secretary|ta|na",
+   "years_at_station": 6.5,
+   "home": [
+    8.69143,
+    80.59916
+   ],
+   "age": 38,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 13.0,
+   "request": null,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "O059",
+   "post_id": "ST-D5|assistant_divisional_secretary|ta|na",
+   "years_at_station": 1.0,
+   "home": [
+    8.56146,
+    80.58878
+   ],
+   "age": 50,
+   "pregnant": false,
+   "hardship_years": {},
+   "service_years": 4.7,
+   "request": {
+    "preferred_schools": [
+     "ST-D4"
+    ],
+    "reason": "hardship_service",
+    "evidence_ok": true,
+    "years_waited": 2.9
+   },
+   "home_area": null,
+   "audit": {}
+  }
+ ],
+ "recruits": [
+  {
+   "id": "N001",
+   "subject": "assistant_divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "home": [
+    7.12917,
+    80.43686
+   ],
+   "merit": 65.9,
+   "home_area": null,
+   "audit": {}
+  },
+  {
+   "id": "N002",
+   "subject": "assistant_divisional_secretary",
+   "medium": "si",
+   "level": "na",
+   "home": [
+    7.55646,
+    80.70168
+   ],
+   "merit": 41.7,
+   "home_area": null,
+   "audit": {}
+  }
+ ]
+}

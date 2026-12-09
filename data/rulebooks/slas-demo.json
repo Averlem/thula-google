@@ -1,0 +1,97 @@
+{
+  "rulebook_id": "slas-demo",
+  "title": "Sri Lanka Administrative Service: ILLUSTRATIVE demo rules (hand-written, not from any circular)",
+  "origin": "hand-written-illustrative",
+  "note": "Hand-written by the team for the scale demo (docs/scale-demo.md). These rules are NOT compiled from, and do not quote, any real SLAS circular or transfer procedure; the numbers are placeholders chosen to exercise the engine. The rule schema requires a source citation, so every rule carries an explicit placeholder: document 'None (illustrative, no source circular)', clause 'illustrative', page 1 (the schema needs a page number of at least 1; there is no page). Status is 'draft' here: the demo approves them through the normal Rulebook approval flow.",
+  "rules": [
+    {
+      "rule_id": "SLASDEMO-same-role-language",
+      "kind": "eligibility_match",
+      "title": "[Illustrative] Officers move only to a post of the same role and working language",
+      "applies_to": { "service": "Sri Lanka Administrative Service", "school_scope": "any" },
+      "params": { "match": ["subject", "medium"] },
+      "strength": "hard",
+      "source": { "document": "None (illustrative, no source circular)", "language": "en", "clause": "illustrative", "page": 1,
+        "quote": "Illustrative, no source circular." },
+      "interpretation_note": "Hand-written illustrative rule for the scale demo; not compiled from a real SLAS circular. In the data, subject = post role and medium = working language.",
+      "status": "draft", "version": 1,
+      "tests": [
+        { "case": "target station has no post of this role and language", "given": { "target_has_post": false }, "expect": "blocked" },
+        { "case": "target station has a matching post", "given": { "target_has_post": true, "years_at_station": 5, "school_class": "popular" }, "expect": "allowed" }
+      ]
+    },
+    {
+      "rule_id": "SLASDEMO-min-service-3y",
+      "kind": "min_service_before_transfer",
+      "title": "[Illustrative] Minimum 3 years at the current station",
+      "applies_to": { "service": "Sri Lanka Administrative Service", "school_scope": "any" },
+      "params": { "years": 3 },
+      "strength": "hard",
+      "source": { "document": "None (illustrative, no source circular)", "language": "en", "clause": "illustrative", "page": 1,
+        "quote": "Illustrative, no source circular." },
+      "interpretation_note": "Hand-written illustrative rule for the scale demo; not compiled from a real SLAS circular. The 3-year figure is a placeholder.",
+      "status": "draft", "version": 1,
+      "tests": [
+        { "case": "2.5 years at a popular station", "given": { "school_class": "popular", "years_at_station": 2.5 }, "expect": "blocked" },
+        { "case": "3 years at a popular station", "given": { "school_class": "popular", "years_at_station": 3 }, "expect": "allowed" }
+      ]
+    },
+    {
+      "rule_id": "SLASDEMO-min-service-hardship-2y",
+      "kind": "min_service_before_transfer",
+      "title": "[Illustrative] Minimum 2 years at a difficult or very difficult station",
+      "applies_to": { "service": "Sri Lanka Administrative Service", "school_scope": "any", "school_classes": ["difficult", "very_difficult"] },
+      "params": { "years": 2 },
+      "strength": "hard",
+      "source": { "document": "None (illustrative, no source circular)", "language": "en", "clause": "illustrative", "page": 1,
+        "quote": "Illustrative, no source circular." },
+      "interpretation_note": "Hand-written illustrative rule for the scale demo; not compiled from a real SLAS circular. Overrides the general 3-year minimum for hardship stations; the 2-year figure is a placeholder.",
+      "status": "draft", "version": 1,
+      "tests": [
+        { "case": "1.5 years at a very difficult station", "given": { "school_class": "very_difficult", "years_at_station": 1.5 }, "expect": "blocked" },
+        { "case": "2 years at a difficult station", "given": { "school_class": "difficult", "years_at_station": 2 }, "expect": "allowed" }
+      ]
+    },
+    {
+      "rule_id": "SLASDEMO-reason-priority",
+      "kind": "reason_priority",
+      "title": "[Illustrative] Priority points for the reason given and the years waited",
+      "applies_to": { "service": "Sri Lanka Administrative Service", "school_scope": "any" },
+      "params": { "points": { "medical": 12, "spouse": 8, "children_schooling": 5, "hardship_service": 3, "other": 0 },
+        "requires_evidence": ["medical"], "points_per_year_waited": 2 },
+      "strength": "priority",
+      "source": { "document": "None (illustrative, no source circular)", "language": "en", "clause": "illustrative", "page": 1,
+        "quote": "Illustrative, no source circular." },
+      "interpretation_note": "Hand-written illustrative rule for the scale demo; not compiled from a real SLAS circular. Point values are placeholders.",
+      "status": "draft", "version": 1
+    },
+    {
+      "rule_id": "SLASDEMO-hardship-credit",
+      "kind": "hardship_credit",
+      "title": "[Illustrative] Service at hardship stations earns priority",
+      "applies_to": { "service": "Sri Lanka Administrative Service", "school_scope": "any", "school_classes": ["difficult", "very_difficult"] },
+      "params": { "points_per_year": { "very_difficult": 3, "difficult": 2 }, "cap_years": 8 },
+      "strength": "priority",
+      "source": { "document": "None (illustrative, no source circular)", "language": "en", "clause": "illustrative", "page": 1,
+        "quote": "Illustrative, no source circular." },
+      "interpretation_note": "Hand-written illustrative rule for the scale demo; not compiled from a real SLAS circular. Point values and the cap are placeholders.",
+      "status": "draft", "version": 1
+    },
+    {
+      "rule_id": "SLASDEMO-first-appointment",
+      "kind": "first_appointment_school_class",
+      "title": "[Illustrative] New entrants are first appointed to non-popular, difficult or very difficult stations",
+      "applies_to": { "service": "Sri Lanka Administrative Service", "school_scope": "any" },
+      "params": { "school_classes": ["very_difficult", "difficult", "non_popular"] },
+      "strength": "hard",
+      "source": { "document": "None (illustrative, no source circular)", "language": "en", "clause": "illustrative", "page": 1,
+        "quote": "Illustrative, no source circular." },
+      "interpretation_note": "Hand-written illustrative rule for the scale demo; not compiled from a real SLAS circular.",
+      "status": "draft", "version": 1,
+      "tests": [
+        { "case": "new entrant to a popular station", "given": { "is_recruit": true, "target_school_class": "popular" }, "expect": "blocked" },
+        { "case": "new entrant to a difficult station", "given": { "is_recruit": true, "target_school_class": "difficult" }, "expect": "allowed" }
+      ]
+    }
+  ]
+}
