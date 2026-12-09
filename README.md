@@ -1,6 +1,6 @@
 # Thula: fair, explainable teacher placement
 
-**Team Averlem**: Janidu Kodithuwakku, Navodhya Fernando. AI Kasthiram (DevFest Sri Lanka 2026), Track 1:
+**Team Averlem**. AI Kasthiram (DevFest Sri Lanka 2026), Track 1:
 Government Digitalisation.
 
 Every year Sri Lankan provincial schools lose teachers to transfers while hardship schools stay empty. Teachers
