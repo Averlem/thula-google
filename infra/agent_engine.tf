@@ -9,9 +9,10 @@ locals {
   agents_on    = var.components.agents && try(data.external.agents_src[0].result.sha, "missing") != "missing"
   agents_image = fileexists("${local.repo_root}/agents/Dockerfile")
   agents_env = {
-    THULA_MODE        = "cloud"
-    THULA_API_URL     = local.api_url
-    THULA_MODEL_FLASH = var.models.flash
+    THULA_MODE           = "cloud"
+    THULA_API_URL        = local.api_url
+    THULA_MODEL_FLASH    = var.models.flash
+    THULA_MODEL_FALLBACK = var.models.fallback
     # Gemini is called on its own endpoint (global), not Agent Engine's region (GOOGLE_CLOUD_LOCATION).
     THULA_GEMINI_LOCATION = local.loc.gemini
     # GOOGLE_CLOUD_PROJECT / GOOGLE_CLOUD_LOCATION / GOOGLE_CLOUD_AGENT_ENGINE_ID are injected by Agent Engine

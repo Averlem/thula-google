@@ -19,6 +19,7 @@ from typing import AsyncGenerator
 import httpx
 from google.adk.agents import BaseAgent, LlmAgent
 from google.adk.events import Event
+from google.adk.models.base_llm import BaseLlm
 from google.adk.models.google_llm import Gemini
 from google.genai import errors as genai_errors
 from google.genai import types
@@ -66,6 +67,31 @@ def model_unavailable(e: BaseException) -> bool:
     return isinstance(e, (httpx.TimeoutException, asyncio.TimeoutError))
 
 
+class FallbackGemini(BaseLlm):
+    """Primary Gemini model; when it is out of capacity (429, 5xx, timeout) before answering, the fallback model
+    answers the same request. Bugs (e.g. a 400) are not retried on another model."""
+
+    primary: BaseLlm
+    fallback: BaseLlm
+
+    async def generate_content_async(self, llm_request, stream: bool = False):
+        started = False
+        try:
+            async for r in self.primary.generate_content_async(llm_request, stream):
+                started = True
+                yield r
+            return
+        except Exception as e:
+            if started or not model_unavailable(e):
+                raise
+            log.warning("primary model %s unavailable (%s); answering with %s", self.primary.model,
+                        getattr(e, "code", type(e).__name__), self.fallback.model)
+        request = llm_request.model_copy(deep=True)
+        request.model = self.fallback.model
+        async for r in self.fallback.generate_content_async(request, stream):
+            yield r
+
+
 class EntryRouter(BaseAgent):
     """Runs the assistant named in session state; falls back to the LLM orchestrator for the open chat."""
 
@@ -101,23 +127,36 @@ def build_root_agent(model: str | None = None) -> EntryRouter:
 # median ~4.7 s with default or LOW thinking, but calls over 15 s were 4/12 by default (max 47 s) and 1/12 at LOW
 # (max 35 s); a two-call Sahaya turn took 74 s. So thinking is LOW, and each attempt gives up after 25 s and is retried:
 # the slow tail is the service, and a fresh attempt is usually fast.
+# Later the same evening one model was congested on its own (gemini-3.8-flash median 67 s, gemini-3.5-flash 1.9 s,
+# 6 calls each, same minute), which no retry fixes: the primary gets one 20 s attempt, then the fallback model answers.
 THINKING = types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW)
 ATTEMPT_TIMEOUT_MS = 25_000
 RETRY = types.HttpRetryOptions(attempts=3, initial_delay=0.5, max_delay=2.0)
+PRIMARY_TIMEOUT_MS = 20_000
+PRIMARY_RETRY = types.HttpRetryOptions(attempts=1)
 
 
-def gemini(name: str) -> Gemini:
+def gemini(name: str, *, timeout_ms: int = ATTEMPT_TIMEOUT_MS, retry: types.HttpRetryOptions = RETRY) -> Gemini:
     """The model with an explicit Vertex AI location (settings.gemini_location), whatever region the runtime is in."""
     s = agent_settings()
     return Gemini(model=name, client_kwargs={
         "vertexai": True, "project": s.project, "location": s.gemini_location,
-        "http_options": types.HttpOptions(timeout=ATTEMPT_TIMEOUT_MS, retry_options=RETRY)})
+        "http_options": types.HttpOptions(timeout=timeout_ms, retry_options=retry)})
+
+
+def agent_model(name: str) -> BaseLlm:
+    """The primary model, with the configured fallback model behind it (none when THULA_MODEL_FALLBACK is "")."""
+    fb = agent_settings().fallback_model
+    if not fb or fb == name:
+        return gemini(name)
+    return FallbackGemini(model=name, primary=gemini(name, timeout_ms=PRIMARY_TIMEOUT_MS, retry=PRIMARY_RETRY),
+                          fallback=gemini(fb))
 
 
 def build_orchestrator(model=None) -> LlmAgent:
     model = model or agent_settings().model
     if isinstance(model, str):
-        model = gemini(model)
+        model = agent_model(model)
     tools = toolsets()
     gen = types.GenerateContentConfig(temperature=0.1, thinking_config=THINKING)
     subs = []

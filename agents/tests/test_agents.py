@@ -94,18 +94,21 @@ def test_model_comes_from_env(monkeypatch):
     r = build_root_agent().sub_agents[0]
     for a in [r, *r.sub_agents]:
         assert a.model.model == "gemini-test-model"
-        assert a.model.client_kwargs["location"] == "global"  # the latest Gemini models 404 in asia-south1
+        for m in (a.model.primary, a.model.fallback):
+            assert m.client_kwargs["location"] == "global"  # the latest Gemini models 404 in asia-south1
+        assert a.model.fallback.model == "gemini-3.5-flash"
 
 
 def test_every_agent_bounds_gemini_latency():
     """LOW thinking and a per-attempt timeout with retries (the measured tail is the service, not the prompt)."""
     r = build_root_agent().sub_agents[0]
     for a in [r, *r.sub_agents]:
-        http = a.model.client_kwargs["http_options"]
-        assert http.timeout == 25_000 and http.retry_options.attempts == 3
+        primary, fallback = a.model.primary.client_kwargs["http_options"], a.model.fallback.client_kwargs["http_options"]
+        assert primary.timeout == 20_000 and primary.retry_options.attempts == 1  # then the fallback model
+        assert fallback.timeout == 25_000 and fallback.retry_options.attempts == 3
         assert a.generate_content_config.thinking_config.thinking_level == types.ThinkingLevel.LOW
     # the client ADK builds keeps both (ADK merges its own headers into the caller's http_options)
-    client = r.model.api_client
+    client = r.model.fallback.api_client
     assert client._api_client._http_options.timeout == 25_000
     assert client._api_client._http_options.retry_options.attempts == 3
 
@@ -346,3 +349,59 @@ def test_a_memory_outage_never_fails_the_answer():
             raise RuntimeError("memory bank down")
 
     assert asyncio.run(guards.sahaya_remember(Ctx())) is None
+
+
+class _Model(BaseLlm):
+    """Stands in for one Gemini endpoint: raises the given error code, or answers with its own name."""
+    fail: int = 0
+    seen: list = []
+
+    async def generate_content_async(self, llm_request: LlmRequest, stream: bool = False) -> AsyncGenerator[LlmResponse, None]:
+        from google.genai import errors
+
+        self.seen.append(llm_request.model)
+        if self.fail:
+            cls = errors.ServerError if self.fail >= 500 else errors.ClientError
+            raise cls(self.fail, {"error": {"code": self.fail, "message": "x", "status": "X"}})
+        yield LlmResponse(content=types.Content(role="model", parts=[types.Part(text=f"from {self.model}")]))
+
+
+@pytest.mark.parametrize("primary_fails,expect", [(0, "from primary"), (504, "from backup"), (429, "from backup")])
+def test_fallback_model_answers_when_the_primary_is_out_of_capacity(primary_fails, expect):
+    from thula_agents.agent import FallbackGemini
+
+    p, b = _Model(model="primary", fail=primary_fails, seen=[]), _Model(model="backup", seen=[])
+    m = FallbackGemini(model="primary", primary=p, fallback=b)
+    req = LlmRequest(model="primary", contents=[types.Content(role="user", parts=[types.Part(text="hi")])])
+
+    async def run():
+        return [r async for r in m.generate_content_async(req)]
+
+    out = asyncio.run(run())
+    assert out[0].content.parts[0].text == expect
+    if primary_fails:
+        assert b.seen == ["backup"] and req.model == "primary"  # the fallback got its own name; the request is intact
+
+
+def test_fallback_is_not_used_for_a_bad_request():
+    from google.genai import errors
+
+    from thula_agents.agent import FallbackGemini
+
+    b = _Model(model="backup", seen=[])
+    m = FallbackGemini(model="primary", primary=_Model(model="primary", fail=400, seen=[]), fallback=b)
+    req = LlmRequest(model="primary", contents=[types.Content(role="user", parts=[types.Part(text="hi")])])
+
+    async def run():
+        return [r async for r in m.generate_content_async(req)]
+
+    with pytest.raises(errors.ClientError):
+        asyncio.run(run())
+    assert b.seen == []
+
+
+def test_fallback_can_be_turned_off(monkeypatch):
+    from google.adk.models.google_llm import Gemini
+
+    monkeypatch.setenv("THULA_MODEL_FALLBACK", "")
+    assert isinstance(build_root_agent().sub_agents[0].model, Gemini)

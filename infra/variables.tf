@@ -47,10 +47,12 @@ variable "components" {
 variable "models" {
   type = object({
     flash = optional(string, "gemini-3.8-flash")
-    lite  = optional(string, "gemini-3.5-flash-lite")
-    embed = optional(string, "gemini-embedding-2")
-    live  = optional(string, "gemini-live-2.5-flash-native-audio")
-    tts   = optional(string, "gemini-2.5-flash-tts")
+    # The agents answer with this model when `flash` is out of capacity (agents/thula_agents/agent.py); "" = none.
+    fallback = optional(string, "gemini-3.5-flash")
+    lite     = optional(string, "gemini-3.5-flash-lite")
+    embed    = optional(string, "gemini-embedding-2")
+    live     = optional(string, "gemini-live-2.5-flash-native-audio")
+    tts      = optional(string, "gemini-2.5-flash-tts")
   })
   default     = {}
   description = "Model ids are configuration (project doc 4.1): set what is actually served on build day."
