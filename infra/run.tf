@@ -243,7 +243,7 @@ resource "google_cloud_run_v2_service" "guard" {
         startup_cpu_boost = true
       }
       startup_probe {
-        http_get { path = "/healthz" } # Ollama + Gemma weights load before this answers
+        http_get { path = "/healthz" } # answers once Ollama is up and Gemma is loaded (guard/entrypoint.sh)
         initial_delay_seconds = 10
         period_seconds        = 10
         timeout_seconds       = 5

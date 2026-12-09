@@ -35,7 +35,8 @@ SYSTEM = (
     "You are a privacy filter for Sri Lankan teacher transfer requests written in Sinhala, Tamil, English or a mix. "
     "List every piece of personal data exactly as it appears in the text (copy the characters, do not translate): "
     "NAME = names of people (not schools, towns or offices); ADDRESS = home or postal addresses; "
-    "MEDICAL = illnesses, conditions, pregnancy, treatments; NIC = national identity card numbers; "
+    "MEDICAL = any illness, disease, disability, injury, pregnancy, surgery or treatment, even a single word such "
+    "as 'asthma' or 'diabetes'; NIC = national identity card numbers; "
     "PHONE = phone numbers; EMAIL = email addresses. Then give the main reason for the transfer request: "
     "medical, spouse, hardship_service, children_schooling or other. School names are not personal data."
 )
@@ -60,9 +61,11 @@ class RedactIn(BaseModel):
 
 
 def ask_model(text: str, language: str) -> dict:
+    # think=False: Gemma 4 otherwise writes ~600 hidden reasoning tokens first; on 4 vCPU that took 90-110 s per
+    # request against 13 s without (Cloud Run benchmark, 9 Dec 2026). num_predict bounds a runaway answer.
     r = httpx.post(f"{OLLAMA_URL}/api/chat", timeout=TIMEOUT, json={
-        "model": GUARD_MODEL, "stream": False, "format": SCHEMA,
-        "options": {"temperature": 0, "num_ctx": 4096},
+        "model": GUARD_MODEL, "stream": False, "format": SCHEMA, "think": False, "keep_alive": -1,
+        "options": {"temperature": 0, "num_ctx": 4096, "num_predict": 512},
         "messages": [{"role": "system", "content": SYSTEM},
                      {"role": "user", "content": f"Language: {language}\nText:\n{text}"}]})
     r.raise_for_status()
