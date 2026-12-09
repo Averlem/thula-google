@@ -49,7 +49,7 @@ variable "models" {
     flash = optional(string, "gemini-3.8-flash")
     lite  = optional(string, "gemini-3.5-flash-lite")
     embed = optional(string, "gemini-embedding-2")
-    live  = optional(string, "gemini-3.8-live")
+    live  = optional(string, "gemini-live-2.5-flash-native-audio")
     tts   = optional(string, "gemini-2.5-flash-tts")
   })
   default     = {}
@@ -88,8 +88,13 @@ variable "demo_personas" {
 
 variable "app_check_enforced_services" {
   type        = list(string)
-  default     = ["firebasevertexai.googleapis.com"]
-  description = "Firebase services where App Check is enforced (Firebase AI Logic). The API verifies App Check tokens itself."
+  default     = []
+  description = <<-EOT
+    Firebase services where App Check is enforced, e.g. ["firestore.googleapis.com"] (ids the App Check API accepts:
+    identitytoolkit, firestore, firebasedatabase, firebasestorage...). Firebase AI Logic (firebasevertexai) is not
+    accepted by this API ("Service not supported"), so it is not enforced here. The web app sends App Check tokens
+    and the API verifies them itself (var.app_check_api).
+  EOT
 }
 
 variable "public_access" {
@@ -110,4 +115,14 @@ variable "iap_members" {
     "domain:example.com"]. Accounts outside the project's organization (or any account when the project has no
     organization) also need the one-time console step in README.md: IAP custom OAuth client, audience External.
   EOT
+}
+
+variable "app_check_api" {
+  type        = string
+  default     = "monitor"
+  description = "How the API treats App Check tokens on browser requests: off | monitor (verify and log, allow) | enforce (401 when missing or invalid). Service accounts are never checked."
+  validation {
+    condition     = contains(["off", "monitor", "enforce"], var.app_check_api)
+    error_message = "app_check_api must be off, monitor or enforce."
+  }
 }

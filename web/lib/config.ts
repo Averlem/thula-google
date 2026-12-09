@@ -16,7 +16,7 @@ export const FIREBASE_ENABLED = Boolean(firebaseConfig.apiKey && firebaseConfig.
 export const APPCHECK_SITE_KEY = process.env.NEXT_PUBLIC_APPCHECK_SITE_KEY || "";
 export const AI_BACKEND = (process.env.NEXT_PUBLIC_AI_BACKEND || "vertex") as "vertex" | "google";
 export const AI_LOCATION = process.env.NEXT_PUBLIC_AI_LOCATION || "global";
-export const LIVE_MODEL = process.env.NEXT_PUBLIC_LIVE_MODEL || "gemini-3.8-live";
+export const LIVE_MODEL = process.env.NEXT_PUBLIC_LIVE_MODEL || "gemini-live-2.5-flash-native-audio";
 export const MAPS_KEY = process.env.NEXT_PUBLIC_MAPS_KEY || "";
 
 export const VOICE_SESSION_CAP_MS = 5 * 60 * 1000;

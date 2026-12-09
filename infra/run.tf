@@ -29,6 +29,7 @@ locals {
     THULA_CIRCULARS_BUCKET     = google_storage_bucket.circulars.name
     THULA_UPLOADS_BUCKET       = google_storage_bucket.uploads.name
     THULA_GLOSSARY             = local.glossary_id
+    THULA_APPCHECK             = var.app_check_api
   }
 }
 
