@@ -54,6 +54,9 @@ def test_firebase_token_in_x_firebase_auth(client, monkeypatch):
     assert client.get("/teachers/kavitha", headers={"X-Firebase-Auth": "Bearer fb-token"}).status_code == 200
     assert client.get("/teachers/suresh", headers={"X-Firebase-Auth": "Bearer fb-token"}).status_code == 403
     assert seen == ["fb-token", "fb-token"]
+    # Authorization may carry the IAM/IAP layer's token at the same time: the Firebase header wins
+    r = client.get("/teachers/kavitha", headers={"Authorization": "Bearer google-iam", "X-Firebase-Auth": "Bearer fb-token"})
+    assert r.status_code == 200 and seen[-1] == "fb-token"
 
 
 def test_agent_tool_endpoints(client):

@@ -146,9 +146,10 @@ def principal(
     x_firebase_auth: str | None = Header(default=None),
     x_firebase_appcheck: str | None = Header(default=None),
 ) -> Principal:
-    # Behind Identity-Aware Proxy the browser keeps Authorization free for IAP and sends its Firebase ID token in
-    # X-Firebase-Auth instead; both are verified the same way.
-    if not (authorization and authorization.lower().startswith("bearer ")) and x_firebase_auth:
+    # Behind Identity-Aware Proxy (or Cloud Run's own IAM check) the Authorization header belongs to that layer, so
+    # the end user's Firebase ID token travels in X-Firebase-Auth and takes precedence when present. Both are
+    # verified the same way; service accounts (scheduler, agents) send only Authorization.
+    if x_firebase_auth:
         authorization = x_firebase_auth if x_firebase_auth.lower().startswith("bearer ") else f"Bearer {x_firebase_auth}"
     if authorization and authorization.lower().startswith("bearer "):
         p = _verify_bearer(authorization.split(" ", 1)[1], host)
