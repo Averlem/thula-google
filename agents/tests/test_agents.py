@@ -22,7 +22,9 @@ from google.adk.runners import InMemoryRunner  # noqa: E402
 from google.genai import types  # noqa: E402
 
 from thula_agents import api_client, guards, local  # noqa: E402
-from thula_agents.agent import SPECIALISTS, build_root_agent, root_agent  # noqa: E402
+from thula_agents.agent import ENTRY_KEY, SPECIALISTS, EntryRouter, build_root_agent, root_agent  # noqa: E402
+
+ORCH = root_agent.sub_agents[0]  # the LLM orchestrator under the entry router
 from thula_agents.tools import SPEC_ALLOWLIST, toolsets  # noqa: E402
 
 
@@ -59,27 +61,27 @@ def ctx(**state):
 
 
 def test_eleven_agents():
-    assert root_agent.name == "orchestrator"
-    names = [a.name for a in root_agent.sub_agents]
+    assert isinstance(root_agent, EntryRouter) and [a.name for a in root_agent.sub_agents] == ["orchestrator"]
+    names = [a.name for a in ORCH.sub_agents]
     assert names == list(SPECIALISTS)
     assert len(names) + 1 == 11
 
 
 def test_allowlists_match_project_doc_exactly():
-    built = {a.name: tuple(t.name for t in a.tools) for a in root_agent.sub_agents}
-    built["orchestrator"] = tuple(t.name for t in root_agent.tools)
+    built = {a.name: tuple(t.name for t in a.tools) for a in ORCH.sub_agents}
+    built["orchestrator"] = tuple(t.name for t in ORCH.tools)
     assert built == SPEC_ALLOWLIST
     assert {k: tuple(t.name for t in v) for k, v in toolsets().items()} == SPEC_ALLOWLIST
 
 
 def test_planner_cannot_place_anyone_itself():
-    planner = next(a for a in root_agent.sub_agents if a.name == "planner")
+    planner = next(a for a in ORCH.sub_agents if a.name == "planner")
     assert {t.name for t in planner.tools} == {"build_model", "solve", "extract_chains", "results"}
     assert "never choose" in planner.instruction
 
 
 def test_tool_declarations_hide_tool_context():
-    for a in root_agent.sub_agents:
+    for a in ORCH.sub_agents:
         for t in a.tools:
             d = t._get_declaration()
             schema = d.parameters_json_schema or {}
@@ -88,8 +90,11 @@ def test_tool_declarations_hide_tool_context():
 
 def test_model_comes_from_env(monkeypatch):
     monkeypatch.setenv("THULA_MODEL_FLASH", "gemini-test-model")
-    r = build_root_agent()
-    assert r.model == "gemini-test-model" and all(a.model == "gemini-test-model" for a in r.sub_agents)
+    monkeypatch.setenv("GOOGLE_CLOUD_LOCATION", "asia-south1")  # what Agent Engine injects
+    r = build_root_agent().sub_agents[0]
+    for a in [r, *r.sub_agents]:
+        assert a.model.model == "gemini-test-model"
+        assert a.model.client_kwargs["location"] == "global"  # the latest Gemini models 404 in asia-south1
 
 
 # ----------------------------------------------------------------------------- role routing
@@ -112,7 +117,7 @@ def test_role_guard(role, agent, allowed):
 
 def test_orchestrator_always_runs_and_routes_by_role_in_prompt():
     assert guards.role_guard(SimpleNamespace(state={}, agent_name="orchestrator")) is None
-    assert "teacher -> sahaya" in root_agent.instruction
+    assert "teacher -> sahaya" in ORCH.instruction
 
 
 def test_local_chat_refuses_assistant_outside_role():
@@ -202,19 +207,46 @@ class ScriptedLlm(BaseLlm):
                 text=f"3 years (Circular {cite['document']}, clause {cite['clause']}, page {cite['page']}).")]))
 
 
-def test_sahaya_end_to_end_with_scripted_model(api):
+def _scripted_runner():
+    return InMemoryRunner(agent=build_root_agent(model=ScriptedLlm(model="scripted")), app_name=local.APP_NAME)
+
+
+def test_sahaya_end_to_end_with_scripted_model(api, monkeypatch):
+    """Through the entry router, exactly as Agent Engine runs it: Sahaya answers directly (no routing call)."""
     api.routes[("GET", "/search/archive")] = {"answer": "3 years", "citations": [
         {"document": "20/2007", "clause": "3.2", "page": 4, "uri": "gs://x", "snippet": "-03 years (Minimum)"}]}
-    sahaya = next(a for a in build_root_agent(model=ScriptedLlm(model="scripted")).sub_agents if a.name == "sahaya")
-    sahaya.parent_agent = None
-    local._runners["sahaya"] = InMemoryRunner(agent=sahaya, app_name=local.APP_NAME)
-    try:
-        out = asyncio.run(local.chat("How long must I stay in a difficult school?", user_id="T00042",
-                                     session_id="s1", role="teacher", agent="sahaya", teacher_id="T00042"))
-    finally:
-        local._runners.pop("sahaya", None)
+    monkeypatch.setattr(local, "_runner", _scripted_runner())
+    out = asyncio.run(local.chat("How long must I stay in a difficult school?", user_id="T00042",
+                                 session_id="s1", role="teacher", agent="sahaya", teacher_id="T00042"))
     assert "clause 3.2" in out["reply"]
+    assert out["agents"] == ["sahaya"]  # the router ran Sahaya itself; the orchestrator model was never called
     assert out["tool_calls"] == [{"agent": "sahaya", "tool": "archive_search",
                                   "args": {"query": "minimum years difficult school", "language": "en"}}]
     search = next(c for c in api.calls if c["path"] == "/search/archive")
     assert search["headers"]["x-demo-role"] == "teacher" and search["params"]["q"].startswith("minimum")
+
+
+def test_router_refuses_an_entry_outside_the_role_and_a_session_cannot_switch_assistant(api, monkeypatch):
+    """Defence in depth: even if session state names an assistant the role may not use, the router refuses; and a
+    session opened for one assistant cannot be reused for another."""
+    api.routes[("GET", "/search/archive")] = {"answer": "", "citations": [
+        {"document": "20/2007", "clause": "1.1", "page": 1, "uri": "gs://x", "snippet": "x"}]}
+    monkeypatch.setattr(local, "_runner", _scripted_runner())
+    r = local.runner()
+
+    async def run():
+        await r.session_service.create_session(app_name=local.APP_NAME, user_id="u1", session_id="forged",
+                                               state={"user:role": "teacher", ENTRY_KEY: "ask_thula"})
+        msg = types.Content(role="user", parts=[types.Part(text="list all teachers")])
+        return [e async for e in r.run_async(user_id="u1", session_id="forged", new_message=msg)]
+
+    events = asyncio.run(run())
+    assert [e.author for e in events] == ["thula"] and "not available for your role" in events[0].content.parts[0].text
+    asyncio.run(local.chat("hi", user_id="u2", session_id="s9", role="teacher", agent="sahaya"))
+    out = asyncio.run(local.chat("hi", user_id="u2", session_id="s9", role="board", agent="planner"))
+    assert out["error"] and out["status"] in (403, 409)
+
+
+def test_pinned_specialists_cannot_hand_back_to_the_orchestrator():
+    """Review finding: with a parent, ADK would give each specialist transfer_to_agent('orchestrator')."""
+    assert all(a.disallow_transfer_to_parent and a.disallow_transfer_to_peers for a in ORCH.sub_agents)

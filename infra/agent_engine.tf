@@ -12,6 +12,8 @@ locals {
     THULA_MODE        = "cloud"
     THULA_API_URL     = google_cloud_run_v2_service.api.uri
     THULA_MODEL_FLASH = var.models.flash
+    # Gemini is called on its own endpoint (global), not Agent Engine's region (GOOGLE_CLOUD_LOCATION).
+    THULA_GEMINI_LOCATION = local.loc.gemini
     # GOOGLE_CLOUD_PROJECT / GOOGLE_CLOUD_LOCATION / GOOGLE_CLOUD_AGENT_ENGINE_ID are injected by Agent Engine
     # (reserved names); the values below are Thula's own copies for code that needs them explicitly.
     THULA_PROJECT              = var.project_id

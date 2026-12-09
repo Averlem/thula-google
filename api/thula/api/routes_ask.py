@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
 from thula.api.ratelimit import rate_limit
@@ -27,6 +28,7 @@ from thula.analytics.bundle import PlanNotAvailable, get_plan_bundle
 from thula.analytics.export import export_plan, get_mirror
 from thula.analytics.fairness import fairness_report
 from thula.config import REPO, settings
+from thula.store import get_store, now_iso
 
 log = logging.getLogger("thula.api.ask")
 router = APIRouter(tags=["ask"])
@@ -34,6 +36,20 @@ router = APIRouter(tags=["ask"])
 ANALYST_ROLES = {"board", "ministry", "admin"}
 ASSISTANTS = {"orchestrator", "sahaya", "policy_compiler", "intake", "planner", "explainer", "auditor", "sandbox",
               "appeals", "fairness", "ask_thula"}
+
+# Which assistants each role may use. The same table is enforced again inside the agent graph (EntryRouter and
+# every agent's role guard, agents/thula_agents/guards.py ROLE_AGENTS); api/tests/test_assistant_sessions.py keeps
+# the two identical. Kept here so the API checks it without importing ADK, which its image does not ship.
+ROLE_ASSISTANTS: dict[str, frozenset[str]] = {
+    "teacher": frozenset({"sahaya"}),
+    "principal": frozenset({"sahaya", "intake"}),
+    "board": frozenset({"policy_compiler", "intake", "planner", "explainer", "auditor", "appeals", "fairness",
+                        "ask_thula"}),
+    "ministry": frozenset({"sandbox", "fairness", "ask_thula", "planner"}),
+    "admin": frozenset({"sahaya", "policy_compiler", "intake", "planner", "explainer", "auditor", "sandbox", "appeals",
+                        "fairness", "ask_thula"}),
+    "public": frozenset(),
+}
 
 
 # ----------------------------------------------------------------------------- caller identity
@@ -126,9 +142,11 @@ def get_fairness(plan_id: str, c: Caller = Depends(caller)) -> dict[str, Any]:
 
 class AssistantBody(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
-    session_id: str | None = None
+    # Also a store document id: a strict charset keeps it a valid Firestore id (no "/", "." and no leading "_", so
+    # never the reserved "__x__" form).
+    session_id: str | None = Field(default=None, pattern=r"^[A-Za-z0-9-][A-Za-z0-9_-]{0,127}$")
     language: str = Field(default="en", pattern="^(si|ta|en)$")
-    base_plan_id: str | None = None  # policy lab: the plan a sandbox scenario is compared against
+    base_plan_id: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_-]{1,64}$")  # policy lab: the plan a sandbox scenario is compared against
 
 
 @router.post("/assistant/{agent}/query", dependencies=[Depends(rate_limit("ai"))])
@@ -137,23 +155,57 @@ async def assistant_query(agent: str, body: AssistantBody, c: Caller = Depends(c
         raise HTTPException(404, f"unknown assistant {agent}")
     if c.role == "public":
         raise HTTPException(401, "sign in to use the assistants")
-    session_id = body.session_id or uuid.uuid4().hex
+    # Checked here and again inside the agent graph (EntryRouter + each agent's role guard): defence in depth.
+    if agent != "orchestrator" and agent not in ROLE_ASSISTANTS.get(c.role, frozenset()):
+        raise HTTPException(403, f"{agent} is not available for role {c.role}")
+    # A session continues only if this caller opened it for this assistant; anything else (another user's id, a
+    # stale id from before the nightly reset, another assistant's conversation) starts a fresh session.
+    session_id = await run_in_threadpool(_owned_session, body.session_id, c, agent)
     message = body.message
     if agent == "sandbox" and body.base_plan_id:
         message = f"[base plan {body.base_plan_id}] {message}"
-    if settings().mode == "cloud" and os.environ.get("THULA_AGENT_ENGINE"):
-        # The deployed engine exposes the orchestrator, which routes by the caller's role.
-        return _shape(_agent_engine_query("orchestrator", body.model_copy(update={"message": message}), c, session_id))
-    local = _local_agents()
-    if agent != "orchestrator" and agent not in local.allowed_agents(c.role):
-        raise HTTPException(403, f"{agent} is not available for role {c.role}")
+    turn = body.model_copy(update={"message": message})
+    if settings().mode == "cloud":
+        # In the cloud the assistants run on Vertex AI Agent Engine; the API image does not ship ADK.
+        if not os.environ.get("THULA_AGENT_ENGINE"):
+            raise HTTPException(503, "the assistants are not deployed (Terraform components.agents)")
+        # Blocking HTTP (session + SSE stream): off the event loop so one long turn does not stall the instance.
+        out = await run_in_threadpool(_agent_engine_query, agent, turn, c, session_id)
+        await run_in_threadpool(_record_session, out["session_id"], c, agent)
+        return _shape(out) | {"engine": "agent_engine"}
+    session_id = session_id or uuid.uuid4().hex
+    await run_in_threadpool(_record_session, session_id, c, agent)
     if not settings().ai_live:
         return _offline(agent, body, c, session_id)
-    out = await local.chat(message, user_id=c.uid, session_id=session_id, role=c.role, agent=agent,
-                           teacher_id=c.teacher_id, school_id=c.school_id, language=body.language)
+    out = await _local_agents().chat(message, user_id=c.uid, session_id=session_id, role=c.role, agent=agent,
+                                     teacher_id=c.teacher_id, school_id=c.school_id, language=body.language)
     if out.get("error"):
         raise HTTPException(out.get("status", 400), out.get("detail"))
-    return _shape(out)
+    return _shape(out) | {"engine": "in_process"}
+
+
+SESSIONS = "assistant_sessions"  # session id -> who opened it, for which assistant (cleared by the nightly reset)
+
+
+def _owner(c: Caller, agent: str) -> dict[str, Any]:
+    # All identity fields, not only uid: local demo users can share a uid (demo-teacher) while their teacher ids
+    # differ, and the session's state carries the teacher/school id its tools act for.
+    return {"uid": c.uid, "role": c.role, "teacher_id": c.teacher_id, "school_id": c.school_id, "agent": agent}
+
+
+def _owned_session(session_id: str | None, c: Caller, agent: str) -> str | None:
+    if not session_id:
+        return None
+    rec = get_store().get(SESSIONS, session_id)
+    if rec and all(rec.get(k) == v for k, v in _owner(c, agent).items()):
+        return session_id
+    return None
+
+
+def _record_session(session_id: str, c: Caller, agent: str) -> None:
+    store = get_store()
+    if store.get(SESSIONS, session_id) is None:
+        store.put(SESSIONS, session_id, _owner(c, agent) | {"created_at": now_iso()})
 
 
 CITING_TOOLS = {"archive_search", "clause_search", "rule_lookup"}
@@ -215,24 +267,26 @@ def _engine_session():
     return AuthorizedSession(creds)
 
 
-def _agent_engine_query(agent: str, body: AssistantBody, c: Caller, session_id: str) -> dict[str, Any]:
-    if agent != "orchestrator":
-        raise HTTPException(400, "the deployed engine exposes the orchestrator; it routes by role")
+def _agent_engine_query(agent: str, body: AssistantBody, c: Caller, session_id: str | None) -> dict[str, Any]:
+    """One turn on Agent Engine. A new session carries the verified identity and the entry assistant in its state
+    (the EntryRouter in the agent graph runs that assistant directly)."""
     name = os.environ["THULA_AGENT_ENGINE"]  # projects/{p}/locations/{loc}/reasoningEngines/{id}
     loc = name.split("/")[3]
     base = f"https://{loc}-aiplatform.googleapis.com/v1/{name}"
     http = _engine_session()
-    state = {"user:role": c.role, "user:language": body.language}
+    state = {"user:role": c.role, "user:language": body.language, "entry_agent": agent}
     if c.teacher_id:
         state["user:teacher_id"] = c.teacher_id
     if c.school_id:
         state["user:school_id"] = c.school_id
-    if not body.session_id:
+    if not session_id:
         r = http.post(f"{base}:query", json={"class_method": "async_create_session",
                                              "input": {"user_id": c.uid, "state": state}}, timeout=30)
         if r.status_code >= 400:
             raise HTTPException(502, f"agent engine session: {r.text[:300]}")
-        session_id = (r.json().get("output") or {}).get("id") or session_id
+        session_id = (r.json().get("output") or {}).get("id")
+        if not session_id:
+            raise HTTPException(502, "agent engine returned no session id")
     r = http.post(f"{base}:streamQuery?alt=sse", json={
         "class_method": "async_stream_query",
         "input": {"user_id": c.uid, "session_id": session_id, "message": body.message}}, timeout=120, stream=True)

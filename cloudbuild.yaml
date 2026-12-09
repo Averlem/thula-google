@@ -1,13 +1,25 @@
 # CI: tests and offline Terraform checks. No deploy here (deploys are `make deploy`).
 steps:
-  - id: api-tests
+  # API and agents in one environment, so the cross-checks between them run (e.g. the API's role table must equal
+  # the agents' guard table). The API image itself ships no ADK; a test blocks the import to prove it works so.
+  - id: python-tests
     name: python:3.12-slim
     entrypoint: bash
     env: ["THULA_MODE=local", "THULA_AI_MODE=stub"]
     args:
       - -c
       - |
-        pip install -q -e "api[dev]" && python -m pytest -q api/tests
+        pip install -q -e "api[dev]" -r agents/requirements.txt &&
+        python -m pytest -q api/tests agents/tests
+  - id: web-checks
+    name: node:24-alpine
+    entrypoint: sh
+    waitFor: ["-"]
+    dir: web
+    args:
+      - -c
+      - |
+        npm ci --no-audit --no-fund && npm run typecheck && npm run lint && npm test
   - id: terraform-checks
     name: hashicorp/terraform:1.14
     entrypoint: sh

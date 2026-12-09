@@ -109,8 +109,10 @@ def reset() -> None:
 def caller_key(request: Request, p: Principal) -> str:
     if p.role != "public" and p.uid != "anonymous":
         return f"uid:{p.uid}"
-    # Behind Cloud Run / IAP uvicorn's --proxy-headers sets client.host from X-Forwarded-For (best effort).
-    return f"ip:{request.client.host if request.client else 'unknown'}"
+    # Anonymous callers share one bucket. Not keyed by IP: behind Cloud Run's front end and the web sidecar the
+    # address comes from X-Forwarded-For, whose left part the client writes, so a per-IP key could be dodged with a
+    # new header per request. One shared bucket cannot be dodged; anonymous calls are refused before any cost.
+    return "anonymous"
 
 
 def rate_limit(group: str):

@@ -15,7 +15,10 @@ class AgentSettings:
     mode: str = field(default_factory=lambda: _env("THULA_MODE", "local"))  # local | cloud
     api_url: str = field(default_factory=lambda: _env("THULA_API_URL", "http://localhost:8080").rstrip("/"))
     model: str = field(default_factory=lambda: _env("THULA_MODEL_FLASH", "gemini-3.8-flash"))
-    project: str = field(default_factory=lambda: _env("GOOGLE_CLOUD_PROJECT", "thula-averlem"))
+    project: str = field(default_factory=lambda: _env("THULA_PROJECT") or _env("GOOGLE_CLOUD_PROJECT", "thula-averlem"))
+    # Where Gemini is called. Not GOOGLE_CLOUD_LOCATION: Agent Engine sets that to its own region (asia-south1),
+    # where the latest Gemini models are not served (404); they are served from the global endpoint.
+    gemini_location: str = field(default_factory=lambda: _env("THULA_GEMINI_LOCATION", "global"))
     model_armor_template: str = field(default_factory=lambda: _env("THULA_MODEL_ARMOR_TEMPLATE", ""))
     model_armor_location: str = field(default_factory=lambda: _env("THULA_MODEL_ARMOR_LOCATION", "asia-south1"))
     timeout_s: float = field(default_factory=lambda: float(_env("THULA_AGENT_HTTP_TIMEOUT", "90")))

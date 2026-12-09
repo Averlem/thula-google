@@ -1,8 +1,9 @@
 """Local chat runner (ADK InMemoryRunner) so the API can serve the assistants without Agent Engine.
 
-Identity (role, teacher/school id, language) is written into session state by the caller (the API, after it
-has authenticated the user); the model never sets it. `agent` selects the entry point: "orchestrator" (routes
-by role) or a specialist name such as "sahaya" or "ask_thula".
+Identity (role, teacher/school id, language) and the entry assistant are written into session state by the
+caller (the API, after it has authenticated the user); the model never sets them. `agent` selects the entry
+point: "orchestrator" (the LLM routes by role) or a specialist name such as "sahaya" or "ask_thula", which the
+EntryRouter runs directly. This is the same graph that Agent Engine serves.
 """
 
 from __future__ import annotations
@@ -13,34 +14,26 @@ from typing import Any
 from google.adk.runners import InMemoryRunner
 from google.genai import types
 
-from thula_agents.agent import build_root_agent
+from thula_agents.agent import ENTRY_KEY, build_root_agent
 from thula_agents.api_client import ROLE_KEY, SCHOOL_KEY, TEACHER_KEY
 from thula_agents.guards import allowed_agents
 
 APP_NAME = "thula_agents"
-_runners: dict[str, InMemoryRunner] = {}
 
 
-def _entry(agent: str):
-    root = build_root_agent()
-    if agent == "orchestrator":
-        return root
-    for sub in root.sub_agents:
-        if sub.name == agent:
-            sub.parent_agent = None
-            return sub
-    raise KeyError(f"unknown agent {agent}")
+_runner: InMemoryRunner | None = None
 
 
-def runner_for(agent: str = "orchestrator") -> InMemoryRunner:
-    if agent not in _runners:
-        _runners[agent] = InMemoryRunner(agent=_entry(agent), app_name=APP_NAME)
-    return _runners[agent]
+def runner() -> InMemoryRunner:
+    global _runner
+    if _runner is None:
+        _runner = InMemoryRunner(agent=build_root_agent(), app_name=APP_NAME)
+    return _runner
 
 
 def session_state(role: str, teacher_id: str | None = None, school_id: str | None = None,
-                  language: str = "en") -> dict[str, Any]:
-    st: dict[str, Any] = {ROLE_KEY: role, "user:language": language}
+                  language: str = "en", agent: str = "orchestrator") -> dict[str, Any]:
+    st: dict[str, Any] = {ROLE_KEY: role, "user:language": language, ENTRY_KEY: agent}
     if teacher_id:
         st[TEACHER_KEY] = teacher_id
     if school_id:
@@ -52,12 +45,14 @@ async def chat(message: str, *, user_id: str, session_id: str, role: str, agent:
                teacher_id: str | None = None, school_id: str | None = None, language: str = "en") -> dict[str, Any]:
     if agent != "orchestrator" and agent not in allowed_agents(role):
         return {"error": True, "status": 403, "detail": f"{agent} is not available for role {role}"}
-    r = runner_for(agent)
+    r = runner()
     svc = r.session_service
     sess = await svc.get_session(app_name=APP_NAME, user_id=user_id, session_id=session_id)
+    if sess is not None and sess.state.get(ENTRY_KEY) != agent:
+        return {"error": True, "status": 409, "detail": "this conversation belongs to another assistant"}
     if sess is None:
         await svc.create_session(app_name=APP_NAME, user_id=user_id, session_id=session_id,
-                                 state=session_state(role, teacher_id, school_id, language))
+                                 state=session_state(role, teacher_id, school_id, language, agent))
     msg = types.Content(role="user", parts=[types.Part(text=message)])
     text_parts: list[str] = []
     tool_calls: list[dict[str, Any]] = []

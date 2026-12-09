@@ -58,10 +58,11 @@ resource "google_discovery_engine_search_engine" "circulars" {
   }
 }
 
-# The Vertex AI Search service agent reads the PDFs and writes import error reports under search-import-errors/.
-# Granted on this bucket only; without an error location the import tries to create its own bucket.
+# The Vertex AI Search service agent reads the bucket's metadata and PDFs and writes import error reports under
+# search-import-errors/. Granted on this bucket only; without an error location the import tries to create its
+# own bucket. legacyBucketReader = storage.buckets.get + objects.list (the import checks the bucket first).
 resource "google_storage_bucket_iam_member" "search_agent_circulars" {
-  for_each = var.components.search ? toset(["roles/storage.objectViewer", "roles/storage.objectCreator"]) : toset([])
+  for_each = var.components.search ? toset(["roles/storage.legacyBucketReader", "roles/storage.objectViewer", "roles/storage.objectCreator"]) : toset([])
   bucket   = google_storage_bucket.circulars.name
   role     = each.value
   member   = "serviceAccount:${google_project_service_identity.agents["discoveryengine.googleapis.com"].email}"
