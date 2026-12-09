@@ -9,7 +9,7 @@ resource "google_apikeys_key" "maps_browser" {
     }
     browser_key_restrictions {
       allowed_referrers = concat(
-        ["http://localhost:3000/*", "http://localhost:8080/*"],
+        ["http://localhost:3000/*", "http://localhost:8080/*", "${local.web_url}/*"],
         [for d in local.hosting_domains : "https://${d}/*"],
       )
     }

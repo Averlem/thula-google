@@ -73,7 +73,12 @@ def principal(
     x_thula_teacher: str | None = Header(default=None),
     x_thula_school: str | None = Header(default=None),
     host: str | None = Header(default=None),
+    x_firebase_auth: str | None = Header(default=None),
 ) -> Principal:
+    # Behind Identity-Aware Proxy the browser keeps Authorization free for IAP and sends its Firebase ID token in
+    # X-Firebase-Auth instead; both are verified the same way.
+    if not (authorization and authorization.lower().startswith("bearer ")) and x_firebase_auth:
+        authorization = x_firebase_auth if x_firebase_auth.lower().startswith("bearer ") else f"Bearer {x_firebase_auth}"
     if authorization and authorization.lower().startswith("bearer "):
         p = _verify_bearer(authorization.split(" ", 1)[1], host)
         # The agents service acts for the signed-in end user and forwards who that is. These headers are trusted
@@ -108,7 +113,7 @@ def principal_from_request(request) -> Principal:
     h = request.headers
     return principal(h.get("authorization"), h.get("x-demo-role"), h.get("x-demo-teacher"),
                      h.get("x-demo-school"), h.get("x-demo-user"), h.get("x-thula-role"),
-                     h.get("x-thula-teacher"), h.get("x-thula-school"), h.get("host"))
+                     h.get("x-thula-teacher"), h.get("x-thula-school"), h.get("host"), h.get("x-firebase-auth"))
 
 
 def get_principal(request) -> Principal:

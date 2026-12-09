@@ -46,6 +46,6 @@ deploy: init ## Build images and deploy everything (uses infra/terraform.tfvars)
 destroy: init ## Remove all resources of the main stack (the project itself stays)
 	terraform -chdir=infra destroy -var-file=$(TFVARS)
 
-seed: ## Re-seed the demo data on the live API (same as the nightly job)
-	curl -fsS -X POST "$$(terraform -chdir=infra output -raw api_url)/admin/reset-demo" \
-	  -H "Authorization: Bearer $$(gcloud auth print-identity-token)"
+seed: ## Re-seed the demo data on the live API (runs the nightly Cloud Scheduler job now)
+	gcloud scheduler jobs run thula-demo-reset --location "$$(terraform -chdir=infra output -raw region)" \
+	  --project "$$(terraform -chdir=infra output -raw project_id)"

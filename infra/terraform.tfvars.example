@@ -1,6 +1,11 @@
 project_id      = "thula-averlem"
 billing_account = "XXXXXX-XXXXXX-XXXXXX"
-alert_emails    = []
+alert_emails    = [] # budget, 5xx and uptime alerts
+
+# Who may open the web app (Identity-Aware Proxy). Nothing is public by default.
+iap_members = ["user:you@example.com"]
+
+# public_access = true  # serve an anonymous live link through Firebase Hosting instead of IAP
 
 # Deploy a subset while parts are still being built:
 # components = { guard = false, agents = false }

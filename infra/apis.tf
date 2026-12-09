@@ -20,6 +20,7 @@ locals {
     "firestore.googleapis.com",
     "generativelanguage.googleapis.com",
     "iam.googleapis.com",
+    "iap.googleapis.com",
     "iamcredentials.googleapis.com",
     "identitytoolkit.googleapis.com",
     "logging.googleapis.com",

@@ -1,3 +1,5 @@
 project_id      = "thula-averlem"
 billing_account = "XXXXXX-XXXXXX-XXXXXX"
 org_id          = null # or your organization id
+# allow_external_members = true # only if your organization restricts IAM members to its own domain and you
+#                               # want to admit outside accounts (e.g. Gmail) through IAP

@@ -100,29 +100,85 @@ resource "google_cloud_run_v2_service_iam_member" "pipeline_invoke_api" {
   member   = "serviceAccount:${google_service_account.sa["pipeline"].email}"
 }
 
-# --------------------------------------------------------------------------- web (static PWA behind nginx)
+# --------------------------------------------------------------------------- web (PWA + API sidecar, one origin)
+# nginx serves the static PWA and forwards /api/ to an API container on the same instance (127.0.0.1:8081), so the
+# browser talks to one origin and Identity-Aware Proxy guards both. thula-api above stays for the scheduler and the
+# agents (service-to-service, IAM only).
+locals {
+  # Deterministic Cloud Run URL (known before the service exists: Firebase Auth, App Check and Maps need it).
+  web_host = "thula-web-${data.google_project.this.number}.${local.loc.run}.run.app"
+  web_url  = "https://${local.web_host}"
+}
+
 resource "google_cloud_run_v2_service" "web" {
   count               = local.has.web ? 1 : 0
+  provider            = google-beta
   name                = "thula-web"
   location            = local.loc.run
   ingress             = "INGRESS_TRAFFIC_ALL"
+  launch_stage        = "BETA"
+  iap_enabled         = !var.public_access
   deletion_protection = false
 
   template {
-    service_account = google_service_account.sa["guard"].email # no Google API access needed; least-privileged identity
+    service_account                  = google_service_account.sa["api"].email # the sidecar is the API
+    timeout                          = "300s"
+    max_instance_request_concurrency = 16
     scaling {
       min_instance_count = var.web_min_instances
-      max_instance_count = 4
+      max_instance_count = 3
     }
     containers {
-      image = terraform_data.image["web"].output
+      name       = "web"
+      image      = terraform_data.image["web"].output
+      depends_on = ["api"]
+      ports { container_port = 8080 }
       resources {
         limits   = { cpu = "1", memory = "512Mi" }
         cpu_idle = true
       }
-      # Public config is inlined at build time (builds.tf build_args); the container just serves files.
+      # Public config is inlined at build time (builds.tf build_args); API_UPSTREAM defaults to 127.0.0.1:8081.
+    }
+    containers {
+      name  = "api"
+      image = terraform_data.image["api"].output
+      resources {
+        limits            = { cpu = "4", memory = "8Gi" }
+        cpu_idle          = true
+        startup_cpu_boost = true
+      }
+      env {
+        name  = "PORT"
+        value = "8081"
+      }
+      dynamic "env" {
+        for_each = merge(local.api_env, local.has.guard ? { THULA_GUARD_URL = google_cloud_run_v2_service.guard[0].uri } : {})
+        content {
+          name  = env.key
+          value = env.value
+        }
+      }
+      env {
+        name = "THULA_MAPS_SERVER_KEY"
+        value_source {
+          secret_key_ref {
+            secret  = google_secret_manager_secret.s["maps-server-key"].secret_id
+            version = "latest"
+          }
+        }
+      }
+      startup_probe {
+        http_get {
+          path = "/health"
+          port = 8081
+        }
+        initial_delay_seconds = 2
+        period_seconds        = 5
+        failure_threshold     = 24
+      }
     }
   }
+  depends_on = [google_secret_manager_secret_version.maps_server, google_secret_manager_secret_iam_member.api]
 }
 
 resource "google_cloud_run_v2_service_iam_member" "web_public" {
@@ -131,6 +187,30 @@ resource "google_cloud_run_v2_service_iam_member" "web_public" {
   location = google_cloud_run_v2_service.web[0].location
   role     = "roles/run.invoker"
   member   = "allUsers"
+}
+
+# Identity-Aware Proxy: Google sign-in in front of the web app; only var.iap_members get through.
+resource "google_project_service_identity" "iap" {
+  count    = local.has.web && !var.public_access ? 1 : 0
+  provider = google-beta
+  service  = "iap.googleapis.com"
+}
+
+resource "google_cloud_run_v2_service_iam_member" "web_iap_agent" {
+  count    = local.has.web && !var.public_access ? 1 : 0
+  name     = google_cloud_run_v2_service.web[0].name
+  location = google_cloud_run_v2_service.web[0].location
+  role     = "roles/run.invoker"
+  member   = google_project_service_identity.iap[0].member
+}
+
+resource "google_iap_web_cloud_run_service_iam_member" "web_users" {
+  for_each               = local.has.web && !var.public_access ? toset(var.iap_members) : toset([])
+  project                = var.project_id
+  location               = local.loc.run
+  cloud_run_service_name = google_cloud_run_v2_service.web[0].name
+  role                   = "roles/iap.httpsResourceAccessor"
+  member                 = each.value
 }
 
 # --------------------------------------------------------------------------- guard (Gemma 4, CPU: Free Trial has no GPUs)

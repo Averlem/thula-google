@@ -2,14 +2,23 @@
 
 Every cloud resource is created by Terraform, so anyone can recreate the whole system in their own Google Cloud
 project with two `apply` commands. Steps that have no Terraform resource are run by Terraform itself
-(`terraform_data` with a script in `scripts/`). Nothing is clicked in the console.
+(`terraform_data` with a script in `scripts/`). The only console step is optional: letting accounts from outside
+your organization through Identity-Aware Proxy (see [Access](#access)).
 
 ## Prerequisites
 
 - Terraform ≥ 1.9, and the Google Cloud CLI logged in **twice**: `gcloud auth login` and
-  `gcloud auth application-default login`. Builds and the scripted steps use the CLI.
+  `gcloud auth application-default login`. Builds and the scripted steps use the CLI. (Instead of the second
+  login you can `export GOOGLE_OAUTH_ACCESS_TOKEN=$(gcloud auth print-access-token)`, valid for one hour.)
 - `bash`, `curl` and `python3` on PATH (used by the scripts).
 - An **open** billing account where you are Billing Admin. Free Trial accounts work; the design needs no GPUs.
+  A billing account links a limited number of projects (often 5); unlink an idle one if `make bootstrap` fails with
+  "Precondition check failed".
+- **Firebase terms accepted once by your Google account.** If you have never used Firebase, Google refuses to add it
+  to a project (`403 The caller does not have permission` on `google_firebase_project`). Fix: open
+  https://console.firebase.google.com, choose **Add Firebase to a Google Cloud project**, pick your project, accept
+  the terms, turn Google Analytics off, then run
+  `terraform -chdir=infra import 'google_firebase_project.this[0]' projects/<project_id>` and `make deploy` again.
 
 ## Recreate in two commands
 
@@ -24,7 +33,35 @@ make deploy
 ```
 
 `terraform -chdir=infra output live_url` prints the link. Demo sign-ins:
-`gcloud secrets versions access latest --secret=demo-accounts`.
+`gcloud secrets versions access latest --secret=demo-accounts --project <project_id>`.
+Load the synthetic district (also runs nightly): `make seed`.
+
+## Access
+
+Nothing is public by default (`public_access = false`):
+
+- **Web app** (`thula-web`): behind Identity-Aware Proxy. Only the accounts in `iap_members` get past Google
+  sign-in; inside, each person signs in with a demo account, which decides their role. The API runs as a sidecar in
+  the same service, so the browser talks to one origin.
+- **API** (`thula-api`): IAM only. Callers are the nightly reset (pipeline service account) and the agents.
+- **Buckets**: public access prevention enforced.
+
+**Accounts from outside your organization** (for example a Gmail account), or any account when the project has no
+organization, need one console step, because IAP's default OAuth client admits only in-organization users and
+Google no longer lets Terraform create OAuth clients:
+
+1. Console, **Security, Identity-Aware Proxy**: select `thula-web` and turn IAP off and on once. The console then
+   creates a custom OAuth client for the project.
+2. **Google Auth Platform, Audience**: **Make external**, and keep the publishing status in **Testing** with the same
+   accounts added as test users (or publish the app).
+3. If your organization restricts IAM members to its own domain, set `allow_external_members = true` in
+   `infra/bootstrap/terraform.tfvars` and run `make bootstrap` again (needs Org Policy Administrator).
+
+Without IAP, a project owner can always open the app privately:
+`gcloud run services proxy thula-web --region asia-south1 --project <project_id>` and browse http://localhost:8080.
+
+To serve an anonymous public link instead, set `public_access = true`: Firebase Hosting then fronts the web app and
+API, and the application still requires a demo sign-in for every role except the public results page.
 
 To deploy a subset while parts are unfinished, set `components = { guard = false }` in `terraform.tfvars`. A
 component is skipped automatically while its `Dockerfile` does not exist yet.
@@ -37,10 +74,10 @@ component is skipped automatically while its `Dockerfile` does not exist yet.
 | Identity | 5 service accounts (`api`, `agents`, `pipeline`, `guard`, `build`), least-privilege roles |
 | Data | Firestore (Native) + clause vector index; buckets `circulars` and `uploads` (30-day deletion); BigQuery `thula` tables (`bq_schemas/`) and `thula_views` authorised views (`bq_views/`); Secret Manager |
 | AI | Document AI OCR processor; Vertex AI Search data store + engine, with circular PDFs uploaded and imported; Model Armor template; Translation glossary from `data/glossary/terms.csv`; Agent Engine (ADK agents from `agents/`) |
-| Compute | Images built by Cloud Build (tag = hash of sources); Cloud Run `thula-api`, `thula-web`, `thula-guard` (Gemma on CPU), `thula-pipeline`; Eventarc trigger on uploads |
-| Web | Firebase project, web app, Identity Platform (email sign-in, no self sign-up), demo accounts with role claims, App Check (reCAPTCHA Enterprise), Hosting: `/api/**` to the API, everything else to the web service |
+| Compute | Images built by Cloud Build (tag = hash of sources); Cloud Run `thula-api`, `thula-web` (nginx + API sidecar), `thula-guard` (Gemma on CPU), `thula-pipeline`; Eventarc trigger on uploads |
+| Web | Firebase project, web app, Identity Platform (email sign-in, no self sign-up), demo accounts with role claims, App Check (reCAPTCHA Enterprise); Identity-Aware Proxy on `thula-web` for `iap_members` (default), or Firebase Hosting when `public_access = true` |
 | Maps | Browser key (Maps JS, referrer-restricted), server key (Routes API, in Secret Manager) |
-| Operations | Budget alerts at 25/50/90% (+ forecast 100%), uptime check + alert, Cloud Run 5xx alert, nightly demo reset (Cloud Scheduler), Artifact Registry clean-up |
+| Operations | Budget alerts at 10/25/50/90% (+ forecast 100%), Cloud Run 5xx alert, uptime check + alert (public mode only), nightly demo reset (Cloud Scheduler), Artifact Registry clean-up |
 
 ## Scripted steps (no Terraform resource exists)
 

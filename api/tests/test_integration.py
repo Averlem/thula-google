@@ -42,6 +42,20 @@ def test_forwarded_identity_only_from_agents_service(client, monkeypatch):
     assert r.status_code == 200
 
 
+def test_firebase_token_in_x_firebase_auth(client, monkeypatch):
+    """Behind IAP the browser sends its Firebase ID token in X-Firebase-Auth (Authorization belongs to IAP)."""
+    seen = []
+
+    def fake(token, host=None):
+        seen.append(token)
+        return deps.Principal("teacher", "uid-k", "kavitha", None)
+
+    monkeypatch.setattr(deps, "_verify_bearer", fake)
+    assert client.get("/teachers/kavitha", headers={"X-Firebase-Auth": "Bearer fb-token"}).status_code == 200
+    assert client.get("/teachers/suresh", headers={"X-Firebase-Auth": "Bearer fb-token"}).status_code == 403
+    assert seen == ["fb-token", "fb-token"]
+
+
 def test_agent_tool_endpoints(client):
     rb = client.get("/rulebooks/nttp-2007", headers=BOARD).json()
     rule = next(r for r in rb["rules"] if r["rule_id"] == "NTTP2007-3.2-min-service-difficult")

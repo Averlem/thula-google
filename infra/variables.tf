@@ -101,3 +101,13 @@ variable "public_access" {
     so Firebase Hosting can serve the live link (needs the org-policy exception in infra/bootstrap).
   EOT
 }
+
+variable "iap_members" {
+  type        = list(string)
+  default     = []
+  description = <<-EOT
+    Who may open the web app through Identity-Aware Proxy, e.g. ["user:you@example.com", "group:team@example.com",
+    "domain:example.com"]. Accounts outside the project's organization (or any account when the project has no
+    organization) also need the one-time console step in README.md: IAP custom OAuth client, audience External.
+  EOT
+}

@@ -116,7 +116,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (s.mode === "firebase") {
       const fb = await getFirebase();
       const user = fb?.auth.currentUser;
-      if (user) h["Authorization"] = `Bearer ${await user.getIdToken()}`;
+      // Not "Authorization": behind Identity-Aware Proxy that header belongs to IAP. The API reads X-Firebase-Auth.
+      if (user) h["X-Firebase-Auth"] = `Bearer ${await user.getIdToken()}`;
       const ac = await appCheckToken();
       if (ac) h["X-Firebase-AppCheck"] = ac;
     } else if (s.role !== "public") {

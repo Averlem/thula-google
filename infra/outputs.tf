@@ -1,6 +1,6 @@
 output "live_url" {
-  value       = local.fb ? "https://${local.hosting_site}.web.app" : google_cloud_run_v2_service.api.uri
-  description = "The link for judges (Firebase Hosting in front of Cloud Run)."
+  value       = var.public_access && local.fb ? "https://${local.hosting_site}.web.app" : (local.has.web ? local.web_url : google_cloud_run_v2_service.api.uri)
+  description = "The web app: behind Identity-Aware Proxy (default), or Firebase Hosting when public_access = true."
 }
 output "api_url" { value = google_cloud_run_v2_service.api.uri }
 output "web_url" { value = local.has.web ? google_cloud_run_v2_service.web[0].uri : null }
@@ -18,3 +18,5 @@ output "demo_accounts_secret" {
   description = "gcloud secrets versions access latest --secret=demo-accounts"
 }
 output "locations" { value = local.loc }
+output "project_id" { value = var.project_id }
+output "region" { value = local.loc.run }

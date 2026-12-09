@@ -9,7 +9,7 @@ resource "google_monitoring_notification_channel" "email" {
 
 locals {
   alert_channels = [for c in google_monitoring_notification_channel.email : c.id]
-  live_host      = local.fb ? "${local.hosting_site}.web.app" : trimprefix(google_cloud_run_v2_service.api.uri, "https://")
+  live_host      = local.fb && var.public_access ? "${local.hosting_site}.web.app" : trimprefix(google_cloud_run_v2_service.api.uri, "https://")
 }
 
 # Anonymous probe of the live link: only meaningful when the link is public.

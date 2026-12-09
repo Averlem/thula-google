@@ -35,7 +35,7 @@ resource "google_identity_platform_config" "auth" {
   count                      = local.fb ? 1 : 0
   provider                   = google-beta
   autodelete_anonymous_users = true
-  authorized_domains         = concat(["localhost"], local.hosting_domains)
+  authorized_domains         = concat(["localhost", local.web_host], local.hosting_domains)
   sign_in {
     allow_duplicate_emails = false
     email {
@@ -60,7 +60,7 @@ resource "google_recaptcha_enterprise_key" "web" {
   web_settings {
     integration_type  = "SCORE"
     allow_all_domains = false
-    allowed_domains   = concat(["localhost"], local.hosting_domains)
+    allowed_domains   = concat(["localhost", local.web_host], local.hosting_domains)
   }
   depends_on = [google_project_service.apis]
 }
@@ -81,16 +81,16 @@ resource "google_firebase_app_check_service_config" "enforced" {
   depends_on       = [google_firebase_app_check_recaptcha_enterprise_config.web]
 }
 
-# --------------------------------------------------------------------------- Hosting: /api/** -> thula-api, rest -> thula-web
+# --------------------------------------------------------------------------- Hosting (only when public_access): /api/** -> thula-api, rest -> thula-web
 resource "google_firebase_hosting_site" "app" {
-  count    = local.fb ? 1 : 0
+  count    = local.fb && var.public_access ? 1 : 0
   provider = google-beta
   site_id  = local.hosting_site
   app_id   = google_firebase_web_app.web[0].app_id
 }
 
 resource "google_firebase_hosting_version" "app" {
-  count    = local.fb ? 1 : 0
+  count    = local.fb && var.public_access ? 1 : 0
   provider = google-beta
   site_id  = google_firebase_hosting_site.app[0].site_id
   config {
@@ -123,7 +123,7 @@ resource "google_firebase_hosting_version" "app" {
 }
 
 resource "google_firebase_hosting_release" "app" {
-  count        = local.fb ? 1 : 0
+  count        = local.fb && var.public_access ? 1 : 0
   provider     = google-beta
   site_id      = google_firebase_hosting_site.app[0].site_id
   version_name = google_firebase_hosting_version.app[0].name

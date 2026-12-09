@@ -44,12 +44,14 @@ variable "deletion_policy" {
   description = "Set to DELETE to allow terraform destroy to delete the whole project."
 }
 
-variable "allow_public_access" {
+variable "allow_external_members" {
   type        = bool
-  default     = true
+  default     = false
   description = <<-EOT
-    Many organizations restrict IAM members to their own domain (iam.allowedPolicyMemberDomains). The public web app
-    and API need allUsers as Cloud Run invoker, so this sets a project-level exception (needs Org Policy Admin).
+    Many organizations restrict IAM members to their own domain (iam.allowedPolicyMemberDomains). Set true to add a
+    project-level exception (needs Org Policy Admin) so accounts from other domains, e.g. judges' Gmail accounts in
+    iap_members, can be granted access. This alone makes nothing public: the main stack grants allUsers only when
+    its public_access is true.
   EOT
 }
 
@@ -99,7 +101,7 @@ resource "google_storage_bucket" "tfstate" {
 }
 
 resource "google_org_policy_policy" "public_members" {
-  count    = var.allow_public_access && var.org_id != null ? 1 : 0
+  count    = var.allow_external_members && var.org_id != null ? 1 : 0
   provider = google.in_project
   name     = "projects/${google_project.thula.project_id}/policies/iam.allowedPolicyMemberDomains"
   parent   = "projects/${google_project.thula.project_id}"
