@@ -114,7 +114,9 @@ Job ids are random 24-hex strings, so the first was hard to exploit, but it was 
   service accounts and project owners, none of them end users, so a user cannot open a session with a role of
   their choosing. (Narrowing query rights to the api account alone would need a resource-level grant instead of
   the project-level `aiplatform.user`; not done.) Inside the engine the router and every agent's role guard check the role
-  again (`agents/thula_agents/agent.py`, `guards.py`).
+  again (`agents/thula_agents/agent.py`, `guards.py`). The ADK server inside the engine's container logs "no
+  authentication" at startup: it is not exposed. The only way in is Agent Engine's API (`:query`, `:streamQuery`),
+  which checks IAM first.
 - **No IAP check inside the API.** The sidecar does not verify the IAP JWT; it relies on Cloud Run allowing only
   IAP-proxied traffic to `thula-web`.
 - **`thula-build` has project-level `roles/storage.objectViewer`**, which covers every bucket in the project,
