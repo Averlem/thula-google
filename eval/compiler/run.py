@@ -78,6 +78,10 @@ def main() -> None:
     res = compile_clauses(clauses, ocr, prefix="NTTP2007")
     gold = json.loads(GOLD.read_text("utf-8"))["rules"]
     sc = score(res["rules"], gold)
+    # Procedural records say a clause has no enforceable constraint (no solver effect, thula.rules.rulebook). The
+    # gold set labels 2 of them; the compiler writes one for most such clauses, so overall precision mostly counts
+    # those. This second score compares the rules that change a plan, on both sides; the overall score is unchanged.
+    enf = score([r for r in res["rules"] if r["kind"] != "procedural"], [r for r in gold if r["kind"] != "procedural"])
     rules = res["rules"]
     out = {
         "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -85,6 +89,7 @@ def main() -> None:
         "warning": None if ai.live else "STUB: the compiler returned gold labels; these numbers test the pipeline, not a model.",
         "model": res["model"], "models_used": ai.models_used(), "ocr_engine": ocr["engine"], "circular": "20/2007 (en)", "clauses": len(clauses),
         **sc,
+        "enforceable_rules": {k: enf[k] for k in ("compiled", "gold", "true_positive", "precision", "recall", "missed")},
         "citation_verified_rate": round(sum(1 for r in rules if r["source"].get("quote_verified")) / len(rules), 4) if rules else None,
         "needs_interpretation": sum(1 for r in rules if r["status"] == "needs_interpretation"),
         "rejected_candidates": len(res["rejected"]),
