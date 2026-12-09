@@ -275,3 +275,42 @@ def test_class_methods_json_is_what_adk_deploys():
 
     declared = json.loads((Path(__file__).resolve().parents[1] / "class_methods.json").read_text())
     assert declared == json.loads(json.dumps(_AGENT_ENGINE_CLASS_METHODS))
+
+
+class FailingLlm(BaseLlm):
+    code: int = 504
+
+    async def generate_content_async(self, llm_request: LlmRequest, stream: bool = False) -> AsyncGenerator[LlmResponse, None]:
+        from google.genai import errors
+
+        raise errors.ServerError(self.code, {"error": {"code": self.code, "message": "Deadline expired",
+                                                       "status": "DEADLINE_EXCEEDED"}}) if self.code >= 500 else \
+            errors.ClientError(self.code, {"error": {"code": self.code, "message": "bad", "status": "INVALID_ARGUMENT"}})
+        yield  # pragma: no cover
+
+
+def _turn(model, lang="si"):
+    r = InMemoryRunner(agent=build_root_agent(model=model), app_name=local.APP_NAME)
+
+    async def run():
+        await r.session_service.create_session(app_name=local.APP_NAME, user_id="u1", session_id="s1",
+                                               state={"user:role": "teacher", "user:language": lang, ENTRY_KEY: "sahaya"})
+        msg = types.Content(role="user", parts=[types.Part(text="hello")])
+        return [e async for e in r.run_async(user_id="u1", session_id="s1", new_message=msg)]
+    return asyncio.run(run())
+
+
+def test_model_outage_ends_the_turn_politely_in_the_users_language():
+    """Seen live (9 Dec): every retry hit 504 DEADLINE_EXCEEDED and the reply came back empty."""
+    from thula_agents.agent import BUSY, MODEL_UNAVAILABLE
+
+    events = _turn(FailingLlm(model="failing", code=504))
+    last = events[-1]
+    assert last.error_code == MODEL_UNAVAILABLE and last.content.parts[0].text == BUSY["si"]
+
+
+def test_a_bad_request_is_a_bug_not_an_outage():
+    from google.genai import errors
+
+    with pytest.raises(errors.ClientError):
+        _turn(FailingLlm(model="failing", code=400))

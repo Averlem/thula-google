@@ -180,3 +180,18 @@ def test_offline_mode_keeps_the_session_across_turns(monkeypatch):
     second = client.post("/assistant/sahaya/query", json={"message": "and in a congenial school",
                                                           "session_id": first["session_id"]}, headers=TEACHER).json()
     assert first["offline"] and second["session_id"] == first["session_id"]
+
+
+@pytest.mark.parametrize("line,status", [
+    ('data: {"author": "thula", "error_code": "MODEL_UNAVAILABLE", "content": {"parts": [{"text": "busy"}]}}', 503),
+    ('data: {"author": "sahaya", "content": {"parts": []}}', 502),
+])
+def test_engine_outage_or_empty_reply_is_an_error_not_an_empty_answer(engine, line, status):
+    """Seen live (9 Dec): Gemini 504s on every retry gave HTTP 200 with an empty answer."""
+    client, fake = engine
+    fake.post = lambda url, json=None, **kw: (FakeResp(body={"output": {"id": "engine-x"}}) if url.endswith(":query")
+                                              else FakeResp(lines=[line]))
+    r = _ask(client, "sahaya", TEACHER)
+    assert r.status_code == status
+    if status == 503:
+        assert r.json()["detail"] == "busy" and r.headers["retry-after"] == "30"

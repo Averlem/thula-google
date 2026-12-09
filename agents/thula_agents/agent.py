@@ -12,11 +12,15 @@ Either way every specialist's role guard still runs.
 
 from __future__ import annotations
 
+import asyncio
+import logging
 from typing import AsyncGenerator
 
+import httpx
 from google.adk.agents import BaseAgent, LlmAgent
 from google.adk.events import Event
 from google.adk.models.google_llm import Gemini
+from google.genai import errors as genai_errors
 from google.genai import types
 
 from thula_agents import guards, prompts
@@ -44,6 +48,24 @@ SPECIALISTS: dict[str, tuple[str, str]] = {
 }
 
 
+log = logging.getLogger("thula.agents")
+
+MODEL_UNAVAILABLE = "MODEL_UNAVAILABLE"  # Event.error_code the API turns into HTTP 503 + Retry-After
+BUSY = {
+    "en": "The assistant is busy right now. Please try again in a minute.",
+    "si": "සහායකයා මේ මොහොතේ කාර්යබහුලයි. කරුණාකර විනාඩියකින් නැවත උත්සාහ කරන්න.",
+    "ta": "உதவியாளர் இப்போது பணிச்சுமையில் உள்ளது. தயவுசெய்து ஒரு நிமிடத்தில் மீண்டும் முயற்சிக்கவும்.",
+}
+
+
+def model_unavailable(e: BaseException) -> bool:
+    """Capacity failures of the model service (after every retry): 429, 5xx, timeouts. Anything else, such as a 400
+    from a malformed request, is a bug and must surface."""
+    if isinstance(e, genai_errors.APIError):
+        return e.code == 429 or (e.code or 0) >= 500
+    return isinstance(e, (httpx.TimeoutException, asyncio.TimeoutError))
+
+
 class EntryRouter(BaseAgent):
     """Runs the assistant named in session state; falls back to the LLM orchestrator for the open chat."""
 
@@ -57,8 +79,17 @@ class EntryRouter(BaseAgent):
                         content=types.Content(role="model", parts=[types.Part(
                             text="This assistant is not available for your role. Please contact your zonal office.")]))
             return
-        async for event in agent.run_async(ctx):
-            yield event
+        try:
+            async for event in agent.run_async(ctx):
+                yield event
+        except Exception as e:  # every retry failed (see RETRY): say so instead of an empty reply
+            if not model_unavailable(e):
+                raise
+            log.warning("model unavailable for %s: %s %s", target, type(e).__name__, getattr(e, "code", ""))
+            lang = state.get("user:language") if state.get("user:language") in BUSY else "en"
+            yield Event(author=self.name, invocation_id=ctx.invocation_id, error_code=MODEL_UNAVAILABLE,
+                        error_message=type(e).__name__,
+                        content=types.Content(role="model", parts=[types.Part(text=BUSY[lang])]))
 
 
 def build_root_agent(model: str | None = None) -> EntryRouter:

@@ -292,7 +292,7 @@ def _agent_engine_query(agent: str, body: AssistantBody, c: Caller, session_id: 
         "input": {"user_id": c.uid, "session_id": session_id, "message": body.message}}, timeout=120, stream=True)
     if r.status_code >= 400:
         raise HTTPException(502, f"agent engine query: {r.text[:300]}")
-    reply, agents, tools, results = [], [], [], []
+    reply, agents, tools, results, errors = [], [], [], [], []
     for line in r.iter_lines(decode_unicode=True):
         if not line:
             continue
@@ -302,6 +302,8 @@ def _agent_engine_query(agent: str, body: AssistantBody, c: Caller, session_id: 
         except ValueError:
             continue
         author = ev.get("author")
+        if ev.get("error_code"):
+            errors.append(ev["error_code"])
         if author and author not in agents and author != "user":
             agents.append(author)
         for part in ((ev.get("content") or {}).get("parts") or []):
@@ -313,5 +315,10 @@ def _agent_engine_query(agent: str, body: AssistantBody, c: Caller, session_id: 
             if part.get("function_response"):
                 results.append({"tool": part["function_response"].get("name"),
                                 "response": part["function_response"].get("response", {})})
-    return {"session_id": session_id, "reply": "".join(reply).strip(), "agents": agents, "tool_calls": tools,
-            "tool_results": results}
+    text = "".join(reply).strip()
+    if "MODEL_UNAVAILABLE" in errors:  # the agents' model failed every retry; text is the polite notice
+        raise HTTPException(503, text or "The assistant is busy right now. Please try again in a minute.",
+                            headers={"Retry-After": "30"})
+    if not text:
+        raise HTTPException(502, f"the assistant returned no answer{f' ({errors[0]})' if errors else ''}")
+    return {"session_id": session_id, "reply": text, "agents": agents, "tool_calls": tools, "tool_results": results}

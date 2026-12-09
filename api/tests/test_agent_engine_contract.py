@@ -113,3 +113,21 @@ def test_every_class_method_we_call_is_declared_for_terraform():
 
     declared = {m["name"] for m in json.loads((REPO / "agents" / "class_methods.json").read_text())}
     assert {"async_create_session", "async_stream_query"} <= declared
+
+
+def test_model_outage_reaches_the_api_as_503_through_adks_real_server(engine, monkeypatch):
+    """The router's MODEL_UNAVAILABLE event must survive ADK's own SSE serialisation, so the API answers 503 with
+    the localised notice instead of an empty 200 (seen live, 9 Dec)."""
+    from fastapi import HTTPException
+    from google.genai import errors
+
+    async def outage(self, llm_request, stream=False):
+        raise errors.ServerError(504, {"error": {"code": 504, "message": "Deadline expired",
+                                                 "status": "DEADLINE_EXCEEDED"}})
+        yield  # pragma: no cover
+
+    monkeypatch.setattr(ScriptedLlm, "generate_content_async", outage)
+    with pytest.raises(HTTPException) as e:
+        _turn("sahaya", "teacher", teacher_id="T00042")
+    assert e.value.status_code == 503 and e.value.headers["Retry-After"] == "30"
+    assert e.value.detail.startswith("The assistant is busy")
