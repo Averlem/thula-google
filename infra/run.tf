@@ -117,7 +117,7 @@ resource "google_cloud_run_v2_service" "web" {
   name                = "thula-web"
   location            = local.loc.run
   ingress             = "INGRESS_TRAFFIC_ALL"
-  launch_stage        = "BETA"
+  launch_stage        = "GA" # IAP on Cloud Run is GA
   iap_enabled         = !var.public_access
   deletion_protection = false
 
