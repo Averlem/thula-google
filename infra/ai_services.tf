@@ -25,7 +25,7 @@ resource "google_storage_bucket_object" "circulars" {
 resource "google_discovery_engine_data_store" "circulars" {
   count             = var.components.search ? 1 : 0
   location          = local.loc.vertex_search
-  data_store_id     = "thula-circulars"
+  data_store_id     = "thula-circular-archive" # new id: "thula-circulars" was deleted on 9 Dec (ids are held for hours after deletion)
   display_name      = "Thula circular archive (si/ta/en)"
   industry_vertical = "GENERIC"
   content_config    = "CONTENT_REQUIRED"
@@ -46,7 +46,7 @@ resource "google_discovery_engine_data_store" "circulars" {
 
 resource "google_discovery_engine_search_engine" "circulars" {
   count             = var.components.search ? 1 : 0
-  engine_id         = "thula-circulars"
+  engine_id         = "thula-circular-archive"
   collection_id     = "default_collection"
   location          = local.loc.vertex_search
   display_name      = "Thula circulars"

@@ -37,7 +37,7 @@ class Settings:
     documentai_location: str = field(default_factory=lambda: _env("THULA_DOCAI_LOCATION", "us"))
     documentai_processor: str = field(default_factory=lambda: _env("THULA_DOCAI_PROCESSOR", ""))
     search_location: str = field(default_factory=lambda: _env("THULA_SEARCH_LOCATION", "global"))
-    search_engine: str = field(default_factory=lambda: _env("THULA_SEARCH_ENGINE", "thula-circulars"))
+    search_engine: str = field(default_factory=lambda: _env("THULA_SEARCH_ENGINE", "thula-circular-archive"))
     translation_location: str = field(default_factory=lambda: _env("THULA_TRANSLATION_LOCATION", "us-central1"))
     speech_location: str = field(default_factory=lambda: _env("THULA_SPEECH_LOCATION", "asia-southeast1"))
     model_armor_location: str = field(default_factory=lambda: _env("THULA_MODEL_ARMOR_LOCATION", "asia-south1"))

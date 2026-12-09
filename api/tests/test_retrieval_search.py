@@ -41,7 +41,7 @@ def test_vertex_request_shape(monkeypatch):
     settings.cache_clear()
     req = build_search_request("how long in a difficult school", "ta", 4)
     assert req.serving_config == ("projects/p1/locations/global/collections/default_collection/engines/"
-                                  "thula-circulars/servingConfigs/default_search")
+                                  "thula-circular-archive/servingConfigs/default_search")
     assert req.page_size == 4 and req.language_code == "ta"
     css = req.content_search_spec
     assert css.summary_spec.include_citations and css.summary_spec.language_code == "ta"
