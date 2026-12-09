@@ -19,3 +19,4 @@ eval/results/*.stub.json
 
 # Terraform plan files can hold secret values
 *.plan
+*.egg-info/
