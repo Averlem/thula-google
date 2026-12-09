@@ -10,9 +10,20 @@ voice go to Gemini directly; the privacy notice says so.
 - **Model:** `GUARD_MODEL` (default `gemma4:e4b`). Confirm the exact tag with `ollama show` on build day.
 - **Output:** constrained to a JSON schema (`format`). The model returns entity strings, and `app.py` finds their
   offsets.
-- **Expected latency, 4 vCPU, 4-bit E4B:** roughly 10–30 s per request (prompt processing plus about 100 output
-  tokens at about 5–10 tokens/s). Cold start including model load: about 30–60 s. Expect to measure something in
-  this range; this is not a measured number.
+- **Thinking is off** (`"think": false`). Gemma 4 otherwise writes several hundred hidden reasoning tokens before
+  the JSON. Until 9 Dec 2026 that made every live call time out (60 s), and redaction silently ran on the rules alone.
+- **Measured latency** (Cloud Run job on the guard image, 4 vCPU / 16 GiB, 3 synthetic requests en/si/ta, 9 Dec 2026):
+
+  | Model | Thinking | Per request | Output tokens | Load |
+  |---|---|---|---|---|
+  | gemma4:e4b | on | 96–114 s | 620–734 | 16–22 s |
+  | gemma4:e4b | off | 13–15 s | 79–85 | |
+  | gemma4:e2b | off | 9–10 s | 114–120 | 9 s |
+
+  With thinking on, an output cap only truncates the JSON. With thinking off, both models found the names and the
+  right reason, but missed single-word conditions (asthma, diabetes, heart disease). The rule layer's term lists
+  catch those words, so they were still redacted. Recall on an open-vocabulary held-out set is in `eval/guard/`.
+- **The model is loaded at startup** (`entrypoint.sh`), so the startup probe waits for it, not the first request.
 - **Fallback:** if Ollama is down or slow, the rule layer (`thula.intake.redact`) answers alone and the response
   says `model: "fallback:rules"`.
 
