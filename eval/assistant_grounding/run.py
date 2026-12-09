@@ -328,6 +328,18 @@ def resolve_metrics(names: tuple[str, ...] | list[str], judge_model: str | None 
     return out
 
 
+JUDGE_FAILED = ("No sentences found in grounding response.",)
+
+
+def judge_failure(p: dict[str, Any]) -> dict[str, Any]:
+    """The judge sometimes returns no verdict ("No sentences found in grounding response.") with score 0: that is
+    the judge failing, not the answer, so it is not scored (and counted) instead of averaged in as 0."""
+    expl = str(p.get("explanation") or "")
+    if any(m in expl for m in JUDGE_FAILED):
+        return {**p, "score": None, "error": f"judge gave no verdict: {expl[:80]}"}
+    return p
+
+
 def vertex_prompt(question: str, context: str) -> str:
     return ("Answer the teacher's question using only these clauses of Sri Lanka Ministry of Education circular "
             f"20/2007 (National Teacher Transfer Policy).\n\nClauses:\n{context}\n\nQuestion: {question}")
@@ -368,20 +380,26 @@ def vertex_grounding(rows: list[dict], metric_names: list[str], project: str, lo
         if r["answerable"] and not r["context"]:
             r["grounding"] = {"score": 0.0, "explanation": "no citation and no retrieved text", "error": None}
     service_mean = None
-    if todo:
+    client = client_cls(project=project, location=location) if todo else None
+    retried = 0
+    for attempt in range(2):  # a judge failure is sent once more
+        if not todo:
+            break
         df = pd.DataFrame([{"prompt": vertex_prompt(r["question"], r["context"]), "response": r["answer"],
                             "context": r["context"]} for r in todo])
-        client = client_cls(project=project, location=location)
         result = client.evals.evaluate(dataset=vertexai.types.EvaluationDataset(eval_dataset_df=df), metrics=metrics)
-        per, service_mean = parse_vertex_result(result, len(todo))
+        per, mean_now = parse_vertex_result(result, len(todo))
+        service_mean = mean_now if attempt == 0 else service_mean
         for r, p in zip(todo, per, strict=True):
-            r["grounding"] = p
+            r["grounding"] = judge_failure(p)
+        todo = [r for r in todo if r["grounding"]["score"] is None]
+        retried += len(todo) if attempt == 0 else 0
     ans = [r for r in rows if r["answerable"]]
     scored = [r["grounding"]["score"] for r in ans if r.get("grounding", {}).get("score") is not None]
     mean = round(sum(scored) / len(scored), 4) if scored else None
     errors = sorted({r["grounding"]["error"][:160] for r in ans if r.get("grounding", {}).get("error")})
     return {"metric": metric_names, "judge_model": judge_model, "project": project, "location": location,
-            "judge_errors": errors[:5],
+            "judge_errors": errors[:5], "judge_retried": retried,
             "grounding_mean": mean, "scored": len(scored), "not_scored": len(ans) - len(scored),
             "service_mean_score_of_sent_cases": service_mean, "target": TARGET,
             "meets_target": (mean >= TARGET) if mean is not None else None}
