@@ -117,6 +117,22 @@ Everything scales to zero; maximum instances are capped on every service. Budget
 To tear down: `make destroy` (main stack). The project itself is protected; set `deletion_policy = "DELETE"`
 in the bootstrap variables to allow deleting it.
 
+## If an apply is interrupted
+
+Seen on 9 Dec 2026, when the network dropped mid-apply: Terraform cannot upload its state or release the lock, and
+writes the state it has to `infra/errored.tfstate`. Nothing is lost if you push that file back:
+
+```bash
+cd infra
+gcloud storage objects describe gs://<project>-tfstate/thula/main/default.tflock --format="value(generation)"
+terraform force-unlock -force <generation>   # the GCS backend's lock id is the lock object's generation
+terraform state push errored.tfstate         # only if its serial is higher than the remote state's
+rm errored.tfstate && terraform plan         # the plan shows what still needs doing
+```
+
+Vertex AI Search keeps a deleted data store's id for a few hours; to recreate one sooner, give it a new id
+(`ai_services.tf`).
+
 ## Live smoke test
 
 `scripts/live_smoke.py` exercises every user-facing feature end to end, once per demo role (public, teacher,
