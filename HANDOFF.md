@@ -5,14 +5,14 @@ system, everything built and deployed between the evening of 8 Dec and the early
 and its reason, the measured results, and what is still open. Read it once completely before changing anything.
 
 **Deadline:** Thursday 10 Dec 2026, 23:59 Colombo. Internal freeze 14:00, submit by 22:00.
-**Plan from here:** you two review everything and change what needs changing. The project lead then does a final
-verification pass with Claude before Stage 8 (submission material) is finished and submitted.
+**Plan from here:** you two review everything and change what needs changing. After that, a final
+verification pass with Claude happens before Stage 8 (submission material) is finished and submitted.
 
 ---
 
 ## 0. The ten rules (read before touching anything)
 
-These were set by the project lead during the build. They are not suggestions.
+These were agreed during the build. They are not suggestions.
 
 1. **Everything in Google Cloud goes through Terraform** (`infra/` and `infra/bootstrap/`). No console clicks, no
    one-off `gcloud ... create`. The judges must be able to recreate the whole system in their own project with two
@@ -46,8 +46,8 @@ These were set by the project lead during the build. They are not suggestions.
 ## 1. What Thula is
 
 Fair, explainable teacher-transfer placement for Sri Lanka's provincial schools. Team Averlem, AI Kasthiram
-(DevFest Sri Lanka 2026), Track 1: Government Digitalisation. The spec is `THULA_GDG.pdf` (not in the repo; the
-project lead has it).
+(DevFest Sri Lanka 2026), Track 1: Government Digitalisation. The spec is `THULA_GDG.pdf` (not in the repo; it is
+shared within the team).
 
 **AI proposes; the Transfer Board decides.** Nothing is applied until an officer approves it, and every action goes
 to an append-only audit log.
@@ -87,8 +87,8 @@ English).
 
 ## 2. What is deployed now (cloud inventory)
 
-GCP project **`thula-averlem`** (number 721187735680), in the project lead's organization, on a Free Trial billing
-account. The owner account is the one in `infra/terraform.tfvars` (gitignored; ask the project lead). Default region
+GCP project **`thula-averlem`** (number 721187735680), in the team's Google Cloud organization, on a Free Trial billing
+account. The owner account is the one in `infra/terraform.tfvars` (gitignored; shared privately within the team). Default region
 **asia-south1 (Mumbai)**.
 
 | Thing | Name / where | Notes |
@@ -168,7 +168,7 @@ component).
 
 ## 4. Timeline: what was done in each stage
 
-Stage numbers below are the ones used in conversation with the project lead. Commit hashes are on `main`.
+Stage numbers below are the ones used during the build. Commit hashes are on `main`.
 
 ### Before the cloud (8 Dec evening to 9 Dec early morning): the product itself
 
@@ -187,8 +187,8 @@ Stage numbers below are the ones used in conversation with the project lead. Com
 ### Stage 1: bootstrap (9 Dec morning)
 
 - `infra/bootstrap` created project `thula-averlem`, linked billing and created the state bucket. Billing link
-  first failed ("Precondition check failed": the billing account already had 5 projects); the project lead unlinked
-  an idle project.
+  first failed ("Precondition check failed": the billing account already had 5 projects); it worked after
+  an idle project was unlinked from the billing account.
 - Org constraints found and handled: `iam.allowedPolicyMemberDomains` (only the org's own domain can be in IAM; this
   blocks `allUsers` and outside Gmail accounts), `disableServiceAccountKeyCreation` (we use no SA keys),
   `automaticIamGrantsForDefaultServiceAccounts` (default SAs are granted explicitly), uniform bucket access.
@@ -214,7 +214,7 @@ Stage numbers below are the ones used in conversation with the project lead. Com
 - Built in parallel by sub-agents, then verified: the Administrative Service scale demo (`99a912c`), App Check
   verification + per-caller rate limits + a 5-minute voice cap (`2d9ba6d`), privacy notice page + principal
   staffing confirmation (`107f24c`), assistant grounding evaluation harness (`b084176`).
-- Verified by the project lead in a browser through IAP.
+- Verified in a browser through IAP.
 - **Decision:** judges get no accounts; external IAP members were tried and dropped (`allow_external_members = false`).
 
 ### Stage 7 (done during stages 3–4): security evidence and honest wording
@@ -350,7 +350,7 @@ In stub mode, nothing calls a model. The assistant answers from the clause index
 ### 5.2 Cloud access (read this before asking for access)
 
 The project sits in an organization that allows **only its own domain** in IAM (`iam.allowedPolicyMemberDomains`).
-A personal Gmail account cannot be granted a role on this project. Options, for the project lead to decide:
+A personal Gmail account cannot be granted a role on this project. Options, for the team to decide together:
 
 1. **Recommended:** accounts for you in the organization's own domain, granted project roles **through Terraform**.
    There is no Terraform variable for human team members yet. Adding one (for example `team_members` mapping to
@@ -368,7 +368,7 @@ gcloud config set project thula-averlem
 ```
 
 `infra/terraform.tfvars` and `infra/bootstrap/terraform.tfvars` are **gitignored** (they hold the billing account
-and the owner's email). Get them from the project lead privately; never commit them. Current main-stack values:
+and the owner's email). They are shared privately within the team; never commit them. Current main-stack values:
 `components = { web, guard, pipeline, agents, firebase, search all true }`, `public_access = false`,
 `iap_members = [owner only]`, `budget_usd = 300`.
 
@@ -413,7 +413,7 @@ What you must know:
 - An Agent Engine update takes about 2.5 minutes; Cloud Run updates about 30 s.
 - Uploads from Cloud Build exclude tfvars and `.env` files (`scripts/gcloudignore`, since `9b8710d`).
   **Before that commit, earlier build uploads included `terraform.tfvars`** (private bucket
-  `thula-averlem_asia-south1_cloudbuild`). Whether to delete those old archives is the project lead's call.
+  `thula-averlem_asia-south1_cloudbuild`). Whether to delete those old archives is a team decision.
 - **If an apply is interrupted** (the network dropped once): see "If an apply is interrupted" in `infra/README.md`.
   `errored.tfstate`, `terraform force-unlock` with the lock object's *generation*, and `terraform state push`.
 - A deleted Vertex AI Search data store's id stays held for hours; to recreate sooner, use a new id.
@@ -484,7 +484,7 @@ THULA_MODE=local .venv/bin/python eval/guard/run.py --mode gemini --data guard/t
 ```
 
 With `gcloud auth application-default login` done, the client libraries authenticate themselves. (Without ADC,
-the project lead's session used a small wrapper that hands `gcloud auth print-access-token` to `google.auth.default`;
+the build session used a small wrapper that hands `gcloud auth print-access-token` to `google.auth.default`;
 ADC is simpler.)
 
 **Gemma guard (cloud):** the eval calls `<guard-url>/redact`, and the guard is private. Give it a local, authenticated
@@ -598,7 +598,7 @@ any label" (the privacy number), reason accuracy.
 
 ## 9. Decisions and why
 
-### 9.1 Project lead's decisions
+### 9.1 Team decisions
 
 | Decision | Detail |
 |---|---|
@@ -608,7 +608,7 @@ any label" (the privacy number), reason accuracy.
 | No user research claims | The team did no surveys or interviews; spec §9 research brackets are removed or reworded, never invented. Evidence = automated tests + live evaluations |
 | Administrative Service scale demo | A small synthetic version (`docs/scale-demo.md`, `data/rulebooks/slas-demo.json`): 6 hand-written illustrative rules, 59 synthetic officers, same schema and solver |
 | Sinhala/Tamil circulars | Run through Document AI for real (not hand-typed) |
-| AI Studio / Antigravity README section | Only after the project lead confirms real use (a prompt prototyped in AI Studio, one real change via Antigravity, with evidence). Not written yet |
+| AI Studio / Antigravity README section | Only after the team confirms real use (a prompt prototyped in AI Studio, one real change via Antigravity, with evidence). Not written yet |
 | Cloud only, mind credits | No local models; keep credit for Stage 8 |
 | No co-author lines; push only when agreed | |
 
@@ -660,7 +660,7 @@ any label" (the privacy number), reason accuracy.
 - The resolver could use the type word in the original Sinhala/Tamil text ("ප්‍රාථමික" = primary) to separate close
   candidates (the VIDYASEKHARA P.S. vs VIDYAKARA M.V. case).
 
-### 10.3 Housekeeping (project lead decides)
+### 10.3 Housekeeping (team decides)
 
 - Delete the old Cloud Build source archives that contained `terraform.tfvars` (private bucket).
 - How teammates get cloud access (5.2).
@@ -677,9 +677,9 @@ any label" (the privacy number), reason accuracy.
 3. **`docs/architecture.png`**: drawn from the Terraform so it matches what is deployed.
 4. **Demo script** (video ≤ 3:00): use the steady live paths: uploads (photo + Sinhala voice), the Agent Engine
    assistant, a letter and its audit, the plan with why-not, the security scene (IAP, role denials, audit log). Avoid
-   the slow policy sandbox live. The project lead records the video.
+   the slow policy sandbox live. The team records the video.
 5. **README AI Studio / Antigravity section**: only with confirmed real use.
-6. **Final verification** (project lead with Claude): tests, deploy, smoke test, access check, then push and submit.
+6. **Final verification** (with Claude): tests, deploy, smoke test, access check, then push and submit.
 
 Google products actually used by the deployment (verify before ticking): Gemini on Vertex AI (3.8 Flash, 3.5 Flash
 fallback, Embedding, TTS, Live), Gemma 4 (on Cloud Run), Vertex AI Agent Engine (Sessions, Memory Bank), Agent
