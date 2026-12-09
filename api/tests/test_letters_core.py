@@ -154,3 +154,41 @@ def test_back_translation_uses_the_configured_glossary(monkeypatch):
         monkeypatch.delenv("THULA_GLOSSARY")
         config.settings.cache_clear()
     assert seen == {"glossary": "thula-terms", "source": "si"}
+
+
+def _rephrase_all(monkeypatch, edit):
+    """Make Gemini's phrasing return every segment edited by `edit` (claims kept, so the rewrite is accepted)."""
+    import json as _json
+
+    from thula.ai import get_ai
+    from thula.letters import compose as c
+
+    def fake(task, prompt, schema, **kw):
+        segs = _json.loads(prompt.split(c._MARK, 1)[1])
+        return {"segments": [{"key": s["key"], "text": edit(s["key"], s["text"])} for s in segs]}
+
+    monkeypatch.setattr(get_ai(), "generate_json", fake)
+
+
+def test_sentence_final_full_stop_is_not_part_of_a_name_or_rule_id(monkeypatch):
+    """Live evaluation, 9 Dec 2026: "... with AI." and "... rule NTTP2007-3.4vii-no-excess." were flagged."""
+    f = FX["blocked_capacity"]
+    base = compose_letter(f, "en").to_dict()
+    rid = next(c["display"] for s in base["segments"] for c in s["claims"] if c["fact_path"].endswith("rule_id"))
+    _rephrase_all(monkeypatch, lambda key, text: text + (f" This follows rule {rid}." if key == "why_not" else "")
+                  + (" This letter was drafted with AI." if key == "closing" else ""))
+    letter = compose_letter(f, "en", rephrase=True)
+    assert letter.phrasing == "gemini" and f"rule {rid}." in letter.text and "with AI." in letter.text
+    res = audit_letter(letter, f, back_translate=False)
+    assert res["pass"], res["failures"]
+
+
+def test_phrasing_that_fails_the_audit_falls_back_to_the_template(monkeypatch):
+    from thula.letters.service import compose_audited
+
+    f = FX["kavitha_chain_granted"]
+    _rephrase_all(monkeypatch, lambda key, text: text + (" Rest assured, your transfer is final." if key == "closing" else ""))
+    letter, audit, rejected = compose_audited(f, "en", rephrase=True)
+    assert letter.phrasing == "template" and audit["pass"]
+    assert rejected and {x["check"] for x in rejected["failures"]} == {"promise"}
+    assert compose_audited(f, "en")[2] is None  # no rephrasing asked: nothing to reject

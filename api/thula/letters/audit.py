@@ -94,10 +94,11 @@ def audit_letter(letter: Letter | dict[str, Any], facts: dict[str, Any], *, back
                 failures.append({"segment": key, "check": "number", "detail": f"number {n} is not in the plan facts"})
         displays = [str(c["display"]) for c in seg.get("claims", [])]
         for name in UPPER_NAME.findall(text):
-            name = name.strip()
+            name = name.strip().rstrip(".'-")  # a full stop ending the sentence is not part of the name ("AI.")
             if name not in ALLOWED_UPPER and name not in blob and not any(name in disp for disp in displays):
                 failures.append({"segment": key, "check": "name", "detail": f"'{name}' is not in the plan facts"})
         for rid in RULE_ID.findall(text):
+            rid = rid.rstrip(".")  # "... under rule NTTP2007-3.4vii-no-excess." ends a sentence
             if rid not in blob:
                 failures.append({"segment": key, "check": "rule_id", "detail": f"rule id {rid} is not in the plan facts"})
         low = text.lower()

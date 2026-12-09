@@ -24,7 +24,8 @@ os.environ.setdefault("THULA_MODE", "local")
 
 from thula.ai import get_ai  # noqa: E402
 from thula.letters.audit import audit_letter  # noqa: E402
-from thula.letters.compose import LANGS, compose_letter  # noqa: E402
+from thula.letters.compose import LANGS  # noqa: E402
+from thula.letters.service import compose_audited  # noqa: E402
 from thula.letters.fixtures import fixtures  # noqa: E402
 from thula.letters.mutations import MUTATIONS  # noqa: E402
 
@@ -55,16 +56,24 @@ def main() -> None:
 
     t0 = time.perf_counter()
     sets = _facts_sets(a.plan_id, a.max_people)
-    letters = passed = 0
+    letters = passed = rephrased = rejected = 0
     fail_checks: Counter[str] = Counter()
+    rejected_checks: Counter[str] = Counter()
+    rejected_examples = []
     mut_applied: Counter[str] = Counter()
     mut_caught: Counter[str] = Counter()
     failed_examples = []
     for name, facts in sets:
         for lang in LANGS:
-            letter = compose_letter(facts, lang, rephrase=a.rephrase)
-            res = audit_letter(letter, facts)
+            # the product's path: Gemini's phrasing is kept only if it passes the audit, else the template is used
+            letter, res, rej = compose_audited(facts, lang, rephrase=a.rephrase)
             letters += 1
+            rephrased += letter.phrasing == "gemini"
+            if rej:
+                rejected += 1
+                rejected_checks.update(f["check"] for f in rej["failures"])
+                if len(rejected_examples) < 10:
+                    rejected_examples.append({"letter": f"{name}:{lang}", "failures": rej["failures"][:3]})
             passed += res["pass"]
             if not res["pass"]:
                 fail_checks.update(f["check"] for f in res["failures"])
@@ -89,9 +98,14 @@ def main() -> None:
         "sources": {"fixtures": sum(1 for n, _ in sets if n.startswith("fixture:")),
                     "plan_people": sum(1 for n, _ in sets if n.startswith("plan:")), "plan_id": a.plan_id},
         "rephrase": a.rephrase,
+        # what teachers receive (after the template fallback)
         "faithfulness": {"letters": letters, "passed_audit": passed,
                          "rate": round(passed / letters, 4) if letters else None,
                          "failure_checks": dict(fail_checks), "examples": failed_examples},
+        # Gemini phrasing (with --rephrase): kept when it passes the audit, rejected (template used) when it does not
+        "phrasing": {"gemini_kept": rephrased, "rejected_by_audit": rejected,
+                     "rejected_checks": dict(rejected_checks), "rejected_examples": rejected_examples}
+        if a.rephrase else None,
         "auditor_recall": {"injected": total_applied, "caught": total_caught,
                            "rate": round(total_caught / total_applied, 4) if total_applied else None,
                            "by_mutation": {m: {"injected": mut_applied[m], "caught": mut_caught[m]} for m in MUTATIONS}},

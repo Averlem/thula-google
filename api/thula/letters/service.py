@@ -64,9 +64,9 @@ def generate(plan_id: str, person_ids: list[str] | None = None, languages: list[
         for lang in langs:
             if lang not in LANGS:
                 raise LetterError(f"unsupported language {lang}")
-            letter = compose_letter(facts, lang, rephrase=rephrase)
-            audit = audit_letter(letter, facts)
+            letter, audit, rejected = compose_audited(facts, lang, rephrase=rephrase)
             doc = letter.to_dict() | {
+                "phrasing_rejected": rejected,
                 "status": "ready" if audit["pass"] else "audit_failed",
                 "audit": audit, "facts_digest": _digest(facts), "plan_status_at_generation": facts.get("plan_status"),
                 "created_at": now_iso(), "released_at": None, "ai_mode": "live" if get_ai().live else "stub",
@@ -74,6 +74,19 @@ def generate(plan_id: str, person_ids: list[str] | None = None, languages: list[
             store.put("letters", letter_id(plan_id, pid, lang), doc)
             out.append(doc | {"id": letter_id(plan_id, pid, lang)})
     return out
+
+
+def compose_audited(facts: dict[str, Any], lang: str, *, rephrase: bool = False) -> tuple[Any, dict[str, Any], Any]:
+    """Compose and audit a letter. If Gemini's rephrasing fails the audit, the template letter is audited and used
+    instead: the teacher still gets a faithful letter, and the rejected phrasing's failures are returned (live
+    evaluation, 9 Dec 2026: 7 of 24 rephrased letters failed, e.g. "rest assured" read as an outcome promise)."""
+    letter = compose_letter(facts, lang, rephrase=rephrase)
+    audit = audit_letter(letter, facts)
+    if audit["pass"] or getattr(letter, "phrasing", None) != "gemini":
+        return letter, audit, None
+    plain = compose_letter(facts, lang, rephrase=False)
+    plain_audit = audit_letter(plain, facts)
+    return plain, plain_audit, {"failures": audit["failures"]}
 
 
 def release(plan_id: str, actor: str) -> dict[str, Any]:
