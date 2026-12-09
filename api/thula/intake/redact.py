@@ -184,12 +184,17 @@ def redact(text: str, language: str = "en", *, guard_url: str | None = None, use
     if use_guard and url:
         try:
             g = call_guard(text, language, url)
+            model = g.get("model")
+            # The service answers even when its model did not (model "fallback:rules": rules and keywords only), and
+            # that must not be reported as the model's work.
+            by_model = bool(model) and not str(model).startswith("fallback")
             for s in g.get("spans", []):
                 if s.get("label") in LABELS and 0 <= s["start"] < s["end"] <= len(text):
                     spans.append(Span(int(s["start"]), int(s["end"]), s["label"]))
-            if g.get("reason_category") in ("medical", "spouse", "hardship_service", "children_schooling", "other"):
+            if by_model and g.get("reason_category") in ("medical", "spouse", "hardship_service", "children_schooling",
+                                                         "other"):
                 reason, reason_src = g["reason_category"], "guard"
-            guard_state, model = "used", g.get("model")
+            guard_state = "used" if by_model else "fallback"
         except GuardUnavailable as e:
             log.warning("guard unavailable (%s); rule layer only", e)
             guard_state = "fallback"

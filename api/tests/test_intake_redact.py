@@ -86,3 +86,18 @@ def test_unreachable_guard_falls_back_without_leaking(caplog):
     for secret in SECRETS:
         assert secret not in r.text
         assert secret not in caplog.text
+
+
+def test_guard_model_fallback_is_reported_as_fallback(monkeypatch):
+    """Seen live: the guard service answered with model "fallback:rules" (Gemma timed out) and the job said "used"."""
+    from thula.intake import redact as R
+
+    def answer(model, reason):
+        return lambda text, language, url, timeout=90.0: {"spans": [], "reason_category": reason, "model": model}
+
+    monkeypatch.setattr(R, "call_guard", answer("fallback:rules", "spouse"))
+    r = redact(RAW, "en", guard_url="https://guard.example")
+    assert (r.guard, r.model, r.reason_source) == ("fallback", "fallback:rules", "keywords")
+    monkeypatch.setattr(R, "call_guard", answer("gemma4:e4b", "spouse"))
+    r = redact(RAW, "en", guard_url="https://guard.example")
+    assert (r.guard, r.model, r.reason_source, r.reason_category) == ("used", "gemma4:e4b", "guard", "spouse")

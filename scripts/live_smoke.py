@@ -521,7 +521,7 @@ def upload_checks(s: Smoke) -> None:
             schools = [x.get("school_id") if isinstance(x, dict) else x for x in d.get("preferred_schools") or []]
             reason = d.get("reason") if isinstance(d.get("reason"), str) else (d.get("reason") or {}).get("category")
             red = next((st for st in job.get("steps") or [] if st.get("name") == "redact"), {})
-            got = (f"reason={reason}, schools={schools}, redacted={red.get('counts')}, guard={red.get('guard')}, "
+            got = (f"reason={reason}, schools={schools}, redacted={red.get('counts')}, guard={red.get('guard')} ({red.get('model')}), "
                    f"{time.perf_counter() - t0:.0f}s in the pipeline")
             if s.stub:  # no OCR / speech / model: the canned text cannot match the sample
                 return f"stub pipeline ran end to end ({got})"

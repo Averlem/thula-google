@@ -126,7 +126,7 @@ def run_job(store: Store, *, job_id: str, teacher_id: str, mime: str | None, lan
         job.step("redact", "running")
         red = redact(raw, language)
         del raw
-        job.step("redact", "done", counts=red.counts, guard=red.guard)
+        job.step("redact", "done", counts=red.counts, guard=red.guard, model=red.model)
 
         # 4. extract from redacted text only
         job.step("extract", "running")
@@ -147,7 +147,7 @@ def run_job(store: Store, *, job_id: str, teacher_id: str, mime: str | None, lan
             "fields": {"extracted": extracted, "school_choices": resolved["school_choices"],
                        "low_confidence_fields": resolved["low_confidence_fields"],
                        "years_at_station": resolved["years_at_station"]},
-            "redacted_text": red.text, "redaction": {"counts": red.counts, "guard": red.guard},
+            "redacted_text": red.text, "redaction": {"counts": red.counts, "guard": red.guard, "model": red.model},
             "created_at": now_iso(),
         }
         store.put("requests", f"draft-{job_id}", draft)
