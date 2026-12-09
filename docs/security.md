@@ -56,7 +56,7 @@ Terraform; workloads use their attached identity.
 | Account | Runs | Project roles (`infra/iam.tf`) | Resource-level grants |
 |---|---|---|---|
 | `thula-api` | `thula-api` and the API sidecar in `thula-web` | `roles/datastore.user`, `roles/bigquery.jobUser`, `roles/aiplatform.user`, `roles/documentai.apiUser`, `roles/cloudtranslate.user`, `roles/discoveryengine.viewer`, `roles/modelarmor.user`, `roles/logging.logWriter`, `roles/cloudtrace.agent`, `roles/monitoring.metricWriter`, `roles/serviceusage.serviceUsageConsumer` | `roles/bigquery.dataEditor` on dataset `thula` and `roles/bigquery.dataViewer` on the views dataset (`infra/bigquery.tf`); `roles/storage.objectViewer` on the circulars bucket, `roles/storage.objectCreator` on the uploads bucket (`infra/storage.tf`); `roles/secretmanager.secretAccessor` on `maps-server-key` (`infra/secrets.tf`); `roles/run.invoker` on `thula-guard` when deployed (`infra/run.tf`) |
-| `thula-agents` | ADK agents on Vertex AI Agent Engine | `roles/aiplatform.user`, `roles/discoveryengine.viewer`, `roles/bigquery.jobUser`, `roles/modelarmor.user`, `roles/logging.logWriter`, `roles/cloudtrace.agent`, `roles/serviceusage.serviceUsageConsumer` | `roles/bigquery.dataViewer` on the views dataset (`infra/bigquery.tf`); `roles/storage.objectViewer` on the circulars bucket (`infra/storage.tf`); `roles/run.invoker` on `thula-api` (`infra/agent_engine.tf`) |
+| `thula-agents` | ADK agents on Vertex AI Agent Engine | `roles/aiplatform.user`, `roles/aiplatform.sessionUser`, `roles/aiplatform.memoryUser` (Sessions and Memory Bank: no longer part of `aiplatform.user` since 7 Dec 2026), `roles/discoveryengine.viewer`, `roles/bigquery.jobUser`, `roles/modelarmor.user`, `roles/logging.logWriter`, `roles/cloudtrace.agent`, `roles/serviceusage.serviceUsageConsumer` | `roles/bigquery.dataViewer` on the views dataset (`infra/bigquery.tf`); `roles/storage.objectViewer` on the circulars bucket (`infra/storage.tf`); `roles/run.invoker` on `thula-api` (`infra/agent_engine.tf`) |
 | `thula-pipeline` | Eventarc upload pipeline, Cloud Scheduler reset | `roles/datastore.user`, `roles/documentai.apiUser`, `roles/speech.client`, `roles/aiplatform.user`, `roles/modelarmor.user`, `roles/eventarc.eventReceiver`, `roles/logging.logWriter`, `roles/cloudtrace.agent`, `roles/serviceusage.serviceUsageConsumer` | `roles/storage.objectViewer` on the circulars bucket, `roles/storage.objectAdmin` on the uploads bucket (`infra/storage.tf`); `roles/run.invoker` on `thula-api`, and on `thula-pipeline` and `thula-guard` when deployed (`infra/run.tf`) |
 | `thula-guard` | Gemma privacy guard on Cloud Run | `roles/logging.logWriter`, `roles/monitoring.metricWriter` | None |
 | `thula-build` | Cloud Build image builds | `roles/logging.logWriter`, `roles/storage.objectViewer` | `roles/artifactregistry.writer` on the `thula` repository (`infra/iam.tf`) |
@@ -107,7 +107,14 @@ Job ids are random 24-hex strings, so the first was hard to exploit, but it was 
   included) can read every password, including the admin account's.
 - **`admin` and `service` pass every role check.** `require()` always allows them (`api/thula/api/deps.py`). The
   pipeline service account therefore has full API rights once invoked, and the agents service account can act as
-  any end-user role it names; the API trusts Agent Engine to have verified the user first.
+  any end-user role it names (`X-Thula-Role`). That role comes from session state, which only the API writes: it
+  opens each Agent Engine session itself, from the user's verified Firebase token, and records who opened it for
+  which assistant (`api/thula/api/routes_ask.py`). The engine is callable only by principals with
+  `aiplatform.reasoningEngines.query`, which comes with `roles/aiplatform.user`: the api, pipeline and agents
+  service accounts and project owners, none of them end users, so a user cannot open a session with a role of
+  their choosing. (Narrowing query rights to the api account alone would need a resource-level grant instead of
+  the project-level `aiplatform.user`; not done.) Inside the engine the router and every agent's role guard check the role
+  again (`agents/thula_agents/agent.py`, `guards.py`).
 - **No IAP check inside the API.** The sidecar does not verify the IAP JWT; it relies on Cloud Run allowing only
   IAP-proxied traffic to `thula-web`.
 - **`thula-build` has project-level `roles/storage.objectViewer`**, which covers every bucket in the project,
