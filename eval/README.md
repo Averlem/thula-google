@@ -11,6 +11,39 @@ were measured. If an evaluation did not run, its sentence is deleted from the su
 Anything computed on synthetic data says so: the plan evaluation uses the real MoE 2024 school list, but every
 teacher, recruit and request is synthetic.
 
+## Results (live, 9 Dec 2026)
+
+Measured on the deployment in project `thula-averlem` (Gemini 3.8 Flash with Gemini 3.5 Flash as fallback, Gemma 4
+e4b on Cloud Run, Document AI, Vertex AI Search, Agent Engine). Every row is also in BigQuery `thula.eval_runs`.
+All people in every set are synthetic. "Answered by" is counted per call, because the fallback model answers when
+the primary is out of capacity.
+
+| Eval | Measured | Target (§8) | Data and notes |
+|---|---|---|---|
+| Clause retrieval | hit@5 **1.00**, MRR 0.977 | ≥ 0.90 in top 5 | 22 English questions, Gemini Embedding. 40 Sinhala/Tamil questions await native review and were not scored |
+| Request understanding | field F1 **0.986** (schools 0.959, reason 1.00, years 1.00) | ≥ 0.90 | 60 synthetic requests with real school names; all 60 answered by 3.8 Flash |
+| Privacy guard, Gemma 4 e4b | redaction recall **0.86**; reason accuracy 0.91 | PII recall ≥ 0.98, category ≥ 0.90 | **Misses the target.** Held-out set (80 rows, en/si/ta/mixed). NIC, phone, email 1.00; medical 0.98; address 0.85; **names 0.74**. Median 23 s per request |
+| Privacy guard, rules only | redaction recall 0.28 | | Same set. The fallback when Gemma does not answer |
+| Privacy guard, Gemini zero-shot | redaction recall 1.00 | | Same set, guard's earlier prompt; 60 answers by 3.8 Flash, 20 by 3.5 Flash. A comparison, not the product's path |
+| Policy Compiler (en) | enforceable rules P **0.80**, R **0.67**; all compiled P 0.28, R 0.71 | | Circular 20/2007, Document AI OCR. Quotes verified 100%. Missed: hardship credit (3.3), over-55 (3.4 (i)), medical priority (3.4 (ii)), subject match (3.4 (v)). "All compiled" counts 25 procedural records for clauses with no constraint |
+| Letters | **24/24** delivered letters pass the Auditor; Gemini phrasing kept in 20, rejected in 4 | 100% before release | 8 synthetic cases × 3 languages. A phrasing that fails the audit (all 4: "assured", an outcome promise) is replaced by the template |
+| Auditor recall | **180/180** injected faults caught | 100% | Wrong school, number, rule id, quote, promise, tampered claim, extra school |
+| Assistant grounding | **0.78** | ≥ 0.90 | **Misses the target.** 28 answerable questions through the deployed assistant, judged by Vertex AI's GROUNDING metric (judge Gemini 3.5 Flash). 23 scored; 5 got no verdict from the judge after a retry and are not scored. 0.48 before the Sahaya instructions were tightened (same day) |
+| Plan quality | see below | | Real MoE school list, synthetic teachers, 5 seeds |
+
+What the misses mean:
+
+- **Names in the guard (0.74).** A name the guard misses stays in the text that request extraction sends to
+  Gemini. Health details, the most sensitive category, went from 0.05 to 0.98 recall after the guard's schema gave
+  them their own field (the earlier run is in git history).
+- **Grounding (0.78).** The judge's unsupported sentences are mostly framing and advice the circular does not
+  state. Answers give the clause and page from the search results, but often a page rather than a clause number.
+- **Plan.** Thula moves teachers further than the baseline: mean commute of movers 3.04 km against 2.64 km
+  (straight-line distance). The Sinhala–Tamil medium fill gap is 0.023 against 0.022 for the baseline.
+- **Sinhala and Tamil compilation** (`compiler_si_ta_live.json`) was measured before the Document AI column fix.
+  With the fix, Sinhala clause structure matches English except 2 sub-clauses; Tamil still misses 6. Tamil is
+  the weakest language for OCR.
+
 ## Plan quality (`eval/plan`)
 
 `python eval/plan/run.py --seeds 5 --full` compares three arms on the same calibrated Nuwara Eliya data, the same
