@@ -28,6 +28,8 @@ class Settings:
     # Model ids are config, never code: check what is actually served on build day (project doc §4.1).
     model_flash: str = field(default_factory=lambda: _env("THULA_MODEL_FLASH", "gemini-3.8-flash"))
     model_lite: str = field(default_factory=lambda: _env("THULA_MODEL_LITE", "gemini-3.5-flash-lite"))
+    # Answers when model_flash is out of capacity (thula.ai.Breaker); "" turns the fallback off.
+    model_fallback: str = field(default_factory=lambda: _env("THULA_MODEL_FALLBACK", "gemini-3.5-flash"))
     model_embed: str = field(default_factory=lambda: _env("THULA_MODEL_EMBED", "gemini-embedding-2"))
     model_live: str = field(default_factory=lambda: _env("THULA_MODEL_LIVE", "gemini-live-2.5-flash-native-audio"))
     model_tts: str = field(default_factory=lambda: _env("THULA_MODEL_TTS", "gemini-2.5-flash-tts"))

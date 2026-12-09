@@ -11,6 +11,7 @@ locals {
     GOOGLE_CLOUD_PROJECT       = var.project_id
     THULA_REGION               = var.region
     THULA_MODEL_FLASH          = var.models.flash
+    THULA_MODEL_FALLBACK       = var.models.fallback
     THULA_MODEL_LITE           = var.models.lite
     THULA_MODEL_EMBED          = var.models.embed
     THULA_MODEL_LIVE           = var.models.live

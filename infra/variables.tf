@@ -47,7 +47,7 @@ variable "components" {
 variable "models" {
   type = object({
     flash = optional(string, "gemini-3.8-flash")
-    # The agents answer with this model when `flash` is out of capacity (agents/thula_agents/agent.py); "" = none.
+    # Answers when `flash` is out of capacity (agents: agent.FallbackGemini; API and pipeline: thula.ai); "" = none.
     fallback = optional(string, "gemini-3.5-flash")
     lite     = optional(string, "gemini-3.5-flash-lite")
     embed    = optional(string, "gemini-embedding-2")
