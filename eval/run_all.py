@@ -43,6 +43,19 @@ def collect() -> dict:
             out[p.stem] = {"error": f"unreadable: {e}"}
             continue
         out[p.stem] = d.get("summary", d)
+    # The guard and intake evals write dated files in their own folders: take the newest of each kind. Guard files
+    # are <mode>-<dataset>-<date>.json; for intake only live runs count (a stub run is never a result).
+    newest: dict[str, Path] = {}
+    for p in sorted((EVAL / "guard" / "results").glob("*-*-????-??-??.json")):
+        mode, dataset = p.stem.rsplit("-", 3)[0].split("-", 1)
+        newest[f"guard_{ {'guard': 'gemma'}.get(mode, mode)}_{dataset}"] = p
+    for p in sorted((EVAL / "intake" / "results").glob("live-????-??-??.json")):
+        newest["intake"] = p
+    for key, p in newest.items():
+        try:
+            out[key] = json.loads(p.read_text("utf-8")) | {"file": str(p.relative_to(EVAL.parent))}
+        except json.JSONDecodeError as e:
+            out[key] = {"error": f"unreadable: {e}"}
     return out
 
 

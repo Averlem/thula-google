@@ -1,19 +1,92 @@
 {
   "eval": "letters",
-  "ai_mode": "stub",
+  "ai_mode": "live",
+  "models_used": {
+    "gemini-3.8-flash": 21,
+    "gemini-3.5-flash": 3
+  },
   "note": "Fixtures are hand-built from synthetic people and real MoE school names; this measures the composer + Auditor pipeline, not language quality. Sinhala/Tamil templates are machine-drafted (needs_native_review). In stub mode back-translation is a pass-through and is not measured.",
   "sources": {
     "fixtures": 8,
     "plan_people": 0,
     "plan_id": null
   },
-  "rephrase": false,
+  "rephrase": true,
   "faithfulness": {
     "letters": 24,
     "passed_audit": 24,
     "rate": 1.0,
     "failure_checks": {},
     "examples": []
+  },
+  "phrasing": {
+    "gemini_kept": 20,
+    "rejected_by_audit": 4,
+    "rejected_checks": {
+      "promise": 8
+    },
+    "rejected_examples": [
+      {
+        "letter": "fixture:kavitha_chain_granted:en",
+        "failures": [
+          {
+            "segment": "closing",
+            "check": "promise",
+            "detail": "outcome promise wording: 'assured'"
+          },
+          {
+            "segment": "closing",
+            "check": "promise",
+            "detail": "outcome promise wording: 'assured'"
+          }
+        ]
+      },
+      {
+        "letter": "fixture:ruled_out_min_service:en",
+        "failures": [
+          {
+            "segment": "closing",
+            "check": "promise",
+            "detail": "outcome promise wording: 'assured'"
+          },
+          {
+            "segment": "closing",
+            "check": "promise",
+            "detail": "outcome promise wording: 'assured'"
+          }
+        ]
+      },
+      {
+        "letter": "fixture:blocked_capacity:en",
+        "failures": [
+          {
+            "segment": "closing",
+            "check": "promise",
+            "detail": "outcome promise wording: 'assured'"
+          },
+          {
+            "segment": "closing",
+            "check": "promise",
+            "detail": "outcome promise wording: 'assured'"
+          }
+        ]
+      },
+      {
+        "letter": "fixture:recruit_placed:en",
+        "failures": [
+          {
+            "segment": "closing",
+            "check": "promise",
+            "detail": "outcome promise wording: 'assured'"
+          },
+          {
+            "segment": "closing",
+            "check": "promise",
+            "detail": "outcome promise wording: 'assured'"
+          }
+        ]
+      }
+    ]
   },
   "auditor_recall": {
     "injected": 180,
@@ -54,6 +127,6 @@
       }
     }
   },
-  "seconds": 0.05,
-  "generated_at": "2026-12-08T22:31:56+0530"
+  "seconds": 513.17,
+  "generated_at": "2026-12-09T22:59:46+0530"
 }

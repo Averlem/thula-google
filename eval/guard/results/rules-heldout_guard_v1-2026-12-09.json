@@ -43,5 +43,12 @@
       "predicted": 0
     }
   },
-  "seconds": 0.0
+  "seconds": 0.0,
+  "answered_by": {
+    "rules": 80
+  },
+  "seconds_per_row": {
+    "median": 0.0,
+    "max": 0.0
+  }
 }

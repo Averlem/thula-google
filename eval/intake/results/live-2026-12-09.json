@@ -1,0 +1,111 @@
+{
+  "dataset": "synthetic intake requests v1 (60, real MoE school names, SYNTHETIC people)",
+  "ai_live": true,
+  "date": "2026-12-09",
+  "f1_preferred_schools": 0.9589,
+  "acc_reason": 1.0,
+  "acc_years": 1.0,
+  "field_f1_mean": 0.9863,
+  "school_misses": [
+    {
+      "id": "req-002",
+      "gold": [
+        "S5434",
+        "S5500",
+        "S5180"
+      ],
+      "got": [
+        "S5434",
+        "S5500"
+      ],
+      "unresolved": [
+        3
+      ]
+    },
+    {
+      "id": "req-022",
+      "gold": [
+        "S5222",
+        "S5424",
+        "S5531"
+      ],
+      "got": [
+        "S5222",
+        "S5424",
+        "S5170"
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "req-028",
+      "gold": [
+        "S5152",
+        "S5109",
+        "S5395"
+      ],
+      "got": [
+        "S5152",
+        "S5395"
+      ],
+      "unresolved": [
+        2
+      ]
+    },
+    {
+      "id": "req-046",
+      "gold": [
+        "S5455"
+      ],
+      "got": [],
+      "unresolved": [
+        1
+      ]
+    },
+    {
+      "id": "req-048",
+      "gold": [
+        "S5045",
+        "S5309",
+        "S5386"
+      ],
+      "got": [
+        "S5045",
+        "S5309"
+      ],
+      "unresolved": [
+        3
+      ]
+    },
+    {
+      "id": "req-052",
+      "gold": [
+        "S5040",
+        "S5204"
+      ],
+      "got": [
+        "S5040"
+      ],
+      "unresolved": [
+        2
+      ]
+    },
+    {
+      "id": "req-055",
+      "gold": [
+        "S5375",
+        "S5511",
+        "S5358"
+      ],
+      "got": [
+        "S5375",
+        "S5358"
+      ],
+      "unresolved": [
+        2
+      ]
+    }
+  ],
+  "models_used": {
+    "gemini-3.8-flash": 60
+  }
+}

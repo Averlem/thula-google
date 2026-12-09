@@ -1,0 +1,55 @@
+{
+  "dataset": "heldout_guard_v1 (SYNTHETIC; not real-world accuracy)",
+  "mode": "gemini",
+  "examples": 80,
+  "date": "2026-12-09",
+  "redaction_recall_any_label": 1.0,
+  "reason_accuracy": 1.0,
+  "per_label": {
+    "NIC": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "gold": 18,
+      "predicted": 18
+    },
+    "PHONE": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "gold": 31,
+      "predicted": 31
+    },
+    "EMAIL": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "gold": 14,
+      "predicted": 14
+    },
+    "NAME": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "gold": 126,
+      "predicted": 126
+    },
+    "ADDRESS": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "gold": 20,
+      "predicted": 20
+    },
+    "MEDICAL": {
+      "recall": 1.0,
+      "precision": 0.9825,
+      "gold": 56,
+      "predicted": 57
+    }
+  },
+  "seconds": 674.25,
+  "answered_by": {
+    "gemini-3.8-flash": 60,
+    "gemini-3.5-flash": 20
+  },
+  "seconds_per_row": {
+    "median": 6.04,
+    "max": 56.99
+  }
+}

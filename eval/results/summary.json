@@ -1,42 +1,2285 @@
 {
- "generated_at": "2026-12-08T22:12:16+00:00",
+ "generated_at": "2026-12-09T18:30:13+00:00",
  "runs": [],
  "results": {
+  "assistant_grounding": {
+   "mode": "live",
+   "warning": null,
+   "target": 0.9,
+   "grounding_mean": 0.7826,
+   "meets_target": false,
+   "request_errors": 0,
+   "answerable": 28,
+   "unanswerable": 6,
+   "has_citation_rate": 1.0,
+   "cites_gold_clause_rate": 0.25,
+   "answer_names_gold_clause_rate": 0.25,
+   "citations_valid_rate": 0.3571,
+   "wrongly_abstained": 1,
+   "abstention_rate_unanswerable": 0.8333
+  },
   "compiler": {
-   "at": "2026-12-08T17:03:51+00:00",
-   "mode": "stub",
-   "warning": "STUB: the compiler returned gold labels; these numbers test the pipeline, not a model.",
-   "model": null,
-   "ocr_engine": "fixture",
+   "at": "2026-12-09T18:07:39+00:00",
+   "mode": "live",
+   "warning": null,
+   "model": "gemini-3.8-flash",
+   "models_used": {
+    "gemini-3.8-flash": 5
+   },
+   "ocr_engine": "documentai",
    "circular": "20/2007 (en)",
    "clauses": 37,
-   "compiled": 14,
+   "compiled": 36,
    "gold": 14,
-   "true_positive": 14,
-   "precision": 1.0,
-   "recall": 1.0,
-   "missed": [],
-   "extra": [],
+   "true_positive": 10,
+   "precision": 0.2778,
+   "recall": 0.7143,
+   "missed": [
+    [
+     "hardship_credit",
+     "3.3",
+     [
+      "difficult",
+      "very_difficult"
+     ]
+    ],
+    [
+     "no_involuntary_transfer",
+     "3.4(i)",
+     "age_over",
+     55
+    ],
+    [
+     "reason_priority",
+     "3.4(ii)",
+     [
+      "medical"
+     ]
+    ],
+    [
+     "eligibility_match",
+     "3.4(v)",
+     [
+      "level",
+      "medium",
+      "subject"
+     ]
+    ]
+   ],
+   "extra": [
+    [
+     "procedural",
+     "1.2"
+    ],
+    [
+     "procedural",
+     "1.3"
+    ],
+    [
+     "procedural",
+     "1.4"
+    ],
+    [
+     "procedural",
+     "1.5"
+    ],
+    [
+     "procedural",
+     "1.6"
+    ],
+    [
+     "procedural",
+     "1.7"
+    ],
+    [
+     "procedural",
+     "1.8"
+    ],
+    [
+     "procedural",
+     "2.1"
+    ],
+    [
+     "procedural",
+     "2.2"
+    ],
+    [
+     "procedural",
+     "2.3"
+    ],
+    [
+     "procedural",
+     "2.4(i)"
+    ],
+    [
+     "procedural",
+     "2.4(ii)"
+    ],
+    [
+     "procedural",
+     "2.4(iii)"
+    ],
+    [
+     "procedural",
+     "2.4(iv)"
+    ],
+    [
+     "procedural",
+     "2.5"
+    ],
+    [
+     "procedural",
+     "3.3"
+    ],
+    [
+     "no_involuntary_transfer",
+     "3.4(i)",
+     "age_over",
+     null
+    ],
+    [
+     "procedural",
+     "3.4(ii)"
+    ],
+    [
+     "procedural",
+     "3.4(iv)"
+    ],
+    [
+     "procedural",
+     "3.4(v)"
+    ],
+    [
+     "procedural",
+     "3.4(vi)"
+    ],
+    [
+     "excess_identification_order",
+     "3.4(vii)"
+    ],
+    [
+     "procedural",
+     "4"
+    ],
+    [
+     "procedural",
+     "5"
+    ],
+    [
+     "procedural",
+     "6"
+    ],
+    [
+     "procedural",
+     "7"
+    ]
+   ],
+   "enforceable_rules": {
+    "compiled": 10,
+    "gold": 12,
+    "true_positive": 8,
+    "precision": 0.8,
+    "recall": 0.6667,
+    "missed": [
+     [
+      "hardship_credit",
+      "3.3",
+      [
+       "difficult",
+       "very_difficult"
+      ]
+     ],
+     [
+      "no_involuntary_transfer",
+      "3.4(i)",
+      "age_over",
+      55
+     ],
+     [
+      "reason_priority",
+      "3.4(ii)",
+      [
+       "medical"
+      ]
+     ],
+     [
+      "eligibility_match",
+      "3.4(v)",
+      [
+       "level",
+       "medium",
+       "subject"
+      ]
+     ]
+    ]
+   },
    "citation_verified_rate": 1.0,
-   "needs_interpretation": 4,
+   "needs_interpretation": 6,
    "rejected_candidates": 0
+  },
+  "compiler_si_ta_live": {
+   "what": "Live compile of the Sinhala and Tamil NTTP 20/2007 circulars: Document AI OCR (us) -> clause segmenter -> gemini-3.8-flash -> postprocess (verbatim quote check, page bbox, strict schema). Run 2026-12-09 from the operator's machine with the project's processor; not stub.",
+   "gold_comparison_note": "Values compared by hand with the team's English gold rules (eval/compiler gold). si: min service difficult 3, non-congenial 4, max service congenial 8, more congenial 6 all match; the age-55 rule came back without its age (now flagged needs_interpretation by the compiler). ta: the service-period table's cells are reordered by OCR, giving min service difficult 4 (gold 3) and a 3-year rule on the wrong class; both are drafts that the board must review; age 55 missing.",
+   "runs": {
+    "si": {
+     "model": "gemini-3.8-flash",
+     "engine": "gemini",
+     "candidates": 36,
+     "accepted": 36,
+     "rejected": 0,
+     "quote_verified": 36,
+     "with_bbox": 36,
+     "rules": [
+      {
+       "rule_id": "TSI-1.1-student-needs-priority",
+       "kind": "procedural",
+       "title": "Priority to student needs in teacher transfers",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Teacher transfers must prioritize student needs as education should always be student-centered."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "1.1",
+        "page": 1,
+        "quote": "\u0d9c\u0dd4\u0dbb\u0dd4 \u0db7\u0dc0\u0dad\u0dd4\u0db1\u0dca\u0d9c\u0dda \u0dc3\u0dca\u0dae\u0dcf\u0db1 \u0db8\u0dcf\u0dbb\u0dd4 \u0dbd\u0db6\u0dcf \u0daf\u0dd3\u0db8\u0dda \u0daf\u0dd3 \u0dc1\u0dd2\u0dc2\u0dca\u200d\u0dba\u0dba\u0db1\u0dca\u0d9c\u0dda \u0d85\u0dc0\u0dc1\u0dca\u200d\u0dba\u0dad\u0dcf \u0db8\u0dd4\u0d9b\u0dca\u200d\u0dba \u0dc3\u0dca\u0dae\u0dcf\u0db1\u0dba\u0dd9\u0dc4\u0dd2 \u0dbd\u0dcf \u0dc3\u0dd0\u0dbd\u0d9a\u0dd2\u0dba \u0dba\u0dd4\u0dad\u0dd4 \u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.1327,
+         0.5624,
+         0.9096,
+         0.5994
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-1.2-professional-development-opportunities",
+       "kind": "procedural",
+       "title": "Opportunity for professional development through transfers",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "The transfer policy must provide opportunities for teachers to enhance their knowledge, skills, and attitudes."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "1.2",
+        "page": 1,
+        "quote": "\u0d9c\u0dd4\u0dbb\u0dd4 \u0dc3\u0dca\u0dae\u0dcf\u0db1 \u0db8\u0dcf\u0dbb\u0dd4 \u0db4\u0dca\u200d\u0dbb\u0dad\u0dd2\u0db4\u0dad\u0dca\u0dad\u0dd2\u0dba \u0dad\u0dd4\u0dc5\u0dd2\u0db1\u0dca \u0d9c\u0dd4\u0dbb\u0dd4\u0db7\u0dc0\u0dad\u0dd4\u0db1\u0dca\u0da7 \u0dc3\u0dd2\u0dba \u0daf\u0dd0\u0db1\u0dd4\u0db8, \u0d9a\u0dd4\u0dc3\u0dbd\u0dad\u0dcf \u0dc4\u0dcf \u0d86\u0d9a\u0dbd\u0dca\u0db4 \u0dc0\u0dbb\u0dca\u0db0\u0db1\u0dba \u0d9a\u0dbb \u0d9c\u0dd0\u0db1\u0dd3\u0db8 \u0dc3\u0db3\u0dc4\u0dcf \u0d85\u0dc0\u0d9a\u0dcf\u0dc1 \u0dc3\u0dd0\u0dbd\u0dc3\u0dd2\u0dba \u0dba\u0dd4\u0dad\u0dd4\u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.1648,
+         0.6175,
+         0.9096,
+         0.6536
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-1.3-job-security-and-academic-freedom",
+       "kind": "procedural",
+       "title": "Ensuring job security and academic freedom",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Transfer policy must ensure job security, academic freedom, and high job satisfaction without fear of unfair transfers."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "1.3",
+        "page": 1,
+        "quote": "\u0d9c\u0dd4\u0dbb\u0dd4 \u0db7\u0dc0\u0dad\u0dd4\u0db1\u0dca\u0da7 \u0dc0\u0dd8\u0dad\u0dca\u0dad\u0dd3\u0dba \u0dc3\u0dd4\u0dbb\u0d9a\u0dca\u0dc2\u0dd2\u0dad \u0db7\u0dcf\u0dc0\u0dba \u0db4\u0dd2\u0dc5\u0dd2\u0db6\u0db3 \u0dc0\u0dd2\u0dc1\u0dca\u0dc0\u0dcf\u0dc3\u0dba \u0dad\u0dc4\u0dc0\u0dd4\u0dbb\u0dd4 \u0dc0\u0db1 \u0d86\u0d9a\u0dcf\u0dbb\u0dba\u0da7 \u0dc3\u0dc4 \u0dc1\u0dcf\u0dc3\u0dca\u0dad\u0dca\u200d\u0dbb\u0dd3\u0dba \u0db1\u0dd2\u0daf\u0dc4\u0dc3 \u0d86\u0dbb\u0d9a\u0dca\u0dc2\u0dcf \u0dc0\u0db1 \u0d86\u0d9a\u0dcf\u0dbb\u0dba\u0da7 \u0d85\u0dc3\u0dcf\u0db0\u0dcf\u0dbb\u0dab \u0d9c\u0dd4\u0dbb\u0dd4 \u0db8\u0dcf\u0dbb\u0dd4 \u0db4\u0dd2\u0dc5\u0dd2\u0db6\u0db3 \u0d85\u0db1\u0dd2\u0dc3\u0dd2 \u0db6\u0dd2\u0dba\u0d9a\u0dd2\u0db1\u0dca \u0dad\u0ddc\u0dbb\u0dc0 \u0dc3\u0dda\u0dc0\u0dba \u0d9a\u0dc5 \u0dc4\u0dd0\u0d9a\u0dd2 \u0dc0\u0db1 \u0db4\u0dbb\u0dd2\u0daf\u0dca\u0daf\u0dd9\u0db1\u0dca \u0dc3\u0dc4 \u0dc3\u0dda\u0dc0\u0dcf \u0dad\u0dd8\u0db4\u0dca\u0dad\u0dd2\u0dba \u0d8b\u0db4\u0dbb\u0dd2\u0db8 \u0d85\u0dba\u0dd4\u0dbb\u0dd2\u0db1\u0dca \u0dc4\u0dd2\u0db8\u0dd2 \u0d9a\u0dbb \u0d9c\u0dad \u0dc4\u0dd0\u0d9a\u0dd2 \u0dc0\u0db1 \u0d86\u0d9a\u0dcf\u0dbb\u0dba\u0dd9\u0db1\u0dca \u0daf \u0d9c\u0dd4\u0dbb\u0dd4 \u0dc3\u0dca\u0dae\u0dcf\u0db1\u0db8\u0dcf\u0dbb\u0dd4 \u0db4\u0dca\u200d\u0dbb\u0dad\u0dd2\u0db4\u0dad\u0dca\u0dad\u0dd2\u0dba \u0dc3\u0d9a\u0dc3\u0dca \u0dc0\u0dd2\u0dba \u0dba\u0dd4\u0dad\u0dd4\u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.1333,
+         0.6549,
+         0.9084,
+         0.7112
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-1.4-minimise-regional-disparities",
+       "kind": "procedural",
+       "title": "Minimising regional disparities and ensuring continuous learning",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Transfer policy must aim to minimize regional disparities in education and maintain uninterrupted student-centered learning."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "1.4",
+        "page": 1,
+        "quote": "\u0d85\u0db0\u0dca\u200d\u0dba\u0dcf\u0db4\u0db1\u0dba \u0dc3\u0db8\u0dca\u0db6\u0db1\u0dca\u0db0\u0dba\u0dd9\u0db1\u0dca \u0db4\u0dca\u200d\u0dbb\u0daf\u0dda\u0dc1\u0d9c\u0dad\u0dc0 \u0daf\u0d9a\u0dca\u0db1\u0da7 \u0dbd\u0dd0\u0db6\u0dd9\u0db1 \u0dc0\u0dd2\u0dc2\u0db8\u0dad\u0dcf \u0dc4\u0dd0\u0d9a\u0dd2\u0dad\u0dcf\u0d9a\u0dca \u0daf\u0dd4\u0dbb\u0da7 \u0d85\u0dc0\u0db8 \u0d9a\u0dbb\u0dbd\u0dd3\u0db8 \u0db8\u0dd9\u0db1\u0dca\u0db8 \u0dc1\u0dd2\u0dc2\u0dca\u200d\u0dba \u0db8\u0dd6\u0dbd\u0dd2\u0d9a \u0d89\u0d9c\u0dd9\u0db1\u0dd4\u0db8\u0dca-\u0d89\u0d9c\u0dd0\u0db1\u0dca\u0dc0\u0dd3\u0db8\u0dca \u0d9a\u0dca\u200d\u0dbb\u0dd2\u0dba\u0dcf\u0dc0\u0dbd\u0dd2\u0dba \u0db6\u0dcf\u0db0\u0dcf\u0dc0\u0d9a\u0dd2\u0db1\u0dca \u0dad\u0ddc\u0dbb\u0dc0 \u0dc4\u0dcf \u0d85\u0d9b\u0db1\u0dca\u0da9\u0dc0 \u0dc3\u0dd2\u0daf\u0dd4\u0dc0\u0dd3\u0db8 \u0d9c\u0dd4\u0dbb\u0dd4 \u0dc3\u0dca\u0dae\u0dcf\u0db1\u0db8\u0dcf\u0dbb\u0dd4 \u0db4\u0dca\u200d\u0dbb\u0dad\u0dd2\u0db4\u0dad\u0dca\u0dad\u0dd2\u0dba\u0dda \u0db8\u0dd6\u0dbd\u0dd2\u0d9a \u0d85\u0dbb\u0db8\u0dd4\u0dab\u0d9a\u0dca \u0dc0\u0dd2\u0dba \u0dba\u0dd4\u0dad\u0dd4 \u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.1297,
+         0.7112,
+         0.9078,
+         0.7629
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-1.5-equitable-distribution-of-teachers",
+       "kind": "procedural",
+       "title": "Equitable distribution of teaching human resources",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Transfer policy must ensure teaching human resources are equitably distributed across all areas of the island."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "1.5",
+        "page": 1,
+        "quote": "\u0d9c\u0dd4\u0dbb\u0dd4 \u0dc3\u0dda\u0dc0\u0dba\u0dda \u0db1\u0dd2\u0dba\u0dd4\u0dad\u0dd4 \u0db8\u0dcf\u0db1\u0dc0 \u0dc3\u0db8\u0dca\u0db4\u0dad\u0dca \u0dc3\u0dcf\u0db0\u0dcf\u0dbb\u0dab \u0db4\u0dbb\u0dd2\u0daf\u0dca\u0daf\u0dd9\u0db1\u0dca \u0db6\u0dd9\u0daf\u0dd3 \u0dba\u0db1 \u0db6\u0dc0\u0da7 \u0d9c\u0dd4\u0dbb\u0dd4 \u0dc3\u0dca\u0dae\u0dcf\u0db1 \u0db8\u0dcf\u0dbb\u0dd4 \u0db4\u0dca\u200d\u0dbb\u0dad\u0dd2\u0db4\u0dad\u0dca\u0dad\u0dd2\u0dba \u0dad\u0dd4\u0dc5\u0dd2\u0db1\u0dca \u0dc0\u0d9c \u0db6\u0dbd\u0dcf \u0d9c\u0dad \u0dba\u0dd4\u0dad\u0dd4\u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.1636,
+         0.7827,
+         0.9072,
+         0.8184
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-1.6-diverse-school-exposure",
+       "kind": "procedural",
+       "title": "Opportunity to serve in diverse socio-economic and cultural environments",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "All teachers should have opportunities to serve in diverse environments to avoid monotony and build efficiency."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "1.6",
+        "page": 1,
+        "quote": "\u0dc0\u0dd2\u0dc0\u0dd2\u0db0 \u0db4\u0dca\u200d\u0dbb\u0daf\u0dda\u0dc1\u0dc0\u0dbd, \u0dc0\u0dd2\u0dc0\u0dd2\u0db0 \u0dc3\u0db8\u0dcf\u0da2 \u0d86\u0dbb\u0dca\u0dae\u0dd3\u0d9a \u0dc4\u0dcf \u0dc3\u0d82\u0dc3\u0dca\u0d9a\u0dd8\u0dad\u0dd2\u0d9a \u0db4\u0dbb\u0dd2\u0dc3\u0dbb\u0dc0\u0dbd \u0d87\u0dad\u0dd2 \u0dc0\u0dd2\u0daf\u0dd4\u0dc4\u0dbd\u0dca\u0dc0\u0dbd \u0dc3\u0dda\u0dc0\u0dba \u0dc3\u0db3\u0dc4\u0dcf \u0d85\u0dc0\u0d9a\u0dcf\u0dc1 \u0dc3\u0dd0\u0dbd\u0dc3\u0dd3\u0db8\u0da7\u0dad\u0dca \u0db1\u0ddc\u0dba\u0dd9\u0d9a\u0dd4\u0dad\u0dca \u0d85\u0dad\u0dca \u0daf\u0dd0\u0d9a\u0dd3\u0db8\u0dca \u0dbd\u0db6\u0dcf\u0d9c\u0db1\u0dd2\u0db8\u0dd2\u0db1\u0dca \u0dad\u0db8 \u0d9a\u0dcf\u0dbb\u0dca\u0dba\u0d9a\u0dca\u0dc2\u0db8\u0dad\u0dcf\u0dc0\u0dba \u0dc0\u0dbb\u0dca\u0db0\u0db1\u0dba \u0d9a\u0dbb \u0d9c\u0dd0\u0db1\u0dd3\u0db8\u0da7\u0dad\u0dca \u0dc3\u0dd2\u0dba\u0dbd\u0dd4\u0db8 \u0d9c\u0dd4\u0dbb\u0dd4\u0dc0\u0dbb\u0dd4\u0db1\u0dca\u0da7 \u0d85\u0dc0\u0dc3\u0dca\u0dae\u0dcf \u0dbd\u0dd0\u0db6\u0dd2\u0dba \u0dba\u0dd4\u0dad\u0dca\u0dad\u0dda \u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.1642,
+         0.8373,
+         0.9066,
+         0.8916
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-1.7-human-resource-management-efficiency",
+       "kind": "procedural",
+       "title": "Efficient human resource management in education",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "The policy should facilitate maximum efficiency through systematic management of human resources in the field."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "1.7",
+        "page": 1,
+        "quote": "\u0d9a\u0dca\u0dc2\u0dda\u0dad\u0dca\u200d\u0dbb\u0dba\u0dda \u0db8\u0dcf\u0db1\u0dc0 \u0dc3\u0db8\u0dca\u0db4\u0dad\u0dca \u0dc0\u0dd2\u0db0\u0dd2\u0db8\u0dad\u0dca \u0d9a\u0dc5\u0db8\u0db1\u0dcf \u0d9a\u0dbb\u0dab\u0dba \u0dad\u0dd4\u0dc5\u0dd2\u0db1\u0dca \u0d8b\u0db4\u0dbb\u0dd2\u0db8 \u0d9a\u0dcf\u0dbb\u0dca\u0dba\u0d9a\u0dca\u0dc2\u0db8\u0dad\u0dcf\u0dc0\u0dba \u0d9a\u0dd9\u0dbb\u0dd9\u0dc4\u0dd2 \u0dba\u0ddc\u0db8\u0dd4 \u0d9a\u0dbb\u0dbd\u0dd3\u0db8 \u0dc3\u0db3\u0dc4\u0dcf \u0db8\u0dd9\u0db8 \u0db4\u0dca\u200d\u0dbb\u0dad\u0dd2\u0db4\u0dad\u0dca\u0dad\u0dd2\u0dba \u0db8\u0d9c\u0dd2\u0db1\u0dca \u0d85\u0dc0\u0d9a\u0dcf\u0dc1 \u0dc3\u0dbd\u0dc3\u0dca\u0dc0\u0dcf \u0daf\u0dd2\u0dba \u0dba\u0dd4\u0dad\u0dd4 \u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.1297,
+         0.8916,
+         0.9072,
+         0.9256
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-1.8-board-implementation",
+       "kind": "procedural",
+       "title": "Implementation of Transfer Policy by Transfer Board",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "The national teacher transfer policy must be implemented formally and transparently by the Teacher Transfer Board itself."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "1.8",
+        "page": 1,
+        "quote": "\u0da2\u0dcf\u0dad\u0dd2\u0d9a \u0d9c\u0dd4\u0dbb\u0dd4\u0db8\u0dcf\u0dbb\u0dd4 \u0db4\u0dca\u200d\u0dbb\u0dad\u0dd2\u0db4\u0dad\u0dca\u0dad\u0dd2\u0dba \u0dc0\u0dd2\u0db0\u0dd2\u0db8\u0dad\u0dca \u0dc0 \u0dc4\u0dcf \u0dc0\u0dd2\u0db1\u0dd2\u0dc0\u0dd2\u0daf \u0db7\u0dcf\u0dc0\u0dba\u0d9a\u0dd2\u0db1\u0dca \u0dba\u0dd4\u0d9a\u0dca\u0dad\u0dc0 \u0d9c\u0dd4\u0dbb\u0dd4 \u0db8\u0dcf\u0dbb\u0dd4 \u0db8\u0dab\u0dca\u0da9\u0dbd\u0dba \u0db8\u0d9c\u0dd2\u0db1\u0dca \u0db8 \u0d9a\u0dca\u200d\u0dbb\u0dd2\u0dba\u0dcf\u0dad\u0dca\u0db8\u0d9a \u0d9a\u0dc5 \u0dba\u0dd4\u0dad\u0dd4 \u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.1309,
+         0.9277,
+         0.9072,
+         0.9601
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-2.1-board-establishment",
+       "kind": "procedural",
+       "title": "Establishment of Teacher Transfer Boards",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Teacher Transfer Boards must be established and operated at Zonal Education Office, Provincial Education Office, and Line Ministry levels."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "2.1",
+        "page": 2,
+        "quote": "\u0db4\u0dc4\u0dad \u0dc3\u0db3\u0dc4\u0db1\u0dca \u0db8\u0da7\u0dca\u0da7\u0db8\u0dca\u0dc0\u0dbd \u0daf\u0dd3 \u0d9c\u0dd4\u0dbb\u0dd4\u0db8\u0dcf\u0dbb\u0dd4 \u0db8\u0dab\u0dca\u0da9\u0dbd \u0dc3\u0dca\u0dae\u0dcf\u0db4\u0db1\u0dba \u0d9a\u0ddc\u0da7 \u0d9a\u0dca\u200d\u0dbb\u0dd2\u0dba\u0dcf\u0dad\u0dca\u0db8\u0d9a \u0d9a\u0dc5 \u0dba\u0dd4\u0dad\u0dd4 \u0dba. i. \u0d9a\u0dbd\u0dcf\u0db4\u0dd3\u0dba \u0d85\u0db0\u0dca\u200d\u0dba\u0dcf\u0db4\u0db1 \u0d9a\u0dcf\u0dbb\u0dca\u0dba\u0dcf\u0dbd\u0dba ii. \u0db4\u0dc5\u0dcf\u0dad\u0dca \u0d85\u0db0\u0dca\u200d\u0dba\u0dcf\u0db4\u0db1 \u0d9a\u0dcf\u0dbb\u0dca\u0dba\u0dcf\u0dbd\u0dba 11i. \u0dbb\u0dda\u0d9b\u0dd3\u0dba \u0d85\u0db8\u0dcf\u0dad\u0dca\u200d\u0dba\u0dcf\u0d82\u0dc1\u0dba",
+        "quote_verified": true,
+        "bbox": [
+         0.1684,
+         0.1555,
+         0.9108,
+         0.248
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-2.2-inter-provincial-determination-board",
+       "kind": "procedural",
+       "title": "Inter-Provincial Transfer Cadre Determination Board",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "provincial"
+       },
+       "params": {
+        "summary": "The board determines the exchangeable number of teacher transfers between provinces by category and submits recommendations to the Provincial Public Service Commission."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "2.2",
+        "page": 2,
+        "quote": "\u0d91\u0d9a\u0dca \u0d91\u0d9a\u0dca \u0db4\u0dc5\u0dcf\u0dad \u0d85\u0dad\u0dbb \u0dc4\u0dd4\u0dc0\u0db8\u0dcf\u0dbb\u0dd4 \u0d9a\u0dbb\u0d9c\u0dad \u0dc4\u0dd0\u0d9a\u0dd2 \u0d9c\u0dd4\u0dbb\u0dd4 \u0dc3\u0d82\u0d9b\u0dca\u200d\u0dba\u0dcf\u0dc0\u0db1\u0dca \u0d92 \u0d92 \u0dc0\u0dbb\u0dca\u0d9c \u0d85\u0db1\u0dd4\u0dc0 \u0db1\u0dd2\u0dc1\u0dca\u0da0\u0dba \u0d9a\u0dd2\u0dbb\u0dd3\u0db8 \u0db8\u0dd9\u0db8 \u0db8\u0dab\u0dca\u0da9\u0dbd\u0dba \u0dc0\u0dd2\u0dc3\u0dd2\u0db1\u0dca \u0dc3\u0dd2\u0daf\u0dd4 \u0d9a\u0dc5 \u0dba\u0dd4\u0dad\u0dd4 \u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.1749,
+         0.2909,
+         0.9179,
+         0.5174
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-2.3-board-composition-management",
+       "kind": "procedural",
+       "title": "Teacher Transfer Board Management Composition",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Transfer Board composition must conform to Establishments Code Chapter III \u00a73.5, comprising two management representatives (Senior Deputy Head and Staff Officer in charge of establishments) excluding Transfer Appeals Board nominees."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "2.3",
+        "page": 2,
+        "quote": "\u0d9c\u0dd4\u0dbb\u0dd4 \u0db8\u0dcf\u0dbb\u0dd4 \u0db8\u0dab\u0dca\u0da9\u0dbd \u0dc3\u0d82\u0dba\u0dd4\u0dad\u0dd2\u0dba \u0d86\u0dba\u0dad\u0db1 \u0dc3\u0d82\u0d9c\u0dca\u200d\u0dbb\u0dc4\u0dba\u0dda iii \u0dc0\u0db1 \u0db4\u0dbb\u0dd2\u0da0\u0dca\u0da1\u0dda\u0daf\u0dba\u0dda 3.5 \u0da1\u0dda\u0daf\u0dba\u0dd9\u0dc4\u0dd2 \u0dc3\u0db3\u0dc4\u0db1\u0dca \u0dc0\u0dd2\u0db0\u0dd2\u0dc0\u0dd2\u0db0\u0dcf\u0db1\u0dc0\u0dbd\u0da7 \u0d85\u0db1\u0dd4\u0d9a\u0dd6\u0dbd \u0dc0\u0dd2\u0dba \u0dba\u0dd4\u0dad\u0dd4 \u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.135,
+         0.5313,
+         0.9209,
+         0.57
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-2.3.i-union-rep-15-percent",
+       "kind": "procedural",
+       "title": "Transfer Board Union Representation - 15% Membership",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Teacher Transfer Board must include a representative from each trade union representing 15% or more of the total officers in the department or relevant service."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "2.3 (i)",
+        "page": 2,
+        "quote": "\u0daf\u0dd9\u0db4\u0dcf\u0dbb\u0dca\u0dad\u0db8\u0dda\u0db1\u0dca\u0dad\u0dd4\u0dc0\u0dda \u0dc4\u0ddd \u0db4\u0dca\u200d\u0dbb\u0dc3\u0dca\u0dad\u0dd4\u0dad \u0dc3\u0dda\u0dc0\u0dba\u0dda \u0db1\u0dd2\u0dba\u0dd4\u0d9a\u0dca\u0dad \u0db8\u0dd4\u0dc5\u0dd4 \u0db1\u0dd2\u0dbd\u0db0\u0dcf\u0dbb\u0dd3 \u0dc3\u0d82\u0d9b\u0dca\u200d\u0dba\u0dcf\u0dc0\u0dd9\u0db1\u0dca 15% \u0d9a \u0dc4\u0ddd \u0d8a\u0da7 \u0dc0\u0dd0\u0da9\u0dd2 \u0dc3\u0dcf\u0db8\u0dcf\u0da2\u0dd2\u0d9a \u0db4\u0dd2\u0dbb\u0dd2\u0dc3\u0d9a\u0dca \u0dc3\u0dd2\u0da7\u0dd2\u0db1 \u0dba\u0dae\u0ddd\u0d9a\u0dca\u0dad \u0daf\u0dd9\u0db4\u0dcf\u0dbb\u0dca\u0dad\u0db8\u0dda\u0db1\u0dca\u0dad\u0dd4\u0dc0\u0da7 \u0db1\u0ddc\u0dc4\u0ddc\u0dad\u0dca \u0dc3\u0dda\u0dc0\u0dcf\u0dc0\u0da7 \u0d85\u0daf\u0dcf\u0dc5 \u0d91\u0d9a\u0dca \u0d91\u0d9a\u0dca \u0dc0\u0dd8\u0dad\u0dca\u0dad\u0dd3\u0dba \u0dc3\u0d82\u0d9c\u0db8\u0dba\u0dd9\u0db1\u0dca \u0dc4\u0ddd,",
+        "quote_verified": true,
+        "bbox": [
+         0.2576,
+         0.6423,
+         0.928,
+         0.7201
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-2.3.ii-union-rep-released-officer",
+       "kind": "procedural",
+       "title": "Transfer Board Union Representation - Full-time Released Officer",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Teacher Transfer Board must include a representative from each trade union that has an officer released full-time for trade union activities."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "2.3 (ii)",
+        "page": 2,
+        "quote": "\u0db4\u0dd4\u0dbb\u0dca\u0dab \u0d9a\u0dcf\u0dbd\u0dd3\u0db1 \u0dc0 \u0dc0\u0dd8\u0dad\u0dca\u0dad\u0dd3\u0dba \u0dc3\u0db8\u0dd2\u0dad\u0dd2 \u0d9a\u0da7\u0dba\u0dd4\u0dad\u0dd4 \u0dc3\u0db3\u0dc4\u0dcf \u0db1\u0dd2\u0dbd\u0db0\u0dcf\u0dbb\u0dd2\u0dba\u0dd9\u0d9a\u0dd4 \u0db8\u0dd4\u0daf\u0dcf\u0dc4\u0dd0\u0dbb \u0d87\u0dad\u0dd2 \u0d91\u0d9a\u0dca \u0d91\u0d9a\u0dca \u0dc0\u0dd8\u0dad\u0dca\u0dad\u0dd3\u0dba \u0dc3\u0d82\u0d9c\u0db8\u0dba\u0dda \u0dc4\u0ddd, \u0db1\u0dd2\u0dba\u0ddd\u0da2\u0dd2\u0dad\u0dba\u0dd9\u0d9a\u0dd4\u0d9c\u0dd9\u0db1\u0dca \u0daf \u0dc3\u0db8\u0db1\u0dca\u0dc0\u0dd2\u0dad \u0dc0\u0dd2\u0dba \u0dba\u0dd4\u0dad\u0dd4 \u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.26,
+         0.7209,
+         0.9268,
+         0.7923
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-2.4-i-transfer-board-procedure",
+       "kind": "procedural",
+       "title": "Transfer Board Operations under Establishments Code",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Transfer Board operations must be conducted in accordance with Sections 3.1 and 3.2 of Chapter III of the Establishments Code."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "2.4 (i)",
+        "page": 2,
+        "quote": "\u0da2\u0dcf\u0dad\u0dd2\u0d9a \u0d9c\u0dd4\u0dbb\u0dd4\u0db8\u0dcf\u0dbb\u0dd4 \u0db4\u0dca\u200d\u0dbb\u0dad\u0dd2\u0db4\u0dad\u0dca\u0dad\u0dd2\u0dba \u0d9a\u0dca\u200d\u0dbb\u0dd2\u0dba\u0dcf\u0dad\u0dca\u0db8\u0d9a \u0d9a\u0dd2\u0dbb\u0dd3\u0db8\u0dda \u0daf\u0dd3 \u0db8\u0dcf\u0dbb\u0dd4 \u0db8\u0dab\u0dca\u0da9\u0dbd \u0d9a\u0dca\u200d\u0dbb\u0dd2\u0dba\u0dcf\u0d9a\u0dcf\u0dbb\u0dd3\u0dad\u0dca\u0dc0\u0dba \u0d86\u0dba\u0dad\u0db1 \u0dc3\u0d82\u0d9c\u0dca\u200d\u0dbb\u0dc4\u0dba\u0dda iii \u0dc0\u0db1 \u0db4\u0dbb\u0dd2\u0da0\u0dca\u0da1\u0dda\u0daf\u0dba\u0dda 3.1 \u0dc4\u0dcf 3.2 \u0dc0\u0d9c\u0db1\u0dca\u0dad\u0dd2 \u0db4\u0dca\u200d\u0dbb\u0d9a\u0dcf\u0dbb \u0dc0 \u0dc3\u0dd2\u0daf\u0dd4\u0d9a\u0dd2\u0dbb\u0dd3\u0db8 \u0d85\u0dc0\u0dc1\u0dca\u200d\u0dba \u0dc0\u0dda.",
+        "quote_verified": true,
+        "bbox": [
+         0.2403,
+         0.8167,
+         0.9292,
+         0.8541
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-2.4-i-exigency-transfer-notice",
+       "kind": "procedural",
+       "title": "Notification of Service Exigency Transfers",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Transfers effected due to exigencies of service must be notified to the Transfer Board within two weeks."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "2.4 (i)",
+        "page": 2,
+        "quote": "\u0dc3\u0dda\u0dc0\u0dba\u0dda \u0d85\u0dc0\u0dc1\u0dca\u200d\u0dba\u0dad\u0dcf\u0dc0 \u0db8\u0dad \u0d9a\u0dbb\u0db1\u0dd4 \u0dbd\u0db6\u0db1 \u0d9c\u0dd4\u0dbb\u0dd4\u0dc0\u0dbb\u0dd4\u0db1\u0dca\u0d9c\u0dda \u0dc3\u0dca\u0dae\u0dcf\u0db1 \u0db8\u0dcf\u0dbb\u0dd4 \u0dc3\u0db8\u0dca\u0db6\u0db1\u0dca\u0db0\u0dba\u0dd9\u0db1\u0dca \u0dc0\u0dd6\u0dc0 \u0daf \u0dc3\u0dad\u0dd2 2 \u0d9a\u0dca \u0d87\u0dad\u0dd4\u0dc5\u0dad \u0d92 \u0db4\u0dd2\u0dc5\u0dd2\u0db6\u0db3 \u0d9c\u0dd4\u0dbb\u0dd4\u0db8\u0dcf\u0dbb\u0dd4 \u0db8\u0dab\u0dca\u0da9\u0dbd\u0dba \u0daf\u0dd0\u0db1\u0dd4\u0dc0\u0dad\u0dca \u0d9a\u0dc5 \u0dba\u0dd4\u0dad\u0dd4 \u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.2427,
+         0.9008,
+         0.9322,
+         0.9546
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-2.4-ii-more-congenial-criteria",
+       "kind": "procedural",
+       "title": "Criteria for Placement in More Congenial Schools",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "The code of procedure for placement in more congenial schools must consider teacher creativity, field research, and performance serving the school community."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "2.4 (ii)",
+        "page": 3,
+        "quote": "\u0dc0\u0da9\u0dcf\u0dad\u0dca \u0db4\u0dc4\u0dc3\u0dd4 \u0db4\u0dcf\u0dc3\u0dbd\u0dca \u0dc0\u0dbb\u0dca\u0d9c\u0dba\u0d9a\u0da7 \u0d85\u0dba\u0dad\u0dca \u0db4\u0dcf\u0dc3\u0dbd\u0d9a\u0da7 \u0d9c\u0dd4\u0dbb\u0dd4\u0db7\u0dc0\u0dad\u0dd4\u0db1\u0dca \u0dc3\u0dca\u0dae\u0dcf\u0db1\u0d9c\u0dad \u0d9a\u0dd2\u0dbb\u0dd3\u0db8\u0dda \u0daf\u0dd3 \u0d94\u0dc0\u0dd4\u0db1\u0dca\u0d9c\u0dda \u0db1\u0dd2\u0dbb\u0dca\u0db8\u0dcf\u0db1\u0dc1\u0dd3\u0dbd\u0dd3\u0dad\u0dca\u0dc0\u0dba \u0dc0\u0dd2\u0dc0\u0dd2\u0db0 \u0d9a\u0dca\u200d\u0dc2\u0dda\u0dad\u0dca\u200d\u0dbb\u0dc0\u0dbd \u0daf\u0dd3 \u0dc3\u0dd2\u0daf\u0dd4 \u0d9a\u0dbb\u0db1 \u0dbd\u0daf \u0db4\u0dbb\u0dd3\u0d9a\u0dca\u0dc2\u0dab \u0dc4\u0dcf \u0db4\u0dcf\u0dc3\u0dbd\u0dca \u0db4\u0dca\u200d\u0dbb\u0da2\u0dcf\u0dc0\u0da7 \u0dc3\u0dd2\u0daf\u0dd4\u0d9a\u0dbb\u0db1 \u0dbd\u0daf \u0d9a\u0dcf\u0dbb\u0dca\u0dba \u0dc3\u0dcf\u0db0\u0db1\u0dba \u0db4\u0daf\u0db1\u0db8\u0dca \u0d9a\u0dbb\u0d9c\u0dad \u0dc4\u0dd0\u0d9a\u0dd2 \u0d85\u0dba\u0dd4\u0dbb\u0dd2\u0db1\u0dca \u0d9a\u0dcf\u0dbb\u0dca\u0dba \u0db4\u0da7\u0dd2\u0db4\u0dcf\u0da7\u0dd2 \u0dc3\u0d82\u0d9c\u0dca\u200d\u0dbb\u0dc4\u0dba \u0dc3\u0d9a\u0dc3\u0dca \u0d9a\u0dc5 \u0dba\u0dd4\u0dad\u0dd4\u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.1559,
+         0.0832,
+         0.8923,
+         0.1341
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-2.5-appeals-board-composition",
+       "kind": "procedural",
+       "title": "Composition of Appeals Board",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "The Appeals Board consists of one transfer board representative, two non-transfer board staff officers nominated by the Head of Department, and trade union representatives."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "2.5",
+        "page": 3,
+        "quote": "\u0d85\u0db7\u0dd2\u0dba\u0dcf\u0da0\u0db1\u0dcf \u0db8\u0dab\u0dca\u0da9\u0dbd\u0dba\u0d9a \u0dc3\u0d82\u0dba\u0dd4\u0dad\u0dd2\u0dba \u0db8\u0dcf\u0dbb\u0dd4 \u0db8\u0dab\u0dca\u0da9\u0dbd\u0dba \u0db1\u0dd2\u0dba\u0ddd\u0da2\u0db1\u0dba \u0d9a\u0dbb\u0db1 \u0dbd\u0daf \u0d91\u0d9a\u0dca \u0db1\u0dd2\u0dbd\u0db0\u0dcf\u0dbb\u0dd2\u0dba\u0dd9\u0d9a\u0dd4\u0d9c\u0dd9\u0db1\u0dca \u0daf, \u0daf\u0dd9\u0db4\u0dcf\u0dbb\u0dca\u0dad\u0db8\u0dda\u0db1\u0dca\u0dad\u0dd4 \u0db4\u0dca\u200d\u0dbb\u0db0\u0dcf\u0db1\u0dd2\u0dba\u0dcf \u0dc0\u0dd2\u0dc3\u0dd2\u0db1\u0dca \u0db1\u0db8\u0dca \u0d9a\u0dbb\u0db1 \u0dbd\u0daf \u0db8\u0dcf\u0dbb\u0dd4 \u0db8\u0dab\u0dca\u0da9\u0dbd\u0dba \u0db1\u0dd2\u0dba\u0ddd\u0da2\u0db1\u0dba \u0db1\u0ddc\u0d9a\u0dc5 \u0db8\u0dcf\u0dab\u0dca\u0da9\u0dbd\u0dd2\u0d9a \u0db1\u0dd2\u0dbd\u0db0\u0dcf\u0dbb\u0dd3\u0db1\u0dca \u0daf\u0dd9\u0daf\u0dd9\u0db1\u0dd9\u0d9a\u0dd4\u0d9c\u0dd9\u0db1\u0dca \u0daf, \u0dc0\u0dd8\u0dad\u0dca\u0dad\u0dd3\u0dba \u0dc3\u0db8\u0dd2\u0dad\u0dd2 \u0db1\u0dd2\u0dba\u0ddd\u0da2\u0dd2\u0dad\u0dba\u0db1\u0dca\u0d9c\u0dd9\u0db1\u0dca \u0daf \u0dc3\u0db8\u0db1\u0dca\u0dc0\u0dd2\u0dad \u0dc0\u0dd2\u0dba \u0dba\u0dd4\u0dad\u0dd4 \u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.1095,
+         0.1446,
+         0.8941,
+         0.2152
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-3.1-i-school-classification",
+       "kind": "school_classification",
+       "title": "School Classification Categories",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "classes": [
+         "very_difficult",
+         "difficult",
+         "popular"
+        ]
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "3.1 (i)",
+        "page": 3,
+        "quote": "\u0d85\u0dad\u0dd2 \u0daf\u0dd4\u0dc2\u0dca\u0d9a\u0dbb \u0db4\u0dcf\u0dc3\u0dbd\u0dca \u0dc0\u0dbb\u0dca\u0d9c\u0dba \u0daf\u0dd4\u0dc2\u0dca\u0d9a\u0dbb \u0db4\u0dcf\u0dc3\u0dbd\u0dca \u0dc0\u0dbb\u0dca\u0d9c\u0dba \u0d85\u0db4\u0dc4\u0dc3\u0dd4 \u0db1\u0ddc\u0dc0\u0db1 \u0db4\u0dcf\u0dc3\u0dbd\u0dca \u0dc0\u0dbb\u0dca\u0d9c\u0dba",
+        "quote_verified": true,
+        "bbox": [
+         0.1933,
+         0.3485,
+         0.4646,
+         0.3981
+        ]
+       },
+       "status": "needs_interpretation",
+       "interpretation_note": "The clause references Circular 2005/1 \u00a73 listing three categories: very difficult (\u0d85\u0dad\u0dd2 \u0daf\u0dd4\u0dc2\u0dca\u0d9a\u0dbb), difficult (\u0daf\u0dd4\u0dc2\u0dca\u0d9a\u0dbb), and non-difficult (\u0d85\u0db4\u0dc4\u0dc3\u0dd4 \u0db1\u0ddc\u0dc0\u0db1). '\u0d85\u0db4\u0dc4\u0dc3\u0dd4 \u0db1\u0ddc\u0dc0\u0db1' is mapped to 'popular' (congenial) in the classification schema.",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-3.1.iv-classification-updates",
+       "kind": "procedural",
+       "title": "Application of Periodic School Classifications",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Periodic school classifications carried out by the transfer board must be applied as needed."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "3.1 (iv)",
+        "page": 3,
+        "quote": "\u0da2\u0dcf\u0dad\u0dd2\u0d9a \u0d9c\u0dd4\u0dbb\u0dd4\u0db8\u0dcf\u0dbb\u0dd4 \u0db4\u0dca\u200d\u0dbb\u0dad\u0dd2\u0db4\u0dad\u0dca\u0dad\u0dd2\u0dba \u0d9a\u0dca\u200d\u0dbb\u0dd2\u0dba\u0dcf\u0dad\u0dca\u0db8\u0d9a \u0d9a\u0dd2\u0dbb\u0dd3\u0db8\u0dda \u0d85\u0dc0\u0dc1\u0dca\u200d\u0dba\u0dad\u0dcf\u0dc0\u0dba \u0db8\u0dad \u0d9a\u0dcf\u0dbd\u0dd3\u0db1 \u0dc0 \u0db8\u0dcf\u0dbb\u0dd4 \u0db8\u0dab\u0dca\u0da9\u0dbd\u0dba \u0db8\u0d9c\u0dd2\u0db1\u0dca \u0dc3\u0dd2\u0daf\u0dd4 \u0d9a\u0dd9\u0dbb\u0dd9\u0db1 \u0db4\u0dcf\u0dc3\u0dbd\u0dca \u0dc0\u0dbb\u0dca\u0d9c\u0dd3\u0d9a\u0dbb\u0dab\u0dba\u0db1\u0dca \u0d92 \u0d92 \u0d85\u0dc0\u0dc3\u0dca\u0dae\u0dcf\u0dc0\u0db1\u0dca\u0dc4\u0dd2 \u0daf\u0dd3 \u0d85\u0daf\u0dcf\u0dc5 \u0d9a\u0dbb\u0d9c\u0dad \u0dba\u0dd4\u0dad\u0dd4 \u0dc0\u0dda.",
+        "quote_verified": true,
+        "bbox": [
+         0.1624,
+         0.4481,
+         0.8995,
+         0.4838
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-3.2-min-service-difficult",
+       "kind": "min_service_before_transfer",
+       "title": "Minimum Service in Difficult or Very Difficult School",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any",
+        "school_classes": [
+         "very_difficult",
+         "difficult"
+        ]
+       },
+       "params": {
+        "years": 3
+       },
+       "strength": "hard",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "3.2",
+        "page": 3,
+        "quote": "\u0d85\u0dad\u0dd2 \u0daf\u0dd4\u0dc2\u0dca\u0d9a\u0dbb \u0db4\u0dcf\u0dc3\u0dbd\u0d9a \u0dc4\u0ddd \u0daf\u0dd4\u0dc2\u0dca\u0d9a\u0dbb \u0db4\u0dcf\u0dc3\u0dbd\u0d9a (\u0d85\u0dc0\u0dd4\u0dbb\u0dd4\u0daf\u0dd4 03 \u0d85\u0dc0\u0db8)",
+        "quote_verified": true,
+        "bbox": [
+         0.238,
+         0.5725,
+         0.7912,
+         0.5881
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-3.2-min-service-non-popular",
+       "kind": "min_service_before_transfer",
+       "title": "Minimum Service in Non-Congenial School",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any",
+        "school_classes": [
+         "non_popular"
+        ]
+       },
+       "params": {
+        "years": 4
+       },
+       "strength": "hard",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "3.2",
+        "page": 3,
+        "quote": "\u0d85\u0db4\u0dc4\u0dc3\u0dd4 \u0db1\u0ddc\u0dc0\u0db1 \u0db4\u0dcf\u0dc3\u0dbd\u0dca \u0dc0\u0dbb\u0dca\u0d9c\u0dba\u0da7 \u0d85\u0dba\u0dad\u0dca \u0db4\u0dcf\u0dc3\u0dbd\u0d9a (\u0d85\u0dc0\u0dd4\u0dbb\u0dd4\u0daf\u0dd4 04 \u0d85\u0dc0\u0db8)",
+        "quote_verified": true,
+        "bbox": [
+         0.191,
+         0.5881,
+         0.7924,
+         0.6402
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-3.2-max-service-popular",
+       "kind": "max_service_at_station",
+       "title": "Maximum Service in Congenial School",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any",
+        "school_classes": [
+         "popular"
+        ]
+       },
+       "params": {
+        "years": 8
+       },
+       "strength": "hard",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "3.2",
+        "page": 3,
+        "quote": "\u0db4\u0dc4\u0dc3\u0dd4 \u0db4\u0dcf\u0dc3\u0dbd\u0dca \u0dc0\u0dbb\u0dca\u0d9c\u0dba\u0da7 \u0d85\u0dba\u0dad\u0dca \u0db4\u0dcf\u0dc3\u0dbd\u0d9a (\u0d85\u0dc0\u0dd4\u0dbb\u0dd4\u0daf\u0dd4 08 \u0d8b\u0db4\u0dbb\u0dd2\u0db8)",
+        "quote_verified": true,
+        "bbox": [
+         0.191,
+         0.5893,
+         0.8025,
+         0.6402
+        ]
+       },
+       "status": "draft",
+       "version": 1,
+       "interpretation_note": "Compiler dropped params that max_service_at_station does not use: zone_overrides."
+      },
+      {
+       "rule_id": "TSI-3.2-max-service-more-popular",
+       "kind": "max_service_at_station",
+       "title": "Maximum Service in More Congenial School",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any",
+        "school_classes": [
+         "more_popular"
+        ]
+       },
+       "params": {
+        "years": 6
+       },
+       "strength": "hard",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "3.2",
+        "page": 3,
+        "quote": "\u0dc0\u0da9\u0dcf\u0dad\u0dca \u0db4\u0dc4\u0dc3\u0dd4 \u0db4\u0dcf\u0dc3\u0dbd\u0dca \u0dc0\u0dbb\u0dca\u0d9c\u0dba\u0da7 \u0d85\u0dba\u0dad\u0dca \u0db4\u0dcf\u0dc3\u0dbd\u0d9a (\u0d85\u0dc0\u0dd4\u0dbb\u0dd4\u0daf\u0dd4 06 \u0d8b\u0db4\u0dbb\u0dd2\u0db8)",
+        "quote_verified": true,
+        "bbox": [
+         0.191,
+         0.5893,
+         0.8043,
+         0.6402
+        ]
+       },
+       "status": "draft",
+       "version": 1,
+       "interpretation_note": "Compiler dropped params that max_service_at_station does not use: zone_overrides."
+      },
+      {
+       "rule_id": "TSI-3.2-school-based-recruitment",
+       "kind": "procedural",
+       "title": "Service Obligation for School-Based Recruits",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Teachers appointed under school-based recruitments must complete the consecutive years specified in their letter of appointment at the designated school."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "3.2",
+        "page": 3,
+        "quote": "\u0db4\u0dcf\u0dc3\u0dbd\u0dca \u0db4\u0dcf\u0daf\u0d9a \u0d9c\u0dd4\u0dbb\u0dd4 \u0db6\u0db3\u0dc0\u0dcf \u0d9c\u0dd0\u0db1\u0dd3\u0db8\u0dca \u0db4\u0dca\u200d\u0dbb\u0dad\u0dd2\u0db4\u0dad\u0dca\u0dad\u0dd2\u0db8\u0dba \u0dc0\u0dc1\u0dba\u0dd9\u0db1\u0dca \u0db4\u0dd2\u0dc5\u0dd2\u0d9c\u0db1\u0dca\u0db1\u0dcf \u0d85\u0dc0\u0dc3\u0dca\u0dae\u0dcf\u0dc0\u0dbd \u0daf\u0dd3 \u0db4\u0dad\u0dca\u0dc0\u0dd3\u0db8\u0dca \u0dbd\u0dd2\u0db4\u0dd2\u0dba\u0dda \u0dc3\u0db3\u0dc4\u0db1\u0dca \u0dc0\u0db1 \u0d9a\u0ddc\u0db1\u0dca\u0daf\u0dda\u0dc3\u0dd2 \u0d85\u0db1\u0dd4\u0dc0 \u0db4\u0dad\u0dca\u0d9a\u0dbb\u0db1 \u0dbd\u0daf \u0db4\u0dcf\u0dc3\u0dbd\u0dda \u0d91\u0d9a \u0daf\u0dd2\u0d9c\u0da7 \u0dc3\u0dda\u0dc0\u0dba \u0d9a\u0dc5 \u0dba\u0dd4\u0dad\u0dd4 \u0dc0\u0dc3\u0dbb \u0d9c\u0dab\u0db1 \u0dc3\u0db8\u0dca\u0db4\u0dd6\u0dbb\u0dca\u0dab \u0d9a\u0dc5 \u0dba\u0dd4\u0dad\u0dd4 \u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.1695,
+         0.6856,
+         0.9072,
+         0.7385
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-3.4.ii-no-involuntary-transfer-age-55",
+       "kind": "no_involuntary_transfer",
+       "title": "Exemption from Involuntary Transfer for Teachers over 55",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "condition": "age_over"
+       },
+       "strength": "hard",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "3.4 (ii)",
+        "page": 4,
+        "quote": "\u0dc0\u0dba\u0dc3 \u0d85\u0dc0\u0dd4\u0dbb\u0dd4\u0daf\u0dd4 55 \u0d89\u0d9a\u0dca\u0db8\u0dc0\u0dcf \u0d87\u0dad\u0dd2 \u0d9c\u0dd4\u0dbb\u0dd4 \u0db7\u0dc0\u0dad\u0dd4\u0db1\u0dca \u0d94\u0dc0\u0dd4\u0db1\u0dca\u0d9c\u0dda \u0d89\u0dbd\u0dca\u0dbd\u0dd3\u0db8\u0da7 \u0dc4\u0dd0\u0dbb \u0dc3\u0dca\u0dae\u0dcf\u0db1 \u0db8\u0dcf\u0dbb\u0dd4 \u0db1\u0ddc\u0d9a\u0dc5 \u0dba\u0dd4\u0dad\u0dd4\u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.2481,
+         0.1013,
+         0.9155,
+         0.1148
+        ]
+       },
+       "status": "draft",
+       "version": 1,
+       "interpretation_note": "Compiler dropped params that no_involuntary_transfer does not use: order_by, points."
+      },
+      {
+       "rule_id": "TSI-3.4.ii-no-involuntary-transfer-pregnant",
+       "kind": "no_involuntary_transfer",
+       "title": "Exemption from Involuntary Transfer for Pregnant Teachers",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "condition": "pregnant"
+       },
+       "strength": "hard",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "3.4 (ii)",
+        "page": 4,
+        "quote": "\u0d9c\u0dbb\u0dca\u0db7\u0dab\u0dd3 \u0db8\u0dcf\u0dad\u0dcf\u0dc0\u0d9a\u0dca \u0dc3\u0db8\u0dca\u0db6\u0db1\u0dca\u0db0\u0dba\u0dd9\u0db1\u0dca \u0dc0\u0dd6 \u0d9a\u0dc5 \u0d87\u0dba\u0d9c\u0dda \u0d85\u0db7\u0dd2\u0db8\u0dad\u0dba\u0dd9\u0db1\u0dca \u0dad\u0ddc\u0dbb \u0dc0 \u0dc3\u0dca\u0dae\u0dcf\u0db1 \u0db8\u0dcf\u0dbb\u0dd4 \u0db1\u0ddc\u0d9a\u0dc5 \u0dba\u0dd4\u0dad\u0dd4 \u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.2481,
+         0.1013,
+         0.9155,
+         0.1652
+        ]
+       },
+       "status": "draft",
+       "version": 1,
+       "interpretation_note": "Compiler dropped params that no_involuntary_transfer does not use: order_by, points."
+      },
+      {
+       "rule_id": "TSI-3.4.ii-medical-transfer-board",
+       "kind": "procedural",
+       "title": "Medical Board Recommendation for Health Grounds Transfer",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Transfer requests based on medical reasons require recommendations from a government medical board."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "3.4 (ii)",
+        "page": 4,
+        "quote": "\u0dc3\u0dde\u0d9b\u0dca\u200d\u0dba \u0dc4\u0dda\u0dad\u0dd6\u0db1\u0dca \u0db8\u0dad \u0d9a\u0dd2\u0dc3\u0dd2\u0dba\u0db8\u0dca \u0d9c\u0dd4\u0dbb\u0dd4 \u0db7\u0dc0\u0dad\u0d9a\u0dd4 \u0dc0\u0dd2\u0dc3\u0dd2\u0db1\u0dca \u0dc3\u0dca\u0dae\u0dcf\u0db1 \u0db8\u0dcf\u0dbb\u0dd4\u0dc0\u0d9a\u0dca \u0d89\u0dbd\u0dca\u0dbd\u0dcf \u0dc3\u0dd2\u0da7\u0dd2\u0db1 \u0dc0\u0dd2\u0da7\u0d9a \u0daf\u0dd3 \u0dad\u0db8 \u0dc3\u0dde\u0d9b\u0dca\u200d\u0dba \u0dad\u0dad\u0dca\u0dad\u0dca\u0dc0\u0dba \u0dad\u0dc4\u0dc0\u0dd4\u0dbb\u0dd4 \u0d9a\u0dd2\u0dbb\u0dd3\u0db8 \u0db4\u0dd2\u0dab\u0dd2\u0dc3 \u0dbb\u0da2\u0dba\u0dda \u0dc0\u0ddb\u0daf\u0dca\u200d\u0dba \u0db8\u0dab\u0dca\u0da9\u0dbd\u0dba\u0d9a \u0db1\u0dd2\u0dbb\u0dca\u0daf\u0dda\u0dc1\u0dba \u0dbd\u0db6\u0dcf\u0d9c\u0dad \u0dba\u0dd4\u0dad\u0dd4 \u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.2487,
+         0.1173,
+         0.9161,
+         0.182
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-3.4.ii-post-childbirth-attachment",
+       "kind": "procedural",
+       "title": "Temporary Attachment Near Residence Following Childbirth",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Mothers who have given birth may be granted temporary attachment to a school close to their permanent residence for up to one year upon formal appeal."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "3.4 (ii)",
+        "page": 4,
+        "quote": "\u0daf\u0dbb\u0dd4\u0dc0\u0dd9\u0d9a\u0dd4 \u0dbd\u0dd0\u0db6\u0dd6 \u0db8\u0dcf\u0dad\u0dcf\u0dc0\u0d9a\u0da7 \u0d91\u0db8 \u0daf\u0dbb\u0dd4\u0dc0\u0dcf \u0dbd\u0dd0\u0db6\u0dd3 \u0dc0\u0dc3\u0dbb\u0d9a\u0dca \u0dba\u0db1 \u0dad\u0dd9\u0d9a\u0dca \u0dad\u0db8\u0dcf\u0d9c\u0dda \u0dc3\u0dca\u0dae\u0dd2\u0dbb \u0db4\u0daf\u0dd2\u0d82\u0da0\u0dd2\u0dba\u0da7 \u0d86\u0dc3\u0db1\u0dca\u0db1 \u0db4\u0dcf\u0dc3\u0dbd\u0d9a\u0da7 \u0dad\u0dcf\u0dc0\u0d9a\u0dcf\u0dbd\u0dd2\u0d9a \u0dc3\u0dda\u0dc0\u0dcf \u0d85\u0db1\u0dd4\u0dba\u0dd4\u0d9a\u0dca\u0dad \u0d9a\u0dd2\u0dbb\u0dd3\u0db8\u0d9a\u0dca \u0dbd\u0db6\u0dcf\u0d9c\u0dd0\u0db1\u0dd3\u0db8\u0dda \u0dc4\u0dd2\u0db8\u0dd2\u0d9a\u0db8\u0dca \u0dbd\u0db6\u0dcf \u0daf\u0dd2\u0dba \u0dc4\u0dd0\u0d9a\u0dd2\u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.2493,
+         0.2009,
+         0.9155,
+         0.2346
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-3.4.iii-first-appointment-difficult",
+       "kind": "first_appointment_school_class",
+       "title": "First Appointment to Difficult or Very Difficult School",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "school_classes": [
+         "very_difficult",
+         "difficult"
+        ]
+       },
+       "strength": "hard",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "3.4 (iii)",
+        "page": 4,
+        "quote": "\u0db8\u0dd4\u0dbd\u0dca \u0db4\u0dad\u0dca\u0dc0\u0dd3\u0db8 \u0d85\u0dad\u0dd2 \u0daf\u0dd4\u0dc2\u0dca\u0d9a\u0dbb \u0dc4\u0ddd \u0daf\u0dd4\u0dc2\u0dca\u0d9a\u0dbb \u0dba\u0db1 \u0d9c\u0dab\u0dba\u0da7 \u0d85\u0dba\u0dad\u0dca \u0db4\u0dcf\u0dc3\u0dbd\u0d9a \u0d85\u0daf\u0dcf\u0dc5 \u0d85\u0dc0\u0db8 \u0d9a\u0dcf\u0dbd \u0dc3\u0dd3\u0db8\u0dcf\u0dc0\u0d9a\u0da7 \u0dba\u0da7\u0dad\u0dca \u0d9a\u0ddc\u0da7 \u0d91\u0db6\u0db3\u0dd4 \u0db4\u0dcf\u0dc3\u0dbd\u0d9a\u0da7 \u0dbd\u0db6\u0dcf \u0daf\u0dd2\u0dba \u0dba\u0dd4\u0dad\u0dd4 \u0d85\u0dad\u0dbb",
+        "quote_verified": true,
+        "bbox": [
+         0.2504,
+         0.3569,
+         0.9197,
+         0.4056
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-3.4.iv-no-excess-creation",
+       "kind": "no_excess_creation",
+       "title": "Prohibition of Teacher Excess Creation",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {},
+       "strength": "hard",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "3.4 (iv)",
+        "page": 4,
+        "quote": "\u0db4\u0dcf\u0dc3\u0dbd\u0dca\u0dc0\u0dbd \u0dad\u0dc0\u0daf\u0dd4\u0dbb\u0da7\u0dad\u0dca \u0d9c\u0dd4\u0dbb\u0dd4 \u0d85\u0dad\u0dd2\u0dbb\u0dd2\u0d9a\u0dca\u0dad\u0dba\u0d9a\u0dca \u0d87\u0dad\u0dd2\u0dc0\u0db1 \u0db4\u0dbb\u0dd2\u0daf\u0dd2 \u0d9c\u0dd4\u0dbb\u0dd4 \u0dc3\u0dca\u0dae\u0dcf\u0db1\u0d9c\u0dad \u0d9a\u0dd2\u0dbb\u0dd3\u0db8\u0dca \u0dc3\u0dd2\u0daf\u0dd4 \u0db1\u0ddc\u0d9a\u0dc5 \u0dba\u0dd4\u0dad\u0dd4 \u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.257,
+         0.7663,
+         0.9239,
+         0.7995
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-3.4.iv-excess-identification",
+       "kind": "excess_identification_order",
+       "title": "Excess Identification Order Based on Service Period",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "order_by": [
+         "years_at_station_desc"
+        ]
+       },
+       "strength": "hard",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "3.4 (iv)",
+        "page": 4,
+        "quote": "\u0d85\u0dad\u0dd2\u0dbb\u0dd2\u0d9a\u0dca\u0dad\u0dba \u0dc4\u0db3\u0dd4\u0db1\u0dcf\u0d9c\u0dd0\u0db1\u0dd3\u0db8 3.2 \u0dc0\u0d9c\u0db1\u0dca\u0dad\u0dd2\u0dba\u0dda \u0dc3\u0db3\u0dc4\u0db1\u0dca \u0dc3\u0dda\u0dc0\u0dcf \u0d9a\u0dcf\u0dbd\u0dba \u0db4\u0daf\u0db1\u0db8\u0dca \u0d9a\u0dbb\u0d9c\u0db1\u0dd2\u0db8\u0dd2\u0db1\u0dca \u0dc3\u0dd2\u0daf\u0dd4 \u0d9a\u0dc5 \u0dba\u0dd4\u0dad\u0dd4 \u0d85\u0dad\u0dbb",
+        "quote_verified": true,
+        "bbox": [
+         0.2582,
+         0.7482,
+         0.9239,
+         0.7659
+        ]
+       },
+       "status": "needs_interpretation",
+       "interpretation_note": "Clause 3.4 (iv) requires excess identification based on station service duration referenced in clause 3.2; mapped to years_at_station_desc since clause 3.2 specifies maximum allowable stay at popular schools.",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-3.4.iv-appeal-stay-transfer",
+       "kind": "procedural",
+       "title": "Retention at Current School Pending Transfer Appeal",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "A teacher appealing against a transfer must be allowed to remain at the current school until a response is received from the Appeals Board within one month."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "3.4 (iv)",
+        "page": 4,
+        "quote": "\u0dc3\u0dca\u0dae\u0dcf\u0db1 \u0db8\u0dcf\u0dbb\u0dd4\u0dc0\u0d9a\u0dca \u0dbd\u0daf \u0d9c\u0dd4\u0dbb\u0dd4\u0db7\u0dc0\u0dad\u0dd9\u0d9a\u0dd4 \u0d91\u0db8 \u0dc3\u0dca\u0dae\u0dcf\u0db1 \u0db8\u0dcf\u0dbb\u0dd4\u0dc0\u0da7 \u0d91\u0dbb\u0dd9\u0dc4\u0dd2\u0dc0 \u0d85\u0db7\u0dd2\u0dba\u0dcf\u0da0\u0db1\u0dba\u0d9a\u0dca \u0d89\u0daf\u0dd2\u0dbb\u0dd2\u0db4\u0dad\u0dca \u0d9a\u0dc5 \u0d85\u0dc0\u0dc3\u0dca\u0dae\u0dcf\u0dc0\u0d9a, \u0d91\u0db8 \u0d85\u0db7\u0dd2\u0dba\u0dcf\u0da0\u0db1\u0dba\u0da7 \u0d85\u0db7\u0dd2\u0dba\u0dcf\u0da0\u0db1\u0dcf \u0db8\u0dab\u0dca\u0da9\u0dbd\u0dba\u0dd9\u0db1\u0dca \u0db4\u0dd2\u0dc5\u0dd2\u0dad\u0dd4\u0dbb\u0d9a\u0dca \u0dbd\u0dd0\u0db6\u0dd9\u0db1 \u0dad\u0dd9\u0d9a\u0dca \u0daf\u0dd0\u0db1\u0da7 \u0dc3\u0dda\u0dc0\u0dba \u0d9a\u0dbb\u0db1 \u0db4\u0dcf\u0dc3\u0dbd\u0dda \u0dc3\u0dda\u0dc0\u0dba \u0d9a\u0dd2\u0dbb\u0dd3\u0db8\u0da7 \u0d89\u0da9 \u0dc3\u0dc5\u0dc3\u0dcf \u0daf\u0dd2\u0dba \u0dba\u0dd4\u0dad\u0dd4 \u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.2546,
+         0.6814,
+         0.9233,
+         0.7306
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-4-transfer-period",
+       "kind": "procedural",
+       "title": "Annual teacher transfer implementation period",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "The annual teacher transfer process commences on May 31, concludes by November 01, and takes effect on January 01 of the following year."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "4",
+        "page": 4,
+        "quote": "\u0d9c\u0dd4\u0dbb\u0dd4\u0db8\u0dcf\u0dbb\u0dd4 \u0d9a\u0dca\u200d\u0dbb\u0dd2\u0dba\u0dcf\u0dc0\u0dbd\u0dd2\u0dba \u0dc3\u0dd1\u0db8 \u0dc0\u0dbb\u0dca\u0dc2\u0dba\u0d9a \u0db8 \u0db8\u0dd0\u0dba\u0dd2 \u0db8\u0dc3 31 \u0dc0\u0dd0\u0db1\u0dd2 \u0daf\u0dd2\u0db1 \u0d86\u0dbb\u0db8\u0dca\u0db7 \u0d9a\u0ddc\u0da7 \u0db1\u0ddc\u0dc0\u0dd0\u0db8\u0dca\u0db6\u0dbb\u0dca \u0db8\u0dc3 01 \u0dc0\u0dd0\u0db1\u0dd2 \u0daf\u0dd2\u0db1 \u0d85\u0dc0\u0dc3\u0db1\u0dca \u0d9a\u0dc5 \u0dba\u0dd4\u0dad\u0dd4 \u0dc0\u0dda. ( \u0d8a\u0dc5\u0d9f \u0dc0\u0dbb\u0dca\u0dc2\u0dba\u0dda \u0da2\u0db1\u0dc0\u0dcf\u0dbb\u0dd2 \u0db8\u0dc3 01 \u0dc3\u0dd2\u0da7 \u0d9a\u0dca\u200d\u0dbb\u0dd2\u0dba\u0dcf\u0dad\u0dca\u0db8\u0d9a \u0d9a\u0dc5 \u0dba\u0dd4\u0dad\u0dd4 \u0dc0\u0dda.)",
+        "quote_verified": true,
+        "bbox": [
+         0.141,
+         0.8663,
+         0.9256,
+         0.9012
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-4.1-timetable",
+       "kind": "procedural",
+       "title": "Timetable for the annual teacher transfer process",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Schedule of key dates for data gathering, applications, transfer board meetings, recommendations, transfer letters, and appeals."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "4.1",
+        "page": 5,
+        "quote": "\u0d9c\u0dd4\u0dbb\u0dd4 \u0db8\u0dcf\u0dbb\u0dd4 \u0d9a\u0dd2\u0dbb\u0dd3\u0db8\u0dda \u0d9a\u0dca\u200d\u0dbb\u0dd2\u0dba\u0dcf\u0dc0\u0dbd\u0dd2\u0dba\u0da7 \u0d85\u0daf\u0dcf\u0dc5 \u0d9a\u0dcf\u0dbd\u0dbb\u0dcf\u0db8\u0dd4\u0dc0 \u0dc0\u0dcf\u0dbb\u0dca\u0dc2\u0dd2\u0d9a \u0d9c\u0dd4\u0dbb\u0dd4 \u0dc3\u0dca\u0dae\u0dcf\u0db1 \u0db8\u0dcf\u0dbb\u0dd4 \u0dc3\u0dd2\u0daf\u0dd4 \u0d9a\u0dd2\u0dbb\u0dd3\u0db8\u0da7 \u0d85\u0daf\u0dcf\u0dc5 \u0daf\u0dd2\u0db1 \u0dc0\u0d9a\u0dc0\u0dcf\u0db1\u0dd4 \u0db4\u0dc4\u0dad \u0db4\u0dbb\u0dd2\u0daf\u0dd2 \u0dc0\u0dda.",
+        "quote_verified": true,
+        "bbox": [
+         0.1368,
+         0.1152,
+         0.8751,
+         0.4023
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-4.1-establishments-code-applicability",
+       "kind": "procedural",
+       "title": "Adherence to Establishments Code provisions",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Teacher transfers must adhere to the provisions of Chapter III of the Establishments Code, except where otherwise stated in this policy."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "4.1",
+        "page": 5,
+        "quote": "\u0db8\u0dd9\u0db8 \u0db4\u0dca\u200d\u0dbb\u0dad\u0dd2\u0db4\u0dad\u0dca\u0dad\u0dd2\u0dba\u0dd9\u0dc4\u0dd2 \u0dc0\u0dd9\u0db1\u0dc3\u0dca \u0dc0 \u0dc3\u0db3\u0dc4\u0db1\u0dca \u0d9a\u0dbb \u0d87\u0dad\u0dd2 \u0d85\u0dc0\u0dc3\u0dca\u0dae\u0dcf\u0dc0\u0db1\u0dca\u0dc4\u0dd2 \u0daf\u0dd3 \u0dc4\u0dd0\u0dbb \u0d85\u0db1\u0dd9\u0d9a\u0dd4\u0dad\u0dca \u0dc3\u0dd1\u0db8 \u0d85\u0dc0\u0dc3\u0dca\u0dae\u0dcf\u0dc0\u0d9a \u0daf\u0dd3\u0db8 \u0d9c\u0dd4\u0dbb\u0dd4\u0dc0\u0dbb\u0dd4\u0db1\u0dca\u0d9c\u0dda \u0dc3\u0dca\u0dae\u0dcf\u0db1 \u0db8\u0dcf\u0dbb\u0dd4 \u0dc3\u0db8\u0dca\u0db6\u0db1\u0dca\u0db0\u0dba\u0dd9\u0db1\u0dca \u0d86\u0dba\u0dad\u0db1 \u0dc3\u0d82\u0d9c\u0dca\u200d\u0dbb\u0dc4\u0dba\u0dda 111 \u0db4\u0dbb\u0dd2\u0da0\u0dca\u0da1\u0dda\u0daf\u0dba\u0dda \u0dc0\u0dd2\u0db0\u0dd2\u0dc0\u0dd2\u0db0\u0dcf\u0db1\u0dc0\u0dbd\u0da7 \u0d85\u0db1\u0dd4\u0d9a\u0dd4\u0dbd\u0dc0 \u0d9a\u0da7\u0dba\u0dd4\u0dad\u0dd4 \u0d9a\u0dd2\u0dbb\u0dd3\u0db8 \u0db4\u0dca\u200d\u0dbb\u0dad\u0dd2\u0db4\u0dad\u0dca\u0dad\u0dd2\u0db8\u0dba \u0dc0\u0dc1\u0dba\u0dd9\u0db1\u0dca \u0db4\u0dd2\u0dc5\u0dd2\u0d9c\u0dad \u0dba\u0dd4\u0dad\u0dd4 \u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.1333,
+         0.4464,
+         0.8763,
+         0.4981
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TSI-4.1-national-policy-supremacy",
+       "kind": "procedural",
+       "title": "Supremacy of national teacher transfer policy over provincial policies",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "provincial"
+       },
+       "params": {
+        "summary": "No provision in any teacher transfer policy formulated at the provincial level shall override the national teacher transfer policy."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-si",
+        "circular_no": "2007/20",
+        "language": "si",
+        "clause": "4.1",
+        "page": 5,
+        "quote": "\u0db4\u0dc5\u0dcf\u0dad\u0dca \u0db8\u0da7\u0dca\u0da7\u0db8\u0dd2\u0db1\u0dca \u0db4\u0dca\u200d\u0dbb\u0dcf\u0daf\u0dda\u0dc1\u0dd3\u0dba \u0d85\u0dc0\u0dc1\u0dca\u200d\u0dba\u0dad\u0dcf \u0dc3\u0dd0\u0dbd\u0d9a\u0dd2\u0dbd\u0dca\u0dbd\u0da7 \u0d9c\u0dd9\u0db1 \u0dba\u0db8\u0dca \u0d9c\u0dd4\u0dbb\u0dd4\u0db8\u0dcf\u0dbb\u0dd4 \u0db4\u0dca\u200d\u0dbb\u0dad\u0dd2\u0db4\u0dad\u0dca\u0dad\u0dd2\u0dba\u0d9a\u0dca \u0dc3\u0d9a\u0dc3\u0dca \u0d9a\u0dbb \u0d9c\u0db1\u0dca\u0db1\u0dda \u0db1\u0db8\u0dca \u0d91\u0d9a\u0dd3 \u0db4\u0dca\u200d\u0dbb\u0dad\u0dd2\u0db4\u0dad\u0dca\u0dad\u0dd2\u0dba\u0dda \u0d9a\u0dd2\u0dc3\u0dd2\u0db3\u0dd4 \u0d9a\u0dbb\u0dd4\u0dab\u0d9a\u0dca \u0da2\u0dcf\u0dad\u0dd2\u0d9a \u0d9c\u0dd4\u0dbb\u0dd4\u0db8\u0dcf\u0dbb\u0dd4 \u0db4\u0dca\u200d\u0dbb\u0dad\u0dd2\u0db4\u0dad\u0dca\u0dad\u0dd2\u0dba\u0dda \u0d9a\u0dbb\u0dd4\u0dab\u0dd4 \u0d85\u0db7\u0dd2\u0db6\u0dc0\u0dcf \u0db1\u0ddc\u0dba\u0dcf \u0dba\u0dd4\u0dad\u0dd4 \u0dba.",
+        "quote_verified": true,
+        "bbox": [
+         0.1362,
+         0.5813,
+         0.8769,
+         0.6145
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      }
+     ],
+     "rejected_candidates": []
+    },
+    "ta": {
+     "model": "gemini-3.8-flash",
+     "engine": "gemini",
+     "candidates": 27,
+     "accepted": 27,
+     "rejected": 0,
+     "quote_verified": 27,
+     "with_bbox": 27,
+     "rules": [
+      {
+       "rule_id": "TTA-1.4-policy-principles",
+       "kind": "procedural",
+       "title": "Principles of National Teacher Transfer Policy",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "The transfer policy must prioritize student needs, professional development of teachers, and reduction of regional disparities."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "1.4",
+        "page": 1,
+        "quote": "\u0ba4\u0bc7\u0b9a\u0bc0\u0baf \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf \u0b87\u0b9f\u0bae\u0bbe\u0bb1\u0bcd\u0bb1\u0b95\u0bcd \u0b95\u0bca\u0bb3\u0bcd\u0b95\u0bc8 \u0b95\u0bc0\u0bb4\u0bcd\u0b95\u0bcd \u0b95\u0bc1\u0bb1\u0bbf\u0baa\u0bcd\u0baa\u0bbf\u0b9f\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f\u0bc1\u0bb3\u0bcd\u0bb3 \u0bb5\u0bbf\u0b9f\u0baf\u0b99\u0bcd\u0b95\u0bb3\u0bc8 \u0b85\u0b9f\u0bbf\u0baa\u0bcd\u0baa\u0b9f\u0bc8\u0baf\u0bbe\u0b95\u0b95\u0bcd \u0b95\u0bca\u0ba3\u0bcd\u0b9f\u0ba4\u0bbe\u0b95 \u0b87\u0bb0\u0bc1\u0b95\u0bcd\u0b95 \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd.",
+        "quote_verified": true,
+        "bbox": [
+         0.1505,
+         0.5805,
+         0.9114,
+         0.8945
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-1.5-equitable-resource-distribution",
+       "kind": "procedural",
+       "title": "Equitable Distribution of Human Resources",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "The transfer policy must ensure equitable distribution of teacher service human resources across all regions and schools."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "1.5",
+        "page": 2,
+        "quote": "\u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf \u0b9a\u0bc7\u0bb5\u0bc8\u0baf\u0bbf\u0bb2\u0bc1\u0bb3\u0bcd\u0bb3 \u0bae\u0ba9\u0bbf\u0ba4 \u0bb5\u0bb3\u0b99\u0bcd\u0b95\u0bb3\u0bc8 \u0ba8\u0bbf\u0baf\u0bbe\u0baf\u0bae\u0bbe\u0ba9 \u0bae\u0bc1\u0bb1\u0bc8\u0baf\u0bbf\u0bb2\u0bcd \u0baa\u0b95\u0bbf\u0bb0\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0bb5\u0ba4\u0bbe\u0b95 \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf \u0b87\u0b9f\u0bae\u0bbe\u0bb1\u0bcd\u0bb1\u0b95\u0bcd \u0b95\u0bca\u0bb3\u0bcd\u0b95\u0bc8\u0baf\u0bbf\u0ba9\u0bcd \u0bae\u0bc2\u0bb2\u0bae\u0bcd \u0b89\u0bb1\u0bc1\u0ba4\u0bbf\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4 \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd.",
+        "quote_verified": true,
+        "bbox": [
+         0.1779,
+         0.0858,
+         0.881,
+         0.119
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-1.6-diverse-school-exposure",
+       "kind": "procedural",
+       "title": "Opportunity for Service in Diverse Environments",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Teachers must be given opportunities to serve in various socio-economic and cultural environments to prevent stagnation and develop competencies."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "1.6",
+        "page": 2,
+        "quote": "\u0baa\u0bb2\u0bcd\u0bb5\u0bc7\u0bb1\u0bc1\u0baa\u0b9f\u0bcd\u0b9f \u0baa\u0bbf\u0bb0\u0ba4\u0bc7\u0b9a\u0b99\u0bcd\u0b95\u0bb3\u0bcd \u0baa\u0bb2\u0bcd\u0bb5\u0bc7\u0bb1\u0bc1\u0baa\u0b9f\u0bcd\u0b9f \u0b9a\u0bae\u0bc2\u0b95 \u0baa\u0bca\u0bb0\u0bc1\u0bb3\u0bbe\u0ba4\u0bbe\u0bb0 \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd \u0b95\u0bb2\u0bbe\u0b9a\u0bcd\u0b9a\u0bbe\u0bb0 \u0b9a\u0bc2\u0bb4\u0bb2\u0bcd\u0b95\u0bb3\u0bbf\u0bb2\u0bcd \u0b89\u0bb3\u0bcd\u0bb3 \u0b95\u0bb2\u0bcd\u0bb2\u0bc2\u0bb0\u0bbf\u0b95\u0bb3\u0bbf\u0ba9\u0bcd \u0b9a\u0bc7\u0bb5\u0bc8\u0b95\u0bcd\u0b95\u0bbe\u0ba9 \u0b9a\u0ba8\u0bcd\u0ba4\u0bb0\u0bcd\u0baa\u0bcd\u0baa\u0ba4\u0bcd\u0ba4\u0bc8 \u0bb5\u0bb4\u0b99\u0bcd\u0b95\u0bc1\u0ba4\u0bb1\u0bcd\u0b95\u0bc1\u0bae\u0bcd \u0baa\u0bb2\u0bcd\u0bb5\u0bc7\u0bb1\u0bc1\u0baa\u0b9f\u0bcd\u0b9f \u0b85\u0ba8\u0bc1\u0baa\u0bb5\u0b99\u0bcd\u0b95\u0bb3\u0bc8 \u0baa\u0bc6\u0bb1\u0bcd\u0bb1\u0bc1\u0b95\u0bcd\u0b95\u0bca\u0ba3\u0bcd\u0b9f\u0bc1 \u0ba4\u0bae\u0ba4\u0bc1 \u0b9a\u0bc6\u0baf\u0bb1\u0bcd\u0bb1\u0bbf\u0bb1\u0ba9\u0bc8 \u0bb5\u0bbf\u0bb0\u0bc1\u0ba4\u0bcd\u0ba4\u0bbf\u0b9a\u0bc6\u0baf\u0bcd\u0bb5\u0ba4\u0bb1\u0bcd\u0b95\u0bc1\u0bae\u0bcd \u0b9a\u0b95\u0bb2 \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf\u0bb0\u0bcd\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd \u0b9a\u0ba8\u0bcd\u0ba4\u0bb0\u0bcd\u0baa\u0bcd\u0baa\u0bae\u0bcd \u0bb5\u0bb4\u0b99\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd.",
+        "quote_verified": true,
+        "bbox": [
+         0.1743,
+         0.148,
+         0.8804,
+         0.2081
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-1.7-human-resource-efficiency",
+       "kind": "procedural",
+       "title": "Human Resource Management for Maximum Efficiency",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "The policy must provide opportunities for systematic human resource management based on achieving maximum efficiency."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "1.7",
+        "page": 2,
+        "quote": "\u0b87\u0ba4\u0bcd\u0ba4\u0bc1\u0bb1\u0bc8\u0baf\u0bbf\u0bb2\u0bcd \u0bae\u0ba9\u0bbf\u0ba4\u0bb5\u0bb3\u0ba4\u0bcd\u0ba4\u0bc8 \u0bae\u0bc1\u0bb1\u0bc8\u0baf\u0bbe\u0ba9 \u0bae\u0bc1\u0b95\u0bbe\u0bae\u0bc8\u0ba4\u0bcd\u0ba4\u0bc1\u0bb5\u0ba4\u0bcd\u0ba4\u0bbf\u0ba9\u0bcd \u0b95\u0bc0\u0bb4\u0bcd \u0b89\u0baf\u0bb0\u0bcd\u0ba8\u0bcd\u0ba4\u0baa\u0b9f\u0bcd\u0b9a \u0b9a\u0bc6\u0baf\u0bb1\u0bcd\u0bb1\u0bbf\u0bb1\u0ba9\u0bc8 \u0b85\u0b9f\u0bbf\u0baa\u0bcd\u0baa\u0b9f\u0bc8\u0baf\u0bbe\u0b95\u0b95\u0bcd \u0b95\u0bca\u0ba3\u0bcd\u0b9f\u0bc1 \u0bae\u0bc7\u0bb1\u0bcd\u0b95\u0bca\u0bb3\u0bcd\u0bb5\u0ba4\u0bb1\u0bcd\u0b95\u0bbe\u0b95 \u0b87\u0b95\u0bcd\u0b95\u0bca\u0bb3\u0bcd\u0b95\u0bc8\u0baf\u0bbf\u0ba9\u0bcd \u0bae\u0bc2\u0bb2\u0bae\u0bcd \u0b9a\u0ba8\u0bcd\u0ba4\u0bb0\u0bcd\u0baa\u0bcd\u0baa\u0bae\u0bcd \u0bb5\u0bb4\u0b99\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd.",
+        "quote_verified": true,
+        "bbox": [
+         0.1719,
+         0.2106,
+         0.8798,
+         0.2577
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-1.8-transfer-board-implementation",
+       "kind": "procedural",
+       "title": "Implementation through Teacher Transfer Boards",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "The National Teacher Transfer Policy must be implemented comprehensively and flexibly through the Teacher Transfer Board."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "1.8",
+        "page": 2,
+        "quote": "\u0ba4\u0bc7\u0b9a\u0bbf\u0baf \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf \u0b87\u0b9f\u0bae\u0bbe\u0bb1\u0bcd\u0bb1\u0b95\u0bcd \u0b95\u0bca\u0bb3\u0bcd\u0b95\u0bc8\u0baf\u0bc8 \u0bb5\u0bbf\u0bb0\u0bbf\u0bb5\u0bbe\u0b95 \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd \u0ba8\u0bc6\u0b95\u0bbf\u0bb4\u0bcd\u0bb5\u0bc1\u0ba4\u0bcd \u0ba4\u0ba9\u0bcd\u0bae\u0bc8\u0baf\u0bc1\u0b9f\u0ba9\u0bcd \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf \u0b87\u0b9f\u0bae\u0bbe\u0bb1\u0bcd\u0bb1 \u0b9a\u0baa\u0bc8\u0baf\u0bbf\u0ba9\u0bcd \u0bae\u0bc2\u0bb2\u0bae\u0bcd \u0b85\u0bae\u0bc1\u0bb2\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4 \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd.",
+        "quote_verified": true,
+        "bbox": [
+         0.1267,
+         0.2598,
+         0.8798,
+         0.33
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-2.1-transfer-board-levels",
+       "kind": "procedural",
+       "title": "Establishment of Teacher Transfer Boards at Various Levels",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Teacher Transfer Boards must be established and implemented at zonal, provincial, and line ministry levels."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "2.1",
+        "page": 2,
+        "quote": "\u0bae\u0bc7\u0bb1\u0bcd\u0b95\u0bc2\u0bb1\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f \u0ba8\u0bcb\u0b95\u0bcd\u0b95\u0b99\u0bcd\u0b95\u0bb3\u0bcd \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd \u0b8e\u0ba4\u0bbf\u0bb0\u0bcd\u0baa\u0bbe\u0bb0\u0bcd\u0baa\u0bcd\u0baa\u0bc1\u0b95\u0bb3\u0bc8 \u0ba8\u0bbf\u0bb1\u0bc8\u0bb5\u0bc7\u0bb1\u0bcd\u0bb1\u0bc1\u0bb5\u0ba4\u0bb1\u0bcd\u0b95\u0bbe\u0b95 \u0b95\u0bc0\u0bb4\u0bcd\u0b95\u0bcd \u0b95\u0bc1\u0bb1\u0bbf\u0baa\u0bcd\u0baa\u0bbf\u0b9f\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f \u0bae\u0b9f\u0bcd\u0b9f\u0b99\u0bcd\u0b95\u0bb3\u0bbf\u0bb2\u0bcd \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf \u0b87\u0b9f\u0bae\u0bbe\u0bb1\u0bcd\u0bb1 \u0b9a\u0baa\u0bc8\u0b95\u0bb3\u0bc8 \u0b89\u0bb0\u0bc1\u0bb5\u0bbe\u0b95\u0bcd\u0b95\u0bbf \u0b85\u0bae\u0bc1\u0bb2\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4 \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd.",
+        "quote_verified": true,
+        "bbox": [
+         0.1255,
+         0.3611,
+         0.8822,
+         0.4077
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-2.3-inter-provincial-board",
+       "kind": "procedural",
+       "title": "Board to Determine Inter-Provincial Transfer Quotas",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "A board comprising Provincial PSC Secretaries, Provincial Directors, National Schools Director, and trade union representatives determines inter-provincial teacher transfer numbers."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "2.3",
+        "page": 2,
+        "quote": "\u0b85\u0bb5\u0bcd\u0bb5\u0bb5\u0bcd \u0bae\u0bbe\u0b95\u0bbe\u0ba3\u0b99\u0bcd\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bbf\u0b9f\u0bc8\u0baf\u0bbf\u0bb2\u0bbe\u0ba9 \u0b87\u0b9f\u0bae\u0bbe\u0bb1\u0bcd\u0bb1\u0bae\u0bcd \u0bae\u0bc7\u0bb1\u0bcd\u0b95\u0bca\u0bb3\u0bcd\u0bb3 \u0bae\u0bc1\u0b9f\u0bbf\u0baf\u0bc1\u0bae\u0bbe\u0ba9 \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf \u0b87\u0b9f\u0bae\u0bbe\u0bb1\u0bcd\u0bb1 \u0b8e\u0ba3\u0bcd\u0ba3\u0bbf\u0b95\u0bcd\u0b95\u0bc8 \u0b95\u0bc1\u0bb1\u0bbf\u0ba4\u0bcd\u0ba4\u0bc1 \u0b87\u0ba3\u0b95\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0bbe\u0b9f\u0bcd\u0b9f\u0bc8\u0baa\u0bcd \u0baa\u0bc6\u0bb1\u0bcd\u0bb1\u0bc1\u0b95\u0bcd\u0b95\u0bca\u0bb3\u0bcd\u0bb5\u0ba4\u0bb1\u0bcd\u0b95\u0bbe\u0b95 \u0b95\u0bb2\u0bcd\u0bb5\u0bbf \u0b85\u0bae\u0bc8\u0b9a\u0bcd\u0b9a\u0bbf\u0ba9\u0bcd \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf \u0b9a\u0bc7\u0bb5\u0bc8\u0b95\u0bcd \u0b95\u0bc1\u0bb4\u0bc1\u0bb5\u0bbf\u0ba9\u0bbe\u0bb2\u0bcd \u0ba8\u0bbf\u0bb1\u0bc1\u0bb5\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0bae\u0bcd \u0b95\u0bc0\u0bb4\u0bcd\u0b95\u0bcd \u0b95\u0bc1\u0bb1\u0bbf\u0baa\u0bcd\u0baa\u0bbf\u0b9f\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f \u0baa\u0bbf\u0bb0\u0ba4\u0bbf\u0ba8\u0bbf\u0ba4\u0bbf\u0b95\u0bb3\u0bcd \u0b95\u0bca\u0ba3\u0bcd\u0b9f \u0b9a\u0baa\u0bc8\u0baf\u0bbe\u0b95\u0bc1\u0bae\u0bcd.",
+        "quote_verified": true,
+        "bbox": [
+         0.1225,
+         0.4918,
+         0.8786,
+         0.7154
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-2.4-i-tu-representation",
+       "kind": "procedural",
+       "title": "Transfer Board Trade Union Representation Threshold",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Trade unions must represent at least 15% of officers in the relevant department or service to have representation on the transfer board."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "2.4 (i)",
+        "page": 3,
+        "quote": "\u0b89\u0bb0\u0bbf\u0baf (i) \u0ba4\u0bbf\u0ba3\u0bc8\u0b95\u0bcd\u0b95\u0bb3\u0ba4\u0bcd\u0ba4\u0bbf\u0ba9\u0bcd \u0b89\u0ba4\u0bcd\u0ba4\u0bbf\u0baf\u0bcb\u0b95\u0ba4\u0bcd\u0ba4\u0bb0\u0bcd\u0b95\u0bb3\u0bbf\u0ba9\u0bcd \u0bae\u0bca\u0ba4\u0bcd\u0ba4 \u0b8e\u0ba3\u0bcd\u0ba3\u0bbf\u0b95\u0bcd\u0b95\u0bc8\u0baf\u0bbf\u0bb2\u0bcd 15% \u0b85\u0bb2\u0bcd\u0bb2\u0ba4\u0bc1 \u0b85\u0ba4\u0ba9\u0bc8 \u0bb5\u0bbf\u0b9f \u0b9a\u0bc7\u0bb5\u0bc8\u0baf\u0bbf\u0bb2\u0bc1\u0bb3\u0bcd\u0bb3 \u0bae\u0bca\u0ba4\u0bcd\u0ba4 \u0b85\u0ba4\u0bbf\u0b95\u0bae\u0bbe\u0ba9 \u0b89\u0bb1\u0bc1\u0baa\u0bcd\u0baa\u0bbf\u0ba9\u0bb0\u0bcd\u0b95\u0bb3\u0bcd \u0b95\u0bca\u0ba3\u0bcd\u0b9f \u0bae\u0bc7\u0bb1\u0bcd\u0b95\u0bc2\u0bb1\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f \u0ba4\u0bbf\u0ba3\u0bc8\u0b95\u0bcd\u0b95\u0bb3\u0ba4\u0bcd\u0ba4\u0bbf\u0bb1\u0bcd\u0b95\u0bc1 \u0b85\u0bb2\u0bcd\u0bb2\u0ba4\u0bc1 \u0b9a\u0bc7\u0bb5\u0bc8\u0b95\u0bcd\u0b95\u0bc1\u0bb0\u0bbf\u0baf \u0b85\u0bb5\u0bcd\u0bb5\u0bb5\u0bcd \u0ba4\u0bca\u0bb4\u0bbf\u0bb1\u0bcd\u0b9a\u0b99\u0bcd\u0b95\u0b99\u0bcd\u0b95\u0bb3\u0bcd \u0bae\u0bc2\u0bb2\u0bae\u0bcd",
+        "quote_verified": true,
+        "bbox": [
+         0.2457,
+         0.058,
+         0.9179,
+         0.1366
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-2.4-ii-tu-fulltime-rep",
+       "kind": "procedural",
+       "title": "Transfer Board Trade Union Representation with Full-Time Release",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Transfer board representation includes a representative from trade unions whose officers have been released full-time for trade union activities."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "2.4 (ii)",
+        "page": 3,
+        "quote": "\u0bae\u0bc1\u0bb4\u0bc1\u0bae\u0bc8\u0baf\u0bbe\u0ba9 \u0b95\u0bbe\u0bb2\u0bae\u0bcd \u0ba4\u0bca\u0bb4\u0bbf\u0bb1\u0bcd\u0b9a\u0b99\u0bcd\u0b95 \u0ba8\u0b9f\u0bb5\u0b9f\u0bbf\u0b95\u0bcd\u0b95\u0bc8\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bbe\u0ba9 \u0b89\u0ba4\u0bcd\u0ba4\u0bbf\u0baf\u0bcb\u0b95\u0ba4\u0bcd\u0ba4\u0bb0\u0bcd \u0bb5\u0bbf\u0b9f\u0bc1\u0bb5\u0bbf\u0b95\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f\u0bc1\u0bb3\u0bcd\u0bb3 \u0b85\u0bb5\u0bcd\u0bb5\u0bb5\u0bcd \u0ba4\u0bca\u0bb4\u0bbf\u0bb1\u0bcd\u0b9a\u0b99\u0bcd\u0b95\u0b99\u0bcd\u0b95\u0bb3\u0bbf\u0ba9\u0bcd \u0b85\u0bb2\u0bcd\u0bb2\u0ba4\u0bc1 \u0baa\u0bbf\u0bb0\u0ba4\u0bbf\u0ba8\u0bbf\u0ba4\u0bbf \u0b92\u0bb0\u0bc1\u0bb5\u0bb0\u0bc8\u0baf\u0bc1\u0bae\u0bcd \u0b95\u0bca\u0ba3\u0bcd\u0b9f\u0ba4\u0bbe\u0b95 \u0b87\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd.",
+        "quote_verified": true,
+        "bbox": [
+         0.2106,
+         0.132,
+         0.912,
+         0.198
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-3.1-service-need-reporting",
+       "kind": "procedural",
+       "title": "Reporting of Service-Requirement Transfers to the Board",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Transfers effected urgently on service exigencies must be notified to the Teacher Transfer Board within two weeks."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "3.1",
+        "page": 3,
+        "quote": "\u0ba4\u0bc7\u0bb5\u0bc8\u0baf\u0bbf\u0ba9\u0bcd \u0b85\u0b9f\u0bbf\u0baa\u0bcd\u0baa\u0b9f\u0bc8\u0baf\u0bbf\u0bb2\u0bcd \u0bae\u0bc7\u0bb1\u0bcd\u0b95\u0bca\u0bb3\u0bcd\u0bb3\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0bae\u0bcd \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf\u0bb0\u0bcd\u0b95\u0bb3\u0bbf\u0ba9\u0bcd \u0b87\u0b9f\u0bae\u0bbe\u0bb1\u0bcd\u0bb1\u0bae\u0bcd \u0ba4\u0bca\u0b9f\u0bb0\u0bcd\u0baa\u0bbe\u0b95 \u0b87\u0bb0\u0bc1 \u0bb5\u0bbe\u0bb0\u0ba4\u0bcd\u0ba4\u0bbf\u0bb1\u0bcd\u0b95\u0bc1\u0bb3\u0bcd \u0b85\u0ba4\u0bc1 \u0b95\u0bc1\u0bb1\u0bbf\u0ba4\u0bcd\u0ba4\u0bc1 \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf \u0b87\u0b9f\u0bae\u0bbe\u0bb1\u0bcd\u0bb1 \u0b9a\u0baa\u0bc8\u0b95\u0bcd\u0b95\u0bc1 \u0b85\u0bb1\u0bbf\u0bb5\u0bbf\u0b95\u0bcd\u0b95 \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd.",
+        "quote_verified": true,
+        "bbox": [
+         0.1071,
+         0.33,
+         0.8959,
+         0.8407
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-3.1-appeals-board-composition",
+       "kind": "procedural",
+       "title": "Composition of the Transfer Appeals Board",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Transfer Appeals Board comprises one officer representing the transfer board, two non-transfer-board staff officers appointed by the head of department, and one trade union representative."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "3.1",
+        "page": 3,
+        "quote": "\u0bae\u0bc7\u0ba9\u0bcd\u0bae\u0bc1\u0bb1\u0bc8\u0baf\u0bbf\u0b9f\u0bcd\u0b9f\u0bc1\u0b9a\u0bcd \u0b9a\u0baa\u0bc8\u0baf\u0bbf\u0ba9\u0bcd \u0b89\u0bb3\u0bcd\u0bb3\u0b9f\u0b95\u0bcd\u0b95\u0bae\u0bcd \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8 \u0b9a\u0bae\u0bc2\u0b95\u0ba4\u0bcd\u0ba4\u0bbf\u0bb1\u0bcd\u0b95\u0bc1 \u0bae\u0bc7\u0bb1\u0bcd\u0b95\u0bc2\u0bb1\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f \u0b87\u0b9f\u0bae\u0bbe\u0bb1\u0bcd\u0bb1\u0b9a\u0bcd \u0b9a\u0baa\u0bc8\u0baf\u0bc8 \u0baa\u0bbf\u0bb0\u0ba4\u0bbf\u0ba8\u0bbf\u0ba4\u0bbf\u0ba4\u0bcd\u0ba4\u0bc1\u0bb5\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0bae\u0bcd \u0b92\u0bb0\u0bc1 \u0b89\u0ba4\u0bcd\u0ba4\u0bbf\u0baf\u0bcb\u0b95\u0ba4\u0bcd\u0ba4\u0bb0\u0bc8\u0baf\u0bc1\u0bae\u0bcd, \u0ba4\u0bbf\u0ba3\u0bc8\u0b95\u0bcd\u0b95\u0bb3\u0baa\u0bcd \u0baa\u0bca\u0bb1\u0bc1\u0baa\u0bcd\u0baa\u0bbe\u0bb3\u0bb0\u0bbf\u0ba9\u0bbe\u0bb2\u0bcd \u0baa\u0bc6\u0baf\u0bb0\u0bbf\u0b9f\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0bae\u0bcd \u0b87\u0b9f\u0bae\u0bbe\u0bb1\u0bcd\u0bb1\u0b9a\u0bcd \u0b9a\u0baa\u0bc8\u0baf\u0bc8 \u0baa\u0bbf\u0bb0\u0ba4\u0bbf\u0ba8\u0bbf\u0ba4\u0bbf\u0ba4\u0bcd\u0ba4\u0bc1\u0bb5\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4\u0bbe\u0b95 \u0b87\u0bb0\u0ba3\u0bcd\u0b9f\u0bc1 \u0baa\u0ba4\u0bb5\u0bbf\u0ba8\u0bbf\u0bb2\u0bc8 \u0b89\u0ba4\u0bcd\u0ba4\u0bbf\u0baf\u0bcb\u0b95\u0ba4\u0bcd\u0ba4\u0bb0\u0bcd\u0b95\u0bb3\u0bc8\u0baf\u0bc1\u0bae\u0bcd \u0ba4\u0bca\u0bb4\u0bbf\u0bb1\u0bcd\u0b9a\u0b99\u0bcd\u0b95 \u0baa\u0bbf\u0bb0\u0ba4\u0bbf\u0ba8\u0bbf\u0ba4\u0bbf \u0b92\u0bb0\u0bc1\u0bb5\u0bb0\u0bc8\u0baf\u0bc1\u0bae\u0bcd \u0b89\u0bb3\u0bcd\u0bb3\u0b9f\u0b95\u0bcd\u0b95\u0bbf \u0b87\u0bb0\u0bc1\u0b95\u0bcd\u0b95 \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd.",
+        "quote_verified": true,
+        "bbox": [
+         0.116,
+         0.4258,
+         0.8923,
+         0.6461
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-3.1-school-classification",
+       "kind": "school_classification",
+       "title": "Five-Fold Classification of Schools",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "classes": [
+         "more_popular",
+         "popular",
+         "non_popular",
+         "difficult",
+         "very_difficult"
+        ]
+       },
+       "strength": "hard",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "3.1",
+        "page": 3,
+        "quote": "\u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8\u0b95\u0bb3\u0bcd (i) \u0bae\u0bbf\u0b95\u0b9a\u0bcd \u0b9a\u0bbf\u0bb1\u0ba8\u0bcd\u0ba4 \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8 (ii) \u0b9a\u0bbf\u0bb1\u0ba8\u0bcd\u0ba4 \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8 (iii) \u0bb5\u0bbf\u0bb0\u0bc1\u0baa\u0bcd\u0baa\u0bae\u0bb1\u0bcd\u0bb1 \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8 (iv) \u0b95\u0bb7\u0bcd\u0b9f\u0baa\u0bcd \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8 (v) \u0b85\u0ba4\u0bbf\u0b95\u0bb7\u0bcd\u0b9f\u0baa\u0bcd \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8 \u0b8e\u0ba9 5 \u0bb5\u0b95\u0bc8\u0baf\u0bbf\u0ba9\u0bcd \u0b95\u0bc0\u0bb4\u0bcd \u0bb5\u0b95\u0bc8\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f\u0bc1\u0bb3\u0bcd\u0bb3\u0ba4\u0bbe\u0b95 \u0b95\u0bb0\u0bc1\u0ba4\u0bcd\u0ba4\u0bbf\u0bb1\u0bcd\u0b95\u0bca\u0bb3\u0bcd\u0bb3 \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd.",
+        "quote_verified": true,
+        "bbox": [
+         0.1065,
+         0.4258,
+         0.8792,
+         0.8272
+        ]
+       },
+       "status": "needs_interpretation",
+       "interpretation_note": "Mapped Tamil school classification terms (\u0bae\u0bbf\u0b95\u0b9a\u0bcd \u0b9a\u0bbf\u0bb1\u0ba8\u0bcd\u0ba4 \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8, \u0b9a\u0bbf\u0bb1\u0ba8\u0bcd\u0ba4 \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8, \u0bb5\u0bbf\u0bb0\u0bc1\u0baa\u0bcd\u0baa\u0bae\u0bb1\u0bcd\u0bb1 \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8, \u0b95\u0bb7\u0bcd\u0b9f\u0baa\u0bcd \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8, \u0b85\u0ba4\u0bbf\u0b95\u0bb7\u0bcd\u0b9f\u0baa\u0bcd \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8) to schema classes (more_popular, popular, non_popular, difficult, very_difficult). Compiler dropped params that school_classification does not use: scope, summary, years, zone_overrides.",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-3.2-min-service-principle",
+       "kind": "procedural",
+       "title": "Requirement to Complete Minimum Service at a School",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "All teachers specified must complete the minimum period of service at a school before being eligible for transfer."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "3.2",
+        "page": 4,
+        "quote": "\u0b87\u0bb2\u0b99\u0bcd\u0b95\u0bc8 \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf\u0bb0\u0bcd \u0b9a\u0bc7\u0bb5\u0bc8 \u0baa\u0bbf\u0bb0\u0bae\u0bbe\u0ba3\u0b95\u0bcd \u0b95\u0bc1\u0bb1\u0bbf\u0baa\u0bcd\u0baa\u0bbf\u0bb2\u0bcd \u0b95\u0bc1\u0bb1\u0bbf\u0baa\u0bcd\u0baa\u0bbf\u0b9f\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f\u0bc1\u0bb3\u0bcd\u0bb3\u0bb5\u0bbe\u0bb1\u0bc1 \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf \u0b9a\u0bc7\u0bb5\u0bc8 \u0baa\u0bbf\u0bb0\u0bae\u0bbe\u0ba3\u0b95\u0bcd \u0b95\u0bc1\u0bb1\u0bbf\u0baa\u0bcd\u0baa\u0bbf\u0bb2\u0bcd \u0b89\u0bb3\u0bcd\u0bb3\u0b9f\u0b95\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f\u0bc1\u0bb3\u0bcd\u0bb3 \u0ba8\u0bbf\u0bb2\u0bc8\u0baf\u0bbf\u0baf\u0bb1\u0bcd \u0b95\u0bc1\u0bb4\u0bc1\u0bb5\u0bbf\u0ba9\u0bbe\u0bb2\u0bcd \u0baa\u0bc6\u0baf\u0bb0\u0bbf\u0b9f\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0bae\u0bcd \u0b9a\u0b95\u0bb2 \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf\u0bb0\u0bcd\u0b95\u0bb3\u0bc1\u0bae\u0bcd \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8 \u0b92\u0ba9\u0bcd\u0bb1\u0bbf\u0bb2\u0bcd \u0b95\u0bc1\u0bb1\u0bc8\u0ba8\u0bcd\u0ba4\u0baa\u0b9f\u0bcd\u0b9a \u0b9a\u0bc7\u0bb5\u0bc8\u0b95\u0bcd\u0b95\u0bbe\u0bb2\u0bae\u0bcd \u0b9a\u0bc7\u0bb5\u0bc8\u0baf\u0bbe\u0bb1\u0bcd\u0bb1\u0bbf\u0baf\u0bbf\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd.",
+        "quote_verified": true,
+        "bbox": [
+         0.1344,
+         0.0761,
+         0.8888,
+         0.145
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-3.2-i-min-service-difficult",
+       "kind": "min_service_before_transfer",
+       "title": "Minimum Service in Difficult or Very Difficult Schools",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any",
+        "school_classes": [
+         "difficult",
+         "very_difficult"
+        ]
+       },
+       "params": {
+        "years": 4
+       },
+       "strength": "hard",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "3.2 (i)",
+        "page": 4,
+        "quote": "\u0b85\u0ba4\u0bbf\u0b95\u0bb7\u0bcd\u0b9f \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8 \u0b85\u0bb2\u0bcd\u0bb2\u0ba4\u0bc1 \u0b95\u0bb7\u0bcd\u0b9f \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8 04 \u0bb5\u0bb0\u0bc1\u0b9f\u0b99\u0bcd\u0b95\u0bb3\u0bcd (\u0b95\u0bc1\u0bb1\u0bc8\u0ba8\u0bcd\u0ba4 \u0baa\u0b9f\u0bcd\u0b9a\u0bae\u0bcd)",
+        "quote_verified": true,
+        "bbox": [
+         0.1172,
+         0.1467,
+         0.8798,
+         0.1807
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-3.2-i-max-service-congenial",
+       "kind": "max_service_at_station",
+       "title": "Maximum Service at Congenial School",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any",
+        "school_classes": [
+         "popular"
+        ]
+       },
+       "params": {
+        "years": 8
+       },
+       "strength": "hard",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "3.2 (i)",
+        "page": 4,
+        "quote": "\u0bb5\u0bbf\u0bb0\u0bc1\u0baa\u0bcd\u0baa\u0bae\u0bbe\u0ba9 \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8 08 \u0bb5\u0bb0\u0bc1\u0b9f\u0b99\u0bcd\u0b95\u0bb3\u0bcd (\u0b86\u0b95\u0b95\u0bcd \u0b95\u0bc2\u0b9f\u0bbf\u0baf)",
+        "quote_verified": true,
+        "bbox": [
+         0.6151,
+         0.1803,
+         0.856,
+         0.1971
+        ]
+       },
+       "status": "needs_interpretation",
+       "interpretation_note": "Interpreted '\u0bb5\u0bbf\u0bb0\u0bc1\u0baa\u0bcd\u0baa\u0bae\u0bbe\u0ba9 \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8' as congenial/popular school (\u0b9a\u0bbf\u0bb1\u0ba8\u0bcd\u0ba4 \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8). Compiler dropped params that max_service_at_station does not use: zone_overrides.",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-3.2-i-min-service-congenial",
+       "kind": "min_service_before_transfer",
+       "title": "Minimum Service at Congenial School",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any",
+        "school_classes": [
+         "popular"
+        ]
+       },
+       "params": {
+        "years": 3
+       },
+       "strength": "hard",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "3.2 (i)",
+        "page": 4,
+        "quote": "\u0bb5\u0bbf\u0bb0\u0bc1\u0baa\u0bcd\u0baa\u0bae\u0bbe\u0ba9 \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8 08 \u0bb5\u0bb0\u0bc1\u0b9f\u0b99\u0bcd\u0b95\u0bb3\u0bcd (\u0b86\u0b95\u0b95\u0bcd \u0b95\u0bc2\u0b9f\u0bbf\u0baf) 03 \u0bb5\u0bb0\u0bc1\u0b9f\u0b99\u0bcd\u0b95\u0bb3\u0bcd (\u0b95\u0bc1\u0bb1\u0bc8\u0ba8\u0bcd\u0ba4 \u0baa\u0b9f\u0bcd\u0b9a\u0bae\u0bcd)",
+        "quote_verified": true,
+        "bbox": [
+         0.6145,
+         0.1467,
+         0.8798,
+         0.1971
+        ]
+       },
+       "status": "needs_interpretation",
+       "interpretation_note": "Interpreted '\u0bb5\u0bbf\u0bb0\u0bc1\u0baa\u0bcd\u0baa\u0bae\u0bbe\u0ba9 \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8' as congenial/popular school (\u0b9a\u0bbf\u0bb1\u0ba8\u0bcd\u0ba4 \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8).",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-3.2.ii-max-service-more-popular",
+       "kind": "max_service_at_station",
+       "title": "Maximum service period at more popular schools",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any",
+        "school_classes": [
+         "more_popular"
+        ]
+       },
+       "params": {
+        "years": 6
+       },
+       "strength": "hard",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "3.2 (ii)",
+        "page": 4,
+        "quote": "\u0bae\u0bbf\u0b95 \u0bb5\u0bbf\u0bb0\u0bc1\u0baa\u0bcd\u0baa\u0bae\u0bbe\u0ba9 \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8 06 \u0bb5\u0bb0\u0bc1\u0b9f\u0b99\u0bcd\u0b95\u0bb3\u0bcd (\u0b86\u0b95\u0b95\u0bcd \u0b95\u0bc2\u0b9f\u0bbf\u0baf)",
+        "quote_verified": true,
+        "bbox": [
+         0.0767,
+         0.1967,
+         0.8554,
+         0.224
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-3.3-hardship-incentive",
+       "kind": "procedural",
+       "title": "Monthly incentive allowance for service in difficult and very difficult schools",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any",
+        "school_classes": [
+         "difficult",
+         "very_difficult"
+        ]
+       },
+       "params": {
+        "summary": "Teachers serving beyond the compulsory service period in difficult or very difficult schools are paid monthly allowances of Rs. 1500 and Rs. 2500 respectively."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "3.3",
+        "page": 4,
+        "quote": "\u0b85\u0ba4\u0bbf\u0b95\u0bb7\u0bcd\u0b9f \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8 \u0b92\u0ba9\u0bcd\u0bb1\u0bbf\u0ba9\u0bcd \u0b9a\u0bc7\u0bb5\u0bc8\u0b95\u0bcd\u0b95\u0bbe\u0b95 \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf\u0bb0\u0bcd \u0b92\u0bb0\u0bc1\u0bb5\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bc1 \u0bae\u0bbe\u0ba4\u0bbe\u0ba8\u0bcd\u0ba4\u0bae\u0bcd 2500 \u0b8a\u0b95\u0bcd\u0b95\u0bc1\u0bb5\u0bbf\u0baa\u0bcd\u0baa\u0bc1\u0b95\u0bcd \u0b95\u0bca\u0b9f\u0bc1\u0baa\u0bcd\u0baa\u0ba9\u0bb5\u0bc1\u0bae\u0bcd \u0b95\u0bb7\u0bcd\u0b9f\u0baa\u0bcd \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8 \u0b92\u0ba9\u0bcd\u0bb1\u0bbf\u0ba9\u0bcd \u0b9a\u0bc7\u0bb5\u0bc8\u0b95\u0bcd\u0b95\u0bbe\u0b95 \u0bae\u0bbe\u0ba4\u0bbe\u0ba8\u0bcd\u0ba4\u0bae\u0bcd \u0bb0\u0bc2.1500/- \u0b95\u0bca\u0b9f\u0bc1\u0baa\u0bcd\u0baa\u0ba9\u0bb5\u0bc1\u0bae\u0bcd \u0b9a\u0bc6\u0bb2\u0bc1\u0ba4\u0bcd\u0ba4 \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd",
+        "quote_verified": true,
+        "bbox": [
+         0.1386,
+         0.3628,
+         0.8941,
+         0.5469
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-3.4.ii-no-involuntary-age-55",
+       "kind": "no_involuntary_transfer",
+       "title": "Exemption from involuntary transfer for teachers over 55",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "condition": "age_over"
+       },
+       "strength": "hard",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "3.4 (ii)",
+        "page": 4,
+        "quote": "55 \u0bb5\u0baf\u0ba4\u0bc8 \u0ba4\u0bbe\u0ba3\u0bcd\u0b9f\u0bbf\u0baf\u0bc1\u0bb3\u0bcd\u0bb3 \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf\u0bb0\u0bcd\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bc1 \u0b85\u0bb5\u0bb0\u0bcd\u0b95\u0bb3\u0bbf\u0ba9\u0bcd \u0b95\u0bcb\u0bb0\u0bbf\u0b95\u0bcd\u0b95\u0bc8\u0baf\u0bc8 \u0ba4\u0bb5\u0bbf\u0bb0\u0bcd \u0b87\u0b9f\u0bae\u0bbe\u0bb1\u0bcd\u0bb1\u0b99\u0bcd\u0b95\u0bb3\u0bc8 \u0bae\u0bc7\u0bb1\u0bcd\u0b95\u0bca\u0bb3\u0bcd\u0bb3\u0b95\u0bcd\u0b95\u0bc2\u0b9f\u0bbe\u0ba4\u0bc1.",
+        "quote_verified": true,
+        "bbox": [
+         0.1868,
+         0.5813,
+         0.8977,
+         0.7785
+        ]
+       },
+       "status": "draft",
+       "version": 1,
+       "interpretation_note": "Compiler dropped params that no_involuntary_transfer does not use: points, points_per_year, points_per_year_waited, requires_evidence, school_classes, scope, summary, years, zone_overrides."
+      },
+      {
+       "rule_id": "TTA-3.4.ii-no-involuntary-pregnant",
+       "kind": "no_involuntary_transfer",
+       "title": "Exemption from involuntary transfer for pregnant teachers",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "condition": "pregnant"
+       },
+       "strength": "hard",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "3.4 (ii)",
+        "page": 4,
+        "quote": "\u0b95\u0bb0\u0bcd\u0baa\u0bcd\u0baa\u0bbf\u0ba3\u0bbf\u0ba4\u0bcd \u0ba4\u0bbe\u0baf\u0bcd\u0bae\u0bbe\u0bb0\u0bcd\u0b95\u0bb3\u0bcd \u0ba4\u0bca\u0b9f\u0bb0\u0bcd\u0baa\u0bbe\u0b95 \u0b85\u0bb5\u0bb0\u0bbf\u0ba9\u0bcd \u0bb5\u0bbf\u0bb0\u0bc1\u0baa\u0bcd\u0baa\u0bbf\u0ba9\u0bcd\u0bb1\u0bbf \u0b87\u0b9f\u0bae\u0bbe\u0bb1\u0bcd\u0bb1\u0bae\u0bcd \u0b9a\u0bc6\u0baf\u0bcd\u0baf\u0b95\u0bcd\u0b95\u0bc2\u0b9f\u0bbe\u0ba4\u0bc1.",
+        "quote_verified": true,
+        "bbox": [
+         0.188,
+         0.6389,
+         0.8977,
+         0.8117
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-3.4.v-first-appointment-difficult",
+       "kind": "first_appointment_school_class",
+       "title": "First appointment must be to a difficult or very difficult school",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "school_classes": [
+         "difficult",
+         "very_difficult"
+        ]
+       },
+       "strength": "hard",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "3.4 (v)",
+        "page": 5,
+        "quote": "\u0bae\u0bc1\u0ba4\u0bb2\u0bcd \u0ba8\u0bbf\u0baf\u0bae\u0ba9\u0bae\u0bcd \u0b95\u0bb7\u0bcd\u0b9f, \u0b85\u0ba4\u0bbf\u0b95\u0bb7\u0bcd\u0b9f, \u0bb5\u0b95\u0bc8\u0b95\u0bcd\u0b95\u0bc1\u0bb0\u0bbf\u0baf \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8\u0baf\u0bbf\u0bb2\u0bcd \u0b89\u0bb0\u0bbf\u0baf \u0b95\u0bc1\u0bb1\u0bc8\u0ba8\u0bcd\u0ba4\u0baa\u0b9f\u0bcd\u0b9a \u0b95\u0bbe\u0bb2 \u0b8e\u0bb2\u0bcd\u0bb2\u0bc8\u0baf\u0bbf\u0ba9\u0bcd \u0b95\u0bc0\u0bb4\u0bcd \u0b85\u0bb5\u0bcd\u0bb5\u0bbe\u0bb1\u0bbe\u0ba9 \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8 \u0bb5\u0bb4\u0b99\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bbf\u0baf\u0ba4\u0bc1\u0b9f\u0ba9\u0bcd",
+        "quote_verified": true,
+        "bbox": [
+         0.2183,
+         0.0748,
+         0.9221,
+         0.1181
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-3.4.v-excess-balancing-procedure",
+       "kind": "procedural",
+       "title": "Balancing excess and co-curricular teachers via subject directors committee",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Subject directors committees make recommendations for balancing excess and co-curricular teachers, to be executed by the teacher transfer board."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "3.4 (v)",
+        "page": 5,
+        "quote": "\u0bae\u0bc7\u0bb2\u0ba4\u0bbf\u0b95 \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd \u0baa\u0bbe\u0b9f \u0b87\u0ba3\u0bc8 \u0b9a\u0bc6\u0baf\u0bb1\u0bcd\u0baa\u0bbe\u0b9f\u0bc1\u0b95\u0bb3\u0bcd \u0b95\u0bca\u0ba3\u0bcd\u0b9f \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf\u0bb0\u0bcd \u0b9a\u0bae\u0ba8\u0bbf\u0bb2\u0bc8\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0bae\u0bcd \u0baa\u0ba3\u0bbf\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bbe\u0b95 \u0baa\u0bb0\u0bbf\u0ba8\u0bcd\u0ba4\u0bc1\u0bb0\u0bc8\u0b95\u0bb3\u0bc8\u0baa\u0bcd \u0baa\u0bc6\u0bb1\u0bcd\u0bb1\u0bc1\u0b95\u0bcd\u0b95\u0bca\u0bb3\u0bcd\u0bb3 \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bbf\u0baf\u0ba4\u0bc1\u0b9f\u0ba9\u0bcd \u0b85\u0b9a\u0bcd\u0b9a\u0bae\u0ba8\u0bbf\u0bb2\u0bc8\u0baa\u0bcd \u0baa\u0ba3\u0bbf\u0b95\u0bb3\u0bcd \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf \u0b87\u0b9f\u0bae\u0bbe\u0bb1\u0bcd\u0bb1 \u0b9a\u0baa\u0bc8\u0baf\u0bbf\u0ba9\u0bbe\u0bb2\u0bcd \u0bae\u0bc7\u0bb1\u0bcd\u0b95\u0bca\u0bb3\u0bcd\u0bb3 \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd.",
+        "quote_verified": true,
+        "bbox": [
+         0.1975,
+         0.1307,
+         0.9108,
+         0.4149
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-3.4-vi-appeal-stay",
+       "kind": "procedural",
+       "title": "Teacher remains at current school pending appeal decision",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Transferred teachers who appeal must be allowed to remain at their current school until the appeals board responds, and the appeals board's decision must be issued within one month of the transfer date."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "3.4 (vi)",
+        "page": 5,
+        "quote": "\u0b87\u0b9f\u0bae\u0bbe\u0bb1\u0bcd\u0bb1\u0bae\u0bcd \u0baa\u0bc6\u0bb1\u0bcd\u0bb1 \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf\u0bb0\u0bcd \u0b85\u0bb5\u0bcd\u0bb5\u0bbf\u0b9f\u0bae\u0bbe\u0bb1\u0bcd\u0bb1\u0ba4\u0bcd\u0ba4\u0bbf\u0bb1\u0bcd\u0b95\u0bc1 \u0b8e\u0ba4\u0bbf\u0bb0\u0bbe\u0b95 \u0bae\u0bc1\u0bb1\u0bc8\u0baa\u0bcd\u0baa\u0bbe\u0b9f\u0bc1 \u0b9a\u0bae\u0bb0\u0bcd\u0baa\u0bcd\u0baa\u0bbf\u0ba4\u0bcd\u0ba4 \u0b9a\u0ba8\u0bcd\u0ba4\u0bb0\u0bcd\u0baa\u0bcd\u0baa\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0b85\u0bae\u0bcd\u0bae\u0bc1\u0bb1\u0bc8\u0baa\u0bcd\u0baa\u0bbe\u0b9f\u0bcd\u0b9f\u0bc1\u0b95\u0bcd\u0b95\u0bc1 \u0bae\u0bc1\u0bb1\u0bc8\u0baa\u0bcd\u0baa\u0bbe\u0b9f\u0bcd\u0b9f\u0bc1 \u0b9a\u0baa\u0bc8\u0baf\u0bbf\u0ba9\u0bbe\u0bb2\u0bcd \u0baa\u0ba4\u0bbf\u0bb2\u0bcd \u0b95\u0bbf\u0b9f\u0bc8\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd\u0bb5\u0bb0\u0bc8 \u0ba4\u0bb1\u0bcd\u0baa\u0bca\u0bb4\u0bc1\u0ba4\u0bc1 \u0b9a\u0bc7\u0bb5\u0bc8\u0baf\u0bbe\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd \u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8\u0baf\u0bbf\u0bb2\u0bcd \u0b9a\u0bc7\u0bb5\u0bc8\u0baf\u0bbe\u0bb1\u0bcd\u0bb1 \u0b9a\u0ba8\u0bcd\u0ba4\u0bb0\u0bcd\u0baa\u0bcd\u0baa\u0bae\u0bcd \u0bb5\u0bb4\u0b99\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd. \u0bae\u0bc7\u0ba9\u0bcd\u0bae\u0bc1\u0bb1\u0bc8\u0baf\u0bc0\u0b9f\u0bcd\u0b9f\u0bc1 \u0b9a\u0baa\u0bc8\u0baf\u0bbf\u0ba9\u0bcd \u0ba4\u0bc0\u0bb0\u0bcd\u0bae\u0bbe\u0ba9\u0bae\u0bcd \u0b87\u0b9f\u0bae\u0bbe\u0bb1\u0bcd\u0bb1\u0bae\u0bcd \u0baa\u0bc6\u0bb1\u0bcd\u0bb1 \u0ba4\u0bbf\u0ba9\u0bae\u0bcd \u0ba4\u0bca\u0b9f\u0b95\u0bcd\u0b95\u0bae\u0bcd \u0b92\u0bb0\u0bc1 \u0bae\u0bbe\u0ba4\u0ba4\u0bcd\u0ba4\u0bbf\u0bb1\u0bcd\u0b95\u0bc1\u0bb3\u0bcd \u0b89\u0bb0\u0bbf\u0baf \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bc1 \u0bb5\u0bb4\u0b99\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd.",
+        "quote_verified": true,
+        "bbox": [
+         0.1315,
+         0.4405,
+         0.8965,
+         0.5275
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-3.4-vii-no-excess-creation",
+       "kind": "no_excess_creation",
+       "title": "Prohibition of creating excess teachers through transfers",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {},
+       "strength": "hard",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "3.4 (vii)",
+        "page": 5,
+        "quote": "\u0baa\u0bbe\u0b9f\u0b9a\u0bbe\u0bb2\u0bc8\u0b95\u0bb3\u0bbf\u0bb2\u0bcd \u0ba4\u0bca\u0b9f\u0bb0\u0bcd\u0ba8\u0bcd\u0ba4\u0bc1\u0bae\u0bcd \u0bae\u0bc7\u0bb2\u0ba4\u0bbf\u0b95 \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf \u0b8e\u0ba3\u0bcd\u0ba3\u0bbf\u0b95\u0bcd\u0b95\u0bc8 \u0b8f\u0bb1\u0bcd\u0baa\u0b9f\u0b95\u0bcd\u0b95\u0bc2\u0b9f\u0bbf\u0baf\u0bb5\u0bbe\u0bb1\u0bc1 \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf\u0bb0\u0bcd\u0b95\u0bb3\u0bc8 \u0ba8\u0bbf\u0baf\u0bae\u0bbf\u0b95\u0bcd\u0b95\u0b95\u0bcd\u0b95\u0bc2\u0b9f\u0bbe\u0ba4\u0bc1.",
+        "quote_verified": true,
+        "bbox": [
+         0.1844,
+         0.5431,
+         0.8888,
+         0.5834
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-4-transfer-timeline",
+       "kind": "procedural",
+       "title": "Annual transfer operational period",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Transfer process must start on May 31 and conclude by November 01 each year, taking effect on January 01 of the following year (except for special circumstances in 2.4)."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "4",
+        "page": 5,
+        "quote": "\u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf \u0b87\u0b9f\u0bae\u0bbe\u0bb1\u0bcd\u0bb1 \u0b9a\u0bc6\u0baf\u0bb1\u0bcd\u0baa\u0bbe\u0b9f\u0bc1\u0b95\u0bb3\u0bcd \u0b9a\u0b95\u0bb2 \u0b86\u0ba3\u0bcd\u0b9f\u0bc1\u0b95\u0bb3\u0bbf\u0bb2\u0bc1\u0bae\u0bcd \u0bae\u0bc7 \u0bae\u0bbe\u0ba4\u0bae\u0bcd 31\u0bae\u0bcd \u0ba4\u0bbf\u0b95\u0ba4\u0bbf \u0b86\u0bb0\u0bae\u0bcd\u0baa\u0bbf\u0ba4\u0bcd\u0ba4\u0bc1 \u0ba8\u0bb5\u0bae\u0bcd\u0baa\u0bb0\u0bcd \u0bae\u0bbe\u0ba4\u0bae\u0bcd 01\u0bae\u0bcd \u0ba4\u0bbf\u0b95\u0ba4\u0bbf \u0bae\u0bc1\u0b9f\u0bbf\u0bb5\u0bc1\u0bb1\u0bc1\u0ba4\u0bcd\u0ba4 \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd. (\u0b85\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4 \u0b86\u0ba3\u0bcd\u0b9f\u0bbf\u0ba9\u0bcd \u0b9c\u0ba9\u0bb5\u0bb0\u0bbf 01\u0bae\u0bcd \u0ba4\u0bbf\u0b95\u0ba4\u0bbf \u0ba4\u0bca\u0b9f\u0b95\u0bcd\u0b95\u0bae\u0bcd \u0b85\u0bae\u0bc1\u0bb2\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4 \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd)",
+        "quote_verified": true,
+        "bbox": [
+         0.113,
+         0.6263,
+         0.8828,
+         0.6877
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-4.1-annual-transfer-schedule",
+       "kind": "procedural",
+       "title": "Annual teacher transfer schedule and timeline",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Prescribes calendar stages for the annual teacher transfer cycle (data collection, calling applications, transfer board meetings, recommendations, transfer letters, appeals, and appeal decisions)."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "4.1",
+        "page": 5,
+        "quote": "\u0bb5\u0bb0\u0bc1\u0b9f\u0bbe\u0ba8\u0bcd\u0ba4 \u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf \u0b87\u0b9f\u0bae\u0bbe\u0bb1\u0bcd\u0bb1\u0bae\u0bcd \u0bae\u0bc7\u0bb1\u0bcd\u0b95\u0bca\u0bb3\u0bcd\u0bb3 \u0b89\u0bb0\u0bbf\u0baf \u0b95\u0bbe\u0bb2 \u0b8e\u0bb2\u0bcd\u0bb2\u0bc8 \u0b95\u0bc0\u0bb4\u0bcd\u0b95\u0bcd \u0b95\u0bc1\u0bb1\u0bbf\u0baa\u0bcd\u0baa\u0bbf\u0b9f\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f\u0bb5\u0bbe\u0bb1\u0bc1 \u0b85\u0bae\u0bc8\u0b95\u0bbf\u0ba9\u0bcd\u0bb1\u0ba4\u0bc1.",
+        "quote_verified": true,
+        "bbox": [
+         0.1142,
+         0.7137,
+         0.8763,
+         0.7709
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      },
+      {
+       "rule_id": "TTA-5-compliance-and-provincial-alignment",
+       "kind": "procedural",
+       "title": "Establishments Code compliance and national policy supremacy",
+       "applies_to": {
+        "service": "Sri Lanka Teachers' Service",
+        "school_scope": "any"
+       },
+       "params": {
+        "summary": "Transfer procedures must align with Chapter III of the Establishments Code and provincial transfer policies must not violate this national policy, effective 2008-01-01."
+       },
+       "strength": "informational",
+       "source": {
+        "document": "NTTP-20-2007-ta",
+        "circular_no": "2007/20",
+        "language": "ta",
+        "clause": "5",
+        "page": 6,
+        "quote": "\u0ba4\u0bbe\u0baa\u0ba9 \u0bb5\u0bbf\u0ba4\u0bbf\u0b95\u0bcd\u0b95\u0bcb\u0bb5\u0bc8\u0baf\u0bbf\u0ba9\u0bcd 03\u0bb5\u0ba4\u0bc1 \u0bb5\u0bbe\u0b9a\u0b95\u0ba4\u0bcd\u0ba4\u0bbf\u0ba9\u0bcd \u0b92\u0bb4\u0bc1\u0b99\u0bcd\u0b95\u0bc1 \u0bb5\u0bbf\u0ba4\u0bbf\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bae\u0bc8\u0bb5\u0bbe\u0b95 \u0b9a\u0bc6\u0baf\u0bb1\u0bcd\u0baa\u0b9f \u0b95\u0bca\u0bb3\u0bcd\u0b95\u0bc8 \u0b85\u0b9f\u0bbf\u0baa\u0bcd\u0baa\u0b9f\u0bc8\u0baf\u0bbf\u0bb2\u0bcd \u0baa\u0bbf\u0ba9\u0bcd\u0baa\u0bb1\u0bcd\u0bb1 \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd.",
+        "quote_verified": true,
+        "bbox": [
+         0.0964,
+         0.1358,
+         0.8959,
+         0.1976
+        ]
+       },
+       "status": "draft",
+       "version": 1
+      }
+     ],
+     "rejected_candidates": []
+    }
+   }
   },
   "letters": {
    "eval": "letters",
-   "ai_mode": "stub",
+   "ai_mode": "live",
+   "models_used": {
+    "gemini-3.8-flash": 21,
+    "gemini-3.5-flash": 3
+   },
    "note": "Fixtures are hand-built from synthetic people and real MoE school names; this measures the composer + Auditor pipeline, not language quality. Sinhala/Tamil templates are machine-drafted (needs_native_review). In stub mode back-translation is a pass-through and is not measured.",
    "sources": {
     "fixtures": 8,
     "plan_people": 0,
     "plan_id": null
    },
-   "rephrase": false,
+   "rephrase": true,
    "faithfulness": {
     "letters": 24,
     "passed_audit": 24,
     "rate": 1.0,
     "failure_checks": {},
     "examples": []
+   },
+   "phrasing": {
+    "gemini_kept": 20,
+    "rejected_by_audit": 4,
+    "rejected_checks": {
+     "promise": 8
+    },
+    "rejected_examples": [
+     {
+      "letter": "fixture:kavitha_chain_granted:en",
+      "failures": [
+       {
+        "segment": "closing",
+        "check": "promise",
+        "detail": "outcome promise wording: 'assured'"
+       },
+       {
+        "segment": "closing",
+        "check": "promise",
+        "detail": "outcome promise wording: 'assured'"
+       }
+      ]
+     },
+     {
+      "letter": "fixture:ruled_out_min_service:en",
+      "failures": [
+       {
+        "segment": "closing",
+        "check": "promise",
+        "detail": "outcome promise wording: 'assured'"
+       },
+       {
+        "segment": "closing",
+        "check": "promise",
+        "detail": "outcome promise wording: 'assured'"
+       }
+      ]
+     },
+     {
+      "letter": "fixture:blocked_capacity:en",
+      "failures": [
+       {
+        "segment": "closing",
+        "check": "promise",
+        "detail": "outcome promise wording: 'assured'"
+       },
+       {
+        "segment": "closing",
+        "check": "promise",
+        "detail": "outcome promise wording: 'assured'"
+       }
+      ]
+     },
+     {
+      "letter": "fixture:recruit_placed:en",
+      "failures": [
+       {
+        "segment": "closing",
+        "check": "promise",
+        "detail": "outcome promise wording: 'assured'"
+       },
+       {
+        "segment": "closing",
+        "check": "promise",
+        "detail": "outcome promise wording: 'assured'"
+       }
+      ]
+     }
+    ]
    },
    "auditor_recall": {
     "injected": 180,
@@ -77,64 +2320,64 @@
      }
     }
    },
-   "seconds": 0.05,
-   "generated_at": "2026-12-08T22:31:56+0530"
+   "seconds": 513.17,
+   "generated_at": "2026-12-09T22:59:46+0530"
   },
   "plan": {
    "vacancies": {
     "before": {
-     "mean": 1939.3333,
-     "sd": 60.9945
+     "mean": 1910.4,
+     "sd": 66.991
     },
     "baseline": {
-     "mean": 667,
-     "sd": 15.6205
+     "mean": 645.2,
+     "sd": 31.8779
     },
     "thula": {
-     "mean": 660.6667,
-     "sd": 12.741
+     "mean": 638,
+     "sd": 32.3883
     }
    },
    "critical_vacancies": {
     "before": {
-     "mean": 530.3333,
-     "sd": 49.521
+     "mean": 521.2,
+     "sd": 49.6357
     },
     "baseline": {
-     "mean": 148.3333,
-     "sd": 20.232
+     "mean": 141.6,
+     "sd": 19.1781
     },
     "thula": {
-     "mean": 66,
-     "sd": 22.9129
+     "mean": 60.4,
+     "sd": 19.5397
     }
    },
    "critical_fill_rate": {
     "before": {
-     "mean": 0.8184,
-     "sd": 0.0153
+     "mean": 0.8214,
+     "sd": 0.0157
     },
     "baseline": {
-     "mean": 0.9492,
-     "sd": 0.0069
+     "mean": 0.9514,
+     "sd": 0.0066
     },
     "thula": {
-     "mean": 0.9773,
-     "sd": 0.0081
+     "mean": 0.9793,
+     "sd": 0.0068
     }
    },
    "weighted_shortfall": {
     "before": {
-     "mean": 7496.13,
-     "sd": 291.1738
+     "mean": 7372.358,
+     "sd": 372.2497
     },
     "baseline": {
-     "mean": 2492.2667,
-     "sd": 161.9148
+     "mean": 2405.184,
+     "sd": 176.645
     },
     "thula": {
-     "mean": 1945.72,
-     "sd": 163.9826
+     "mean": 1858.408,
+     "sd": 172.7761
     }
    },
    "granted": {
@@ -143,12 +2386,12 @@
      "sd": 0.0
     },
     "baseline": {
-     "mean": 780.6667,
-     "sd": 16.0416
+     "mean": 797,
+     "sd": 25.4951
     },
     "thula": {
-     "mean": 1188.6667,
-     "sd": 85.0078
+     "mean": 1195.6,
+     "sd": 62.0347
     }
    },
    "released_10plus": {
@@ -157,12 +2400,12 @@
      "sd": 0.0
     },
     "baseline": {
-     "mean": 319,
-     "sd": 20.0
+     "mean": 317.2,
+     "sd": 17.2395
     },
     "thula": {
-     "mean": 368.6667,
-     "sd": 30.6649
+     "mean": 367.8,
+     "sd": 24.2631
     }
    },
    "top3_rate": {
@@ -171,12 +2414,12 @@
      "sd": 0.0
     },
     "baseline": {
-     "mean": 0.3787,
-     "sd": 0.0107
+     "mean": 0.3791,
+     "sd": 0.0096
     },
     "thula": {
-     "mean": 0.5494,
-     "sd": 0.0219
+     "mean": 0.5463,
+     "sd": 0.0144
     }
    },
    "first_choice": {
@@ -185,12 +2428,12 @@
      "sd": 0.0
     },
     "baseline": {
-     "mean": 419.3333,
-     "sd": 19.7569
+     "mean": 420.6,
+     "sd": 14.2934
     },
     "thula": {
-     "mean": 506.6667,
-     "sd": 43.0968
+     "mean": 514.4,
+     "sd": 30.3364
     }
    },
    "mean_commute_km_movers": {
@@ -199,12 +2442,12 @@
      "sd": null
     },
     "baseline": {
-     "mean": 2.6333,
-     "sd": 0.1155
+     "mean": 2.64,
+     "sd": 0.0894
     },
     "thula": {
-     "mean": 3.0333,
-     "sd": 0.0577
+     "mean": 3.04,
+     "sd": 0.0548
     }
    },
    "recruits_placed": {
@@ -213,55 +2456,55 @@
      "sd": 0.0
     },
     "baseline": {
-     "mean": 1257.3333,
-     "sd": 48.2321
+     "mean": 1250,
+     "sd": 46.7814
     },
     "thula": {
-     "mean": 1257.3333,
-     "sd": 48.2321
+     "mean": 1250.4,
+     "sd": 46.6669
     }
    },
    "surplus_teachers": {
     "before": {
-     "mean": 44.6667,
-     "sd": 5.1316
+     "mean": 46.2,
+     "sd": 10.4259
     },
     "baseline": {
-     "mean": 29.6667,
-     "sd": 3.0551
+     "mean": 31,
+     "sd": 6.3246
     },
     "thula": {
-     "mean": 23.3333,
-     "sd": 0.5774
+     "mean": 24.2,
+     "sd": 5.4498
     }
    },
    "medium_gap_si_ta": {
     "before": {
-     "mean": 0.063,
-     "sd": 0.0028
+     "mean": 0.0584,
+     "sd": 0.0075
     },
     "baseline": {
-     "mean": 0.0257,
-     "sd": 0.003
+     "mean": 0.0216,
+     "sd": 0.0059
     },
     "thula": {
-     "mean": 0.0271,
-     "sd": 0.0022
+     "mean": 0.0228,
+     "sd": 0.0061
     }
    }
   },
   "retrieval": {
-   "at": "2026-12-08T17:01:32+00:00",
-   "mode": "stub",
-   "warning": "STUB: hashed bag-of-words vectors, not Gemini Embedding. Not a reportable number.",
-   "embedding_model": "hashed-bow-768",
+   "at": "2026-12-09T16:51:54+00:00",
+   "mode": "live",
+   "warning": null,
+   "embedding_model": "gemini-embedding-2",
    "skipped_needs_native_review": 40,
    "k": 5,
    "questions": 22,
    "hit_rate_at_k": {
     "en": 1.0
    },
-   "mrr": 0.6758,
+   "mrr": 0.9773,
    "rows": [
     {
      "id": "en-01",
@@ -272,25 +2515,25 @@
      ],
      "top": [
       "3.4 (i)",
-      "2.4 (i)",
+      "1.6",
+      "7",
       "3.4 (ii)",
-      "3.4 (vi)",
-      "1.8"
+      "1.3"
      ]
     },
     {
      "id": "en-02",
      "hit": true,
-     "rank": 1,
+     "rank": 2,
      "gold": [
       "3.2"
      ],
      "top": [
-      "3.2",
       "3.3",
-      "3.4 (i)",
-      "2.4 (i)",
-      "1.5"
+      "3.2",
+      "3.4 (iii)",
+      "1.6",
+      "3.4 (i)"
      ]
     },
     {
@@ -302,10 +2545,10 @@
      ],
      "top": [
       "3.2",
-      "3.3",
       "3.4 (iii)",
-      "1.5",
-      "3.4 (vi)"
+      "3.3",
+      "4",
+      "1.6"
      ]
     },
     {
@@ -317,70 +2560,70 @@
      ],
      "top": [
       "3.2",
-      "2.4 (i)",
+      "3.4 (iii)",
       "3.3",
-      "3.4 (vi)",
-      "2.3"
+      "1.6",
+      "3.4 (i)"
      ]
     },
     {
      "id": "en-05",
      "hit": true,
-     "rank": 2,
+     "rank": 1,
      "gold": [
       "3.4 (iii)"
      ],
      "top": [
-      "3.4 (i)",
       "3.4 (iii)",
-      "1.1",
-      "2.2",
-      "1.7"
+      "3.3",
+      "3.2",
+      "1.6",
+      "preamble"
      ]
     },
     {
      "id": "en-06",
      "hit": true,
-     "rank": 2,
+     "rank": 1,
      "gold": [
       "3.4 (ii)"
      ],
      "top": [
-      "2.4 (i)",
       "3.4 (ii)",
+      "2",
       "3.4 (vi)",
       "3.4 (i)",
-      "1.8"
+      "1.1"
      ]
     },
     {
      "id": "en-07",
      "hit": true,
-     "rank": 3,
+     "rank": 1,
      "gold": [
       "3.4 (ii)"
      ],
      "top": [
-      "2.4 (i)",
-      "1.3",
       "3.4 (ii)",
-      "3.4 (iii)",
-      "3.4 (iv)"
+      "2.4 (i)",
+      "3.4",
+      "3",
+      "3.4 (i)"
      ]
     },
     {
      "id": "en-08",
      "hit": true,
-     "rank": 2,
+     "rank": 1,
      "gold": [
       "3.4 (ii)"
      ],
      "top": [
-      "2.4 (i)",
       "3.4 (ii)",
-      "2.3",
-      "preamble",
-      "2.2"
+      "3",
+      "2.4 (i)",
+      "2.4 (iii)",
+      "3.4"
      ]
     },
     {
@@ -393,24 +2636,24 @@
      "top": [
       "2.5",
       "3.4 (vi)",
-      "2.4 (ii)",
-      "3.4 (v)",
-      "2.2"
+      "2.3",
+      "2.2",
+      "3.4 (v)"
      ]
     },
     {
      "id": "en-10",
      "hit": true,
-     "rank": 3,
+     "rank": 1,
      "gold": [
       "3.4 (vi)"
      ],
      "top": [
-      "3.4 (i)",
-      "3.1",
       "3.4 (vi)",
-      "3.2",
-      "2.1"
+      "2.5",
+      "3.4 (v)",
+      "4.1",
+      "2.4 (ii)"
      ]
     },
     {
@@ -422,86 +2665,86 @@
      ],
      "top": [
       "3.4 (vi)",
-      "2.4 (i)",
       "2.5",
-      "3.4 (iii)",
-      "2.4 (ii)"
+      "4.1",
+      "2.4 (ii)",
+      "2"
      ]
     },
     {
      "id": "en-12",
      "hit": true,
-     "rank": 2,
+     "rank": 1,
      "gold": [
       "3.4 (vii)",
       "3.4 (v)"
      ],
      "top": [
-      "3.4 (i)",
       "3.4 (vii)",
       "3.4 (v)",
-      "1.5",
-      "3.2"
+      "2",
+      "3.3",
+      "2.2"
      ]
     },
     {
      "id": "en-13",
      "hit": true,
-     "rank": 5,
+     "rank": 1,
      "gold": [
       "3.4 (vii)"
      ],
      "top": [
-      "3.2",
-      "3.3",
-      "1.5",
-      "2.4 (i)",
-      "3.4 (vii)"
+      "3.4 (vii)",
+      "3.4 (v)",
+      "2",
+      "2.4 (iv)",
+      "3.4 (iii)"
      ]
     },
     {
      "id": "en-14",
      "hit": true,
-     "rank": 2,
+     "rank": 1,
      "gold": [
       "4.1"
      ],
      "top": [
-      "1.1",
       "4.1",
-      "1.5",
-      "2.2",
-      "1.3"
+      "4",
+      "3.4 (vi)",
+      "6",
+      "3.2"
      ]
     },
     {
      "id": "en-15",
      "hit": true,
-     "rank": 2,
+     "rank": 1,
      "gold": [
       "4.1"
      ],
      "top": [
-      "2",
       "4.1",
-      "2.4",
-      "1.5",
-      "3.4 (iv)"
+      "4",
+      "3.4 (vi)",
+      "2.4 (ii)",
+      "preamble"
      ]
     },
     {
      "id": "en-16",
      "hit": true,
-     "rank": 2,
+     "rank": 1,
      "gold": [
       "3.1"
      ],
      "top": [
-      "2.2",
       "3.1",
-      "2.3",
-      "preamble",
-      "2.4 (i)"
+      "3.2",
+      "3.3",
+      "3.4 (iii)",
+      "2.4 (iv)"
      ]
     },
     {
@@ -513,25 +2756,25 @@
      ],
      "top": [
       "3.3",
+      "3.4 (iii)",
       "3.2",
-      "3.1",
       "1.6",
-      "2.4 (iv)"
+      "3.1"
      ]
     },
     {
      "id": "en-18",
      "hit": true,
-     "rank": 2,
+     "rank": 1,
      "gold": [
       "2.1"
      ],
      "top": [
-      "2",
       "2.1",
-      "2.4",
-      "3.4 (iv)",
-      "4.1"
+      "2.2",
+      "2.3",
+      "3.4 (v)",
+      "2"
      ]
     },
     {
@@ -543,10 +2786,10 @@
      ],
      "top": [
       "2.2",
-      "2.3",
-      "2.4 (i)",
-      "preamble",
-      "7"
+      "7",
+      "3.4 (v)",
+      "2.4 (iii)",
+      "2.3"
      ]
     },
     {
@@ -558,43 +2801,363 @@
      ],
      "top": [
       "7",
-      "1",
-      "1.8",
-      "preamble",
-      "1.5"
+      "3.4 (i)",
+      "2.2",
+      "2",
+      "2.4 (iii)"
      ]
     },
     {
      "id": "en-21",
      "hit": true,
-     "rank": 2,
+     "rank": 1,
      "gold": [
       "2.4 (iii)"
      ],
      "top": [
-      "4.1",
       "2.4 (iii)",
-      "3.4 (vii)",
-      "1.3",
-      "1.5"
+      "3.4 (v)",
+      "2.2",
+      "2.4 (ii)",
+      "2.3"
      ]
     },
     {
      "id": "en-22",
      "hit": true,
-     "rank": 2,
+     "rank": 1,
      "gold": [
       "1.1"
      ],
      "top": [
-      "4",
       "1.1",
-      "3.4 (ii)",
-      "1.3",
-      "2.4 (i)"
+      "1.4",
+      "1.5",
+      "3.4 (v)",
+      "2.4 (iv)"
      ]
     }
    ]
+  },
+  "guard_gemini_heldout_guard_v1": {
+   "dataset": "heldout_guard_v1 (SYNTHETIC; not real-world accuracy)",
+   "mode": "gemini",
+   "examples": 80,
+   "date": "2026-12-09",
+   "redaction_recall_any_label": 1.0,
+   "reason_accuracy": 1.0,
+   "per_label": {
+    "NIC": {
+     "recall": 1.0,
+     "precision": 1.0,
+     "gold": 18,
+     "predicted": 18
+    },
+    "PHONE": {
+     "recall": 1.0,
+     "precision": 1.0,
+     "gold": 31,
+     "predicted": 31
+    },
+    "EMAIL": {
+     "recall": 1.0,
+     "precision": 1.0,
+     "gold": 14,
+     "predicted": 14
+    },
+    "NAME": {
+     "recall": 1.0,
+     "precision": 1.0,
+     "gold": 126,
+     "predicted": 126
+    },
+    "ADDRESS": {
+     "recall": 1.0,
+     "precision": 1.0,
+     "gold": 20,
+     "predicted": 20
+    },
+    "MEDICAL": {
+     "recall": 1.0,
+     "precision": 0.9825,
+     "gold": 56,
+     "predicted": 57
+    }
+   },
+   "seconds": 674.25,
+   "answered_by": {
+    "gemini-3.8-flash": 60,
+    "gemini-3.5-flash": 20
+   },
+   "seconds_per_row": {
+    "median": 6.04,
+    "max": 56.99
+   },
+   "file": "eval/guard/results/gemini-heldout_guard_v1-2026-12-09.json"
+  },
+  "guard_gemma_heldout_guard_v1": {
+   "dataset": "heldout_guard_v1 (SYNTHETIC; not real-world accuracy)",
+   "mode": "guard",
+   "examples": 80,
+   "date": "2026-12-09",
+   "redaction_recall_any_label": 0.8604,
+   "reason_accuracy": 0.9125,
+   "per_label": {
+    "NIC": {
+     "recall": 1.0,
+     "precision": 1.0,
+     "gold": 18,
+     "predicted": 18
+    },
+    "PHONE": {
+     "recall": 1.0,
+     "precision": 1.0,
+     "gold": 31,
+     "predicted": 31
+    },
+    "EMAIL": {
+     "recall": 1.0,
+     "precision": 1.0,
+     "gold": 14,
+     "predicted": 14
+    },
+    "NAME": {
+     "recall": 0.7381,
+     "precision": 0.9894,
+     "gold": 126,
+     "predicted": 94
+    },
+    "ADDRESS": {
+     "recall": 0.85,
+     "precision": 0.8947,
+     "gold": 20,
+     "predicted": 19
+    },
+    "MEDICAL": {
+     "recall": 0.9821,
+     "precision": 0.7971,
+     "gold": 56,
+     "predicted": 69
+    }
+   },
+   "seconds": 1912.75,
+   "answered_by": {
+    "gemma4:e4b": 80
+   },
+   "seconds_per_row": {
+    "median": 23.25,
+    "max": 38.0
+   },
+   "file": "eval/guard/results/guard-heldout_guard_v1-2026-12-09.json"
+  },
+  "guard_rules_heldout_guard_v1": {
+   "dataset": "heldout_guard_v1 (SYNTHETIC; not real-world accuracy)",
+   "mode": "rules",
+   "examples": 80,
+   "date": "2026-12-09",
+   "redaction_recall_any_label": 0.2755,
+   "reason_accuracy": 0.8125,
+   "per_label": {
+    "NIC": {
+     "recall": 1.0,
+     "precision": 1.0,
+     "gold": 18,
+     "predicted": 18
+    },
+    "PHONE": {
+     "recall": 1.0,
+     "precision": 1.0,
+     "gold": 31,
+     "predicted": 31
+    },
+    "EMAIL": {
+     "recall": 1.0,
+     "precision": 1.0,
+     "gold": 14,
+     "predicted": 14
+    },
+    "NAME": {
+     "recall": 0.0317,
+     "precision": 1.0,
+     "gold": 126,
+     "predicted": 4
+    },
+    "ADDRESS": {
+     "recall": 0.3,
+     "precision": 1.0,
+     "gold": 20,
+     "predicted": 6
+    },
+    "MEDICAL": {
+     "recall": 0.0,
+     "precision": null,
+     "gold": 56,
+     "predicted": 0
+    }
+   },
+   "seconds": 0.0,
+   "answered_by": {
+    "rules": 80
+   },
+   "seconds_per_row": {
+    "median": 0.0,
+    "max": 0.0
+   },
+   "file": "eval/guard/results/rules-heldout_guard_v1-2026-12-09.json"
+  },
+  "guard_rules_synthetic_guard_v1": {
+   "dataset": "synthetic_guard_v1 (SYNTHETIC, templated; not real-world accuracy)",
+   "mode": "rules",
+   "examples": 200,
+   "date": "2026-12-09",
+   "redaction_recall_any_label": 1.0,
+   "reason_accuracy": 1.0,
+   "per_label": {
+    "NIC": {
+     "recall": 1.0,
+     "precision": 1.0,
+     "gold": 250,
+     "predicted": 250
+    },
+    "PHONE": {
+     "recall": 1.0,
+     "precision": 1.0,
+     "gold": 250,
+     "predicted": 250
+    },
+    "NAME": {
+     "recall": 1.0,
+     "precision": 1.0,
+     "gold": 250,
+     "predicted": 250
+    },
+    "ADDRESS": {
+     "recall": 1.0,
+     "precision": 1.0,
+     "gold": 50,
+     "predicted": 50
+    },
+    "MEDICAL": {
+     "recall": 1.0,
+     "precision": 1.0,
+     "gold": 50,
+     "predicted": 50
+    }
+   },
+   "seconds": 0.01,
+   "file": "eval/guard/results/rules-synthetic_guard_v1-2026-12-09.json"
+  },
+  "intake": {
+   "dataset": "synthetic intake requests v1 (60, real MoE school names, SYNTHETIC people)",
+   "ai_live": true,
+   "date": "2026-12-09",
+   "f1_preferred_schools": 0.9589,
+   "acc_reason": 1.0,
+   "acc_years": 1.0,
+   "field_f1_mean": 0.9863,
+   "school_misses": [
+    {
+     "id": "req-002",
+     "gold": [
+      "S5434",
+      "S5500",
+      "S5180"
+     ],
+     "got": [
+      "S5434",
+      "S5500"
+     ],
+     "unresolved": [
+      3
+     ]
+    },
+    {
+     "id": "req-022",
+     "gold": [
+      "S5222",
+      "S5424",
+      "S5531"
+     ],
+     "got": [
+      "S5222",
+      "S5424",
+      "S5170"
+     ],
+     "unresolved": []
+    },
+    {
+     "id": "req-028",
+     "gold": [
+      "S5152",
+      "S5109",
+      "S5395"
+     ],
+     "got": [
+      "S5152",
+      "S5395"
+     ],
+     "unresolved": [
+      2
+     ]
+    },
+    {
+     "id": "req-046",
+     "gold": [
+      "S5455"
+     ],
+     "got": [],
+     "unresolved": [
+      1
+     ]
+    },
+    {
+     "id": "req-048",
+     "gold": [
+      "S5045",
+      "S5309",
+      "S5386"
+     ],
+     "got": [
+      "S5045",
+      "S5309"
+     ],
+     "unresolved": [
+      3
+     ]
+    },
+    {
+     "id": "req-052",
+     "gold": [
+      "S5040",
+      "S5204"
+     ],
+     "got": [
+      "S5040"
+     ],
+     "unresolved": [
+      2
+     ]
+    },
+    {
+     "id": "req-055",
+     "gold": [
+      "S5375",
+      "S5511",
+      "S5358"
+     ],
+     "got": [
+      "S5375",
+      "S5358"
+     ],
+     "unresolved": [
+      2
+     ]
+    }
+   ],
+   "models_used": {
+    "gemini-3.8-flash": 60
+   },
+   "file": "eval/intake/results/live-2026-12-09.json"
   }
  },
  "note": "Targets are in the project doc \u00a78; these are the measured values. Synthetic data is labelled per eval."

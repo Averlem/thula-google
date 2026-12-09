@@ -1,19 +1,199 @@
 {
- "at": "2026-12-08T17:03:51+00:00",
- "mode": "stub",
- "warning": "STUB: the compiler returned gold labels; these numbers test the pipeline, not a model.",
- "model": null,
- "ocr_engine": "fixture",
+ "at": "2026-12-09T18:07:39+00:00",
+ "mode": "live",
+ "warning": null,
+ "model": "gemini-3.8-flash",
+ "models_used": {
+  "gemini-3.8-flash": 5
+ },
+ "ocr_engine": "documentai",
  "circular": "20/2007 (en)",
  "clauses": 37,
- "compiled": 14,
+ "compiled": 36,
  "gold": 14,
- "true_positive": 14,
- "precision": 1.0,
- "recall": 1.0,
- "missed": [],
- "extra": [],
+ "true_positive": 10,
+ "precision": 0.2778,
+ "recall": 0.7143,
+ "missed": [
+  [
+   "hardship_credit",
+   "3.3",
+   [
+    "difficult",
+    "very_difficult"
+   ]
+  ],
+  [
+   "no_involuntary_transfer",
+   "3.4(i)",
+   "age_over",
+   55
+  ],
+  [
+   "reason_priority",
+   "3.4(ii)",
+   [
+    "medical"
+   ]
+  ],
+  [
+   "eligibility_match",
+   "3.4(v)",
+   [
+    "level",
+    "medium",
+    "subject"
+   ]
+  ]
+ ],
+ "extra": [
+  [
+   "procedural",
+   "1.2"
+  ],
+  [
+   "procedural",
+   "1.3"
+  ],
+  [
+   "procedural",
+   "1.4"
+  ],
+  [
+   "procedural",
+   "1.5"
+  ],
+  [
+   "procedural",
+   "1.6"
+  ],
+  [
+   "procedural",
+   "1.7"
+  ],
+  [
+   "procedural",
+   "1.8"
+  ],
+  [
+   "procedural",
+   "2.1"
+  ],
+  [
+   "procedural",
+   "2.2"
+  ],
+  [
+   "procedural",
+   "2.3"
+  ],
+  [
+   "procedural",
+   "2.4(i)"
+  ],
+  [
+   "procedural",
+   "2.4(ii)"
+  ],
+  [
+   "procedural",
+   "2.4(iii)"
+  ],
+  [
+   "procedural",
+   "2.4(iv)"
+  ],
+  [
+   "procedural",
+   "2.5"
+  ],
+  [
+   "procedural",
+   "3.3"
+  ],
+  [
+   "no_involuntary_transfer",
+   "3.4(i)",
+   "age_over",
+   null
+  ],
+  [
+   "procedural",
+   "3.4(ii)"
+  ],
+  [
+   "procedural",
+   "3.4(iv)"
+  ],
+  [
+   "procedural",
+   "3.4(v)"
+  ],
+  [
+   "procedural",
+   "3.4(vi)"
+  ],
+  [
+   "excess_identification_order",
+   "3.4(vii)"
+  ],
+  [
+   "procedural",
+   "4"
+  ],
+  [
+   "procedural",
+   "5"
+  ],
+  [
+   "procedural",
+   "6"
+  ],
+  [
+   "procedural",
+   "7"
+  ]
+ ],
+ "enforceable_rules": {
+  "compiled": 10,
+  "gold": 12,
+  "true_positive": 8,
+  "precision": 0.8,
+  "recall": 0.6667,
+  "missed": [
+   [
+    "hardship_credit",
+    "3.3",
+    [
+     "difficult",
+     "very_difficult"
+    ]
+   ],
+   [
+    "no_involuntary_transfer",
+    "3.4(i)",
+    "age_over",
+    55
+   ],
+   [
+    "reason_priority",
+    "3.4(ii)",
+    [
+     "medical"
+    ]
+   ],
+   [
+    "eligibility_match",
+    "3.4(v)",
+    [
+     "level",
+     "medium",
+     "subject"
+    ]
+   ]
+  ]
+ },
  "citation_verified_rate": 1.0,
- "needs_interpretation": 4,
+ "needs_interpretation": 6,
  "rejected_candidates": 0
 }
