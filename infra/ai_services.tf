@@ -33,8 +33,11 @@ resource "google_discovery_engine_data_store" "circulars" {
 
   document_processing_config {
     default_parsing_config {
+      # OCR. true (not false) on purpose: false is the zero value, the provider drops it and the empty block, and
+      # the store silently falls back to digital parsing (seen 9 Dec 2026). true = OCR every page without a text
+      # layer; all three circular PDFs are pure scans (pdftotext finds no text), so every page is OCR'd.
       ocr_parsing_config {
-        use_native_text = false # the circulars are scans
+        use_native_text = true
       }
     }
   }

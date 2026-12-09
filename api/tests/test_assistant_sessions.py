@@ -65,7 +65,7 @@ def _ask(client, agent, headers, session_id=None):
 def test_new_session_carries_identity_and_entry_assistant(engine):
     client, fake = engine
     r = _ask(client, "sahaya", TEACHER)
-    assert r.status_code == 200 and r.json()["session_id"] == "engine-1" and r.json()["engine"] == "agent_engine"
+    assert r.status_code == 200 and r.json()["session_id"] == "engine-1" and r.json()["runtime"] == "agent_engine"
     create = fake.calls[0]["json"]
     assert create["class_method"] == "async_create_session"
     assert create["input"]["state"] == {"user:role": "teacher", "user:language": "en", "entry_agent": "sahaya",

@@ -172,7 +172,7 @@ async def assistant_query(agent: str, body: AssistantBody, c: Caller = Depends(c
         # Blocking HTTP (session + SSE stream): off the event loop so one long turn does not stall the instance.
         out = await run_in_threadpool(_agent_engine_query, agent, turn, c, session_id)
         await run_in_threadpool(_record_session, out["session_id"], c, agent)
-        return _shape(out) | {"engine": "agent_engine"}
+        return _shape(out) | {"runtime": "agent_engine"}
     session_id = session_id or uuid.uuid4().hex
     await run_in_threadpool(_record_session, session_id, c, agent)
     if not settings().ai_live:
@@ -181,7 +181,7 @@ async def assistant_query(agent: str, body: AssistantBody, c: Caller = Depends(c
                                      teacher_id=c.teacher_id, school_id=c.school_id, language=body.language)
     if out.get("error"):
         raise HTTPException(out.get("status", 400), out.get("detail"))
-    return _shape(out) | {"engine": "in_process"}
+    return _shape(out) | {"runtime": "in_process"}
 
 
 SESSIONS = "assistant_sessions"  # session id -> who opened it, for which assistant (cleared by the nightly reset)
