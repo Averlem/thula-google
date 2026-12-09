@@ -17,7 +17,7 @@ resource "google_storage_bucket_object" "circulars" {
   for_each     = local.circular_files
   bucket       = google_storage_bucket.circulars.name
   name         = "circulars/${each.value}"
-  source       = "${local.repo_root}/data/raw/circulars/${each.value}"
+  source       = "${local.repo_rel}/data/raw/circulars/${each.value}"
   content_type = "application/pdf"
 }
 
@@ -104,7 +104,7 @@ resource "google_model_armor_template" "default" {
 # --------------------------------------------------------------------------- Translation glossary (official terms)
 locals {
   glossary_id   = "thula-terms"
-  glossary_src  = "${local.repo_root}/data/glossary/terms.csv"
+  glossary_src  = "${local.repo_rel}/data/glossary/terms.csv"
   glossary_rows = fileexists(local.glossary_src) ? csvdecode(file(local.glossary_src)) : []
   # Cloud Translation equivalent-term format: header of language codes only.
   glossary_csv = join("\n", concat(["en,si,ta"], [

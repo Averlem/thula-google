@@ -1,7 +1,9 @@
 # Container images, built by Cloud Build from this repo and tagged with a hash of their sources (and build args),
 # so `terraform apply` rebuilds exactly what changed. Requires an authenticated gcloud CLI.
 locals {
-  repo_root  = abspath("${path.module}/..")
+  repo_root = abspath("${path.module}/..")
+  # Relative form for file `source` fields: stable across machines and path spellings (no spurious re-uploads).
+  repo_rel   = "${path.module}/.."
   image_repo = "${local.loc.artifacts}-docker.pkg.dev/${var.project_id}/${google_artifact_registry_repository.thula.repository_id}"
 
   images = {
