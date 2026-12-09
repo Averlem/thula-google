@@ -314,3 +314,35 @@ def test_a_bad_request_is_a_bug_not_an_outage():
 
     with pytest.raises(errors.ClientError):
         _turn(FailingLlm(model="failing", code=400))
+
+
+def test_memory_is_written_once_per_distinct_set_of_facts():
+    """Seen live: the same case facts were stored again on every turn (10 memories after a few turns)."""
+    from google.genai import errors
+
+    stored = {}
+
+    class Ctx:
+        def __init__(self, facts):
+            self.state = {"case_facts": facts, "user:teacher_id": "T1"}
+
+        async def add_memory(self, memories):
+            m = memories[0]
+            if m.id in stored:  # what Memory Bank does with an existing memory id
+                raise errors.ClientError(409, {"error": {"code": 409, "message": "exists", "status": "ALREADY_EXISTS"}})
+            stored[m.id] = m.content.parts[0].text
+
+    for facts in ({"request_status": "none"}, {"request_status": "none"}, {"request_status": "submitted"}):
+        assert asyncio.run(guards.sahaya_remember(Ctx(facts))) is None  # a duplicate never breaks the turn
+    assert sorted(stored.values()) == ["teacher_id=T1; request_status=none", "teacher_id=T1; request_status=submitted"]
+    assert all(k.startswith("cf") and len(k) == 32 for k in stored)
+
+
+def test_a_memory_outage_never_fails_the_answer():
+    class Ctx:
+        state = {"case_facts": {"request_status": "none"}, "user:teacher_id": "T1"}
+
+        async def add_memory(self, memories):
+            raise RuntimeError("memory bank down")
+
+    assert asyncio.run(guards.sahaya_remember(Ctx())) is None

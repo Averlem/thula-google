@@ -164,13 +164,24 @@ async def sahaya_remember(callback_context) -> types.Content | None:
     facts = dict(callback_context.state.get("case_facts") or {})
     facts.setdefault("teacher_id", callback_context.state.get(TEACHER_KEY))
     line = case_fact_text(facts)
-    if not line or line == callback_context.state.get("temp:last_memory_line"):
+    if not line:
         return None
     from google.adk.memory.memory_entry import MemoryEntry
 
+    # The id comes from the content: the same facts again are refused by Memory Bank as a duplicate (seen live: one
+    # memory per turn), while changed facts (e.g. a request now submitted) are a new memory.
+    memory_id = memory_id_for(line)
     try:
-        await callback_context.add_memory(memories=[MemoryEntry(content=types.Content(role="user", parts=[types.Part(text=line)]))])
-        callback_context.state["temp:last_memory_line"] = line
-    except (ValueError, NotImplementedError) as e:
-        log.info("memory not stored: %s", e)
+        await callback_context.add_memory(memories=[MemoryEntry(
+            id=memory_id, content=types.Content(role="user", parts=[types.Part(text=line)]))])
+    except Exception as e:  # noqa: BLE001 - memory is best effort: never fail the teacher's answer over it
+        if getattr(e, "code", None) == 409 or "ALREADY_EXISTS" in str(e):
+            return None
+        log.warning("memory not stored: %s", type(e).__name__)
     return None
+
+
+def memory_id_for(line: str) -> str:
+    import hashlib
+
+    return "cf" + hashlib.sha256(line.encode("utf-8")).hexdigest()[:30]
