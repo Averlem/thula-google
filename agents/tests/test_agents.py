@@ -250,3 +250,15 @@ def test_router_refuses_an_entry_outside_the_role_and_a_session_cannot_switch_as
 def test_pinned_specialists_cannot_hand_back_to_the_orchestrator():
     """Review finding: with a parent, ADK would give each specialist transfer_to_agent('orchestrator')."""
     assert all(a.disallow_transfer_to_parent and a.disallow_transfer_to_peers for a in ORCH.sub_agents)
+
+
+def test_class_methods_json_is_what_adk_deploys():
+    """Terraform declares agents/class_methods.json as spec.class_methods; it must equal what `adk deploy
+    agent_engine` declares for this ADK version (regenerate the file when google-adk is upgraded)."""
+    import json
+    from pathlib import Path
+
+    from google.adk.cli.cli_deploy import _AGENT_ENGINE_CLASS_METHODS
+
+    declared = json.loads((Path(__file__).resolve().parents[1] / "class_methods.json").read_text())
+    assert declared == json.loads(json.dumps(_AGENT_ENGINE_CLASS_METHODS))

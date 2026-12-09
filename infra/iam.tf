@@ -17,6 +17,8 @@ locals {
     ]
     agents = [
       "roles/aiplatform.user", "roles/discoveryengine.viewer", "roles/bigquery.jobUser", "roles/modelarmor.user",
+      # Sessions and Memory Bank in the agents' own engine: since 7 Dec 2026 aiplatform.user no longer covers them.
+      "roles/aiplatform.sessionUser", "roles/aiplatform.memoryUser",
       "roles/logging.logWriter", "roles/cloudtrace.agent", "roles/serviceusage.serviceUsageConsumer",
     ]
     pipeline = [

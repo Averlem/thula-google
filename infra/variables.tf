@@ -67,7 +67,7 @@ variable "agents_entrypoint" {
 variable "agent_engine_min_instances" {
   type        = number
   default     = 0
-  description = "0 scales Agent Engine to zero (cold starts); 1 keeps one instance billed all month."
+  description = "0 scales Agent Engine to zero (a cold start of several seconds on the first turn). 1 keeps one warm; idle minimum instances are not billed while min_instances is in Preview (Dec 2026), but Google says that may change."
 }
 
 variable "demo_personas" {

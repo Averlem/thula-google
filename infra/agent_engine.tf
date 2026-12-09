@@ -10,7 +10,7 @@ locals {
   agents_image = fileexists("${local.repo_root}/agents/Dockerfile")
   agents_env = {
     THULA_MODE        = "cloud"
-    THULA_API_URL     = google_cloud_run_v2_service.api.uri
+    THULA_API_URL     = local.api_url
     THULA_MODEL_FLASH = var.models.flash
     # Gemini is called on its own endpoint (global), not Agent Engine's region (GOOGLE_CLOUD_LOCATION).
     THULA_GEMINI_LOCATION = local.loc.gemini
@@ -34,6 +34,9 @@ resource "google_vertex_ai_reasoning_engine" "agents" {
   spec {
     agent_framework = "google-adk"
     service_account = google_service_account.sa["agents"].email
+    # The methods the container serves (generated from ADK's own deploy list; agents/tests check they match).
+    # Without them the engine's :query / :streamQuery calls fail.
+    class_methods = jsonencode(jsondecode(file("${local.repo_root}/agents/class_methods.json")))
 
     source_code_spec {
       inline_source {

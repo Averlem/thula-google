@@ -30,6 +30,8 @@ locals {
     THULA_UPLOADS_BUCKET       = google_storage_bucket.uploads.name
     THULA_GLOSSARY             = local.glossary_id
     THULA_APPCHECK             = var.app_check_api
+    # The assistants run on Agent Engine; empty when components.agents is off (the API then answers 503).
+    THULA_AGENT_ENGINE = local.agents_on ? google_vertex_ai_reasoning_engine.agents[0].id : ""
   }
 }
 
@@ -108,7 +110,10 @@ resource "google_cloud_run_v2_service_iam_member" "pipeline_invoke_api" {
 locals {
   # Deterministic Cloud Run URL (known before the service exists: Firebase Auth, App Check and Maps need it).
   web_host = "thula-web-${data.google_project.this.number}.${local.loc.run}.run.app"
-  web_url  = "https://${local.web_host}"
+  # Deterministic too. The agents use this one, so the engine does not depend on the API service, which depends
+  # on the engine's id (THULA_AGENT_ENGINE): no cycle.
+  api_url = "https://thula-api-${data.google_project.this.number}.${local.loc.run}.run.app"
+  web_url = "https://${local.web_host}"
 }
 
 resource "google_cloud_run_v2_service" "web" {
