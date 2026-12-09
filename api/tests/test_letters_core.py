@@ -112,3 +112,26 @@ def test_translation_glossary_export(tmp_path):
     p = g.export_translation_glossary(tmp_path / "gl.csv")
     lines = p.read_text("utf-8").splitlines()
     assert lines[0] == "en,si,ta" and len(lines) == len(g.terms()) + 1
+
+
+def test_back_translation_uses_the_configured_glossary(monkeypatch):
+    """THULA_GLOSSARY (set by Terraform) must reach Cloud Translation, so official terms stay fixed."""
+    from thula import config
+    from thula.letters import audit
+
+    seen = {}
+
+    class FakeAI:
+        def translate(self, texts, target, *, source=None, glossary=None):
+            seen["glossary"], seen["source"] = glossary, source
+            return list(texts)
+
+    monkeypatch.setattr(audit, "get_ai", lambda: FakeAI())
+    monkeypatch.setenv("THULA_GLOSSARY", "thula-terms")
+    config.settings.cache_clear()
+    try:
+        audit._back_translation({"language": "si", "segments": [{"key": "s1", "text": "x"}]}, {})
+    finally:
+        monkeypatch.delenv("THULA_GLOSSARY")
+        config.settings.cache_clear()
+    assert seen == {"glossary": "thula-terms", "source": "si"}

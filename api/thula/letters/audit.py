@@ -16,6 +16,7 @@ import re
 from typing import Any, Iterable
 
 from thula.ai import get_ai
+from thula.config import settings
 from thula.letters import glossary as g
 from thula.letters.compose import Letter, _fmt, get_path
 
@@ -139,7 +140,8 @@ def _back_translation(d: dict[str, Any], protected: dict[str, set[str]]) -> dict
         return {"pass": True, "skipped": True, "reason": "source language", "missing": [], "segments": []}
     segs = d["segments"]
     try:
-        back = get_ai().translate([s["text"] for s in segs], "en", source=lang, glossary=None)
+        # The glossary keeps official terms (e.g. "Transfer Board") fixed, so a missing term is a real omission.
+        back = get_ai().translate([s["text"] for s in segs], "en", source=lang, glossary=settings().glossary or None)
     except Exception as e:  # noqa: BLE001 - a failed check blocks release
         return {"pass": False, "error": str(e), "missing": ["<translation failed>"], "segments": []}
     missing, per = [], []

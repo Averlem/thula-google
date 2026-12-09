@@ -43,6 +43,8 @@ class Settings:
     model_armor_location: str = field(default_factory=lambda: _env("THULA_MODEL_ARMOR_LOCATION", "asia-south1"))
     model_armor_template: str = field(default_factory=lambda: _env("THULA_MODEL_ARMOR_TEMPLATE", "thula-default"))
     guard_url: str = field(default_factory=lambda: _env("THULA_GUARD_URL", ""))
+    # Cloud Translation glossary id (Terraform: thula-terms); "" = translate without a glossary
+    glossary: str = field(default_factory=lambda: _env("THULA_GLOSSARY", ""))
     # off | monitor | enforce ("" = off in local mode, monitor in cloud mode); see thula.api.deps
     appcheck: str = field(default_factory=lambda: _env("THULA_APPCHECK", ""))
 

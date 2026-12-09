@@ -119,8 +119,10 @@ class BackTranslateBody(BaseModel):
 def back_translate(body: BackTranslateBody, c: Caller = Depends(caller)) -> dict:
     _require_staff(c)
     from thula.ai import get_ai
+    from thula.config import settings
 
-    return {"language": body.language, "english": get_ai().translate([body.text], "en", source=body.language)[0]}
+    english = get_ai().translate([body.text], "en", source=body.language, glossary=settings().glossary or None)[0]
+    return {"language": body.language, "english": english}
 
 
 @router.get("/{person_id}")
