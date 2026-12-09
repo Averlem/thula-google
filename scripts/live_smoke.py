@@ -525,9 +525,16 @@ def upload_checks(s: Smoke) -> None:
                    f"{time.perf_counter() - t0:.0f}s in the pipeline")
             if s.stub:  # no OCR / speech / model: the canned text cannot match the sample
                 return f"stub pipeline ran end to end ({got})"
-            if reason != EXPECT_REASON or schools[:2] != EXPECT_SCHOOLS:
+            # The product's contract: a school is either resolved, or (when two candidates are close) offered to the
+            # teacher to confirm with the right school first. Never confidently wrong. Speech-to-text spelling varies
+            # between runs ("Vidyasekara Vidyalaya" without "primary" put VIDYAKARA M.V. 1.2 points behind, 9 Dec).
+            offered = {c["candidates"][0]["school_id"] for c in d.get("school_choices") or []
+                       if not c.get("confident") and c.get("candidates")}
+            wrong = [x for x in schools if x not in EXPECT_SCHOOLS]
+            missing = [x for x in EXPECT_SCHOOLS if x not in schools]
+            if reason != EXPECT_REASON or wrong or any(x not in offered for x in missing):
                 raise Fail(f"draft differs from the sample's expected answer: {got}")
-            return got
+            return got + (f"; {', '.join(missing)} offered first for the teacher to confirm" if missing else "")
         return fn
 
     for fname, mime, lang in SAMPLE_CASES:
