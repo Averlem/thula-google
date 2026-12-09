@@ -161,22 +161,39 @@ def sources(resp: dict[str, Any]) -> list[dict[str, Any]]:
     return out
 
 
-def build_context(cited: list[str], resp: dict[str, Any], clauses: dict[str, dict]) -> tuple[str, str]:
+def build_context(cited: list[str], resp: dict[str, Any], clauses: dict[str, dict],
+                  question: str = "") -> tuple[str, str]:
+    """Everything the assistant's tools gave it, and nothing else: the clauses it cited (a section with its
+    sub-clauses: "section 3.4" is answered by 3.4 (i)-(vii)), the search snippets with their title and page, the
+    teacher's own case from my_status, and the question itself (a teacher's own facts, such as their age, are
+    grounded in what they said). The search service's generated summary is left out: it is model text, not a source.
+    """
+    parts, kinds = [], []
     known = [c for c in cited if c in clauses]
-    if known:
-        return "\n\n".join(f"[Circular 20/2007 (NTTP-20-2007-en), clause {c}, page {clauses[c]['page']}] "
-                           f"{clauses[c]['text']}"
-                           for c in known), "cited_clauses"
+    ids = list(dict.fromkeys(k for c in known for k in clauses if k == c or k.startswith(f"{c} (")))
+    if ids:
+        parts += [f"[Circular 20/2007 (NTTP-20-2007-en), clause {c}, page {clauses[c]['page']}] {clauses[c]['text']}"
+                  for c in ids]
+        kinds.append("cited_clauses")
     snips = retrieved_snippets(resp)
     if snips:
-        return "\n\n".join(snips), "retrieved_snippets"
-    return "", "none"
+        parts += snips
+        kinds.append("retrieved_snippets")
+    for tr in resp.get("tool_results") or []:
+        if tr.get("tool") == "my_status" and tr.get("response"):
+            parts.append("[my_status: the teacher's own case] " + json.dumps(tr["response"], ensure_ascii=False)[:2000])
+            kinds.append("my_status")
+    if not parts:
+        return "", "none"
+    if question:
+        parts.insert(0, f"[The teacher's question] {question}")
+    return "\n\n".join(parts), "+".join(kinds)
 
 
 def local_row(item: dict[str, Any], resp: dict[str, Any], clauses: dict[str, dict]) -> dict[str, Any]:
     answer = resp.get("answer") or resp.get("reply") or ""
     cited = cited_clauses(resp)
-    context, source = build_context(cited, resp, clauses)
+    context, source = build_context(cited, resp, clauses, item["question"])
     row = {"id": item["id"], "question": item["question"], "answerable": item["answerable"],
            "gold": item["gold_clauses"], "cited": cited, "answer": answer, "context_source": source,
            "context": context, "sources": sources(resp), "offline": bool(resp.get("offline")),

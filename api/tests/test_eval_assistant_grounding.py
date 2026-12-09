@@ -44,7 +44,7 @@ def test_stub_run_is_labelled_and_never_scores(tmp_path, monkeypatch):
     assert res["request_errors"] == 0 and loc["answerable"] >= 25 and loc["unanswerable"] >= 3
     assert loc["has_citation_rate"] == 1.0 and loc["citations_valid_rate"] == 1.0  # offline path cites real clauses
     rows = {r["id"]: r for r in saved["rows"]}
-    assert rows["ag-01"]["offline"] and rows["ag-01"]["cites_gold"] and rows["ag-01"]["context_source"] == "cited_clauses"
+    assert rows["ag-01"]["offline"] and rows["ag-01"]["cites_gold"] and rows["ag-01"]["context_source"].startswith("cited_clauses")
     assert "03 years" in rows["ag-01"]["context"]  # context is the cited clause text from the circular
 
 
