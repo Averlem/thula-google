@@ -209,3 +209,23 @@ def test_pipeline_service_handles_events(store, monkeypatch):
     assert c.post("/", content=json.dumps(data), headers=h).status_code == 200  # duplicate delivery: skipped
     assert c.post("/", content=b"garbage", headers=h).status_code == 200      # poison: acked + dead-lettered
     assert any(d.get("error") == "BadEvent" for d in store._d["dead_letter"].values())
+
+
+def test_reseed_clears_meta_first_and_keeps_the_district(store, monkeypatch):
+    """The nightly reset timed out halfway on 10 Dec 2026 and left meta in place over a deleted district. Now meta
+    goes first (an interrupted reset reseeds on the next request) and an unchanged district is overwritten, not
+    deleted."""
+    from thula.service import data as data_svc
+
+    data_svc.seed_demo(store)
+    cleared: list[list[str]] = []
+    real = store.clear
+    monkeypatch.setattr(store, "clear", lambda colls: (cleared.append(list(colls)), real(colls)))
+    out = data_svc.seed_demo(store)
+    assert cleared[0][0] == "meta"
+    assert not set(data_svc.CORE_COLLECTIONS) & set(cleared[0])
+    assert "plans" in cleared[0] and "requests" in cleared[0]
+    assert len(store.query("teachers")) == out["teachers"] and store.get("meta", "demo")
+    # custom data (tests, other districts) always replaces everything
+    data_svc.seed_demo(store, seed=7)
+    assert set(data_svc.CORE_COLLECTIONS) <= set(cleared[-1])

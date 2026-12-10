@@ -12,6 +12,8 @@ resource "google_cloud_scheduler_job" "demo_reset" {
       audience              = google_cloud_run_v2_service.api.uri
     }
   }
+  # Longer than the API's 300 s request timeout, so a slow reset is never retried while it is still running.
+  attempt_deadline = "320s"
   retry_config { retry_count = 1 }
   depends_on = [google_project_service.apis]
 }
