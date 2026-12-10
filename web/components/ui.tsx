@@ -52,7 +52,7 @@ export function ErrorBox({ error, onRetry }: { error: unknown; onRetry?: () => v
 
 export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: Array<{ id: T; label: string }>; value: T; onChange: (v: T) => void }) {
   return (
-    <div role="tablist" className="flex flex-wrap gap-1 rounded-full border border-ola-300 bg-white/80 p-1 shadow-sm">
+    <div role="tablist" className="flex gap-1 overflow-x-auto rounded-full border border-ola-300 bg-white/80 p-1 shadow-sm">
       {tabs.map((tb) => (
         <button
           key={tb.id}

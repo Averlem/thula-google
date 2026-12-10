@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useAuth } from "@/lib/auth";
 import { FIREBASE_ENABLED } from "@/lib/config";
 import { LANGS, useI18n } from "@/lib/i18n";
 import type { DictKey } from "@/lib/i18n/en";
 import type { Role } from "@/lib/types";
-import { LiyapathBand, ThulaMark } from "./lanka";
+import { LiyapathBand, ThulaLogo, ThulaMark } from "./lanka";
 
 const NAV: Array<{ href: string; key: DictKey; roles: Role[] }> = [
   { href: "/teacher/", key: "view_teacher", roles: ["teacher", "admin"] },
@@ -27,8 +27,6 @@ export function Banner() {
   );
 }
 
-const SHORT: Record<string, string> = { si: "සිං", ta: "தமி", en: "EN" };
-
 /** Segmented language switch with a sliding gold pill. */
 function LangSwitch() {
   const { t, lang, setLang } = useI18n();
@@ -45,37 +43,46 @@ function LangSwitch() {
           key={l.code}
           role="radio"
           aria-checked={lang === l.code}
-          title={l.label}
           lang={l.code}
           onClick={() => setLang(l.code)}
-          className={`relative z-10 min-w-11 rounded-full px-2.5 py-1 font-semibold transition-colors ${lang === l.code ? "text-ola-50" : "text-kumkum-800 hover:text-kumkum-600"}`}
+          className={`relative z-10 min-h-9 rounded-full px-3 py-1 font-medium transition-colors ${lang === l.code ? "text-ola-50" : "text-kumkum-800 hover:text-kumkum-600"}`}
         >
-          {SHORT[l.code] ?? l.label}
+          {l.label}
         </button>
       ))}
     </div>
   );
 }
 
+function useScrolled(threshold = 12): boolean {
+  const [s, setS] = useState(false);
+  useEffect(() => {
+    const on = () => setS(window.scrollY > threshold);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, [threshold]);
+  return s;
+}
+
 export function Shell({ children }: { children: ReactNode }) {
   const { t } = useI18n();
   const auth = useAuth();
   const path = usePathname();
+  const scrolled = useScrolled();
   return (
     <>
       <Banner />
-      <header className="sticky top-0 z-40 border-b border-ola-300/70 bg-ola-50/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-2.5">
-          <Link href="/" className="group flex items-center gap-2.5">
-            <ThulaMark size={40} className="transition-transform duration-500 group-hover:rotate-[15deg]" />
-            <span className="leading-tight">
-              <span className="block font-display text-xl font-extrabold text-kumkum-800">
-                {t("app_name")} <span className="text-kamatha-500">· තුලා</span>
-              </span>
-              <span className="hidden text-[11px] text-slate-500 sm:block">{t("tagline")}</span>
-            </span>
+      <header
+        className={`sticky top-0 z-40 border-b bg-ola-50/90 backdrop-blur-md transition-[box-shadow,border-color] duration-300 ${
+          scrolled ? "border-ola-300 shadow-[0_6px_20px_-12px_rgb(74_22_22/0.35)]" : "border-transparent"
+        }`}
+      >
+        <div className={`mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-4 transition-[padding] duration-300 ${scrolled ? "py-1.5" : "py-3"}`}>
+          <Link href="/" aria-label={t("app_name")} className="group rounded-lg">
+            <ThulaLogo size={scrolled ? 36 : 44} sub={t("tagline")} className="transition-all duration-300" />
           </Link>
-          <nav className="flex flex-1 flex-wrap justify-center gap-1 text-sm" aria-label="Views">
+          <nav className="order-last flex basis-full flex-wrap gap-1 text-sm md:order-none md:flex-1 md:basis-auto md:justify-center" aria-label="Views">
             {NAV.filter((n) => n.roles.includes(auth.role)).map((n) => {
               const active = path?.startsWith(n.href);
               return (
@@ -90,6 +97,7 @@ export function Shell({ children }: { children: ReactNode }) {
               );
             })}
           </nav>
+          <span className="flex-1 md:hidden" />
           <LangSwitch />
           <SessionMenu />
         </div>
@@ -98,9 +106,8 @@ export function Shell({ children }: { children: ReactNode }) {
       <footer className="mt-10">
         <LiyapathBand tone="maroon" className="opacity-70" />
         <div className="bg-kumkum-900 text-ola-200">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 py-6 text-xs">
-            <ThulaMark size={32} />
-            <span className="font-display text-base text-kamatha-200">තුලා · துலா · Thula</span>
+          <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <ThulaLogo size={34} light />
             <span className="flex-1">
               {t("ai_proposes")} · {FIREBASE_ENABLED ? "" : `${t("demo_mode")} · `}AI Kasthiram 2026
             </span>

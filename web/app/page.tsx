@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState, type ComponentType, type SVGProps } from "react";
+import { useEffect, useRef, type ComponentType, type SVGProps } from "react";
 import {
   IconBoard,
   IconCircular,
@@ -26,13 +26,6 @@ const VIEWS: Array<{ href: string; key: DictKey; desc: DictKey; Icon: Icon; tint
   { href: "/board/", key: "view_board", desc: "view_board_d", Icon: IconBoard, tint: "from-kumkum-100 to-white text-kumkum-700" },
   { href: "/ministry/", key: "view_ministry", desc: "view_ministry_d", Icon: IconMinistry, tint: "from-ola-200 to-white text-kumkum-800" },
   { href: "/public/", key: "view_public", desc: "view_public_d", Icon: IconPublic, tint: "from-leaf-100 to-white text-leaf-700" },
-];
-
-// "Fair" in all three languages, cycled in the hero whatever the UI language is.
-const FAIR = [
-  { text: "සාධාරණයි", lang: "si" },
-  { text: "நியாயமானது", lang: "ta" },
-  { text: "Fair.", lang: "en" },
 ];
 
 export default function Home() {
@@ -73,52 +66,89 @@ export default function Home() {
   );
 }
 
+/**
+ * Scroll progress of an element through the viewport (0 at rest, 1 once it has scrolled away), written
+ * straight to a CSS variable so scrolling never re-renders React. With reduced motion it stays at 0 and
+ * --tilt is set to 0, so nothing moves and the balance simply stands level.
+ */
+function useScrollVar(ref: React.RefObject<HTMLElement | null>, name = "--p") {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.style.setProperty("--tilt", "0");
+      return;
+    }
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)));
+      el.style.setProperty(name, p.toFixed(3));
+    };
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => {
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", on);
+      cancelAnimationFrame(raf);
+    };
+  }, [ref, name]);
+}
+
 function Hero() {
   const { t } = useI18n();
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const id = window.setInterval(() => setI((x) => (x + 1) % FAIR.length), 2600);
-    return () => window.clearInterval(id);
-  }, []);
-  const word = FAIR[i];
+  const ref = useRef<HTMLElement>(null);
+  useScrollVar(ref);
   return (
-    <section className="relative isolate overflow-hidden rounded-[2rem] bg-[radial-gradient(120%_120%_at_80%_10%,#93322a_0%,#5f1c1b_45%,#2b0b0b_100%)] text-ola-50 shadow-[0_30px_60px_-30px_rgb(43_11_11/0.7)]">
+    <section
+      ref={ref}
+      style={{ ["--p" as string]: 0 }}
+      className="relative isolate overflow-hidden rounded-[2rem] bg-[radial-gradient(120%_120%_at_80%_10%,#93322a_0%,#5f1c1b_45%,#2b0b0b_100%)] text-ola-50 shadow-[0_30px_60px_-30px_rgb(43_11_11/0.7)]"
+    >
       <LiyapathBand tone="gold" drift className="opacity-90" />
+      {/* the rosette turns as the page scrolls */}
       <Rosette
-        size={560}
-        className="pointer-events-none absolute -top-24 -right-40 -z-10 text-kamatha-400/25 sm:-right-24 lg:-right-10"
-        style={{ animation: "var(--animate-spin-slow)" }}
+        size={600}
+        className="pointer-events-none absolute -top-28 -right-56 -z-10 text-kamatha-400/20 sm:-right-32 lg:-right-16"
+        style={{ transform: "rotate(calc(var(--p) * 140deg))" }}
       />
-      <div className="grid items-center gap-8 px-6 py-10 sm:px-10 lg:grid-cols-[1.4fr_1fr] lg:py-14">
-        <div className="page-enter">
-          <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-kamatha-400/40 bg-kamatha-400/10 px-3 py-1 text-xs font-semibold tracking-wide text-kamatha-200">
-            <span className="size-1.5 animate-pulse rounded-full bg-kamatha-300" />
-            {t("hero_kicker")}
-          </p>
-          <h1 className="font-display text-5xl leading-[1.05] font-extrabold sm:text-6xl">
-            <span className="text-kamatha-300">තුලා</span> <span className="text-ola-200/60">·</span> துலா <span className="text-ola-200/60">·</span> Thula
-          </h1>
-          <div className="mt-3 h-14 overflow-hidden font-display text-4xl font-bold text-lotus-300 sm:text-5xl" aria-live="off">
-            <span key={i} lang={word.lang} className="inline-block" style={{ animation: "word-in 2.6s ease-in-out both" }}>
-              {word.text}
-            </span>
+      <div className="grid items-center gap-6 px-6 py-10 sm:px-10 lg:grid-cols-[1.35fr_1fr] lg:py-16">
+        <div style={{ transform: "translateY(calc(var(--p) * 70px))", opacity: "calc(1 - var(--p) * 1.1)" }}>
+          <div className="page-enter">
+            <h1 className="max-w-[16ch] font-display text-4xl leading-[1.08] font-extrabold text-balance sm:text-5xl lg:text-[3.4rem]">{t("hero_title")}</h1>
+            <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-ola-100">{t("home_intro")}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/teacher/" className="btn-gold min-h-11 text-base">
+                <IconTeacher width={20} height={20} /> {t("hero_cta_teacher")}
+              </Link>
+              <Link
+                href="/public/"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ola-100/40 px-5 py-2.5 text-base font-semibold text-ola-50 transition hover:border-ola-100/70 hover:bg-white/10"
+              >
+                <IconPublic width={20} height={20} /> {t("hero_cta_public")}
+              </Link>
+            </div>
+            <p className="mt-7 flex items-center gap-2 text-sm text-kamatha-200">
+              <IconBoard width={18} height={18} /> {t("ai_proposes")}
+            </p>
           </div>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-ola-100/90 sm:text-lg">{t("home_intro")}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/teacher/" className="btn-gold">
-              <IconTeacher width={18} height={18} /> {t("hero_cta_teacher")}
-            </Link>
-            <Link href="/public/" className="inline-flex items-center gap-2 rounded-full border border-ola-100/30 px-5 py-2.5 text-sm font-semibold text-ola-50 transition hover:bg-white/10">
-              <IconPublic width={18} height={18} /> {t("hero_cta_public")}
-            </Link>
-          </div>
-          <p className="mt-6 flex items-center gap-2 text-sm text-kamatha-200/90">
-            <IconBoard width={16} height={16} /> {t("ai_proposes")}
-          </p>
         </div>
-        <div className="relative mx-auto hidden aspect-square w-full max-w-sm place-items-center lg:grid">
-          <div className="absolute inset-6 rounded-full bg-kamatha-400/10 blur-2xl" />
-          <ThulaMark size={260} animated className="relative drop-shadow-[0_20px_30px_rgb(0_0_0/0.45)]" />
+        {/* the balance starts tipped and comes level as you scroll: the plan being weighed, then settled */}
+        <div
+          className="relative mx-auto grid w-40 place-items-center sm:w-56 lg:w-full lg:max-w-sm"
+          style={{ transform: "translateY(calc(var(--p) * -40px)) scale(calc(1 - var(--p) * 0.12))" }}
+        >
+          <div className="absolute inset-[12%] rounded-full bg-kamatha-400/15 blur-3xl" />
+          <ThulaMark
+            size={320}
+            className="relative h-auto w-full drop-shadow-[0_24px_30px_rgb(0_0_0/0.45)]"
+            beamStyle={{ transform: "rotate(calc(-8deg * var(--tilt, 1) * max(0, 1 - var(--p) * 2.5)))", transition: "transform 120ms linear" }}
+          />
         </div>
       </div>
       <LiyapathBand tone="gold" className="rotate-180 opacity-90" />
@@ -138,13 +168,9 @@ function HowItWorks() {
       <h2 id="how-h" className="mb-5 flex items-center gap-2 font-display text-2xl font-bold text-kumkum-900">
         <LotusBud size={22} /> {t("how_title")}
       </h2>
-      {/* the dotted thread that ties the three steps, drawn on load */}
-      <svg aria-hidden className="pointer-events-none absolute top-[4.6rem] left-0 hidden h-10 w-full md:block" viewBox="0 0 1000 40" preserveAspectRatio="none">
-        <path d="M160 20 C 300 -10, 360 50, 500 20 S 700 -10, 840 20" pathLength={1} className="draw-path" fill="none" stroke="#e3a11b" strokeWidth="2" />
-      </svg>
       <ol className="stagger relative grid gap-4 md:grid-cols-3">
         {steps.map(({ Icon, title, body }, n) => (
-          <li key={title} className="card relative flex flex-col items-center text-center">
+          <li key={title} className="card relative flex flex-col items-center bg-white text-center">
             <span className="relative mb-3 grid size-16 place-items-center rounded-full bg-kumkum-700 text-kamatha-200 ring-4 ring-kamatha-300/40">
               <Icon width={30} height={30} />
               <span className="absolute -top-1 -right-1 grid size-6 place-items-center rounded-full bg-kamatha-400 text-xs font-bold text-kumkum-950">{n + 1}</span>

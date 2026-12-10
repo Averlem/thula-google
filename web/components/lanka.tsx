@@ -7,38 +7,67 @@ type Svg = SVGProps<SVGSVGElement>;
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 
-/** Thula's mark: a balance rising from a lotus, inside a roundel ringed with gold beads. */
-export function ThulaMark({ size = 36, animated = false, ...p }: Svg & { size?: number; animated?: boolean }) {
+/**
+ * Thula's mark. A balance stands inside a Kandyan-style arch: a school sits in one pan and a teacher in
+ * the other, and the stand rises from a lotus. It says what Thula does: weigh each teacher against each
+ * school, fairly. `beamStyle` lets a parent tilt the beam (the hero ties it to scroll); `animated` sways it.
+ */
+export function ThulaMark({
+  size = 40,
+  animated = false,
+  beamStyle,
+  ...p
+}: Svg & { size?: number; animated?: boolean; beamStyle?: CSSProperties }) {
+  const beam: CSSProperties = {
+    transformBox: "view-box",
+    transformOrigin: "60px 44px",
+    ...(animated ? { animation: "sway 5s ease-in-out infinite" } : {}),
+    ...beamStyle,
+  };
   return (
-    <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden {...p}>
+    <svg viewBox="0 0 120 120" width={size} height={size} aria-hidden {...p}>
       <defs>
-        <radialGradient id="tm-bg" cx="50%" cy="35%" r="70%">
+        <linearGradient id="tm-arch" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#93322a" />
           <stop offset="1" stopColor="#4a1616" />
-        </radialGradient>
+        </linearGradient>
       </defs>
-      <circle cx="32" cy="32" r="31" fill="url(#tm-bg)" />
-      <circle cx="32" cy="32" r="27.5" fill="none" stroke="#e3a11b" strokeWidth="1" opacity=".8" />
-      {range(24).map((i) => (
-        <circle key={i} cx="32" cy="2.9" r="1" fill="#ebbd52" transform={`rotate(${i * 15} 32 32)`} />
-      ))}
-      {/* lotus base */}
-      <g fill="#e3a11b">
-        <path d="M32 50c-3-3-3-7 0-10 3 3 3 7 0 10z" />
-        <path d="M32 50c-5 0-9-3-10-7 5-1 9 2 10 7z" opacity=".85" />
-        <path d="M32 50c5 0 9-3 10-7-5-1-9 2-10 7z" opacity=".85" />
+      {/* arch */}
+      <path d="M14 114V60C14 34 34 16 60 8c26 8 46 26 46 52v54z" fill="url(#tm-arch)" />
+      <path d="M22 114V61C22 40 38 25 60 18c22 7 38 22 38 43v53" fill="none" stroke="#e3a11b" strokeWidth="2" />
+      <path d="M60 2c-4 4-4 8 0 10 4-2 4-6 0-10z" fill="#e3a11b" />
+      {/* stand on a lotus */}
+      <path d="M60 44v52" stroke="#f9ecc8" strokeWidth="4" strokeLinecap="round" />
+      <path d="M60 104c-5-4-5-10 0-15 5 5 5 11 0 15z" fill="#e3a11b" />
+      <path d="M60 104c-8 0-14-5-16-11 8-1 14 4 16 11zM60 104c8 0 14-5 16-11-8-1-14 4-16 11z" fill="#ebbd52" />
+      <path d="M38 107h44" stroke="#e3a11b" strokeWidth="2.5" strokeLinecap="round" />
+      {/* beam with a school in one pan and a teacher in the other */}
+      <g style={beam}>
+        <path d="M34 44h52" stroke="#f9ecc8" strokeWidth="4" strokeLinecap="round" />
+        <path d="M38 45l-7 19M38 45l7 19M82 45l-7 19M82 45l7 19" stroke="#f9ecc8" strokeWidth="1.5" />
+        <path d="M28.5 64a9.5 4.5 0 0 0 19 0zM72.5 64a9.5 4.5 0 0 0 19 0z" fill="#f9ecc8" />
+        <path d="M32.5 63.5v-6.5l5.5-4.2 5.5 4.2v6.5z" fill="#e3a11b" />
+        <path d="M36.8 63.5v-3.4h2.4v3.4" fill="#4a1616" />
+        <circle cx="82" cy="53.2" r="3.2" fill="#e3a11b" />
+        <path d="M76.3 63.5c0-4.6 2.6-7 5.7-7s5.7 2.4 5.7 7z" fill="#e3a11b" />
       </g>
-      {/* stem and beam */}
-      <g stroke="#f9ecc8" strokeWidth="2.2" strokeLinecap="round" fill="none">
-        <path d="M32 41V17" />
-        <g style={animated ? { transformOrigin: "32px 18px", animation: "sway 4s ease-in-out infinite" } : undefined}>
-          <path d="M17 19.5h30" />
-          <path d="M19 20l-4 10M19 20l4 10M45 20l-4 10M45 20l4 10" strokeWidth="1.2" />
-          <path d="M13.5 30a5.5 3 0 0 0 11 0z M39.5 30a5.5 3 0 0 0 11 0z" fill="#f9ecc8" strokeWidth="1" />
-        </g>
-      </g>
-      <circle cx="32" cy="15" r="2.6" fill="#e3a11b" />
+      <circle cx="60" cy="44" r="4.5" fill="#e3a11b" stroke="#4a1616" strokeWidth="1.5" />
     </svg>
+  );
+}
+
+/** Logo lock-up: the mark and the name, with an optional line under it. */
+export function ThulaLogo({ size = 40, sub, className = "", light = false }: { size?: number; sub?: string; className?: string; light?: boolean }) {
+  return (
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+      <ThulaMark size={size} />
+      <span className="leading-none">
+        <span className={`block font-display font-extrabold tracking-tight ${light ? "text-ola-50" : "text-kumkum-800"}`} style={{ fontSize: size * 0.62 }}>
+          Thula
+        </span>
+        {sub && <span className={`mt-1 hidden text-xs sm:block ${light ? "text-ola-200" : "text-slate-600"}`}>{sub}</span>}
+      </span>
+    </span>
   );
 }
 
