@@ -141,6 +141,16 @@ def _loose(text: str) -> str:
     return re.sub(r"[\W_]+", "", text.casefold())
 
 
+def _in_back_translation(tok: str, text_en: str, flat: str) -> bool:
+    """A protected token appears in the back-translation. A number must appear as a whole number ("14" is not found
+    in "114"); thousands separators and decimal points may differ. Other tokens are compared loosely (_loose)."""
+    if re.search(r"\d", tok) and re.fullmatch(r"[\d.,\s]+", tok.strip()):
+        num = re.sub(r"\D", "", tok)
+        digits = re.sub(r"(?<=\d)[,.\s](?=\d)", "", text_en)
+        return re.search(rf"(?<!\d){num}(?!\d)", digits) is not None
+    return _loose(tok) in flat
+
+
 def _back_translation(d: dict[str, Any], protected: dict[str, set[str]]) -> dict[str, Any]:
     lang = d["language"]
     if lang == "en":
@@ -154,7 +164,7 @@ def _back_translation(d: dict[str, Any], protected: dict[str, set[str]]) -> dict
     missing, per = [], []
     for s, en in zip(segs, back):
         flat = _loose(en)
-        miss = sorted(tok for tok in protected.get(s["key"], set()) if _loose(tok) not in flat)
+        miss = sorted(tok for tok in protected.get(s["key"], set()) if not _in_back_translation(tok, en, flat))
         per.append({"segment": s["key"], "pass": not miss, "missing": miss, "text_en": en})
         missing += [f"{s['key']}:{m}" for m in miss]
     return {"pass": not missing, "missing": missing, "segments": per}

@@ -174,10 +174,16 @@ class Note(BaseModel):
 def confirm_request(teacher_id: str, body: Note, p: Principal = Depends(require("principal", "board"))) -> dict:
     st = get_store()
     r = st.get("requests", teacher_id)
-    if not r:
+    # Only a teacher's own request is confirmed here. An intake draft (requests/draft-<job>) is confirmed by the
+    # teacher, field by field, through /intake/jobs/{id}/confirm; an officer confirming it would submit fields the
+    # teacher never checked.
+    if not r or r.get("status") == "awaiting_teacher_confirmation" or r.get("teacher_id", teacher_id) != teacher_id:
         raise HTTPException(404, "no request for this teacher")
     inst = data_svc.load_instance(st)
-    if p.role == "principal" and not inst.teacher_by_id[teacher_id].post_id.startswith(f"{p.school_id}|"):
+    teacher = inst.teacher_by_id.get(teacher_id)
+    if teacher is None:
+        raise HTTPException(404, "no such teacher")
+    if p.role == "principal" and not teacher.post_id.startswith(f"{p.school_id}|"):
         raise HTTPException(403, "not your school")
     st.put("requests", teacher_id, {"status": "confirmed", "confirmed_by": p.actor, "confirmed_at": now_iso(),
                                     "confirm_note": body.note}, merge=True)

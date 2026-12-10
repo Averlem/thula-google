@@ -20,7 +20,10 @@ CIRCULARS = REPO / "data" / "circulars"
 MIN_SCORE = 0.5  # at least half the snippet's words are in the clause
 NEAR_BEST = 0.85  # other clauses this close to the best are returned too (a snippet can straddle two clauses)
 
-_WORD = re.compile(r"\w+", re.UNICODE)
+# Sinhala and Tamil vowel signs are combining marks, which \w does not match: \w+ split their words into letters
+# and fragments (Sinhala text never matched a clause; Tamil fragments matched unrelated clauses). The ranges and the
+# zero-width joiner (Sinhala conjuncts) keep each word whole.
+_WORD = re.compile(r"[\w\u0D80-\u0DFF\u0B80-\u0BFF\u200c\u200d]+", re.UNICODE)
 _TAGS = re.compile(r"<[^>]+>")
 _STOP = frozenset("""a an and are as at be been by for from has have in is it its may of on or should the this to
 was were which will with who whom shall that than not any all such per""".split())
