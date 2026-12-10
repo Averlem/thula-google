@@ -117,8 +117,9 @@ invoker: only the pipeline and agents service accounts (and the project's owners
   `needs_native_review`.
 - Circular 20/2007 has no distance rule; distance limits exist only as policy-lab scenarios.
 - Results on synthetic teachers show how the method behaves; they are not a claim about real districts.
-- Two measured targets are missed (`eval/README.md`, live, 9 Dec 2026): assistant grounding 0.78 against 0.90, and
-  the Gemma privacy guard's redaction recall 0.86 against 0.98 (names 0.74; health details 0.98).
+- Two measured targets are missed (`eval/README.md`, live, 10 Dec 2026): assistant grounding 0.79 against 0.90
+  (answers cite the right clause 96% of the time), and the Gemma privacy guard's redaction recall 0.94 against 0.98
+  (names 0.91; health details 0.96).
 - It is not fast. Measured on the deployment: an assistant turn 10–26 s on Agent Engine; the privacy guard about
   23 s per text on CPU; a photo or voice upload 50–130 s from upload to draft request. Gemini 3.8 Flash is at
   times congested (median 67 s one evening); calls then go to Gemini 3.5 Flash, and evaluations record which

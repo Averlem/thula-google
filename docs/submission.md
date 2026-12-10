@@ -68,7 +68,7 @@ Gemma 4 on Cloud Run, inside our project: redacts personal data from requests be
 Gemini Embedding: clause retrieval and school-name matching.
 Model Armor screens chat and request text.
 Vertex AI Gen AI evaluation service: grounding of Sahaya's answers.
-Measured: retrieval top-5 100% (22 questions); request field F1 0.986 (60); enforceable rules P 0.80 / R 0.67; letters 24/24 pass the auditor; grounding 0.78 and Gemma redaction recall 0.86, both below our targets and reported.
+Measured live: retrieval top-5 100% (22 questions); request field F1 0.97 (60); enforceable rules P 0.83 / R 0.83; letters 24/24 pass the auditor; Sahaya cites the right clause 96%, grounding 0.79 (24 of 28 scored); Gemma redaction recall 0.94. Grounding and redaction are below our targets (0.90, 0.98) and reported.
 ```
 
 ## Architecture (limit 1500)
@@ -97,9 +97,9 @@ We found no Sri Lankan system that does this. Swapping the rulebook places other
 ## What works today (limit 1000)
 
 ```text
-Deployed on Google Cloud and working end to end on Nuwara Eliya (real MoE 2024 schools, synthetic teachers): rule drafting from the 2007 circular (en/si/ta) with quote checks, run by the compiler API; officer approval; placement with chains and baseline comparison; why-not and appeal simulation; letters in si/ta/en with auditor and read-aloud; photo and voice-note requests through OCR, speech-to-text and the Gemma guard; Sahaya with cited answers on Agent Engine; policy lab; Ask Thula; Terraform deploy. Live voice with Sahaya. A live smoke test passes every role's checks.
+Deployed on Google Cloud and working end to end on Nuwara Eliya (real MoE 2024 schools, synthetic teachers): rule drafting from the 2007 circular (en/si/ta) with quote checks, run by the compiler API; officer approval; placement with chains and baseline comparison; why-not and appeal simulation; letters in si/ta/en with auditor and read-aloud; photo and voice-note requests through OCR, speech-to-text and the Gemma guard; Sahaya with cited answers on Agent Engine; policy lab; Ask Thula; Terraform deploy. Live voice with Sahaya. Live smoke test: 65/65 checks; access check 24/24.
 Not real or not done: teacher data is synthetic; no Ministry portal integration; the app is private (no public link); Sinhala and Tamil interface text awaits native review; distances are straight-line.
-Below target: Sahaya grounding 0.78 (target 0.90); Gemma redaction recall 0.86 (target 0.98).
+Below target: Sahaya grounding 0.79 (target 0.90); Gemma redaction recall 0.94 (target 0.98).
 ```
 
 ## Risks and safeguards (limit 1000)
