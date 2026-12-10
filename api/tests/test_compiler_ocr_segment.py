@@ -132,3 +132,13 @@ def test_prose_columns_stray_marks_and_tables_are_left_alone():
     assert [ln["text"] for ln in join_split_rows(stray)][:3] == [ln["text"] for ln in stray[:3]]
     table = [_ln("Reason", .1, .5, .2, .51, kind="table_row"), _ln("Periods", .6, .5, .7, .51, kind="table_row")]
     assert join_split_rows(table) == table
+
+
+def test_ocr_marker_requires_half_overlap_and_a_non_table_neighbour():
+    from thula.compiler.ocr import join_split_rows
+
+    lines = [_ln("ii", .05, .10, .08, .12),
+             _ln("Table cell", .10, .10, .80, .12, kind="table_row"),
+             _ln("Next paragraph", .10, .115, .80, .135),
+             {"text": "Line without geometry", "bbox": None}]
+    assert join_split_rows(lines) == lines
