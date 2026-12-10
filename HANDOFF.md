@@ -1,12 +1,12 @@
 # Thula: team handoff (written 10 Dec 2026, 00:20 Colombo; results and fixes updated 10 Dec, evening)
 
-For Nethum and Navodhya, and for the AI coding agent each of you uses (Claude Code or Codex). It describes the whole
+For Nethum and Navodhya. It describes the whole
 system, everything built and deployed between the evening of 8 Dec and the early hours of 10 Dec, every decision
 and its reason, the measured results, and what is still open. Read it once completely before changing anything.
 
 **Deadline:** Thursday 10 Dec 2026, 23:59 Colombo. Internal freeze 14:00, submit by 22:00.
 **Plan from here:** you two review everything and change what needs changing. After that, a final
-verification pass with Claude happens before Stage 8 (submission material) is finished and submitted.
+verification pass happens before Stage 8 (submission material) is finished and submitted.
 
 ---
 
@@ -27,8 +27,8 @@ These were agreed during the build. They are not suggestions.
    Jan 2027). Never commit anyone's personal email address or the billing account id.
 4. **Nothing public.** No `allUsers`, no public buckets, no public links. The web app is behind Identity-Aware Proxy.
    Judges get **no** accounts: the demo video shows the secure sign-in and IAM instead.
-5. **No co-author lines in commits.** No `Co-Authored-By:` trailers or similar. Claude Code and Codex may add them
-   by default: switch that off, or remove them before committing.
+5. **No co-author lines in commits.** No `Co-Authored-By:` trailers or similar; check commit messages before
+   pushing.
 6. **Free Trial credit (about USD 300) must last through Stage 8.** Everything scales to zero; keep it that way. No
    GPUs, no `min_instances` above 0, no long-running jobs. Every live evaluation run and every guard image rebuild
    costs money (see section 7.4). Check the billing page before and after anything big.
@@ -221,7 +221,7 @@ Stage numbers below are the ones used during the build. Commit hashes are on `ma
 
 - `docs/security.md` (layers, who can reach what, service account roles, known limits), `scripts/access-check.sh`
   (live checks: anonymous access denied, no `allUsers`, IAP on, buckets locked, no SA keys, no self sign-up),
-  LICENSE (Apache-2.0, "Team Averlem"), `docs/demo-security-scene.md`, wording fixes (`220c1b8`).
+  LICENSE (Team Averlem proprietary licence; it replaced Apache-2.0 on 10 Dec), `docs/demo-security-scene.md`, wording fixes (`220c1b8`).
 - The first live smoke test found two access holes, both fixed: `/compiler/jobs` let intake jobs be read by id; the
   why-not endpoint was not scoped to the caller (`a5497b0`, `d18d79c`).
 
@@ -611,7 +611,7 @@ reviewed by Navodhya on 10 Dec). Each goes through the deployed
 | No user research claims | The team did no surveys or interviews; spec §9 research brackets are removed or reworded, never invented. Evidence = automated tests + live evaluations |
 | Administrative Service scale demo | A small synthetic version (`docs/scale-demo.md`, `data/rulebooks/slas-demo.json`): 6 hand-written illustrative rules, 59 synthetic officers, same schema and solver |
 | Sinhala/Tamil circulars | Run through Document AI for real (not hand-typed) |
-| AI Studio / Antigravity README section | Only after the team confirms real use (a prompt prototyped in AI Studio, one real change via Antigravity, with evidence). Not written yet |
+| README tools section | Lists only tools the team confirms it really used, with evidence |
 | Cloud only, mind credits | No local models; keep credit for Stage 8 |
 | No co-author lines; push only when agreed | |
 
@@ -659,8 +659,8 @@ Nethum (M1–M5) and Navodhya (N1–N7) merged PRs #1–#6; then the J tasks and
   `docs/architecture.png`, README sections for the architecture and the AI tools used.
 - **Re-measured live:** see section 8.
 
-Unit tests (10 Dec, evening): about 1,250 tests across API (1009), agents (184) and web (39), written by parallel
-Claude and Codex agents and verified. Three bugs they found were fixed and deployed (officers could confirm a
+Unit tests (10 Dec, evening): about 1,250 tests across API (1009), agents (184) and web (39), all verified
+(how they were written: README, "AI tools used to build it"). Three bugs they found were fixed and deployed (officers could confirm a
 teacher's unconfirmed intake draft; back-translation matched "14" inside "114"; Sinhala/Tamil words were split into
 letters when matching search results to clauses) and checked live. 12 API and 3 web tests remain strict xfail with a
 "BUG:" reason: verified minor defects, listed by `pytest -rx`, left for after the hackathon.
@@ -696,31 +696,7 @@ review; Sinhala/Tamil compilation not re-measured after the OCR fix; guard and g
 
 ---
 
-## 13. For your AI coding agent (paste this as its first instruction)
-
-```
-You are working on Thula (repo root). Before any change, read HANDOFF.md fully, then README.md, infra/README.md,
-eval/README.md and docs/security.md. Hard rules:
-- All Google Cloud resources are created/changed only through Terraform in infra/ (or infra/bootstrap/). Never create
-  cloud resources with gcloud or the console. Scripted steps run from Terraform (terraform_data + scripts/).
-- Never make anything public (no allUsers, no public buckets). Never commit *.tfvars, .env, keys or emails.
-- Only synthetic people in data, tests and prompts. Real MoE school names are fine.
-- Every number you write in docs must come from a run you did or an existing result file; say how it was measured.
-  Never quote stub results. Never change a gold/test set to fit a result. Never put test-set content in prompts.
-- No Co-Authored-By or other co-author trailers in commits.
-- Do not run models locally (no Ollama/Gemma on this machine); use the deployed services.
-- Spend as little cloud credit as possible: no min instances, no GPUs, no repeated evaluation runs without reason.
-- Do not run `terraform apply` unless the human tells you to; images build from the local working tree.
-- Before saying something works: run `make test`, the agents tests
-  (cd agents && THULA_PROJECT=p1 GOOGLE_CLOUD_PROJECT=p1 ../.venv/bin/python -m pytest -q tests), web checks and
-  `make validate`; after a deploy also `python3 scripts/live_smoke.py --project thula-averlem` and
-  `bash scripts/access-check.sh thula-averlem`. Report failures with their output.
-- Commit messages: what changed, why, and the evidence. Work on a branch; do not push unless told to.
-```
-
----
-
-## 14. Command cheat sheet
+## 13. Command cheat sheet
 
 ```bash
 make test                                                    # API tests (stub)

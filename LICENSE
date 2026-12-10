@@ -1,201 +1,97 @@
-                                 Apache License
-                           Version 2.0, January 2004
-                        http://www.apache.org/licenses/
+# Team AVERLEM PROPRIETARY SOFTWARE LICENCE
+## Competition and Authorised Team Collaboration
 
-   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+**Copyright © 2026 Team Averlem. All Rights Reserved.**
 
-   1. Definitions.
+This software, including its source code, documentation, designs, architecture, configurations, and associated project materials (collectively, the "Project"), is proprietary and confidential to Averlem, except for third-party components that are subject to their own licences.
 
-      "License" shall mean the terms and conditions for use, reproduction,
-      and distribution as defined by Sections 1 through 9 of this document.
+### 1. Ownership
 
-      "Licensor" shall mean the copyright owner or entity authorized by
-      the copyright owner that is granting the License.
+All rights, title, and interest in the Project remain with their respective copyright owners.
 
-      "Legal Entity" shall mean the union of the acting entity and all
-      other entities that control, are controlled by, or are under common
-      control with that entity. For the purposes of this definition,
-      "control" means (i) the power, direct or indirect, to cause the
-      direction or management of such entity, whether by contract or
-      otherwise, or (ii) ownership of fifty percent (50%) or more of the
-      outstanding shares, or (iii) beneficial ownership of such entity.
+Access to the repository, participation in development, or contribution of code does not automatically transfer ownership of the entire Project to any individual or organisation.
 
-      "You" (or "Your") shall mean an individual or Legal Entity
-      exercising permissions granted by this License.
+No person may claim ownership of the Project as a whole solely through participation in its development or competition activities.
 
-      "Source" form shall mean the preferred form for making modifications,
-      including but not limited to software source code, documentation
-      source, and configuration files.
+### 2. Authorised Use
 
-      "Object" form shall mean any form resulting from mechanical
-      transformation or translation of a Source form, including but
-      not limited to compiled object code, generated documentation,
-      and conversions to other media types.
+Limited permission is granted to individuals specifically authorised by Averlem to access and work on the Project.
 
-      "Work" shall mean the work of authorship, whether in Source or
-      Object form, made available under the License, as indicated by a
-      copyright notice that is included in or attached to the work
-      (an example is provided in the Appendix below).
+Authorised individuals may:
 
-      "Derivative Works" shall mean any work, whether in Source or Object
-      form, that is based on (or derived from) the Work and for which the
-      editorial revisions, annotations, elaborations, or other modifications
-      represent, as a whole, an original work of authorship. For the purposes
-      of this License, Derivative Works shall not include works that remain
-      separable from, or merely link (or bind by name) to the interfaces of,
-      the Work and Derivative Works thereof.
+- View and access the source code.
+- Modify and develop the Project for approved competition activities.
+- Submit commits, branches, pull requests, and technical contributions.
+- Collaborate with other authorised team members.
+- Use the Project for its intended competition-related purposes.
 
-      "Contribution" shall mean any work of authorship, including
-      the original version of the Work and any modifications or additions
-      to that Work or Derivative Works thereof, that is intentionally
-      submitted to Licensor for inclusion in the Work by the copyright owner
-      or by an individual or Legal Entity authorized to submit on behalf of
-      the copyright owner. For the purposes of this definition, "submitted"
-      means any form of electronic, verbal, or written communication sent
-      to the Licensor or its representatives, including but not limited to
-      communication on electronic mailing lists, source code control systems,
-      and issue tracking systems that are managed by, or on behalf of, the
-      Licensor for the purpose of discussing and improving the Work, but
-      excluding communication that is conspicuously marked or otherwise
-      designated in writing by the copyright owner as "Not a Contribution."
+These permissions are limited to the authorised activities and do not constitute a general licence to the public.
 
-      "Contributor" shall mean Licensor and any individual or Legal Entity
-      on behalf of whom a Contribution has been received by Licensor and
-      subsequently incorporated within the Work.
+### 3. Restrictions
 
-   2. Grant of Copyright License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      copyright license to reproduce, prepare Derivative Works of,
-      publicly display, publicly perform, sublicense, and distribute the
-      Work and such Derivative Works in Source or Object form.
+Without prior written permission from the relevant rights holder, no individual or organisation may:
 
-   3. Grant of Patent License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      (except as stated in this section) patent license to make, have made,
-      use, offer to sell, sell, import, and otherwise transfer the Work,
-      where such license applies only to those patent claims licensable
-      by such Contributor that are necessarily infringed by their
-      Contribution(s) alone or by combination of their Contribution(s)
-      with the Work to which such Contribution(s) was submitted. If You
-      institute patent litigation against any entity (including a
-      cross-claim or counterclaim in a lawsuit) alleging that the Work
-      or a Contribution incorporated within the Work constitutes direct
-      or contributory patent infringement, then any patent licenses
-      granted to You under this License for that Work shall terminate
-      as of the date such litigation is filed.
+- Copy, publish, distribute, or redistribute the Project outside authorised activities.
+- Independently reuse or repurpose the Project, or substantial portions of it, in another project.
+- Sell, commercially exploit, sublicense, or otherwise monetise the Project.
+- Share repository access, source code, credentials, or confidential project materials with unauthorised parties.
+- Claim ownership of the entire Project or misrepresent its authorship.
+- Remove or alter copyright, ownership, or proprietary notices.
 
-   4. Redistribution. You may reproduce and distribute copies of the
-      Work or Derivative Works thereof in any medium, with or without
-      modifications, and in Source or Object form, provided that You
-      meet the following conditions:
+### 4. Contributions
 
-      (a) You must give any other recipients of the Work or
-          Derivative Works a copy of this License; and
+Contributors retain any copyright they own in their original contributions unless a separate written agreement provides otherwise.
 
-      (b) You must cause any modified files to carry prominent notices
-          stating that You changed the files; and
+By submitting contributions for inclusion in the Project, contributors agree that Averlem may use, review, modify, integrate, and maintain those contributions for authorised Project activities.
 
-      (c) You must retain, in the Source form of any Derivative Works
-          that You distribute, all copyright, patent, trademark, and
-          attribution notices from the Source form of the Work,
-          excluding those notices that do not pertain to any part of
-          the Derivative Works; and
+Any transfer of intellectual property ownership or broader commercial rights must be established through a separate written agreement.
 
-      (d) If the Work includes a "NOTICE" text file as part of its
-          distribution, then any Derivative Works that You distribute must
-          include a readable copy of the attribution notices contained
-          within such NOTICE file, excluding those notices that do not
-          pertain to any part of the Derivative Works, in at least one
-          of the following places: within a NOTICE text file distributed
-          as part of the Derivative Works; within the Source form or
-          documentation, if provided along with the Derivative Works; or,
-          within a display generated by the Derivative Works, if and
-          wherever such third-party notices normally appear. The contents
-          of the NOTICE file are for informational purposes only and
-          do not modify the License. You may add Your own attribution
-          notices within Derivative Works that You distribute, alongside
-          or as an addendum to the NOTICE text from the Work, provided
-          that such additional attribution notices cannot be construed
-          as modifying the License.
+Contributors must not submit material that they do not have the right to contribute.
 
-      You may add Your own copyright statement to Your modifications and
-      may provide additional or different license terms and conditions
-      for use, reproduction, or distribution of Your modifications, or
-      for any such Derivative Works as a whole, provided Your use,
-      reproduction, and distribution of the Work otherwise complies with
-      the conditions stated in this License.
+### 5. Competition and Team Collaboration
 
-   5. Submission of Contributions. Unless You explicitly state otherwise,
-      any Contribution intentionally submitted for inclusion in the Work
-      by You to the Licensor shall be under the terms and conditions of
-      this License, without any additional terms or conditions.
-      Notwithstanding the above, nothing herein shall supersede or modify
-      the terms of any separate license agreement you may have executed
-      with Licensor regarding such Contributions.
+Authorised access is provided for approved development, collaboration, demonstration, and competition participation.
 
-   6. Trademarks. This License does not grant permission to use the trade
-      names, trademarks, service marks, or product names of the Licensor,
-      except as required for reasonable and customary use in describing the
-      origin of the Work and reproducing the content of the NOTICE file.
+Individuals receiving access must:
 
-   7. Disclaimer of Warranty. Unless required by applicable law or
-      agreed to in writing, Licensor provides the Work (and each
-      Contributor provides its Contributions) on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-      implied, including, without limitation, any warranties or conditions
-      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-      PARTICULAR PURPOSE. You are solely responsible for determining the
-      appropriateness of using or redistributing the Work and assume any
-      risks associated with Your exercise of permissions under this License.
+- Use the Project only within the scope of their authorisation.
+- Respect the ownership and contributions of other team members.
+- Keep non-public project information confidential.
+- Follow repository access, branch management, and contribution procedures.
+- Avoid using the Project or its materials for unauthorised personal or third-party purposes.
 
-   8. Limitation of Liability. In no event and under no legal theory,
-      whether in tort (including negligence), contract, or otherwise,
-      unless required by applicable law (such as deliberate and grossly
-      negligent acts) or agreed to in writing, shall any Contributor be
-      liable to You for damages, including any direct, indirect, special,
-      incidental, or consequential damages of any character arising as a
-      result of this License or out of the use or inability to use the
-      Work (including but not limited to damages for loss of goodwill,
-      work stoppage, computer failure or malfunction, or any and all
-      other commercial damages or losses), even if such Contributor
-      has been advised of the possibility of such damages.
+Any additional requirements imposed by the competition organisers must also be followed.
 
-   9. Accepting Warranty or Additional Liability. While redistributing
-      the Work or Derivative Works thereof, You may choose to offer,
-      and charge a fee for, acceptance of support, warranty, indemnity,
-      or other liability obligations and/or rights consistent with this
-      License. However, in accepting such obligations, You may act only
-      on Your own behalf and on Your sole responsibility, not on behalf
-      of any other Contributor, and only if You agree to indemnify,
-      defend, and hold each Contributor harmless for any liability
-      incurred by, or claims asserted against, such Contributor by reason
-      of your accepting any such warranty or additional liability.
+### 6. Third-Party Components
 
-   END OF TERMS AND CONDITIONS
+The Project may contain third-party libraries, frameworks, datasets, tools, and other materials.
 
-   APPENDIX: How to apply the Apache License to your work.
+Such components remain subject to their respective licences and terms of use. This licence does not override or restrict rights granted by those third-party licences.
 
-      To apply the Apache License to your work, attach the following
-      boilerplate notice, with the fields enclosed by brackets "[]"
-      replaced with your own identifying information. (Don't include
-      the brackets!)  The text should be enclosed in the appropriate
-      comment syntax for the file format. We also recommend that a
-      file or class name and description of purpose be included on the
-      same "printed page" as the copyright notice for easier
-      identification within third-party archives.
+### 7. Termination of Authorisation
 
-   Copyright 2026 Team Averlem
+Permission to access and work on the Project may be withdrawn by Averlem or the relevant rights holder when an individual's authorisation ends or when these terms are violated.
 
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
+Following termination, the individual must stop using and accessing the Project outside any continuing permissions granted by applicable law or separate written agreement.
 
-       http://www.apache.org/licenses/LICENSE-2.0
+### 8. No General Public Licence
 
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
+Except for the limited permissions expressly granted to authorised individuals, no licence or permission is granted to the public to use, copy, modify, distribute, publish, or commercially exploit the Project.
+
+Access to a publicly accessible repository does not, by itself, grant permission to reuse its proprietary contents.
+
+### 9. Disclaimer
+
+The Project is provided on an "AS IS" basis, without warranties of any kind, to the extent permitted by applicable law.
+
+Nothing in this licence excludes rights or liabilities that cannot legally be excluded.
+
+### 10. Contact and Permissions
+
+For permission requests, licensing enquiries, or questions regarding authorised use, contact Averlem through its official communication channels.
+
+---
+
+**All Rights Reserved.**
+
+Unauthorised use, reproduction, distribution, or commercial exploitation is prohibited except where expressly permitted by the relevant rights holder or applicable law.

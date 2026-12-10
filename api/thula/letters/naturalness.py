@@ -7,6 +7,7 @@ stiff or word-for-word one a high loss. Given several candidates for one string,
 natural. It is a hint for the reviewer, never an automatic choice: placeholders and meaning are still checked by
 fewshot.check and by a person.
 
+Run it only on a cloud GPU (for example Colab), never on a laptop: the team runs no models locally.
 Needs a GPU (about 16 GB in bf16, or 4-bit on a free Colab T4) and access to meta-llama/Meta-Llama-3-8B on
 Hugging Face (the adapter's base; Llama 3 licence). Extra packages: torch, transformers, peft (and bitsandbytes for
 4-bit). They are imported only when scoring, so the API never needs them.
