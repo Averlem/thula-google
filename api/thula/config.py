@@ -49,6 +49,8 @@ class Settings:
     glossary: str = field(default_factory=lambda: _env("THULA_GLOSSARY", ""))
     # off | monitor | enforce ("" = off in local mode, monitor in cloud mode); see thula.api.deps
     appcheck: str = field(default_factory=lambda: _env("THULA_APPCHECK", ""))
+    require_mfa_roles: tuple[str, ...] = field(default_factory=lambda: tuple(
+        r.strip() for r in _env("THULA_REQUIRE_MFA_ROLES", "").split(",") if r.strip()))
 
     bq_dataset: str = field(default_factory=lambda: _env("THULA_BQ_DATASET", "thula"))
     bq_views: str = field(default_factory=lambda: _env("THULA_BQ_VIEWS", "thula_views"))

@@ -138,6 +138,17 @@ body {
   .tbl {
     @apply w-full border-collapse text-sm;
   }
+  /* file pickers: the theme's button instead of the browser's grey "Choose File" */
+  .file-input {
+    @apply block w-full cursor-pointer rounded-xl border border-dashed border-ola-300 bg-ola-50 p-1.5 text-sm text-slate-600 file:mr-3 file:min-h-10 file:cursor-pointer file:rounded-full file:border-0 file:bg-kumkum-700 file:px-4 file:py-2 file:font-semibold file:text-ola-50 hover:file:bg-kumkum-800 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  /* sideways-scrolling tab row: no scrollbar strip on phones */
+  .tabs-scroll {
+    scrollbar-width: none;
+  }
+  .tabs-scroll::-webkit-scrollbar {
+    display: none;
+  }
   /* phones: a wide table scrolls sideways inside its card instead of widening the page */
   @media (max-width: 640px) {
     .tbl {

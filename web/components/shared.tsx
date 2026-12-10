@@ -147,7 +147,7 @@ export function KeyValues({ data }: { data: unknown }) {
   if (Array.isArray(data)) return <DataTable rows={data as Array<Record<string, unknown>>} />;
   if (typeof data !== "object") return <p className="text-sm">{String(data)}</p>;
   return (
-    <dl className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm">
+    <dl className="grid grid-cols-[minmax(0,40%)_minmax(0,1fr)] gap-x-4 gap-y-1 break-words sm:grid-cols-[max-content_1fr] text-sm">
       {Object.entries(data as Record<string, unknown>).map(([k, v]) => (
         <div key={k} className="contents">
           <dt className="text-slate-500">{k.replace(/_/g, " ")}</dt>

@@ -56,6 +56,12 @@ function Viewer() {
   const aspect = data.data?.width && data.data?.height ? data.data.height / data.data.width : 1.414;
 
   const firstIdx = hits.size ? Math.min(...hits) : -1;
+  if (!id)
+    return (
+      <Section title={t("circular_viewer")}>
+        <p className="py-6 text-center text-sm text-slate-500">{t("circular_open_hint")}</p>
+      </Section>
+    );
   return (
     <Section
       title={`${doc.data?.document || id}${doc.data?.circular_no ? ` (${doc.data.circular_no})` : ""} · ${t("page")} ${page}${pages ? ` / ${pages}` : ""}`}

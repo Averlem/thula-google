@@ -48,11 +48,44 @@ resource "google_identity_platform_config" "auth" {
   }
   client {
     permissions {
-      disabled_user_signup   = true # demo accounts only; no self sign-up
+      disabled_user_signup   = true # demo accounts only; no self sign-up (also for Google and Apple sign-in)
       disabled_user_deletion = true
     }
   }
+  # Two-step verification with an authenticator app (TOTP). ENABLED lets each user turn it on from the web app;
+  # MANDATORY would require it of everyone. The API can require it for given roles (var.require_mfa_roles).
+  mfa {
+    state = var.mfa_state
+    provider_configs {
+      state = var.mfa_state
+      totp_provider_config {
+        adjacent_intervals = 1
+      }
+    }
+  }
   depends_on = [google_firebase_project.this]
+}
+
+# Sign in with Google / Apple. Off until their OAuth credentials are set in the gitignored terraform.tfvars.
+# Sign-up stays disabled, so only accounts that already exist (same email) can use them.
+resource "google_identity_platform_default_supported_idp_config" "google" {
+  count         = local.fb && var.google_signin_client_id != "" ? 1 : 0
+  provider      = google-beta
+  idp_id        = "google.com"
+  client_id     = var.google_signin_client_id
+  client_secret = var.google_signin_client_secret
+  enabled       = true
+  depends_on    = [google_identity_platform_config.auth]
+}
+
+resource "google_identity_platform_default_supported_idp_config" "apple" {
+  count         = local.fb && var.apple_signin_services_id != "" ? 1 : 0
+  provider      = google-beta
+  idp_id        = "apple.com"
+  client_id     = var.apple_signin_services_id
+  client_secret = var.apple_signin_client_secret
+  enabled       = true
+  depends_on    = [google_identity_platform_config.auth]
 }
 
 # --------------------------------------------------------------------------- App Check (reCAPTCHA Enterprise)

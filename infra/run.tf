@@ -31,6 +31,7 @@ locals {
     THULA_UPLOADS_BUCKET       = google_storage_bucket.uploads.name
     THULA_GLOSSARY             = local.glossary_id
     THULA_APPCHECK             = var.app_check_api
+    THULA_REQUIRE_MFA_ROLES    = join(",", var.require_mfa_roles)
     # The assistants run on Agent Engine; empty when components.agents is off (the API then answers 503).
     THULA_AGENT_ENGINE = local.agents_on ? google_vertex_ai_reasoning_engine.agents[0].id : ""
   }
