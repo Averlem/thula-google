@@ -128,8 +128,7 @@ invoker: only the pipeline and agents service accounts (and the project's owners
 
 ## AI tools used to build it
 
-- Claude Code (Anthropic): Terraform, solver, agents, evaluation code and documentation drafts.
-- OpenAI Codex: reviews and changes on team branches.
+- Claude Code (Anthropic): Code templates, evaluation of code and documentation drafts.
 - Google AI Studio: prototyping and testing prompts against Gemini.
 - Google Antigravity (with Gemini): agentic coding on parts of the app.
 - Gemini TTS: the synthetic Sinhala voice-note sample in `data/samples`.
