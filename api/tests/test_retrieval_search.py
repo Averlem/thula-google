@@ -100,3 +100,16 @@ def test_live_archive_uses_vertex_and_falls_back(monkeypatch, store):
     out = archive_search("q?", store=store)
     assert out["engine"] == "local_clause_index" and "RuntimeError" in out["fallback_reason"]
     settings.cache_clear()
+
+
+def test_retrieval_eval_indexes_each_language_it_scores():
+    """eval/retrieval/run.py: Sinhala and Tamil questions are searched in their own issue of the circular."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("retrieval_run", REPO / "eval/retrieval/run.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    s = mod.index_languages(["en", "ta"], engine="fixture")
+    assert search_clauses("anything", language="ta", k=1, store=s)  # was empty: only English was indexed
+    assert search_clauses("anything", language="en", k=1, store=s)
+    assert search_clauses("anything", language="si", k=1, store=s) == []

@@ -1,5 +1,5 @@
 {
- "note": "Retrieval gold set for circular 20/2007. English questions written by the team from the English circular; gold_clauses lists every clause that answers the question (a hit = any gold clause in top-k). Sinhala and Tamil entries are placeholders to be written and checked by native speakers; they are skipped by the harness until filled.",
+ "note": "Retrieval gold set for circular 20/2007. English questions written by the team from the English circular; gold_clauses lists every clause that answers the question (a hit = any gold clause in top-k). Sinhala and Tamil entries are placeholders to be written and checked by native speakers; they are skipped by the harness until filled. When writing them, take gold_clauses from that language's own issue (data/circulars/NTTP-20-2007-si|ta.pages.json as segmented): its numbering differs from the English issue in places (the Sinhala issue splits 2.3 and 3.1 into items; the Tamil transcription has no 2.2 or 2.5). Checked 10 Dec 2026 (N5): all 40 are still empty placeholders.",
  "items": [
   {
    "id": "en-01",
