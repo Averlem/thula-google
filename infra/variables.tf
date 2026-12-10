@@ -28,7 +28,7 @@ variable "alert_emails" {
 variable "web_min_instances" {
   type        = number
   default     = 0
-  description = "Set to 1 during judging weeks to avoid cold starts on the live link."
+  description = "Keeps one full web instance warm (5 vCPU and about 8.5 GiB with the API sidecar): a large share of a Free Trial credit. Leave 0 unless cold starts must be avoided and the cost is accepted."
 }
 
 variable "components" {
@@ -117,6 +117,10 @@ variable "iap_members" {
     "domain:example.com"]. Accounts outside the project's organization (or any account when the project has no
     organization) also need the one-time console step in README.md: IAP custom OAuth client, audience External.
   EOT
+  validation {
+    condition     = alltrue([for m in var.iap_members : can(regex("^(user|group|domain|serviceAccount):", m))])
+    error_message = "iap_members: user:, group:, domain: or serviceAccount: members only (never allUsers)."
+  }
 }
 
 variable "app_check_api" {

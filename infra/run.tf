@@ -44,8 +44,10 @@ resource "google_cloud_run_v2_service" "api" {
   deletion_protection = false
 
   template {
-    service_account                  = google_service_account.sa["api"].email
-    timeout                          = "300s"
+    service_account = google_service_account.sa["api"].email
+    # The nightly demo reset (scheduler) runs here and took 229 s on 10 Dec 2026; browser calls go through
+    # thula-web's sidecar, which keeps its own 300 s limit.
+    timeout                          = "900s"
     max_instance_request_concurrency = 8
     scaling {
       min_instance_count = 0

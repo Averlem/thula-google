@@ -1,0 +1,96 @@
+// Thula architecture, as deployed by infra/ (Terraform).
+// Render: dot -Tpng -Gdpi=160 docs/architecture.dot -o docs/architecture.png
+digraph thula {
+  graph [rankdir=TB, compound=true, newrank=true, fontname="Helvetica", fontsize=12, nodesep=0.3, ranksep=0.45,
+         pad=0.3, labelloc=t, labeljust=l,
+         label="Thula on Google Cloud: project thula-averlem, asia-south1 unless noted. Every resource is created by Terraform; nothing is public.\n\n"];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, color="#9aa5b1", fillcolor="#ffffff",
+         margin="0.14,0.07"];
+  edge  [fontname="Helvetica", fontsize=9, color="#52606d", arrowsize=0.6];
+
+  users [label="Teacher · Principal · Transfer Board · Ministry · Public\nInstallable web app (PWA) in Sinhala, Tamil and English\nsynthetic demo accounts", fillcolor="#e8f1f6", color="#7fa7bf"];
+
+  subgraph cluster_signin {
+    label="Sign-in"; style="rounded,filled"; fillcolor="#f5f7fa"; color="#d9e2ec";
+    iap   [label="Identity-Aware Proxy\nGoogle sign-in, listed accounts only"];
+    idp   [label="Identity Platform\ndemo accounts with role claims\nno self sign-up"];
+    appck [label="App Check\nreCAPTCHA Enterprise"];
+  }
+
+  subgraph cluster_run {
+    label="Cloud Run (scales to zero)"; style="rounded,filled"; fillcolor="#eef6ee"; color="#b7d7bd";
+    web   [label="thula-web\nnginx serving the PWA", fillcolor="#f4faf5"];
+    api   [label="API (FastAPI sidecar in thula-web)\nroles · rate limits · append-only audit log\nOR-Tools planner: LP stages (GLOP), CP-SAT fallback\nletters + deterministic auditor · Ask Thula (read-only SQL)", fillcolor="#f4faf5"];
+    pipe  [label="thula-pipeline\nintake worker, internal ingress", fillcolor="#f4faf5"];
+    guard [label="thula-guard\nGemma 4 (e4b) on CPU\nredacts personal data", fillcolor="#f4faf5"];
+  }
+
+  subgraph cluster_agents {
+    label="Vertex AI Agent Engine"; style="rounded,filled"; fillcolor="#efeaf7"; color="#cfc3e6";
+    agents [label="ADK, 11 agents: router · Sahaya · Policy Compiler · Intake · Planner\nExplainer · Auditor · Sandbox · Appeals · Fairness · Ask Thula", fillcolor="#f8f5fc"];
+    mem    [label="Sessions + Memory Bank\ncase facts only", fillcolor="#f8f5fc"];
+  }
+
+  subgraph cluster_ai {
+    label="Google AI"; style="rounded,filled"; fillcolor="#fdf6e7"; color="#ecd9a8";
+    gemini [label="Gemini 3.8 Flash (global)\nfallback Gemini 3.5 Flash", fillcolor="#fffbf2"];
+    emb    [label="Gemini Embedding\nclauses · school names", fillcolor="#fffbf2"];
+    tts    [label="Gemini TTS\nletters read aloud", fillcolor="#fffbf2"];
+    live   [label="Gemini Live API\nvia Firebase AI Logic", fillcolor="#fffbf2"];
+    armor  [label="Model Armor\nprompt screening", fillcolor="#fffbf2"];
+    docai  [label="Document AI OCR (us)\ncirculars · paper forms", fillcolor="#fffbf2"];
+    stt    [label="Speech-to-Text Chirp\nvoice notes", fillcolor="#fffbf2"];
+    trans  [label="Cloud Translation\nglossary back-translation", fillcolor="#fffbf2"];
+    search [label="Vertex AI Search (global)\ncircular archive", fillcolor="#fffbf2"];
+    evals  [label="Gen AI evaluation\ngrounding eval", fillcolor="#fffbf2"];
+  }
+
+  subgraph cluster_data {
+    label="Data"; style="rounded,filled"; fillcolor="#f5f7fa"; color="#d9e2ec";
+    fs  [label="Firestore\ncases · rulebooks · plans\nclause vectors · audit log"];
+    bq  [label="BigQuery\nplan results · fairness · eval runs\nread-only views"];
+    gcs [label="Cloud Storage\nuploads deleted after 30 days\ncirculars"];
+    sm  [label="Secret Manager"];
+  }
+
+  subgraph cluster_ops {
+    label="Operations"; style="rounded,filled"; fillcolor="#f5f7fa"; color="#d9e2ec";
+    tf    [label="Terraform\ntwo applies recreate everything"];
+    build [label="Cloud Build\nArtifact Registry"];
+    sched [label="Cloud Scheduler\nnightly demo reset"];
+    budget[label="Budget alerts\nMonitoring"];
+  }
+
+  // rows
+  { rank=same; iap; idp; appck; }
+  { rank=same; web; pipe; }
+  { rank=same; api; guard; }
+  { rank=same; agents; mem; }
+  { rank=same; gemini; emb; tts; live; armor; }
+  { rank=same; docai; stt; trans; search; evals; }
+  { rank=same; fs; bq; gcs; sm; tf; build; sched; budget; }
+  gemini -> docai [style=invis]; emb -> stt [style=invis]; tts -> trans [style=invis]; live -> search [style=invis];
+  armor -> evals [style=invis];
+  docai -> fs [style=invis]; search -> tf [style=invis];
+
+  // flows
+  users -> iap [label="HTTPS"];
+  users -> idp [style=dashed, label="sign in"];
+  users -> appck [style=dashed];
+  iap -> web;
+  web -> api [label="/api, same instance"];
+  api -> agents [dir=both, label="assistant turns;\ntools call the API"];
+  agents -> mem;
+  agents -> gemini [lhead=cluster_ai, label="Gemini, Model Armor"];
+  api -> emb [lhead=cluster_ai, label="Gemini, Embedding, TTS, Translation,\nSearch, Document AI, Model Armor"];
+  api -> gcs [label="uploads", constraint=false];
+  gcs -> pipe [label="Eventarc", constraint=false];
+  pipe -> guard [label="1. redact"];
+  guard -> armor [style=invis];
+  pipe -> docai [lhead=cluster_ai, label="OCR or speech, Model Armor,\n2. Gemini extraction", constraint=false];
+  api -> fs [lhead=cluster_data, label="Firestore, BigQuery", constraint=false];
+  users -> live [style=dashed, label="live voice", constraint=false];
+  sched -> api [style=dashed, label="reset", constraint=false];
+  evals -> agents [style=dotted, constraint=false];
+  tf -> build [style=dotted];
+}

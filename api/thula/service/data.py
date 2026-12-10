@@ -17,9 +17,12 @@ from thula.config import REPO, settings
 from thula.solver.model import Instance, Post, Recruit, Request, School, Teacher
 from thula.store import Store, now_iso
 
-DEMO_COLLECTIONS = ("schools", "posts", "teachers", "recruits", "requests", "appeals", "plans", "plan_items",
-                    "plan_chains", "scenarios", "letters", "jobs", "rules", "rulebooks", "meta", "circulars",
+# "meta" first: a reset that stops halfway leaves no meta, so the next request reseeds (ensure_seeded) instead of
+# serving half-deleted data as if it were seeded.
+DEMO_COLLECTIONS = ("meta", "schools", "posts", "teachers", "recruits", "requests", "appeals", "plans", "plan_items",
+                    "plan_chains", "scenarios", "letters", "jobs", "rules", "rulebooks", "circulars",
                     "circular_pages", "clauses", "staffing_confirmations", "assistant_sessions")
+CORE_COLLECTIONS = ("schools", "posts", "teachers", "recruits")
 ACTIVE_REQUEST = ("submitted", "confirmed")
 GOLD_RULEBOOK = REPO / "data" / "rulebooks" / "nttp-2007.gold.json"
 
@@ -33,12 +36,17 @@ def seed_demo(store: Store, *, district: str | None = None, seed: int | None = N
 
     s = settings()
     district, seed = district or s.district, seed if seed is not None else s.seed
+    generated = data is None
     if data is None:
         from thula import synth
 
         data = synth.generate(district, seed)
     district = data.get("district", district)
-    store.clear(DEMO_COLLECTIONS)
+    prev = store.get("meta", "demo") or {}
+    # The synthetic district is deterministic per (district, seed): when it is unchanged its documents are
+    # overwritten below instead of deleted first, so a reset never leaves the district empty.
+    same = generated and prev.get("district") == district and prev.get("seed") == seed
+    store.clear([c for c in DEMO_COLLECTIONS if not (same and c in CORE_COLLECTIONS)])
     store.put_many("schools", {x["id"]: x for x in data["schools"]})
     store.put_many("posts", {Post(**x).id: x for x in data["posts"]})
     teachers, reqs = {}, {}
@@ -80,7 +88,10 @@ def data_version(store: Store) -> str:
 
 
 def bump_version(store: Store) -> None:
-    store.put("meta", "demo", {"data_version": now_iso()}, merge=True)
+    # Unique per change: a timestamp alone repeats within a second, and other instances would keep a stale cache.
+    import uuid
+
+    store.put("meta", "demo", {"data_version": f"{now_iso()}~{uuid.uuid4().hex[:8]}"}, merge=True)
     invalidate()
 
 

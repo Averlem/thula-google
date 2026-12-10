@@ -137,6 +137,9 @@ def _client():
 
 
 def test_routes_text_upload_status_confirm(store):
+    from thula.service import data as data_svc
+
+    data_svc.load_instance(store)  # seeded, with the planner's instance cached, as on a warm API
     c = _client()
     teacher = {"X-Demo-Role": "teacher", "X-Demo-Teacher": "T00042"}
     assert c.post("/intake/text", json={"teacher_id": "T00042", "text": TEXT}).status_code == 403
@@ -154,9 +157,13 @@ def test_routes_text_upload_status_confirm(store):
                   files={"file": ("x.zip", b"PK", "application/zip")}).status_code == 415
 
     prefs = up.json()["result"]["preferred_schools"]
+    before = store.get("meta", "demo")
     ok = c.post(f"/intake/jobs/{up.json()['id']}/confirm", headers=teacher,
                 json={"preferred_schools": prefs, "reason": "spouse"})
     assert ok.status_code == 200 and ok.json()["status"] == "submitted"
+    assert store.get("meta", "demo") != before  # the next plan sees the confirmed request
+    req = data_svc.load_instance(store).teacher_by_id["T00042"].request
+    assert req is not None and list(req.preferred_schools) == prefs and req.reason == "spouse"
     again = c.post(f"/intake/jobs/{up.json()['id']}/confirm", headers=teacher,
                    json={"preferred_schools": prefs, "reason": "spouse"})
     assert again.status_code == 409
@@ -202,3 +209,23 @@ def test_pipeline_service_handles_events(store, monkeypatch):
     assert c.post("/", content=json.dumps(data), headers=h).status_code == 200  # duplicate delivery: skipped
     assert c.post("/", content=b"garbage", headers=h).status_code == 200      # poison: acked + dead-lettered
     assert any(d.get("error") == "BadEvent" for d in store._d["dead_letter"].values())
+
+
+def test_reseed_clears_meta_first_and_keeps_the_district(store, monkeypatch):
+    """The nightly reset timed out halfway on 10 Dec 2026 and left meta in place over a deleted district. Now meta
+    goes first (an interrupted reset reseeds on the next request) and an unchanged district is overwritten, not
+    deleted."""
+    from thula.service import data as data_svc
+
+    data_svc.seed_demo(store)
+    cleared: list[list[str]] = []
+    real = store.clear
+    monkeypatch.setattr(store, "clear", lambda colls: (cleared.append(list(colls)), real(colls)))
+    out = data_svc.seed_demo(store)
+    assert cleared[0][0] == "meta"
+    assert not set(data_svc.CORE_COLLECTIONS) & set(cleared[0])
+    assert "plans" in cleared[0] and "requests" in cleared[0]
+    assert len(store.query("teachers")) == out["teachers"] and store.get("meta", "demo")
+    # custom data (tests, other districts) always replaces everything
+    data_svc.seed_demo(store, seed=7)
+    assert set(data_svc.CORE_COLLECTIONS) <= set(cleared[-1])

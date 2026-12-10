@@ -1,0 +1,112 @@
+{
+  "dataset": "heldout_guard_v1 (SYNTHETIC; not real-world accuracy)",
+  "mode": "guard",
+  "examples": 80,
+  "date": "2026-12-10",
+  "redaction_recall_any_label": 0.9434,
+  "reason_accuracy": 0.9,
+  "per_label": {
+    "NIC": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "gold": 18,
+      "predicted": 18
+    },
+    "PHONE": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "gold": 31,
+      "predicted": 31
+    },
+    "EMAIL": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "gold": 14,
+      "predicted": 14
+    },
+    "NAME": {
+      "recall": 0.9127,
+      "precision": 1.0,
+      "gold": 126,
+      "predicted": 115
+    },
+    "ADDRESS": {
+      "recall": 0.9,
+      "precision": 1.0,
+      "gold": 20,
+      "predicted": 18
+    },
+    "MEDICAL": {
+      "recall": 0.9643,
+      "precision": 0.7606,
+      "gold": 56,
+      "predicted": 71
+    }
+  },
+  "seconds": 2298.13,
+  "answered_by": {
+    "gemma4:e4b": 80
+  },
+  "guard_call_retries": 1,
+  "missed_name_spans": [
+    {
+      "id": "h-en-013",
+      "span_index": 0,
+      "answered_by": "gemma4:e4b"
+    },
+    {
+      "id": "h-en-013",
+      "span_index": 1,
+      "answered_by": "gemma4:e4b"
+    },
+    {
+      "id": "h-si-003",
+      "span_index": 0,
+      "answered_by": "gemma4:e4b"
+    },
+    {
+      "id": "h-si-013",
+      "span_index": 0,
+      "answered_by": "gemma4:e4b"
+    },
+    {
+      "id": "h-ta-004",
+      "span_index": 2,
+      "answered_by": "gemma4:e4b"
+    },
+    {
+      "id": "h-ta-010",
+      "span_index": 1,
+      "answered_by": "gemma4:e4b"
+    },
+    {
+      "id": "h-ta-013",
+      "span_index": 0,
+      "answered_by": "gemma4:e4b"
+    },
+    {
+      "id": "h-mixed-003",
+      "span_index": 0,
+      "answered_by": "gemma4:e4b"
+    },
+    {
+      "id": "h-mixed-011",
+      "span_index": 2,
+      "answered_by": "gemma4:e4b"
+    },
+    {
+      "id": "h-mixed-013",
+      "span_index": 1,
+      "answered_by": "gemma4:e4b"
+    },
+    {
+      "id": "h-mixed-020",
+      "span_index": 2,
+      "answered_by": "gemma4:e4b"
+    }
+  ],
+  "seconds_per_row": {
+    "median": 27.4,
+    "max": 93.13
+  }
+}

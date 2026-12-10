@@ -11,7 +11,9 @@
 #   - anonymous requests to thula-api are refused by Cloud Run IAM (403)
 #   - no Cloud Run service grants allUsers / allAuthenticatedUsers
 #   - Terraform-managed buckets enforce public access prevention
-#   - no thula-* service account has a user-managed key
+#   - no service account in the project has a user-managed key
+#   - each Cloud Run service's run.invoker members are exactly the ones Terraform grants (docs/security.md layer 8)
+#   - thula-pipeline accepts internal traffic only
 #   - IAP is enabled on thula-web
 #   - Identity Platform self sign-up is disabled
 set -euo pipefail
@@ -154,9 +156,8 @@ for b in ${others}; do
 done
 
 # --------------------------------------------------------------------------- service account keys
-sas="$(gcloud iam service-accounts list --project "${PROJECT}" \
-  --filter='email ~ ^thula-' --format='value(email)' 2>/dev/null || true)"
-if [ -z "${sas}" ]; then
+sas="$(gcloud iam service-accounts list --project "${PROJECT}" --format='value(email)' 2>/dev/null || true)"
+if ! grep -q '^thula-' <<< "${sas}"; then
   fail "service accounts: no thula-* service accounts found (cannot check keys)"
 fi
 for sa in ${sas}; do
@@ -169,6 +170,41 @@ for sa in ${sas}; do
     pass "${sa}: no user-managed keys"
   fi
 done
+
+# --------------------------------------------------------------------------- service-to-service invokers
+# Sorted run.invoker members of a Cloud Run service; "missing" when the service does not exist.
+invokers() {
+  gcloud run services get-iam-policy "$1" --project "${PROJECT}" --region "${REGION}" --format=json 2>/dev/null |
+    python3 -c 'import json,sys
+try: p=json.load(sys.stdin)
+except Exception: print("missing"); sys.exit()
+print(" ".join(sorted(m for b in p.get("bindings",[]) if b.get("role")=="roles/run.invoker" for m in b.get("members",[]))))' || echo missing
+}
+PN="$(gcloud projects describe "${PROJECT}" --format='value(projectNumber)' 2>/dev/null || true)"
+sa() { printf 'serviceAccount:thula-%s@%s.iam.gserviceaccount.com' "$1" "${PROJECT}"; }
+check_invokers() { # service, expected members (space separated, sorted)
+  got="$(invokers "$1")"
+  if [ "${got}" = "missing" ]; then
+    info "$1: not deployed"
+  elif [ "${got}" = "$2" ]; then
+    pass "$1: run.invoker = ${2:-<none>}"
+  else
+    fail "$1: run.invoker = ${got:-<none>} (expected ${2:-<none>})"
+  fi
+}
+check_invokers thula-api "$(sa agents) $(sa pipeline)"
+check_invokers thula-web "serviceAccount:service-${PN}@gcp-sa-iap.iam.gserviceaccount.com"
+check_invokers thula-guard "$(sa api) $(sa pipeline)"
+check_invokers thula-pipeline "$(sa pipeline)"
+ing="$(gcloud run services describe thula-pipeline --project "${PROJECT}" --region "${REGION}" \
+  --format='value(spec.template.metadata.annotations."run.googleapis.com/ingress",metadata.annotations."run.googleapis.com/ingress")' 2>/dev/null | tr '\t' '\n' | grep -v '^$' | head -1 || true)"
+if [ -z "${ing}" ]; then
+  info "thula-pipeline: ingress not readable or not deployed"
+elif [ "${ing}" = "internal" ]; then
+  pass "thula-pipeline: ingress internal only"
+else
+  fail "thula-pipeline: ingress '${ing}' (expected internal)"
+fi
 
 # --------------------------------------------------------------------------- Identity Platform sign-up
 if [ -z "${TOKEN}" ]; then

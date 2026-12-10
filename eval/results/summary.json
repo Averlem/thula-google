@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-09T18:30:13+00:00",
+ "generated_at": "2026-12-10T13:18:07+00:00",
  "runs": [],
  "results": {
   "assistant_grounding": {
    "mode": "live",
    "warning": null,
    "target": 0.9,
-   "grounding_mean": 0.7826,
+   "grounding_mean": 0.7917,
    "meets_target": false,
    "request_errors": 0,
    "answerable": 28,
    "unanswerable": 6,
    "has_citation_rate": 1.0,
-   "cites_gold_clause_rate": 0.25,
-   "answer_names_gold_clause_rate": 0.25,
-   "citations_valid_rate": 0.3571,
+   "cites_gold_clause_rate": 0.9643,
+   "answer_names_gold_clause_rate": 0.7143,
+   "citations_valid_rate": 0.9643,
    "wrongly_abstained": 1,
    "abstention_rate_unanswerable": 0.8333
   },
   "compiler": {
-   "at": "2026-12-09T18:07:39+00:00",
+   "at": "2026-12-10T12:04:26+00:00",
    "mode": "live",
    "warning": null,
    "model": "gemini-3.8-flash",
@@ -29,32 +29,17 @@
    "ocr_engine": "documentai",
    "circular": "20/2007 (en)",
    "clauses": 37,
-   "compiled": 36,
+   "compiled": 37,
    "gold": 14,
-   "true_positive": 10,
-   "precision": 0.2778,
-   "recall": 0.7143,
+   "true_positive": 12,
+   "precision": 0.3243,
+   "recall": 0.8571,
    "missed": [
-    [
-     "hardship_credit",
-     "3.3",
-     [
-      "difficult",
-      "very_difficult"
-     ]
-    ],
     [
      "no_involuntary_transfer",
      "3.4(i)",
      "age_over",
      55
-    ],
-    [
-     "reason_priority",
-     "3.4(ii)",
-     [
-      "medical"
-     ]
     ],
     [
      "eligibility_match",
@@ -128,18 +113,10 @@
      "2.5"
     ],
     [
-     "procedural",
-     "3.3"
-    ],
-    [
      "no_involuntary_transfer",
      "3.4(i)",
      "age_over",
      null
-    ],
-    [
-     "procedural",
-     "3.4(ii)"
     ],
     [
      "procedural",
@@ -175,32 +152,17 @@
     ]
    ],
    "enforceable_rules": {
-    "compiled": 10,
+    "compiled": 12,
     "gold": 12,
-    "true_positive": 8,
-    "precision": 0.8,
-    "recall": 0.6667,
+    "true_positive": 10,
+    "precision": 0.8333,
+    "recall": 0.8333,
     "missed": [
-     [
-      "hardship_credit",
-      "3.3",
-      [
-       "difficult",
-       "very_difficult"
-      ]
-     ],
      [
       "no_involuntary_transfer",
       "3.4(i)",
       "age_over",
       55
-     ],
-     [
-      "reason_priority",
-      "3.4(ii)",
-      [
-       "medical"
-      ]
      ],
      [
       "eligibility_match",
@@ -214,7 +176,7 @@
     ]
    },
    "citation_verified_rate": 1.0,
-   "needs_interpretation": 6,
+   "needs_interpretation": 7,
    "rejected_candidates": 0
   },
   "compiler_si_ta_live": {
@@ -2195,8 +2157,8 @@
    "eval": "letters",
    "ai_mode": "live",
    "models_used": {
-    "gemini-3.8-flash": 21,
-    "gemini-3.5-flash": 3
+    "gemini-3.8-flash": 7,
+    "gemini-3.5-flash": 17
    },
    "note": "Fixtures are hand-built from synthetic people and real MoE school names; this measures the composer + Auditor pipeline, not language quality. Sinhala/Tamil templates are machine-drafted (needs_native_review). In stub mode back-translation is a pass-through and is not measured.",
    "sources": {
@@ -2213,73 +2175,10 @@
     "examples": []
    },
    "phrasing": {
-    "gemini_kept": 20,
-    "rejected_by_audit": 4,
-    "rejected_checks": {
-     "promise": 8
-    },
-    "rejected_examples": [
-     {
-      "letter": "fixture:kavitha_chain_granted:en",
-      "failures": [
-       {
-        "segment": "closing",
-        "check": "promise",
-        "detail": "outcome promise wording: 'assured'"
-       },
-       {
-        "segment": "closing",
-        "check": "promise",
-        "detail": "outcome promise wording: 'assured'"
-       }
-      ]
-     },
-     {
-      "letter": "fixture:ruled_out_min_service:en",
-      "failures": [
-       {
-        "segment": "closing",
-        "check": "promise",
-        "detail": "outcome promise wording: 'assured'"
-       },
-       {
-        "segment": "closing",
-        "check": "promise",
-        "detail": "outcome promise wording: 'assured'"
-       }
-      ]
-     },
-     {
-      "letter": "fixture:blocked_capacity:en",
-      "failures": [
-       {
-        "segment": "closing",
-        "check": "promise",
-        "detail": "outcome promise wording: 'assured'"
-       },
-       {
-        "segment": "closing",
-        "check": "promise",
-        "detail": "outcome promise wording: 'assured'"
-       }
-      ]
-     },
-     {
-      "letter": "fixture:recruit_placed:en",
-      "failures": [
-       {
-        "segment": "closing",
-        "check": "promise",
-        "detail": "outcome promise wording: 'assured'"
-       },
-       {
-        "segment": "closing",
-        "check": "promise",
-        "detail": "outcome promise wording: 'assured'"
-       }
-      ]
-     }
-    ]
+    "gemini_kept": 24,
+    "rejected_by_audit": 0,
+    "rejected_checks": {},
+    "rejected_examples": []
    },
    "auditor_recall": {
     "injected": 180,
@@ -2320,8 +2219,8 @@
      }
     }
    },
-   "seconds": 513.17,
-   "generated_at": "2026-12-09T22:59:46+0530"
+   "seconds": 499.6,
+   "generated_at": "2026-12-10T17:39:07+0530"
   },
   "plan": {
    "vacancies": {
@@ -2899,9 +2798,9 @@
    "dataset": "heldout_guard_v1 (SYNTHETIC; not real-world accuracy)",
    "mode": "guard",
    "examples": 80,
-   "date": "2026-12-09",
-   "redaction_recall_any_label": 0.8604,
-   "reason_accuracy": 0.9125,
+   "date": "2026-12-10",
+   "redaction_recall_any_label": 0.9434,
+   "reason_accuracy": 0.9,
    "per_label": {
     "NIC": {
      "recall": 1.0,
@@ -2922,33 +2821,91 @@
      "predicted": 14
     },
     "NAME": {
-     "recall": 0.7381,
-     "precision": 0.9894,
+     "recall": 0.9127,
+     "precision": 1.0,
      "gold": 126,
-     "predicted": 94
+     "predicted": 115
     },
     "ADDRESS": {
-     "recall": 0.85,
-     "precision": 0.8947,
+     "recall": 0.9,
+     "precision": 1.0,
      "gold": 20,
-     "predicted": 19
+     "predicted": 18
     },
     "MEDICAL": {
-     "recall": 0.9821,
-     "precision": 0.7971,
+     "recall": 0.9643,
+     "precision": 0.7606,
      "gold": 56,
-     "predicted": 69
+     "predicted": 71
     }
    },
-   "seconds": 1912.75,
+   "seconds": 2298.13,
    "answered_by": {
     "gemma4:e4b": 80
    },
+   "guard_call_retries": 1,
+   "missed_name_spans": [
+    {
+     "id": "h-en-013",
+     "span_index": 0,
+     "answered_by": "gemma4:e4b"
+    },
+    {
+     "id": "h-en-013",
+     "span_index": 1,
+     "answered_by": "gemma4:e4b"
+    },
+    {
+     "id": "h-si-003",
+     "span_index": 0,
+     "answered_by": "gemma4:e4b"
+    },
+    {
+     "id": "h-si-013",
+     "span_index": 0,
+     "answered_by": "gemma4:e4b"
+    },
+    {
+     "id": "h-ta-004",
+     "span_index": 2,
+     "answered_by": "gemma4:e4b"
+    },
+    {
+     "id": "h-ta-010",
+     "span_index": 1,
+     "answered_by": "gemma4:e4b"
+    },
+    {
+     "id": "h-ta-013",
+     "span_index": 0,
+     "answered_by": "gemma4:e4b"
+    },
+    {
+     "id": "h-mixed-003",
+     "span_index": 0,
+     "answered_by": "gemma4:e4b"
+    },
+    {
+     "id": "h-mixed-011",
+     "span_index": 2,
+     "answered_by": "gemma4:e4b"
+    },
+    {
+     "id": "h-mixed-013",
+     "span_index": 1,
+     "answered_by": "gemma4:e4b"
+    },
+    {
+     "id": "h-mixed-020",
+     "span_index": 2,
+     "answered_by": "gemma4:e4b"
+    }
+   ],
    "seconds_per_row": {
-    "median": 23.25,
-    "max": 38.0
+    "median": 27.4,
+    "max": 93.13
    },
-   "file": "eval/guard/results/guard-heldout_guard_v1-2026-12-09.json"
+   "file": "eval/guard/results/guard-heldout_guard_v1-2026-12-10.json"
   },
   "guard_rules_heldout_guard_v1": {
    "dataset": "heldout_guard_v1 (SYNTHETIC; not real-world accuracy)",
@@ -3005,56 +2962,14 @@
    },
    "file": "eval/guard/results/rules-heldout_guard_v1-2026-12-09.json"
   },
-  "guard_rules_synthetic_guard_v1": {
-   "dataset": "synthetic_guard_v1 (SYNTHETIC, templated; not real-world accuracy)",
-   "mode": "rules",
-   "examples": 200,
-   "date": "2026-12-09",
-   "redaction_recall_any_label": 1.0,
-   "reason_accuracy": 1.0,
-   "per_label": {
-    "NIC": {
-     "recall": 1.0,
-     "precision": 1.0,
-     "gold": 250,
-     "predicted": 250
-    },
-    "PHONE": {
-     "recall": 1.0,
-     "precision": 1.0,
-     "gold": 250,
-     "predicted": 250
-    },
-    "NAME": {
-     "recall": 1.0,
-     "precision": 1.0,
-     "gold": 250,
-     "predicted": 250
-    },
-    "ADDRESS": {
-     "recall": 1.0,
-     "precision": 1.0,
-     "gold": 50,
-     "predicted": 50
-    },
-    "MEDICAL": {
-     "recall": 1.0,
-     "precision": 1.0,
-     "gold": 50,
-     "predicted": 50
-    }
-   },
-   "seconds": 0.01,
-   "file": "eval/guard/results/rules-synthetic_guard_v1-2026-12-09.json"
-  },
   "intake": {
    "dataset": "synthetic intake requests v1 (60, real MoE school names, SYNTHETIC people)",
    "ai_live": true,
-   "date": "2026-12-09",
-   "f1_preferred_schools": 0.9589,
+   "date": "2026-12-10",
+   "f1_preferred_schools": 0.9478,
    "acc_reason": 1.0,
-   "acc_years": 1.0,
-   "field_f1_mean": 0.9863,
+   "acc_years": 0.9667,
+   "field_f1_mean": 0.9715,
    "school_misses": [
     {
      "id": "req-002",
@@ -3072,18 +2987,14 @@
      ]
     },
     {
-     "id": "req-022",
+     "id": "req-021",
      "gold": [
-      "S5222",
-      "S5424",
-      "S5531"
+      "S5215"
      ],
-     "got": [
-      "S5222",
-      "S5424",
-      "S5170"
-     ],
-     "unresolved": []
+     "got": [],
+     "unresolved": [
+      1
+     ]
     },
     {
      "id": "req-028",
@@ -3155,9 +3066,10 @@
     }
    ],
    "models_used": {
-    "gemini-3.8-flash": 60
+    "gemini-3.8-flash": 31,
+    "gemini-3.5-flash": 29
    },
-   "file": "eval/intake/results/live-2026-12-09.json"
+   "file": "eval/intake/results/live-2026-12-10.json"
   }
  },
  "note": "Targets are in the project doc \u00a78; these are the measured values. Synthetic data is labelled per eval."

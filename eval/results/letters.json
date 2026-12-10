@@ -2,8 +2,8 @@
   "eval": "letters",
   "ai_mode": "live",
   "models_used": {
-    "gemini-3.8-flash": 21,
-    "gemini-3.5-flash": 3
+    "gemini-3.8-flash": 7,
+    "gemini-3.5-flash": 17
   },
   "note": "Fixtures are hand-built from synthetic people and real MoE school names; this measures the composer + Auditor pipeline, not language quality. Sinhala/Tamil templates are machine-drafted (needs_native_review). In stub mode back-translation is a pass-through and is not measured.",
   "sources": {
@@ -20,73 +20,10 @@
     "examples": []
   },
   "phrasing": {
-    "gemini_kept": 20,
-    "rejected_by_audit": 4,
-    "rejected_checks": {
-      "promise": 8
-    },
-    "rejected_examples": [
-      {
-        "letter": "fixture:kavitha_chain_granted:en",
-        "failures": [
-          {
-            "segment": "closing",
-            "check": "promise",
-            "detail": "outcome promise wording: 'assured'"
-          },
-          {
-            "segment": "closing",
-            "check": "promise",
-            "detail": "outcome promise wording: 'assured'"
-          }
-        ]
-      },
-      {
-        "letter": "fixture:ruled_out_min_service:en",
-        "failures": [
-          {
-            "segment": "closing",
-            "check": "promise",
-            "detail": "outcome promise wording: 'assured'"
-          },
-          {
-            "segment": "closing",
-            "check": "promise",
-            "detail": "outcome promise wording: 'assured'"
-          }
-        ]
-      },
-      {
-        "letter": "fixture:blocked_capacity:en",
-        "failures": [
-          {
-            "segment": "closing",
-            "check": "promise",
-            "detail": "outcome promise wording: 'assured'"
-          },
-          {
-            "segment": "closing",
-            "check": "promise",
-            "detail": "outcome promise wording: 'assured'"
-          }
-        ]
-      },
-      {
-        "letter": "fixture:recruit_placed:en",
-        "failures": [
-          {
-            "segment": "closing",
-            "check": "promise",
-            "detail": "outcome promise wording: 'assured'"
-          },
-          {
-            "segment": "closing",
-            "check": "promise",
-            "detail": "outcome promise wording: 'assured'"
-          }
-        ]
-      }
-    ]
+    "gemini_kept": 24,
+    "rejected_by_audit": 0,
+    "rejected_checks": {},
+    "rejected_examples": []
   },
   "auditor_recall": {
     "injected": 180,
@@ -127,6 +64,6 @@
       }
     }
   },
-  "seconds": 513.17,
-  "generated_at": "2026-12-09T22:59:46+0530"
+  "seconds": 499.6,
+  "generated_at": "2026-12-10T17:39:07+0530"
 }

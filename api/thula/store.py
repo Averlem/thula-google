@@ -212,8 +212,9 @@ class FirestoreStore:
         for c in colls:
             if c == "audit_log":
                 continue
-            for s in self.db.collection(c).list_documents(page_size=500):
-                s.delete()
+            # Bulk, parallel deletes: one request per document took minutes for large collections (plan_items) and
+            # the nightly reset hit Cloud Run's request timeout halfway (10 Dec 2026).
+            self.db.recursive_delete(self.db.collection(c))
 
 
 def _plain(d: dict[str, Any]) -> dict[str, Any]:

@@ -11,12 +11,13 @@ locals {
   project_roles = {
     api = [
       "roles/datastore.user", "roles/bigquery.jobUser", "roles/aiplatform.user", "roles/documentai.apiUser",
-      "roles/cloudtranslate.user", "roles/discoveryengine.viewer", "roles/modelarmor.user",
+      "roles/cloudtranslate.user", "roles/discoveryengine.viewer", "roles/modelarmor.user", "roles/speech.client",
       "roles/logging.logWriter", "roles/cloudtrace.agent", "roles/monitoring.metricWriter",
       "roles/serviceusage.serviceUsageConsumer",
     ]
     agents = [
-      "roles/aiplatform.user", "roles/discoveryengine.viewer", "roles/bigquery.jobUser", "roles/modelarmor.user",
+      # Gemini, Model Armor, Sessions and Memory Bank only: search, BigQuery and files go through the API.
+      "roles/aiplatform.user", "roles/modelarmor.user",
       # Sessions and Memory Bank in the agents' own engine: since 7 Dec 2026 aiplatform.user no longer covers them.
       "roles/aiplatform.sessionUser", "roles/aiplatform.memoryUser",
       "roles/logging.logWriter", "roles/cloudtrace.agent", "roles/serviceusage.serviceUsageConsumer",

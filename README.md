@@ -4,12 +4,13 @@
 Government Digitalisation.
 
 Every year Sri Lankan provincial schools lose teachers to transfers while hardship schools stay empty. Teachers
-apply on paper, wait years, and get a decision with no reason. Thula turns the transfer circular into checked
-rules, places teachers and new recruits with an exact optimiser, and gives every teacher a letter in Sinhala,
-Tamil or English that says what was decided and which clause decided it.
+apply online, then wait years for a replacement while Transfer Boards place them by hand from circulars in three
+languages. Thula turns the transfer circular into checked rules, places teachers and new recruits with an exact
+optimiser, and gives every teacher a letter in Sinhala, Tamil or English that says what was decided and which clause
+decided it.
 
-**AI proposes; the Transfer Board decides.** Nothing is applied until an officer approves it, and every action is
-written to an append-only audit log.
+**AI proposes; the Transfer Board decides.** Nothing is applied until an officer approves it, and every decision
+(requests, rules, plans, overrides, letter releases) is written to an append-only audit log.
 
 > All people in this repository are synthetic. Schools are the real 2024 Ministry of Education list for
 > Nuwara Eliya (543 provincial schools); teachers, requests and recruits are generated (`api/thula/synth.py`).
@@ -28,11 +29,14 @@ written to an append-only audit log.
 ## How it works
 
 1. **Policy Compiler.** OCR the circular (Document AI), split it into clauses, draft rules with Gemini
-   structured output, and keep a rule only if its quote is found word for word on the cited page. Rules
+   structured output, and check each rule's quote against the cited clause (verbatim after normalising, or at least
+   97% similar); a rule whose quote fails is flagged needs_interpretation and needs an officer's note. Rules
    validate against `api/thula/rules/rule.schema.json` and carry their own test cases. An officer approves each
    rule; approval is refused if the rule's tests fail.
-2. **Planner.** OR-Tools CP-SAT, lexicographic: place recruits → fill classrooms (weighted by criticality) →
-   release teachers (by priority) → respect preferences and commute. Each stage is locked before the next.
+2. **Planner.** OR-Tools, lexicographic: place recruits → fill classrooms (weighted by criticality) →
+   release teachers (by priority) → respect preferences and commute. Each stage is locked before the next. Each
+   stage is solved as a linear program (GLOP): the constraints form a network flow, so the LP optimum is integral
+   and therefore a proven optimum; if a stage ever comes back fractional, it is solved exactly with CP-SAT.
    Replacement chains show who replaced whom. A seniority-first baseline is computed for comparison.
 3. **Explainer.** "Why not?" re-solves with the teacher forced into the school and reports the cost: which
    classrooms would empty, who would lose their transfer. Or it names the rule that ruled the move out.
@@ -42,6 +46,12 @@ written to an append-only audit log.
    Model Armor screens prompts and replies.
 
 See `docs/api.md` for the API contract, `infra/README.md` for deployment and `eval/README.md` for evaluation.
+
+## Architecture
+
+![Thula architecture on Google Cloud](docs/architecture.png)
+
+Source: `docs/architecture.dot` (Graphviz). Every box is created by the Terraform in `infra/`.
 
 ## Run it locally (no cloud account needed)
 
@@ -63,14 +73,15 @@ make deploy      # APIs, IAM, Firestore, BigQuery, AI services, image builds, Cl
 ```
 
 Details, region choices and cost notes are in `infra/README.md`. Default region is `asia-south1`; services
-not offered there run in the nearest supported location, and each exception is listed in `infra/regions.tf`.
+not offered there run in the nearest supported location, and each exception is listed in `infra/regions.tf`
+(Text-to-Speech, for reading letters aloud, uses Google's global endpoint).
 
 ## Access and security
 
 Nothing is public by default. The web app runs behind Identity-Aware Proxy, so only listed Google accounts reach it;
 inside, each person signs in with a demo account whose role (teacher, principal, board, ministry, admin) comes from
 server-set claims, and the API checks that role on every request. The standalone API service has no public
-invoker: only the pipeline and agents service accounts may call it. Details, limits and a read-only check (`scripts/access-check.sh <project_id>`) are in
+invoker: only the pipeline and agents service accounts (and the project's owners) may call it. Details, limits and a read-only check (`scripts/access-check.sh <project_id>`) are in
 [docs/security.md](docs/security.md) and [infra/README.md](infra/README.md#access). Demo logins:
 `gcloud secrets versions access latest --secret=demo-accounts --project <project_id>`.
 
@@ -78,7 +89,7 @@ invoker: only the pipeline and agents service accounts may call it. Details, lim
 
 | Path | Contents |
 |---|---|
-| `api/thula/solver` | CP-SAT model, eligibility, chains, baseline, counterfactuals, metrics |
+| `api/thula/solver` | staged LP model (GLOP, CP-SAT fallback), eligibility, chains, baseline, counterfactuals, metrics |
 | `api/thula/rules` | rule schema, rulebook compiler to solver policy |
 | `api/thula/compiler`, `retrieval` | OCR, clause segmentation, rule drafting, clause index, archive search |
 | `api/thula/intake` | redaction, extraction, school lookup, intake pipeline |
@@ -106,12 +117,24 @@ invoker: only the pipeline and agents service accounts may call it. Details, lim
   `needs_native_review`.
 - Circular 20/2007 has no distance rule; distance limits exist only as policy-lab scenarios.
 - Results on synthetic teachers show how the method behaves; they are not a claim about real districts.
-- Two measured targets are missed (`eval/README.md`, live, 9 Dec 2026): assistant grounding 0.78 against 0.90, and
-  the Gemma privacy guard's redaction recall 0.86 against 0.98 (names 0.74; health details 0.98).
+- Two measured targets are missed (`eval/README.md`, live, 10 Dec 2026): assistant grounding 0.79 against 0.90
+  (answers cite the right clause 96% of the time), and the Gemma privacy guard's redaction recall 0.94 against 0.98
+  (names 0.91; health details 0.96).
 - It is not fast. Measured on the deployment: an assistant turn 10–26 s on Agent Engine; the privacy guard about
   23 s per text on CPU; a photo or voice upload 50–130 s from upload to draft request. Gemini 3.8 Flash is at
   times congested (median 67 s one evening); calls then go to Gemini 3.5 Flash, and evaluations record which
   model answered.
+
+## AI tools used to build it
+
+- Claude Code (Anthropic): Terraform, solver, agents, evaluation code and documentation drafts.
+- OpenAI Codex: reviews and changes on team branches.
+- Google AI Studio: prototyping and testing prompts against Gemini.
+- Google Antigravity (with Gemini): agentic coding on parts of the app.
+- Gemini TTS: the synthetic Sinhala voice-note sample in `data/samples`.
+
+Work was done on branches and checked with automated tests and live checks; all generated code and text was
+reviewed by the team.
 
 ## License
 

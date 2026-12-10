@@ -40,13 +40,26 @@ def _cover(a: dict | Span, b: dict | Span) -> float:
     return max(0, min(a1, b1) - max(a0, b0)) / max(1, a1 - a0)
 
 
+RETRIES = [0]  # guard calls retried after a transport error, reported in the results
+
+
 def predict(mode: str, text: str, language: str, guard_url: str | None) -> tuple[list[Span], str, str]:
     """Spans, reason and what actually answered (the guard falls back to its rules when Gemma does not answer)."""
     if mode == "rules":
         r = redact(text, language, use_guard=False)
         return r.spans, r.reason_category, "rules"
     if mode == "guard":
-        g = call_guard(text, language, guard_url or "", timeout=300.0)
+        from thula.intake.redact import GuardUnavailable
+
+        for attempt in range(3):  # a transport error (e.g. the local proxy) is retried; the guard's own answer is not
+            try:
+                g = call_guard(text, language, guard_url or "", timeout=300.0)
+                break
+            except GuardUnavailable:
+                if attempt == 2:
+                    raise
+                RETRIES[0] += 1
+                time.sleep(10)
         return [Span(s["start"], s["end"], s["label"]) for s in g["spans"]], g["reason_category"], g.get("model", "?")
     if mode == "gemini":
         sys.path.insert(0, str(REPO / "guard"))
@@ -103,6 +116,7 @@ def evaluate(mode: str, guard_url: str | None = None, limit: int | None = None, 
         "per_label": per_label, "seconds": round(time.perf_counter() - t0, 2),
         # Who answered each row. In guard mode a row answered by "fallback:rules" is the rule layer, not Gemma.
         "answered_by": dict(answered_by),
+        "guard_call_retries": RETRIES[0],
         **({"missed_name_spans": name_misses} if mode == "guard" and any(r.get("heldout") for r in rows) else {}),
         "seconds_per_row": {"median": round(statistics.median(row_s), 2), "max": round(max(row_s), 2)} if row_s else None,
         **({"warning": f"{sum(n for k, n in answered_by.items() if k.startswith('fallback'))} of {len(rows)} rows were "

@@ -1,4 +1,4 @@
-# Thula: team handoff (state at 10 Dec 2026, 00:20 Colombo)
+# Thula: team handoff (written 10 Dec 2026, 00:20 Colombo; results and fixes updated 10 Dec, evening)
 
 For Nethum and Navodhya, and for the AI coding agent each of you uses (Claude Code or Codex). It describes the whole
 system, everything built and deployed between the evening of 8 Dec and the early hours of 10 Dec, every decision
@@ -538,33 +538,36 @@ figure.
 
 ---
 
-## 8. Results (live, 9 Dec 2026)
+## 8. Results (live, 10 Dec 2026)
 
-Full table with notes: `eval/README.md` → "Results (live, 9 Dec 2026)". Raw files: `eval/results/*.json`,
-`eval/guard/results/`, `eval/intake/results/`. BigQuery: `thula.eval_runs` (run `run-20261209183013`, 11 components).
+Full table with notes: `eval/README.md` → "Results (live, 10 Dec 2026)". Raw files: `eval/results/*.json`,
+`eval/guard/results/`, `eval/intake/results/`. BigQuery: `thula.eval_runs`. Rows marked (9 Dec) measure code that
+did not change on 10 Dec.
 
 | Eval | Measured | Target (spec §8) | Status |
 |---|---|---|---|
-| Clause retrieval | hit@5 **1.00**, MRR 0.977 (22 English questions) | ≥ 0.90 in top 5 | met |
-| Request understanding | field F1 **0.986** (60 synthetic; all answered by 3.8 Flash) | ≥ 0.90 | met |
-| Policy Compiler (en) | enforceable rules P **0.80** / R **0.67**; all records P 0.28 / R 0.71; quotes verified 100% | (none set) | report as is |
-| Letters | **24/24** delivered letters pass the Auditor; Gemini phrasing kept 20, rejected 4 ("assured") | 100% before release | met |
+| Clause retrieval (9 Dec) | hit@5 **1.00**, MRR 0.977 (22 English questions) | ≥ 0.90 in top 5 | met |
+| Request understanding | field F1 **0.972** (60 synthetic; 31 by 3.8 Flash, 29 by 3.5 Flash; 9 Dec 0.986) | ≥ 0.90 | met |
+| Policy Compiler (en) | enforceable rules P **0.83** / R **0.83** (9 Dec 0.80 / 0.67); all records P 0.32 / R 0.86; quotes verified 100% | (none set) | report as is |
+| Letters | **24/24** delivered letters pass the Auditor; Gemini phrasing kept 24, rejected 0 (9 Dec: 4 rejected) | 100% before release | met |
 | Auditor recall | **180/180** injected faults caught | 100% | met |
-| Privacy guard, Gemma | redaction recall **0.86**, reason accuracy 0.91; NIC/phone/email 1.00, medical 0.98, address 0.85, **names 0.74**; all 80 rows answered by Gemma; median 23 s | PII recall ≥ 0.98, category ≥ 0.90 | **missed** |
-| Privacy guard, rules only | 0.28 | | the fallback |
-| Privacy guard, Gemini zero-shot | 1.00 (guard's earlier prompt; 60 answers by 3.8, 20 by 3.5) | | comparison only |
-| Assistant grounding | **0.78** (23 scored; 5 got no judge verdict after a retry) | ≥ 0.90 | **missed** |
+| Privacy guard, Gemma | redaction recall **0.94** (9 Dec 0.86), reason accuracy 0.90; NIC/phone/email 1.00, **names 0.91**, address 0.90, medical 0.96; all 80 rows by Gemma; median 27 s | PII recall ≥ 0.98, category ≥ 0.90 | **missed** (closer) |
+| Privacy guard, rules only (9 Dec) | 0.28 | | the fallback |
+| Privacy guard, Gemini zero-shot (9 Dec) | 1.00 (guard's earlier prompt; 60 answers by 3.8, 20 by 3.5) | | comparison only |
+| Assistant grounding | **0.79** (24 scored; 4 no judge verdict); cites gold clause 96% (9 Dec 25%), citations valid 96% | ≥ 0.90 | **missed** |
 | Plan (5 seeds, synthetic) | critical fill 0.979 vs baseline 0.951; critical vacancies 60.4 vs 141.6; granted 1,196 vs 797; top-3 rate 0.546 vs 0.379; released 10+ years 368 vs 317; all stages optimal 5/5 | | see misses |
+
+System checks (10 Dec, after the final deploy): live smoke test 65/65 with uploads; access check 24/24.
 
 ### 8.1 Misses and weak spots (they stay in the docs)
 
-- **Grounding 0.78 < 0.90.** The judge's unsupported sentences are mostly framing and advice the circular does not
-  state. Answers often give a page rather than a clause number (`cites_gold_clause_rate` 0.25).
-- **Guard 0.86 < 0.98, names 0.74.** A name the guard misses stays in the text that extraction sends to Gemini.
-  Earlier run (in git history): 0.69 overall, medical 0.05.
+- **Grounding 0.79 < 0.90.** Answers now cite the right clause 96% of the time; the judge's unsupported sentences
+  are mostly framing the circular does not state.
+- **Guard 0.94 < 0.98.** Names 0.91 after names got their own schema field (0.74 before); a missed detail stays in
+  the text that extraction sends to Gemini.
 - **Plan commute:** Thula's movers travel further, mean 3.04 km against 2.64 km for the baseline (straight-line
-  distances; road distances were never loaded).
-- **Sinhala–Tamil medium fill gap:** 0.023 against 0.022 for the baseline.
+  distances). The solver fixes fill and release before it weighs commute (`eval/plan/submission-note.md`).
+- **Sinhala–Tamil medium fill gap:** 2.28 points against 2.16 for the baseline; no objective targets it.
 - **Sinhala/Tamil compilation** (`eval/results/compiler_si_ta_live.json`) was measured *before* the Document AI column
   fix. Tamil OCR is the weakest (table cell order wrong).
 - **40 Sinhala/Tamil retrieval questions** await native review and were not scored.
@@ -580,8 +583,8 @@ any label" (the privacy number), reason accuracy.
 
 ### 8.3 How grounding is evaluated
 
-34 questions (`data/eval/assistant_grounding_questions.json`: 28 answerable from circular 20/2007, 6 not; status
-`draft_team_review`, so **a team member must read them before the number is quoted**). Each goes through the deployed
+34 questions (`data/eval/assistant_grounding_questions.json`: 28 answerable from circular 20/2007, 6 not; all 34
+reviewed by Navodhya on 10 Dec). Each goes through the deployed
 `POST /assistant/sahaya/query` as the demo teacher. The Vertex AI evaluation service's prebuilt `GROUNDING` metric
 (binary per answer) judges it, with Gemini 3.5 Flash as the judge, against the context described in section 4
 (Stage 6). Local checks: citations present, gold clause cited, citations valid, abstention on unanswerable questions.
@@ -633,63 +636,37 @@ any label" (the privacy number), reason accuracy.
 
 ---
 
-## 10. Open items and things to review (prioritised)
+## 10. What happened on 10 Dec (team review, then final verification)
 
-### 10.1 Please review first (correctness of claims)
+Nethum (M1–M5) and Navodhya (N1–N7) merged PRs #1–#6; then the J tasks and a final verification on GCP:
 
-1. **README and eval/README still say "OR-Tools CP-SAT"** for the planner (`README.md` "How it works" item 2 and the
-   repository table; `eval/README.md` plan section). The engine is LP-first (GLOP) with CP-SAT as fallback. Fix the
-   wording.
-2. **Privacy claim scope.** The guard runs on intake (text, photo, voice, uploads). Messages typed to Sahaya in chat go
-   to Gemini through Model Armor, **not** through the Gemma guard. Check that the README, the privacy page
-   (`web/app/privacy`), `docs/security.md` and the submission never imply the guard covers chat.
-3. **Grounding question set** is marked `draft_team_review`. A team member must read the 34 questions and their gold
-   clauses before 0.78 is quoted.
-4. **Every claim in README / docs / web strings** against what is deployed and measured (honesty rule). The earlier
-   spec audit asked to remove: AI Studio, File Search, vacancy forecast, survey/interview numbers. A grep found none
-   left in README/docs; check the web strings (`web/lib/i18n`) and the spec-derived text too.
-5. **Distances are straight-line** everywhere. Make sure no text says road distance.
+- **Reviewed and deployed** all merged work; `terraform plan` is clean on the deployment.
+- **J4:** planner described as it runs (LP stages with GLOP, CP-SAT fallback).
+- **J3 infra/security review:** agents and pipeline lost unused roles; the API got the grants two routes needed
+  (board circular upload; `/intake/ocr` and `/intake/stt`); Cloud Build uploads exclude `*.plan`/tfvars/.env;
+  access check also checks exact invokers, pipeline ingress and keys on every account (24/24 live); nginx security
+  headers sent from every location; `iap_members` rejects `allUsers`; `docs/security.md` matches the grants.
+  The 33 old Cloud Build source archives (they held plan files and tfvars) were deleted.
+- **J3 claims audit:** two bugs fixed: a request confirmed from an intake draft never reached the next plan (no
+  data-version bump; verified live: why-not now answers `cost`), and Ask Thula was missing from the Ministry page.
+  About 20 wording fixes; the problem statement re-checked against sources.
+- **Demo-data outage found and fixed:** the 01:30 nightly reset on 10 Dec hit Cloud Run's 300 s timeout halfway
+  through one-by-one Firestore deletes and left schools, posts and teachers deleted under an intact `meta`, so the
+  app served an empty district. Now: bulk deletes, `meta` cleared first (an interrupted reset reseeds on the next
+  request), the unchanged district is overwritten instead of deleted, `thula-api` timeout 900 s, scheduler deadline
+  920 s. A reset now takes about 80 s.
+- **J5:** `docs/submission.md` (12 fields, checked by `scripts/submission_check.py`), `docs/demo-script.md`,
+  `docs/architecture.png`, README sections for the architecture and the AI tools used.
+- **Re-measured live:** see section 8.
 
-### 10.2 Possible improvements (only if time and credit allow; measure before and after)
+Still open (not blocking the submission): Sinhala/Tamil retrieval questions and interface strings need native
+review; Sinhala/Tamil compilation not re-measured after the OCR fix; guard and grounding below target.
 
-- Guard name recall (0.74): one prompt/schema iteration costs a guard rebuild (11–20 min) + a 30-minute cloud eval.
-- Grounding: answers citing a clause number instead of only a page would raise both grounding and
-  `cites_gold_clause_rate`. Prompt change → Agent Engine redeploy (~2.5 min) → grounding rerun (~11–16 min).
-- Re-measure Sinhala/Tamil compilation after the OCR fix (needs a small script; `eval/compiler/run.py` is English
-  only).
-- The resolver could use the type word in the original Sinhala/Tamil text ("ප්‍රාථමික" = primary) to separate close
-  candidates (the VIDYASEKHARA P.S. vs VIDYAKARA M.V. case).
+## 11. Submission checklist
 
-### 10.3 Housekeeping (team decides)
-
-- Delete the old Cloud Build source archives that contained `terraform.tfvars` (private bucket).
-- How teammates get cloud access (5.2).
-- Check actual spend on the billing page.
-
----
-
-## 11. Stage 8 (remaining): submission
-
-1. **Spec audit**: every requirement in `THULA_GDG.pdf` against what is built and measured; README "What works today"
-   literally true.
-2. **`docs/submission.md`**: the form answers (12 fields). Tick only Google products the demo really uses. Include
-   measured results and the two missed targets.
-3. **`docs/architecture.png`**: drawn from the Terraform so it matches what is deployed.
-4. **Demo script** (video ≤ 3:00): use the steady live paths: uploads (photo + Sinhala voice), the Agent Engine
-   assistant, a letter and its audit, the plan with why-not, the security scene (IAP, role denials, audit log). Avoid
-   the slow policy sandbox live. The team records the video.
-5. **README AI Studio / Antigravity section**: only with confirmed real use.
-6. **Final verification** (with Claude): tests, deploy, smoke test, access check, then push and submit.
-
-Google products actually used by the deployment (verify before ticking): Gemini on Vertex AI (3.8 Flash, 3.5 Flash
-fallback, Embedding, TTS, Live), Gemma 4 (on Cloud Run), Vertex AI Agent Engine (Sessions, Memory Bank), Agent
-Development Kit, Vertex AI Search, Vertex AI evaluation service (grounding), Model Armor, Document AI, Speech-to-Text
-(Chirp), Cloud Translation (glossary), Cloud Run, Eventarc, Cloud Build, Artifact Registry, Firestore, BigQuery,
-Cloud Storage, Secret Manager, Cloud Scheduler, Identity-Aware Proxy, Firebase (Identity Platform, App Check,
-Hosting only in public mode), reCAPTCHA Enterprise, Maps (JS + Routes key provisioned; check which is really used),
-Cloud Monitoring, Terraform (Google provider).
-
----
+1. Record the video from `docs/demo-script.md` (run `make seed` first and warm the services as it says).
+2. Paste `docs/submission.md` into the portal; tick the products in its table.
+3. Push `main` and check the repository page shows the README and `docs/architecture.png`.
 
 ## 12. Gotchas (all hit during the build)
 
