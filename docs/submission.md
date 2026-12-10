@@ -12,8 +12,7 @@ evaluations in `eval/README.md`; update them if a re-measure changes them.
    from "How you use Google AI" and "What works today", and do not tick Gemini Live API.
 2. "AI tools used to build it": keep only tools the team really used (Google AI Studio and Antigravity only with real
    use).
-3. The problem statistics and news sources come from the team's research in the project description; check each
-   against its source.
+3. Problem statistics: checked against their sources on 10 Dec 2026 (figures that could not be found were removed).
 
 ## Project name (limit 100)
 
@@ -30,10 +29,11 @@ Thula helps Sri Lanka's education officials place and transfer teachers fairly: 
 ## The problem and who it affects (limit 1500)
 
 ```text
-Sri Lanka had 40,185 teacher vacancies in Sep 2026 (Ministry RTI), deepest in rural, estate and Tamil-medium schools and in Science, Maths and English. About 30,000 new teachers are due to be appointed by early 2027. Meanwhile inter-provincial and inter-zonal transfers have been suspended for about two years: a school can't release a teacher without a replacement, so teachers wait 10-15 years in one post.
-Every placement must respect subject, medium, national vs provincial employer, distance and service-period rules spread across circulars in three languages. Transfer Boards apply them by hand. Appeals still travel as printed copies via the principal to the Ministry. The teachers' union alleges politicised transfers, and disputes reach the Supreme Court as fundamental-rights cases. On 26 Nov 2026 a ministerial committee began revising the rules.
-Who it affects: 3.8M students (3,126 schools have fewer than 10 teachers), about 230,000 teachers, and the officers who decide.
-Sources: The Morning (22 Sep, 25 Oct 2026), Newswire (26 Nov 2026), Census Dept school data. [confirm: sources checked]
+Sri Lanka had 40,185 unfilled teacher posts at the end of 2025 (Ministry data released under RTI), and the government plans to recruit about 30,000 teachers by early 2027. Transfers are stuck behind the shortage: a school cannot release a teacher without a replacement, and the Ceylon Teachers' Union says some teachers have stayed 12 or 13 years in one school.
+Teachers now apply online (the Ministry's national school portal; NEMIS in the provinces), but placement is still done by hand: every move must respect subject, medium, national vs provincial employer, the Transfer Board's 30 km limit and service-period rules spread across circulars in three languages.
+The rules are changing too. On 25-26 Nov 2026 the Ministerial Consultative Committee on Education asked the Board to reconsider the 30 km cap for remote schools and sought the Attorney General's advice on transfers between national and provincial schools; the Northern Province is drafting a new policy for 2027. Each change has to be re-applied by hand across thousands of teachers.
+Who it affects: teachers waiting for a transfer, students in schools short of teachers in key subjects such as Maths, Science and English, and the officers who decide.
+Sources: The Morning (RTI data, Sep 2026), The Island and EconomyNext (recruitment), Newswire and Parliament of Sri Lanka (25-26 Nov 2026), Daily Mirror and nstt.moe.gov.lk (online applications).
 ```
 
 ## Impact in your track (limit 1000)

@@ -4,9 +4,10 @@
 Government Digitalisation.
 
 Every year Sri Lankan provincial schools lose teachers to transfers while hardship schools stay empty. Teachers
-apply on paper, wait years, and get a decision with no reason. Thula turns the transfer circular into checked
-rules, places teachers and new recruits with an exact optimiser, and gives every teacher a letter in Sinhala,
-Tamil or English that says what was decided and which clause decided it.
+apply online, then wait years for a replacement while Transfer Boards place them by hand from circulars in three
+languages. Thula turns the transfer circular into checked rules, places teachers and new recruits with an exact
+optimiser, and gives every teacher a letter in Sinhala, Tamil or English that says what was decided and which clause
+decided it.
 
 **AI proposes; the Transfer Board decides.** Nothing is applied until an officer approves it, and every decision
 (requests, rules, plans, overrides, letter releases) is written to an append-only audit log.
