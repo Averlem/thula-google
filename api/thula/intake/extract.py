@@ -97,12 +97,14 @@ def extract_request(redacted_text: str, language_hint: str | None = None) -> dic
     errors = [e.message for e in _validator.iter_errors(out)]
     if errors:
         raise ValueError(f"extraction failed schema validation: {errors[:3]}")
-    # Code checks the model: a school "as written" that is not in the text is flagged for the teacher and an officer,
-    # not silently kept as if the teacher wrote it.
+    # Code checks the model: a school "as written" that is not in the text is listed in schools_not_in_text and gets
+    # low confidence (so it appears in the draft's low_confidence_fields), instead of being kept as if the teacher
+    # wrote it. The teacher confirms every field before anything is submitted. It does not route the request to an
+    # officer: a model that transliterates a Sinhala or Tamil name instead of copying it would trip this check on
+    # an honest request.
     missing = [s for s in out.get("preferred_schools_text") or [] if not in_text(s, redacted_text)]
     if missing:
         out["schools_not_in_text"] = missing
-        out["needs_officer_judgement"] = True
         conf = out.setdefault("confidence", {})
         conf["preferred_schools"] = min(float(conf.get("preferred_schools", 1) or 0), 0.3)
     return out

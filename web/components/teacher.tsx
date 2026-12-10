@@ -386,7 +386,9 @@ export function IntakeUpload({ onExtracted }: { onExtracted: (job: IntakeJob) =>
         onChange={(e) => e.target.files?.[0] && void upload(e.target.files[0])}
       />
       <ErrorBox error={err} />
-      {(busy || (job && !JOB_DONE.includes(job.status))) && <Loading hint={t("wait_upload")} />}
+      {(busy || (job && !JOB_DONE.includes(job.status) && !(err && !(err instanceof ApiError && err.status >= 500)))) && (
+        <Loading hint={t("wait_upload")} />
+      )}
       {job && (
         <div className="rounded-lg bg-slate-50 p-3 text-sm" aria-live="polite">
           <p className="font-semibold">{t("upload_status")}: {job.status.replace(/_/g, " ")}</p>

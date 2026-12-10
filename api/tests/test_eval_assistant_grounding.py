@@ -122,3 +122,11 @@ def test_abstention_phrasings_seen_live():
          "extractive_answers": []},
         {"title": "NTTP-20-2007-si", "page": 2, "snippets": ["No snippet is available for this page."]}]}}]})
     assert ctx == ["[NTTP-20-2007-en page 4] Pregnant teachers should not be moved"]
+
+
+def test_citations_from_the_sinhala_or_tamil_issue_are_not_checked_against_the_english_clauses():
+    resp = {"answer": "See clause 3.2.", "citations": [
+        {"document": "NTTP-20-2007-ta", "clause": "3.2 (i)"},
+        {"document": "NTTP-20-2007-en", "clause": "3.4 (i)"},
+        {"document": "nttp-2007-en", "clause": "2.5"}]}
+    assert ag.cited_clauses(resp) == ["3.4 (i)", "2.5", "3.2"]

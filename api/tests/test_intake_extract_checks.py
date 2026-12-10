@@ -1,4 +1,4 @@
-"""Extraction is checked by code: a school the model lists that the teacher did not write is flagged, not kept."""
+"""Extraction is checked by code: a school the model lists that the teacher did not write gets low confidence."""
 
 import os
 
@@ -31,7 +31,8 @@ def test_school_the_teacher_did_not_write_is_flagged(monkeypatch):
     monkeypatch.setattr(get_ai(), "generate_json", _fake(["Walapane Maha Vidyalaya", "Royal College Colombo"]))
     out = extract_request(TEXT, "en")
     assert out["schools_not_in_text"] == ["Royal College Colombo"]
-    assert out["needs_officer_judgement"] is True and out["confidence"]["preferred_schools"] <= 0.3
+    assert out["confidence"]["preferred_schools"] <= 0.3  # below LOW_CONFIDENCE: listed in low_confidence_fields
+    assert out["needs_officer_judgement"] is False
 
 
 def test_faithful_extraction_is_left_alone(monkeypatch):

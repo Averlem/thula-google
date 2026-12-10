@@ -111,11 +111,22 @@ def abstains(answer: str) -> bool:
     return bool(_ABSTAIN.search(answer or ""))
 
 
+_OTHER_ISSUE = re.compile(r"-(si|ta)\b", re.IGNORECASE)
+
+
 def cited_clauses(resp: dict[str, Any]) -> list[str]:
     """Clause ids from the reply's citations (the sources the web app shows with the answer, taken from the search
-    tools' results) and from the answer text."""
+    tools' results) and from the answer text.
+
+    Since 10 Dec 2026 archive_search matches each Vertex AI Search snippet to its clause, so citations carry clause
+    numbers that come from retrieval, not from the model: cites_gold now includes them, and answer_names_gold is the
+    number that measures whether the answer itself names the clause. Citations from the Sinhala or Tamil issue are
+    skipped here: their clause numbers belong to that issue, and this eval checks against the English one.
+    """
     out: list[str] = []
     for c in resp.get("citations") or []:
+        if isinstance(c, dict) and _OTHER_ISSUE.search(str(c.get("document") or "")):
+            continue
         if isinstance(c, dict) and c.get("clause"):
             out.append(norm_clause(str(c["clause"])))
         elif isinstance(c, dict):

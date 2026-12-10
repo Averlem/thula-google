@@ -14,11 +14,12 @@ def test_clauses_load_from_the_repo_transcription():
     assert circular_clauses("no-such-circular") == ()
 
 
-def test_stem_from_title_link_or_language():
+def test_stem_from_the_file_name_in_title_or_link_never_from_the_language():
     assert stem_for({"title": "NTTP-20-2007-ta"}, None) == "NTTP-20-2007-ta"
     assert stem_for({"uri": "gs://b/circulars/NTTP-20-2007-si.pdf"}, "en") == "NTTP-20-2007-si"
-    assert stem_for({"title": "NTTP 2007"}, "en") == EN
-    assert stem_for({"title": "NTTP 2007"}, None) is None
+    # another circular in the archive must not be cited with this circular's clause numbers
+    assert stem_for({"title": "Circular 2019-15", "uri": "gs://b/circulars/2019-15-en.pdf"}, "en") is None
+    assert stem_for({"title": "NTTP 2007"}, "en") is None
 
 
 def test_snippets_map_to_the_clause_that_holds_them():

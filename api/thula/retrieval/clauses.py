@@ -24,7 +24,6 @@ _WORD = re.compile(r"\w+", re.UNICODE)
 _TAGS = re.compile(r"<[^>]+>")
 _STOP = frozenset("""a an and are as at be been by for from has have in is it its may of on or should the this to
 was were which will with who whom shall that than not any all such per""".split())
-_LANG = re.compile(r"-(en|si|ta)\b", re.IGNORECASE)
 
 
 def _words(text: str) -> set[str]:
@@ -50,15 +49,24 @@ def circular_clauses(stem: str) -> tuple[dict[str, Any], ...]:
     return tuple(out)
 
 
-def stem_for(result: dict[str, Any], language: str | None) -> str | None:
-    """Which circular file a search result is from, by the language suffix in its id, title or link."""
+@lru_cache(maxsize=1)
+def known_stems() -> tuple[str, ...]:
+    """Circular files whose transcription is in the repo, longest first (so 'X-en' is tried before a prefix of it)."""
+    return tuple(sorted((p.name.removesuffix(".pages.json") for p in CIRCULARS.glob("*.pages.json")), key=len,
+                        reverse=True))
+
+
+def stem_for(result: dict[str, Any], language: str | None = None) -> str | None:
+    """Which transcribed circular a search result is from, by its file name in the result's link, title or id.
+
+    No guess from the question's language: the archive can hold other circulars, and a snippet from one of them must
+    not be cited with this circular's clause numbers. `language` is accepted for callers but not used.
+    """
     for key in ("uri", "title", "id"):
-        val = str(result.get(key) or "")
-        m = _LANG.search(val)
-        if m and "20-2007" in val:
-            return f"NTTP-20-2007-{m.group(1).lower()}"
-    if language in ("en", "si", "ta"):
-        return f"NTTP-20-2007-{language}"
+        val = str(result.get(key) or "").lower()
+        for stem in known_stems():
+            if stem.lower() in val:
+                return stem
     return None
 
 
