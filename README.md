@@ -31,8 +31,10 @@ written to an append-only audit log.
    structured output, and keep a rule only if its quote is found word for word on the cited page. Rules
    validate against `api/thula/rules/rule.schema.json` and carry their own test cases. An officer approves each
    rule; approval is refused if the rule's tests fail.
-2. **Planner.** OR-Tools CP-SAT, lexicographic: place recruits → fill classrooms (weighted by criticality) →
-   release teachers (by priority) → respect preferences and commute. Each stage is locked before the next.
+2. **Planner.** OR-Tools, lexicographic: place recruits → fill classrooms (weighted by criticality) →
+   release teachers (by priority) → respect preferences and commute. Each stage is locked before the next. Each
+   stage is solved as a linear program (GLOP): the constraints form a network flow, so the LP optimum is integral
+   and therefore a proven optimum; if a stage ever comes back fractional, it is solved exactly with CP-SAT.
    Replacement chains show who replaced whom. A seniority-first baseline is computed for comparison.
 3. **Explainer.** "Why not?" re-solves with the teacher forced into the school and reports the cost: which
    classrooms would empty, who would lose their transfer. Or it names the rule that ruled the move out.
@@ -78,7 +80,7 @@ invoker: only the pipeline and agents service accounts may call it. Details, lim
 
 | Path | Contents |
 |---|---|
-| `api/thula/solver` | CP-SAT model, eligibility, chains, baseline, counterfactuals, metrics |
+| `api/thula/solver` | staged LP model (GLOP, CP-SAT fallback), eligibility, chains, baseline, counterfactuals, metrics |
 | `api/thula/rules` | rule schema, rulebook compiler to solver policy |
 | `api/thula/compiler`, `retrieval` | OCR, clause segmentation, rule drafting, clause index, archive search |
 | `api/thula/intake` | redaction, extraction, school lookup, intake pipeline |

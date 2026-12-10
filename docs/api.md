@@ -36,7 +36,7 @@ GET  /teachers/{id}                            -> teacher (teacher role: only se
 POST /requests                                 -> create/replace a teacher's request {teacher_id, preferred_schools[<=5], reason, evidence_ok, source:"chat|voice|scan|form", language}
 GET  /requests?status=&school_id=              -> list (principal: own school)
 POST /requests/{teacher_id}/confirm            -> principal confirms {note}
-POST /plans                                    -> {rulebook_id?, scenario?} -> runs CP-SAT (sync, <= ~60 s) -> PlanSummary
+POST /plans                                    -> {rulebook_id?, scenario?} -> runs the staged solver (sync, ~4 s for the district) -> PlanSummary
 GET  /plans                                    -> PlanSummary[]
 GET  /plans/{plan_id}                          -> PlanSummary
 GET  /plans/{plan_id}/items?school_id=&person_id=&moved=true -> PlanItem[]

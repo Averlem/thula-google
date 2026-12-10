@@ -53,8 +53,9 @@ rulebook (NTTP 20/2007 gold labels, treated as approved) and the same critical-p
 - **baseline**: a model of current practice (`thula/solver/baseline.py`). Seniority order, highest-ranked
   preference with a vacancy, and only if the teacher's place can be refilled from the recruit pool; recruits are
   then placed by merit into the largest vacancies.
-- **thula**: the staged CP-SAT plan, solved per (subject, medium, level) group. This is an exact decomposition:
-  moves never change the group, and no constraint links groups unless coverage floors are set.
+- **thula**: the staged plan (each stage an LP solved with GLOP, CP-SAT if a stage is fractional), solved per
+  (subject, medium, level) group. This is an exact decomposition: moves never change the group, and no constraint
+  links groups unless coverage floors are set.
 
 | Metric | Meaning |
 |---|---|

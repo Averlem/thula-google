@@ -1,4 +1,4 @@
-"""Three-stage lexicographic placement with OR-Tools CP-SAT.
+"""Three-stage lexicographic placement with OR-Tools: LP stages (GLOP), CP-SAT when an LP is fractional.
 
 Stage 0  place every recruit (minimise unplaced)            -- feasibility slack, normally 0
 Stage 1  fill classrooms: minimise sum crit[p] * short[p]
