@@ -100,3 +100,12 @@ test("sign-in errors become plain words, never raw Firebase messages", async () 
   assert.equal(authErrorKey(undefined), "err_generic");
   for (const k of ["err_wrong_login", "err_wrong_code", "err_no_account", "err_popup", "err_network", "err_generic"]) assert.ok(k in en, k);
 });
+
+test("si and ta keep every {placeholder} of the English text", () => {
+  for (const d of [si, ta] as Record<string, string>[]) {
+    for (const [k, v] of Object.entries(en)) {
+      const want = (v.match(/\{\w+\}/g) || []).sort().join();
+      assert.equal((d[k].match(/\{\w+\}/g) || []).sort().join(), want, k);
+    }
+  }
+});

@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DistrictMap } from "@/components/DistrictMap";
+import { IconPublic } from "@/components/lanka";
+import { PageHero } from "@/components/PageHero";
 import { ErrorBox, Loading, Section, StatusChip, useLoad } from "@/components/ui";
 import { useApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
@@ -31,8 +33,9 @@ export default function PublicPage() {
 
   return (
     <div className="space-y-4">
+      <PageHero Icon={IconPublic} title={t("view_public")} line={t("view_public_d")} />
       <Section
-        title={t("view_public")}
+        title={t("metrics")}
         actions={
           <select className="rounded-full border border-ola-300 bg-white px-3 py-1.5 text-sm" value={zone} onChange={(e) => setZone(e.target.value)} aria-label={t("zone")}>
             <option value="">{t("zone")}: *</option>

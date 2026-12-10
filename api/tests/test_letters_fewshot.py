@@ -5,8 +5,8 @@ import os
 
 os.environ.setdefault("THULA_MODE", "local")
 
-from thula.ai import get_ai  # noqa: E402
-from thula.letters import fewshot as fs  # noqa: E402
+from thula.ai import get_ai
+from thula.letters import fewshot as fs
 
 
 def test_examples_are_aligned_clauses_of_the_official_issue():
@@ -65,3 +65,29 @@ def test_cli_stub_run(tmp_path):
     fs.main(["--target", "letters", "--lang", "si", "--keys", "granted", "closing", "--out", str(out)])
     res = json.loads(out.read_text("utf-8"))
     assert res["mode"] == "stub" and res["warning"] and len(res["items"]) == 2
+
+
+def test_everyday_register_uses_app_wording_not_the_circular():
+    from thula.letters import fewshot as f
+
+    system, prompt = f.build_prompt({"send": "Send"}, "si", context="app", register="everyday")
+    assert "formal" in system and "circular" in system  # told to avoid the circular's register
+    assert "20/2007" not in prompt
+    ex = f.everyday_examples("si", {"send"})
+    assert ex and all(e["key"] != "send" for e in ex) and len(ex) <= f.EVERYDAY_N
+    assert all(e["si"] != e["en"] for e in ex)
+    res = f.translate({"send": "Send"}, "si", context="app", register="everyday")
+    assert res["register"] == "everyday" and res["items"][0]["review"] == "needs_native_review"
+
+
+def test_naturalness_rank_orders_by_loss_and_reads_fewshot_output(tmp_path):
+    import json
+
+    from thula.letters import naturalness as n
+
+    fake = lambda texts: [len(t) * 0.1 if "stiff" in t else 0.5 for t in texts]
+    ranked = n.rank({"k": ["very stiff wording", "plain", "plain", ""]}, fake)
+    assert [r["text"] for r in ranked["k"]] == ["plain", "very stiff wording"]  # duplicates and blanks dropped
+    p = tmp_path / "c.json"
+    p.write_text(json.dumps({"items": [{"key": "a", "current": "x", "candidate": "y"}]}), "utf-8")
+    assert n.load_candidates(p) == {"a": ["x", "y"]}

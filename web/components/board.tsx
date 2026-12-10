@@ -7,7 +7,7 @@ import { chainPath, claimCount, estimateAfter } from "@/lib/util";
 import type { AskResult, AuditEntry, Chain, District, Letter, PlanItem, PlanSummary, PublicResults, Rule, Rulebook, StaffingConfirmation, WhyNot } from "@/lib/types";
 import { DistrictMap } from "./DistrictMap";
 import { DataTable, KeyValues, MetricsTable, SchoolName, StaffingStatus, StagesView, WhyNotView } from "./shared";
-import { ErrorBox, Loading, Section, StatusChip, useLoad } from "./ui";
+import { ErrorBox, FilePick, Loading, Section, StatusChip, useLoad } from "./ui";
 
 // ------------------------------------------------------------------ rulebook studio
 
@@ -155,20 +155,18 @@ function CircularUpload({ onDone }: { onDone: () => void }) {
       <span className="label">Circular → Policy Compiler</span>
       <div className="flex flex-wrap items-center gap-2">
         <select className="max-w-full min-w-0 truncate rounded-md border border-slate-300 px-2 py-1 text-sm" value={lang} onChange={(e) => setLang(e.target.value)} aria-label={t("language")}>
-          <option value="en">en</option>
-          <option value="si">si</option>
-          <option value="ta">ta</option>
+          <option value="en">English</option>
+          <option value="si">සිංහල</option>
+          <option value="ta">தமிழ்</option>
         </select>
         <input className="input max-w-56" placeholder={t("circular_title")} aria-label={t("circular_title")} value={docTitle} onChange={(e) => setDocTitle(e.target.value)} />
         <input className="input max-w-32" placeholder={t("circular_no")} aria-label={t("circular_no")} value={circNo} onChange={(e) => setCircNo(e.target.value)} />
-        <input
-          type="file"
+        <FilePick
+          id="circular-pdf"
           accept="application/pdf"
           disabled={busy || !docTitle.trim() || !circNo.trim()}
-          className="file-input max-w-xs"
-          onChange={async (e) => {
-            const f = e.target.files?.[0];
-            if (!f) return;
+          className="max-w-xs"
+          onFile={async (f) => {
             setBusy(true);
             setErr(null);
             try {
@@ -263,7 +261,7 @@ export function PlanPanel() {
       <Section
         title={t("plan")}
         actions={
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex max-w-full min-w-0 flex-wrap items-center gap-2">
             {(plans.data || []).length > 0 && (
               <select className="max-w-full min-w-0 truncate rounded-md border border-slate-300 px-2 py-1 text-sm" value={plan?.plan_id} onChange={(e) => setPid(e.target.value)} aria-label={t("plan")}>
                 {(plans.data || []).map((p) => (
@@ -283,7 +281,7 @@ export function PlanPanel() {
         {!plans.loading && !plans.error && (plans.data || []).length === 0 && !busy && <p className="py-6 text-center text-sm text-slate-600">{t("plan_empty")}</p>}
         {busy && <Loading hint={t("running_plan")} />}
         {plan && (
-          <div className="grid gap-4 xl:grid-cols-2">
+          <div className="grid gap-4 xl:grid-cols-2 [&>*]:min-w-0">
             <div className="space-y-4">
               <div>
                 <h3 className="mb-1 text-sm font-semibold">{t("stages")}</h3>
@@ -536,7 +534,7 @@ export function AppealsPanel() {
 
   if (!plan) return plans.loading ? <Loading /> : <p className="card text-center text-sm text-slate-500">{t("plan_empty")}</p>;
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
       <Section title={t("appeals")}>
         <div className="space-y-2">
           <label className="label" htmlFor="ap-t">{t("teacher_id")}</label>
@@ -616,7 +614,7 @@ export function AskThula() {
   }, [res]);
 
   return (
-    <div className="grid gap-4 xl:grid-cols-2">
+    <div className="grid gap-4 xl:grid-cols-2 [&>*]:min-w-0">
       <Section title={t("ask_thula")}>
         <form
           className="flex gap-2"

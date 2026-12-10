@@ -12,6 +12,7 @@
   "dependencies": {
     "@vis.gl/react-google-maps": "^1.10.2",
     "firebase": "^13.4.0",
+    "motion": "^15.0.2",
     "next": "^16.5.1",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",
