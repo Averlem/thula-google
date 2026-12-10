@@ -1,5 +1,5 @@
 {
- "at": "2026-12-09T18:07:39+00:00",
+ "at": "2026-12-10T12:04:26+00:00",
  "mode": "live",
  "warning": null,
  "model": "gemini-3.8-flash",
@@ -9,32 +9,17 @@
  "ocr_engine": "documentai",
  "circular": "20/2007 (en)",
  "clauses": 37,
- "compiled": 36,
+ "compiled": 37,
  "gold": 14,
- "true_positive": 10,
- "precision": 0.2778,
- "recall": 0.7143,
+ "true_positive": 12,
+ "precision": 0.3243,
+ "recall": 0.8571,
  "missed": [
-  [
-   "hardship_credit",
-   "3.3",
-   [
-    "difficult",
-    "very_difficult"
-   ]
-  ],
   [
    "no_involuntary_transfer",
    "3.4(i)",
    "age_over",
    55
-  ],
-  [
-   "reason_priority",
-   "3.4(ii)",
-   [
-    "medical"
-   ]
   ],
   [
    "eligibility_match",
@@ -108,18 +93,10 @@
    "2.5"
   ],
   [
-   "procedural",
-   "3.3"
-  ],
-  [
    "no_involuntary_transfer",
    "3.4(i)",
    "age_over",
    null
-  ],
-  [
-   "procedural",
-   "3.4(ii)"
   ],
   [
    "procedural",
@@ -155,32 +132,17 @@
   ]
  ],
  "enforceable_rules": {
-  "compiled": 10,
+  "compiled": 12,
   "gold": 12,
-  "true_positive": 8,
-  "precision": 0.8,
-  "recall": 0.6667,
+  "true_positive": 10,
+  "precision": 0.8333,
+  "recall": 0.8333,
   "missed": [
-   [
-    "hardship_credit",
-    "3.3",
-    [
-     "difficult",
-     "very_difficult"
-    ]
-   ],
    [
     "no_involuntary_transfer",
     "3.4(i)",
     "age_over",
     55
-   ],
-   [
-    "reason_priority",
-    "3.4(ii)",
-    [
-     "medical"
-    ]
    ],
    [
     "eligibility_match",
@@ -194,6 +156,6 @@
   ]
  },
  "citation_verified_rate": 1.0,
- "needs_interpretation": 6,
+ "needs_interpretation": 7,
  "rejected_candidates": 0
 }
