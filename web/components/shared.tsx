@@ -95,6 +95,7 @@ const METRIC_ORDER = [
 ];
 
 export function MetricsTable({ cols }: { cols: Array<{ label: string; m: Metrics | undefined | null }> }) {
+  const { tc } = useI18n();
   const keys = Array.from(new Set([...METRIC_ORDER, ...cols.flatMap((c) => Object.keys(c.m || {}))])).filter((k) => cols.some((c) => c.m && k in c.m));
   return (
     <div className="overflow-x-auto">
@@ -110,7 +111,7 @@ export function MetricsTable({ cols }: { cols: Array<{ label: string; m: Metrics
         <tbody>
           {keys.map((k) => (
             <tr key={k}>
-              <td className="text-slate-600">{k.replace(/_/g, " ")}</td>
+              <td className="text-slate-600">{tc("m_", k)}</td>
               {cols.map((c) => (
                 <td key={c.label} className="text-right tabular-nums">{fmt(c.m?.[k])}</td>
               ))}

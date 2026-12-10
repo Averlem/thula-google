@@ -2,6 +2,7 @@
 import { useEffect, type ReactNode } from "react";
 import { AuthProvider } from "@/lib/auth";
 import { I18nProvider } from "@/lib/i18n";
+import { MotionRoot } from "./motion";
 
 export function Providers({ children }: { children: ReactNode }) {
   useEffect(() => {
@@ -11,7 +12,9 @@ export function Providers({ children }: { children: ReactNode }) {
   }, []);
   return (
     <I18nProvider>
-      <AuthProvider>{children}</AuthProvider>
+      <AuthProvider>
+        <MotionRoot>{children}</MotionRoot>
+      </AuthProvider>
     </I18nProvider>
   );
 }

@@ -7,7 +7,7 @@ import { useI18n } from "@/lib/i18n";
 import type { DictKey } from "@/lib/i18n/en";
 import type { AssistantReply, Citation, District, Letter, PlanItem, PlanSummary, Teacher, WhyNot } from "@/lib/types";
 import { claimCount } from "@/lib/util";
-import { ErrorBox, Loading, useLoad } from "./ui";
+import { ErrorBox, FilePick, Loading, useLoad } from "./ui";
 import { Citations, OfflineBadge } from "./VoiceSession";
 import { WhyNotView } from "./shared";
 
@@ -376,15 +376,7 @@ export function IntakeUpload({ onExtracted }: { onExtracted: (job: IntakeJob) =>
   return (
     <div className="space-y-3">
       <label className="label" htmlFor="up">{t("upload_form")}</label>
-      <input
-        id="up"
-        type="file"
-        accept="image/*,application/pdf,audio/*"
-        capture="environment"
-        className="file-input"
-        disabled={busy}
-        onChange={(e) => e.target.files?.[0] && void upload(e.target.files[0])}
-      />
+      <FilePick id="up" accept="image/*,application/pdf,audio/*" capture="environment" disabled={busy} onFile={(f) => void upload(f)} />
       <ErrorBox error={err} />
       {(busy || (job && !JOB_DONE.includes(job.status) && !(err && !(err instanceof ApiError && err.status >= 500)))) && (
         <Loading hint={t("wait_upload")} />

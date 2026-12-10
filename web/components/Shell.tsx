@@ -9,6 +9,7 @@ import type { DictKey } from "@/lib/i18n/en";
 import type { Role } from "@/lib/types";
 import { LiyapathBand, ThulaLogo, ThulaMark } from "./lanka";
 import { FirebaseSignIn, TwoStepPanel } from "./SignIn";
+import { motion, ScrollProgress } from "./motion";
 
 const NAV: Array<{ href: string; key: DictKey; roles: Role[] }> = [
   { href: "/teacher/", key: "view_teacher", roles: ["teacher", "admin"] },
@@ -46,7 +47,7 @@ function LangSwitch() {
           aria-checked={lang === l.code}
           lang={l.code}
           onClick={() => setLang(l.code)}
-          className={`relative z-10 min-h-9 rounded-full px-3 py-1 font-medium transition-colors ${lang === l.code ? "text-ola-50" : "text-kumkum-800 hover:text-kumkum-600"}`}
+          className={`relative z-10 min-h-9 rounded-full px-2 py-1 font-medium sm:px-3 transition-colors ${lang === l.code ? "text-ola-50" : "text-kumkum-800 hover:text-kumkum-600"}`}
         >
           {l.label}
         </button>
@@ -79,11 +80,11 @@ export function Shell({ children }: { children: ReactNode }) {
           scrolled ? "border-ola-300 shadow-[0_6px_20px_-12px_rgb(74_22_22/0.35)]" : "border-transparent"
         }`}
       >
-        <div className={`mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-4 transition-[padding] duration-300 ${scrolled ? "py-1.5" : "py-3"}`}>
+        <div className={`mx-auto flex max-w-7xl flex-wrap items-center gap-x-2 gap-y-2 px-3 sm:gap-x-4 sm:px-4 transition-[padding] duration-300 ${scrolled ? "py-1.5" : "py-3"}`}>
           <Link href="/" aria-label={t("app_name")} className="group rounded-lg">
-            <ThulaLogo size={scrolled ? 36 : 44} sub={t("tagline")} className="transition-all duration-300" />
+            <ThulaLogo size={scrolled ? 34 : 40} sub={t("tagline")} className="transition-all duration-300" />
           </Link>
-          <nav className="order-last flex basis-full flex-wrap gap-1 text-sm md:order-none md:flex-1 md:basis-auto md:justify-center" aria-label="Views">
+          <nav className="tabs-scroll isolate order-last -mx-1 flex basis-full gap-1 overflow-x-auto px-1 text-sm whitespace-nowrap md:order-none md:mx-0 md:flex-1 md:basis-auto md:justify-center md:overflow-visible" aria-label="Views">
             {NAV.filter((n) => n.roles.includes(auth.role)).map((n) => {
               const active = path?.startsWith(n.href);
               return (
@@ -91,8 +92,15 @@ export function Shell({ children }: { children: ReactNode }) {
                   key={n.href}
                   href={n.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative rounded-full px-3 py-1.5 transition ${active ? "bg-kumkum-700 font-semibold text-ola-50 shadow-sm" : "text-slate-700 hover:bg-kamatha-100 hover:text-kumkum-800"}`}
+                  className={`relative rounded-full px-3 py-1.5 transition-colors ${active ? "font-semibold text-ola-50" : "text-slate-700 hover:bg-kamatha-100 hover:text-kumkum-800"}`}
                 >
+                  {active && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      className="absolute inset-0 -z-10 rounded-full bg-kumkum-700 shadow-sm"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    />
+                  )}
                   {t(n.key)}
                 </Link>
               );
@@ -102,6 +110,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <LangSwitch />
           <SessionMenu />
         </div>
+        <ScrollProgress />
       </header>
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">{children}</main>
       <footer className="mt-10">
@@ -121,14 +130,14 @@ export function Shell({ children }: { children: ReactNode }) {
 }
 
 function SessionMenu() {
-  const { t } = useI18n();
+  const { t, tc } = useI18n();
   const auth = useAuth();
   const [open, setOpen] = useState(false);
   if (!auth.ready) return null;
   return (
     <div className="relative">
-      <button className="btn-ghost" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-        {auth.role === "public" ? t("sign_in") : `${auth.role}${auth.teacherId ? ` · ${auth.teacherId}` : ""}${auth.schoolId ? ` · ${auth.schoolId}` : ""}`}
+      <button className="btn-ghost max-w-[9rem] truncate px-3 sm:max-w-none sm:px-4" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+        {auth.role === "public" ? t("sign_in") : `${tc("role_", auth.role)}${auth.teacherId ? ` · ${auth.teacherId}` : ""}${auth.schoolId ? ` · ${auth.schoolId}` : ""}`}
       </button>
       {open && (
         <div className="absolute right-0 z-50 mt-2 max-h-[80vh] w-[min(20rem,calc(100vw-2rem))] overflow-y-auto animate-[rise_.25s_ease-out_both] rounded-2xl border border-ola-300 bg-white p-4 shadow-xl">
@@ -149,7 +158,7 @@ function SessionMenu() {
 }
 
 function DemoSwitcher({ onDone }: { onDone: () => void }) {
-  const { t } = useI18n();
+  const { t, tc } = useI18n();
   const auth = useAuth();
   const [role, setRole] = useState<Role>(auth.role === "public" ? "board" : auth.role);
   const [teacher, setTeacher] = useState(auth.teacherId || "");
@@ -160,7 +169,7 @@ function DemoSwitcher({ onDone }: { onDone: () => void }) {
       <label className="label" htmlFor="rl">{t("role")}</label>
       <select id="rl" className="input" value={role} onChange={(e) => setRole(e.target.value as Role)}>
         {(["teacher", "principal", "board", "ministry", "admin", "public"] as Role[]).map((r) => (
-          <option key={r} value={r}>{r}</option>
+          <option key={r} value={r}>{tc("role_", r)}</option>
         ))}
       </select>
       {role === "teacher" && (
@@ -190,7 +199,7 @@ function DemoSwitcher({ onDone }: { onDone: () => void }) {
 
 /** Shows children only for allowed roles; otherwise a prompt to sign in or switch role. */
 export function RoleGate({ roles, children }: { roles: Role[]; children: ReactNode }) {
-  const { t } = useI18n();
+  const { t, tc } = useI18n();
   const auth = useAuth();
   if (!auth.ready) return null;
   if (!roles.includes(auth.role)) {
@@ -200,11 +209,11 @@ export function RoleGate({ roles, children }: { roles: Role[]; children: ReactNo
         <p className="font-display text-xl font-bold text-kumkum-900">{auth.role === "public" ? t("sign_in") : t("not_your_view")}</p>
         <p>
           {auth.role === "public" ? t("choose_role") : t("view_for")}:{" "}
-          <span className="font-semibold text-kumkum-800">{roles.filter((r) => r !== "admin").join(", ")}</span>
+          <span className="font-semibold text-kumkum-800">{roles.filter((r) => r !== "admin").map((r) => tc("role_", r)).join(", ")}</span>
         </p>
         {auth.role !== "public" && (
           <p>
-            {t("signed_in_as")}: <span className="font-semibold">{auth.role}</span>
+            {t("signed_in_as")}: <span className="font-semibold">{tc("role_", auth.role)}</span>
           </p>
         )}
       </div>

@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 import { AppealsPanel, AskThula, AuditLog, PlanPanel, RulebookStudio } from "@/components/board";
+import { PageHero } from "@/components/PageHero";
+import { IconBoard } from "@/components/lanka";
 import { RoleGate } from "@/components/Shell";
 import { Tabs } from "@/components/ui";
 import { useI18n } from "@/lib/i18n";
@@ -13,6 +15,7 @@ export default function BoardPage() {
   return (
     <RoleGate roles={["board", "admin"]}>
       <div className="space-y-4">
+        <PageHero Icon={IconBoard} title={t("view_board")} line={t("view_board_d")} />
         <Tabs<Tab>
           value={tab}
           onChange={setTab}

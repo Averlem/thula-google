@@ -112,19 +112,19 @@ body {
   }
 
   .card {
-    @apply min-w-0 rounded-2xl border border-ola-300/70 bg-white/90 p-4 shadow-[0_1px_0_rgb(122_37_34/0.04),0_8px_24px_-16px_rgb(74_22_22/0.35)] backdrop-blur-sm;
+    @apply min-w-0 rounded-2xl border border-ola-300/70 bg-white/90 p-4 shadow-[0_1px_0_rgb(122_37_34/0.04),0_8px_24px_-16px_rgb(74_22_22/0.35)] backdrop-blur-sm transition-shadow duration-300 hover:shadow-[0_1px_0_rgb(122_37_34/0.04),0_18px_40px_-20px_rgb(74_22_22/0.45)];
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-kumkum-700 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-px hover:bg-kumkum-800 hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-kumkum-700 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-px hover:bg-kumkum-800 hover:shadow-md active:translate-y-0 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-kamatha-400 px-5 py-2.5 text-sm font-semibold text-kumkum-950 shadow-sm transition hover:-translate-y-px hover:bg-kamatha-300 hover:shadow-md active:translate-y-0;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-kamatha-400 px-5 py-2.5 text-sm font-semibold text-kumkum-950 shadow-sm transition hover:-translate-y-px hover:bg-kamatha-300 hover:shadow-md active:translate-y-0 active:scale-[0.97];
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ola-300 bg-white px-4 py-2 text-sm text-slate-700 transition hover:border-kamatha-400 hover:bg-kamatha-50 disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ola-300 bg-white px-4 py-2 text-sm text-slate-700 transition hover:border-kamatha-400 hover:bg-kamatha-50 active:scale-[0.97] disabled:opacity-50;
   }
   .btn-danger {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-red-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-red-800 disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-red-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-red-800 active:scale-[0.97] disabled:opacity-50;
   }
   .input {
     @apply w-full rounded-xl border border-ola-300 bg-white px-3 py-2 text-sm transition focus:border-kamatha-400 focus:ring-2 focus:ring-kamatha-200 focus:outline-none;
@@ -137,10 +137,6 @@ body {
   }
   .tbl {
     @apply w-full border-collapse text-sm;
-  }
-  /* file pickers: the theme's button instead of the browser's grey "Choose File" */
-  .file-input {
-    @apply block w-full cursor-pointer rounded-xl border border-dashed border-ola-300 bg-ola-50 p-1.5 text-sm text-slate-600 file:mr-3 file:min-h-10 file:cursor-pointer file:rounded-full file:border-0 file:bg-kumkum-700 file:px-4 file:py-2 file:font-semibold file:text-ola-50 hover:file:bg-kumkum-800 disabled:cursor-not-allowed disabled:opacity-60;
   }
   /* sideways-scrolling tab row: no scrollbar strip on phones */
   .tabs-scroll {

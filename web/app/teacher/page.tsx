@@ -1,5 +1,7 @@
 "use client";
 import { useCallback, useState } from "react";
+import { PageHero } from "@/components/PageHero";
+import { IconTeacher } from "@/components/lanka";
 import { RoleGate } from "@/components/Shell";
 import { ApplyForm, AppealDraft, IntakeUpload, LetterView, MyStatus, SahayaChat, WhyNotMine, type ApplyDraft, type IntakeJob } from "@/components/teacher";
 import { Section, Tabs } from "@/components/ui";
@@ -32,6 +34,7 @@ export default function TeacherPage() {
   return (
     <RoleGate roles={["teacher", "admin"]}>
       <div className="mx-auto max-w-3xl space-y-4">
+        <PageHero Icon={IconTeacher} title={t("view_teacher")} line={t("view_teacher_d")} />
         <Tabs<Tab>
           value={tab}
           onChange={setTab}

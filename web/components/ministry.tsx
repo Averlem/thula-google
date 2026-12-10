@@ -81,7 +81,7 @@ export function PolicyLab() {
       <Section title={t("policy_lab")}>
         <p className="mb-3 rounded-lg bg-amber-50 p-2 text-xs text-amber-900">{t("sandbox_note")}</p>
         {!base && !plans.loading && <p className="text-sm text-slate-500">{t("run_plan")}</p>}
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
           <form
             className="space-y-2"
             onSubmit={(e) => {
@@ -169,7 +169,7 @@ export function FairnessPanel() {
       {!plans.loading && !plan && <p className="py-4 text-center text-sm text-slate-500">{t("plan_empty")}</p>}
       <ErrorBox error={f.error} onRetry={f.reload} />
       {f.data?.note && <p className="mb-3 text-xs text-slate-600">{f.data.note}</p>}
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
         {Object.entries(f.data?.dimensions || {}).map(([dim, d]) => (
           <div key={dim} className="min-w-0">
             <h3 className="mb-1 flex flex-wrap items-center gap-2 text-sm font-semibold">

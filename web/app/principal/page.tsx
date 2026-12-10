@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import { PageHero } from "@/components/PageHero";
+import { IconPrincipal } from "@/components/lanka";
 import { RoleGate } from "@/components/Shell";
 import { SchoolName, StaffingStatus, useSchoolNames } from "@/components/shared";
 import { ErrorBox, Loading, Section, useLoad } from "@/components/ui";
@@ -17,7 +19,7 @@ export default function PrincipalPage() {
 }
 
 function Principal() {
-  const { t } = useI18n();
+  const { t, tc } = useI18n();
   const { schoolId } = useAuth();
   const api = useApi();
   const reqs = useLoad(() => api<TeacherRequest[]>(`/requests?school_id=${encodeURIComponent(schoolId!)}`), [schoolId]);
@@ -30,7 +32,10 @@ function Principal() {
   const pending = all.filter((r) => (r.status || "submitted") === "submitted");
   const confirmed = all.filter((r) => r.status === "confirmed");
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
+      <div className="lg:col-span-2">
+        <PageHero Icon={IconPrincipal} title={t("view_principal")} line={t("view_principal_d")} />
+      </div>
       <Section title={`${t("waiting_confirmation")} (${pending.length})`}>
         {reqs.loading && <Loading />}
         <ErrorBox error={reqs.error || err} onRetry={reqs.reload} />
@@ -87,9 +92,9 @@ function Principal() {
           <table className="tbl">
             <thead>
               <tr>
-                <th>subject</th>
-                <th>medium</th>
-                <th>level</th>
+                <th>{t("col_subject")}</th>
+                <th>{t("col_medium")}</th>
+                <th>{t("col_level")}</th>
                 <th className="text-right">{t("required")}</th>
                 <th className="text-right">{t("staffed")}</th>
               </tr>
@@ -97,9 +102,9 @@ function Principal() {
             <tbody>
               {school.data.posts.map((p) => (
                 <tr key={p.post_id} className={p.staffed < p.required ? "bg-red-50" : undefined}>
-                  <td>{p.subject}</td>
-                  <td>{p.medium}</td>
-                  <td>{p.level}</td>
+                  <td>{tc("subj_", p.subject)}</td>
+                  <td>{tc("med_", p.medium)}</td>
+                  <td>{tc("lvl_", p.level)}</td>
                   <td className="text-right tabular-nums">{p.required}</td>
                   <td className="text-right tabular-nums">{p.staffed}</td>
                 </tr>
