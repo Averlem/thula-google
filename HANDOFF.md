@@ -151,7 +151,7 @@ component).
 | `api/thula/api` | FastAPI routes; `routes_ask.py` is the assistant gateway (Agent Engine client, session ownership) |
 | `api/thula/ai.py` | The one Gemini client: per-attempt timeouts, fallback model + circuit breaker, per-model usage counts, stub mode |
 | `api/thula/config.py` | Every setting, from `THULA_*` environment variables |
-| `api/tests` | API test suite (481 pass, 12 skipped) |
+| `api/tests` | API test suite (1009 pass, 12 skipped, 12 strict xfail = known issues marked BUG) |
 | `agents/thula_agents` | ADK agents: `agent.py` (graph, EntryRouter, FallbackGemini, busy notice), `prompts.py`, `tools.py` (allowlists), `guards.py` (role guard, Model Armor, Memory Bank callbacks), `settings.py`; `agents/tests` (39 pass) |
 | `guard/` | Gemma privacy guard service (`app.py`), Dockerfile, `entrypoint.sh` (warm-up), `README.md` (measured latency), `train/` (guard data sets, see 8.3) |
 | `pipeline/` | Eventarc-triggered intake worker |
@@ -337,8 +337,8 @@ Everything up to `4dee7b2` is pushed to `main`.
 
 ```bash
 make venv                     # .venv with Python 3.12, the API package and test deps
-make test                     # API suite, stub AI: expect 481 passed, 12 skipped
-cd agents && THULA_PROJECT=p1 GOOGLE_CLOUD_PROJECT=p1 ../.venv/bin/python -m pytest -q tests && cd ..   # 39 passed
+make test                     # API suite, stub AI: expect 1009 passed, 12 skipped, 12 xfailed
+cd agents && THULA_PROJECT=p1 GOOGLE_CLOUD_PROJECT=p1 ../.venv/bin/python -m pytest -q tests && cd ..   # 184 passed
 cd web && npm ci && npm run typecheck && npm run lint && npm test && cd ..
 make validate                 # terraform fmt + validate, offline
 make local                    # API on :8080 in Docker, in-memory store, stubbed AI
@@ -658,6 +658,12 @@ Nethum (M1–M5) and Navodhya (N1–N7) merged PRs #1–#6; then the J tasks and
 - **J5:** `docs/submission.md` (12 fields, checked by `scripts/submission_check.py`), `docs/demo-script.md`,
   `docs/architecture.png`, README sections for the architecture and the AI tools used.
 - **Re-measured live:** see section 8.
+
+Unit tests (10 Dec, evening): about 1,250 tests across API (1009), agents (184) and web (39), written by parallel
+Claude and Codex agents and verified. Three bugs they found were fixed and deployed (officers could confirm a
+teacher's unconfirmed intake draft; back-translation matched "14" inside "114"; Sinhala/Tamil words were split into
+letters when matching search results to clauses) and checked live. 12 API and 3 web tests remain strict xfail with a
+"BUG:" reason: verified minor defects, listed by `pytest -rx`, left for after the hackathon.
 
 Still open (not blocking the submission): Sinhala/Tamil retrieval questions and interface strings need native
 review; Sinhala/Tamil compilation not re-measured after the OCR fix; guard and grounding below target.
