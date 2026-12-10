@@ -166,6 +166,7 @@ export function FairnessPanel() {
   return (
     <Section title={t("fairness")}>
       {(plans.loading || f.loading) && <Loading />}
+      {!plans.loading && !plan && <p className="py-4 text-center text-sm text-slate-500">{t("plan_empty")}</p>}
       <ErrorBox error={f.error} onRetry={f.reload} />
       {f.data?.note && <p className="mb-3 text-xs text-slate-600">{f.data.note}</p>}
       <div className="grid gap-4 lg:grid-cols-2">

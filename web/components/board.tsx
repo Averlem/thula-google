@@ -30,7 +30,7 @@ export function RulebookStudio() {
       <Section
         title={t("rulebook")}
         actions={
-          <select className="rounded-md border border-slate-300 px-2 py-1 text-sm" value={activeRid} onChange={(e) => setRid(e.target.value)} aria-label="Rulebook">
+          <select className="max-w-full min-w-0 truncate rounded-md border border-slate-300 px-2 py-1 text-sm" value={activeRid} onChange={(e) => setRid(e.target.value)} aria-label="Rulebook">
             {(books.data || []).map((b) => (
               <option key={b.rulebook_id} value={b.rulebook_id}>{b.title || b.rulebook_id}</option>
             ))}
@@ -154,7 +154,7 @@ function CircularUpload({ onDone }: { onDone: () => void }) {
     <div className="mt-4 space-y-2 border-t border-slate-100 pt-3">
       <span className="label">Circular → Policy Compiler</span>
       <div className="flex flex-wrap items-center gap-2">
-        <select className="rounded-md border border-slate-300 px-2 py-1 text-sm" value={lang} onChange={(e) => setLang(e.target.value)} aria-label={t("language")}>
+        <select className="max-w-full min-w-0 truncate rounded-md border border-slate-300 px-2 py-1 text-sm" value={lang} onChange={(e) => setLang(e.target.value)} aria-label={t("language")}>
           <option value="en">en</option>
           <option value="si">si</option>
           <option value="ta">ta</option>
@@ -165,7 +165,7 @@ function CircularUpload({ onDone }: { onDone: () => void }) {
           type="file"
           accept="application/pdf"
           disabled={busy || !docTitle.trim() || !circNo.trim()}
-          className="text-sm"
+          className="file-input max-w-xs"
           onChange={async (e) => {
             const f = e.target.files?.[0];
             if (!f) return;
@@ -265,7 +265,7 @@ export function PlanPanel() {
         actions={
           <div className="flex flex-wrap items-center gap-2">
             {(plans.data || []).length > 0 && (
-              <select className="rounded-md border border-slate-300 px-2 py-1 text-sm" value={plan?.plan_id} onChange={(e) => setPid(e.target.value)} aria-label={t("plan")}>
+              <select className="max-w-full min-w-0 truncate rounded-md border border-slate-300 px-2 py-1 text-sm" value={plan?.plan_id} onChange={(e) => setPid(e.target.value)} aria-label={t("plan")}>
                 {(plans.data || []).map((p) => (
                   <option key={p.plan_id} value={p.plan_id}>
                     {p.created_at.slice(0, 16)} · {p.status} · {p.scenario_id}
@@ -468,7 +468,7 @@ export function AuditLog() {
                 <td className="whitespace-nowrap">{r.at.slice(0, 19).replace("T", " ")}</td>
                 <td>{r.actor}</td>
                 <td>{r.action.replace(/[_.]/g, " ")}</td>
-                <td className="break-all">{r.target}</td>
+                <td className="whitespace-nowrap">{r.target}</td>
               </tr>
             ))}
           </tbody>
@@ -534,7 +534,7 @@ export function AppealsPanel() {
     }
   };
 
-  if (!plan) return plans.loading ? <Loading /> : <p className="text-sm text-slate-500">{t("run_plan")}</p>;
+  if (!plan) return plans.loading ? <Loading /> : <p className="card text-center text-sm text-slate-500">{t("plan_empty")}</p>;
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <Section title={t("appeals")}>

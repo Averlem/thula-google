@@ -86,8 +86,15 @@ export function ErrorBox({ error, onRetry }: { error: unknown; onRetry?: () => v
 }
 
 export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: Array<{ id: T; label: string }>; value: T; onChange: (v: T) => void }) {
+  const list = useRef<HTMLDivElement>(null);
+  // phones: the tab row scrolls sideways, so keep the chosen tab in view
+  useEffect(() => {
+    const el = list.current?.querySelector<HTMLElement>('[aria-selected="true"]');
+    const box = list.current;
+    if (el && box && box.scrollWidth > box.clientWidth) box.scrollTo({ left: el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2, behavior: "smooth" });
+  }, [value]);
   return (
-    <div role="tablist" className="flex gap-1 overflow-x-auto rounded-full border border-ola-300 bg-white/80 p-1 shadow-sm">
+    <div ref={list} role="tablist" className="tabs-scroll flex gap-1 overflow-x-auto rounded-full border border-ola-300 bg-white/80 p-1 shadow-sm">
       {tabs.map((tb) => (
         <button
           key={tb.id}

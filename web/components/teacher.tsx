@@ -381,7 +381,7 @@ export function IntakeUpload({ onExtracted }: { onExtracted: (job: IntakeJob) =>
         type="file"
         accept="image/*,application/pdf,audio/*"
         capture="environment"
-        className="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-teal-700 file:px-3 file:py-2 file:text-white"
+        className="file-input"
         disabled={busy}
         onChange={(e) => e.target.files?.[0] && void upload(e.target.files[0])}
       />
@@ -435,7 +435,7 @@ export function MyStatus() {
     <div className="space-y-2 text-sm">
       <ErrorBox error={teacher.error} onRetry={teacher.reload} />
       {teacher.data && (
-        <dl className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1">
+        <dl className="grid grid-cols-[minmax(0,40%)_minmax(0,1fr)] gap-x-4 gap-y-1 break-words sm:grid-cols-[max-content_1fr]">
           <dt className="text-slate-500">{t("teacher_id")}</dt>
           <dd>{teacher.data.id}</dd>
           <dt className="text-slate-500">{t("school")}</dt>
