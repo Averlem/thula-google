@@ -113,11 +113,17 @@ def intake_confirm(job_id: str, body: ConfirmIn, c: Caller = Depends(caller)) ->
         raise HTTPException(404, "no such job")
     _can_act_for(c, job.get("teacher_id", ""))
     try:
-        return confirm_job(store, job_id, job["teacher_id"], body.model_dump(exclude_none=True))
+        out = confirm_job(store, job_id, job["teacher_id"], body.model_dump(exclude_none=True))
     except PermissionError as e:
         raise HTTPException(403, str(e)) from None
     except ValueError as e:
         raise HTTPException(409, str(e)) from None
+    # A new request changes the planner's input: without this, a cached instance plans without it (as for
+    # POST /requests and principal confirmations in routes_core.py).
+    from thula.service import data as data_svc
+
+    data_svc.bump_version(store)
+    return out
 
 
 # ------------------------------------------------------------------ single steps (used by the ADK intake agent)

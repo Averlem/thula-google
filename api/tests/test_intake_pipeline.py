@@ -137,6 +137,9 @@ def _client():
 
 
 def test_routes_text_upload_status_confirm(store):
+    from thula.service import data as data_svc
+
+    data_svc.load_instance(store)  # seeded, with the planner's instance cached, as on a warm API
     c = _client()
     teacher = {"X-Demo-Role": "teacher", "X-Demo-Teacher": "T00042"}
     assert c.post("/intake/text", json={"teacher_id": "T00042", "text": TEXT}).status_code == 403
@@ -154,9 +157,13 @@ def test_routes_text_upload_status_confirm(store):
                   files={"file": ("x.zip", b"PK", "application/zip")}).status_code == 415
 
     prefs = up.json()["result"]["preferred_schools"]
+    before = store.get("meta", "demo")
     ok = c.post(f"/intake/jobs/{up.json()['id']}/confirm", headers=teacher,
                 json={"preferred_schools": prefs, "reason": "spouse"})
     assert ok.status_code == 200 and ok.json()["status"] == "submitted"
+    assert store.get("meta", "demo") != before  # the next plan sees the confirmed request
+    req = data_svc.load_instance(store).teacher_by_id["T00042"].request
+    assert req is not None and list(req.preferred_schools) == prefs and req.reason == "spouse"
     again = c.post(f"/intake/jobs/{up.json()['id']}/confirm", headers=teacher,
                    json={"preferred_schools": prefs, "reason": "spouse"})
     assert again.status_code == 409

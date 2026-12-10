@@ -80,7 +80,10 @@ def data_version(store: Store) -> str:
 
 
 def bump_version(store: Store) -> None:
-    store.put("meta", "demo", {"data_version": now_iso()}, merge=True)
+    # Unique per change: a timestamp alone repeats within a second, and other instances would keep a stale cache.
+    import uuid
+
+    store.put("meta", "demo", {"data_version": f"{now_iso()}~{uuid.uuid4().hex[:8]}"}, merge=True)
     invalidate()
 
 

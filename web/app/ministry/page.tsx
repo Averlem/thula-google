@@ -1,4 +1,5 @@
 "use client";
+import { AskThula } from "@/components/board";
 import { FairnessPanel, PolicyLab } from "@/components/ministry";
 import { RoleGate } from "@/components/Shell";
 
@@ -8,6 +9,7 @@ export default function MinistryPage() {
       <div className="space-y-4">
         <PolicyLab />
         <FairnessPanel />
+        <AskThula />
       </div>
     </RoleGate>
   );
