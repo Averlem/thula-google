@@ -1,0 +1,15 @@
+# Evaluation review for Janidu
+
+The December 9 measurements stand. The collector previously included a circular rules diagnostic and could publish stale results after a failed runner. The changes below affect which files qualify for reporting.
+
+| Evaluation | Offline check against the saved evidence | Interpretation |
+|---|---|---|
+| Guard | Replaying the rules on the 80 held-out requests reproduced every saved per-label value, reason accuracy and any-label recall. There are 265 gold spans and 20 requests in each of four language groups. | Label recall divides the overlap by gold span length. Precision divides it by prediction length. Both use an inclusive 50% threshold and a single matching counterpart. Any-label recall drops the label requirement. A half-covered name counts as a hit although some characters remain visible. |
+| Intake | Recomputing the school-set F1 loss from the seven saved misses among 60 synthetic requests gives 0.9589. Averaging with exact reason and years accuracy gives 0.9863. | Schools are an unordered set within each request. The final score averages the three fields equally across requests. Preference order and OCR or speech quality are outside this metric. |
+| Plan | Recomputing all three arms for each metric **from the five saved per-seed metric records** reproduced the complete summary. The runner supplies the same generated district, policy and critical posts to each arm. | Each seed has equal weight. Dispersion is sample standard deviation across seeds. Commutes include movers only. The signed medium gap is Sinhala fill minus Tamil fill. With zero why-not cases the report now emits an unavailable timing. |
+
+**Leakage and sample size.** Exact-text comparison found zero duplicate requests between the 200 templated training rows and the 80 held-out rows. No complete annotated held-out value appeared in the baseline guard system prompt in a case-insensitive comparison. No complete request from the 60-row intake set appeared in the extraction system prompt. These checks cannot establish template or semantic independence. The templated guard generator shares the rule layer's vocabulary. Its rules result is suitable only as a pipeline diagnostic. Future prompt revisions informed by held-out performance also limit generalisation claims. The separate 34-question grounding set belongs to Navodhya. The small synthetic samples and five plan seeds do not estimate real-world performance.
+
+**Collection.** A limited guard run or a nonstandard intake sample size now writes a distinct filename. The collector skips separately marked stub outputs and the circular rules diagnostic. A failed child run exits before replacing the previous summary or appending to BigQuery. Dry collection of the checked-in files produced ten report components. The historical summary and cloud rows are preserved.
+
+Sources: [guard evidence](results/guard-heldout_guard_v1-2026-12-09.json), [offline rules evidence](results/rules-heldout_guard_v1-2026-12-09.json), [intake evidence](../intake/results/live-2026-12-09.json), [plan evidence](../results/plan.json).
