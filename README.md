@@ -78,8 +78,9 @@ not offered there run in the nearest supported location, and each exception is l
 
 ## Access and security
 
-Nothing is public by default. The web app runs behind Identity-Aware Proxy, so only listed Google accounts reach it;
-inside, each person signs in with a demo account whose role (teacher, principal, board, ministry, admin) comes from
+Nothing is public by default: the web app runs behind Identity-Aware Proxy, so only listed Google accounts reach it.
+For judging, the deployment at https://thula-web-qvx22fw2sq-el.a.run.app runs with `public_access = true`: anyone can
+open it, and it serves synthetic data only. Inside, each person signs in with a demo account whose role (teacher, principal, board, ministry, admin) comes from
 server-set claims, and the API checks that role on every request. The standalone API service has no public
 invoker: only the pipeline and agents service accounts (and the project's owners) may call it. Details, limits and a read-only check (`scripts/access-check.sh <project_id>`) are in
 [docs/security.md](docs/security.md) and [infra/README.md](infra/README.md#access). Demo logins:

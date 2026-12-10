@@ -26,7 +26,7 @@ All people in the system are synthetic.
 | 8 | Service-to-service IAM | `thula-api` has no public invoker: only the pipeline service account (nightly reset by Cloud Scheduler with an OIDC token) and the agents service account hold `roles/run.invoker`. The API accepts a Google OIDC token only from `thula-pipeline`, `thula-agents` or `thula-api` in this project, and only with this service's own URL as audience. `thula-guard` is invokable by the api and pipeline accounts only; `thula-pipeline` has internal-only ingress. | `infra/run.tf` (`pipeline_invoke_api`, `guard_invokers`, `pipeline_invoker`), `infra/agent_engine.tf` (`agents_invoke_api`), `infra/scheduler.tf`, `api/thula/api/deps.py` (`_verify_bearer`) |
 | 9 | Data protections | Buckets: uniform bucket-level access and public access prevention `enforced`; teacher uploads deleted after 30 days. Firestore delete protection on. Secrets in Secret Manager; the API reads only `maps-server-key`. The browser has no Firestore or Storage client: all data goes through the API. | `infra/storage.tf`, `infra/firestore.tf`, `infra/secrets.tf`, `web/lib/firebase.ts` (imports only app, auth, app-check) |
 | 10 | Audit log | `audit_log` is append-only in the store: `put`, `put_many` and `clear` refuse or skip it; only `audit()` writes. Actions logged include request submission and confirmation, staffing confirmation, plan creation and approval, overrides, appeal simulations, rule approval and rejection, circular upload and compilation, letter release and demo reset. The board reads it at `GET /api/audit`. | `api/thula/store.py`, `api/thula/api/routes_core.py` (`audit_log`) |
-| 11 | Organization policies | The deploying organization enforces domain-restricted sharing (`iam.allowedPolicyMemberDomains`), no service-account key creation and uniform bucket-level access. These are set on the organization, not in this repository; the only project-level exception Terraform can add is `allow_external_members` (default `false`, and `false` in this deployment). | `infra/bootstrap/main.tf` (`google_org_policy_policy.public_members`, `allow_external_members`), `infra/bootstrap/terraform.tfvars.example` |
+| 11 | Organization policies | The deploying organization enforces domain-restricted sharing (`iam.allowedPolicyMemberDomains`), no service-account key creation and uniform bucket-level access. These are set on the organization, not in this repository; the only project-level exception Terraform can add is `allow_external_members` (default `false`; `true` in the judging deployment, for the public link). | `infra/bootstrap/main.tf` (`google_org_policy_policy.public_members`, `allow_external_members`), `infra/bootstrap/terraform.tfvars.example` |
 
 ## Who can reach what
 
@@ -137,7 +137,9 @@ These access holes were found that way, fixed, and are covered by regression tes
 
 ## If `public_access = true`
 
-Not used by default. Terraform then turns IAP off on `thula-web`, grants `allUsers` `roles/run.invoker` on
-`thula-api` and `thula-web`, and serves both through Firebase Hosting (`infra/run.tf`, `infra/firebase.tf`). The
+Not used by default; the judging deployment uses it so judges can open the app without an account. Terraform then
+turns IAP off on `thula-web`, grants `allUsers` `roles/run.invoker` on `thula-api` and `thula-web`, and serves both
+through Firebase Hosting (`infra/run.tf`, `infra/firebase.tf`). The judging deployment applies only the `thula-web`
+part: its API stays private behind the web app's sidecar. The
 application still requires a demo sign-in for every role except the public routes. It needs an organization-policy
 exception in `infra/bootstrap` where domain-restricted sharing is enforced.
