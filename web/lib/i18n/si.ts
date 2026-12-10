@@ -37,6 +37,13 @@ const si: Dict = {
   view_ministry: "අමාත්‍යාංශය",
   view_public: "මහජන ප්‍රතිඵල",
   home_intro: "තුලා ස්ථාන මාරු චක්‍රලේඛ සහ ගුරු ඉල්ලීම් සාධාරණ ස්ථානගත කිරීමේ සැලැස්මක් බවට පත් කර, සෑම තීරණයක්ම සිංහලෙන්, දෙමළෙන් හෝ ඉංග්‍රීසියෙන් පැහැදිලි කරයි.",
+  // progress and errors on slow paths: English until translated
+  err_busy: "Thula is busy right now: the AI service is at capacity. Please try again in about {s} seconds.",
+  err_upstream: "The AI service did not answer this time. Please try again.",
+  wait_assistant: "Sahaya is reading the circulars. Answers usually take 10 to 30 seconds.",
+  wait_upload: "Reading your form or voice note. This usually takes one to two minutes.",
+  wait_sandbox: "Running the scenario against the whole district. This can take up to two minutes.",
+  plan_empty: "No plan yet. Run the district plan to see stages, results and replacement chains.",
   // landing (Lanka revamp): English for now, pending a native-speaker translation
   hero_title: "Fair teacher transfers, explained in plain words.",
   hero_cta_teacher: "I'm a teacher",

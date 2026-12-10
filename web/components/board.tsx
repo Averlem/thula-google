@@ -280,6 +280,8 @@ export function PlanPanel() {
         <ErrorBox error={err || plans.error} />
         <StaffingIndicator total={district.data?.totals?.schools} names={names} />
         {plans.loading && <Loading />}
+        {!plans.loading && !plans.error && (plans.data || []).length === 0 && !busy && <p className="py-6 text-center text-sm text-slate-600">{t("plan_empty")}</p>}
+        {busy && <Loading hint={t("running_plan")} />}
         {plan && (
           <div className="grid gap-4 xl:grid-cols-2">
             <div className="space-y-4">

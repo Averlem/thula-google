@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { errorText, useApi } from "@/lib/api";
+import { ApiError, errorText, useApi } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { clearDraft, loadDraft, saveDraft } from "@/lib/drafts";
 import { useI18n } from "@/lib/i18n";
@@ -71,7 +71,7 @@ export function SahayaChat({ intent, seed }: { intent?: string; seed?: string })
             {m.handoff && <p className="mt-1 text-xs text-amber-800">{t("handoff_done")}</p>}
           </div>
         ))}
-        {busy && <Loading />}
+        {busy && <Loading hint={t("wait_assistant")} />}
         <div ref={endRef} />
       </div>
       <ErrorBox error={err} />
@@ -328,18 +328,25 @@ export function IntakeUpload({ onExtracted }: { onExtracted: (job: IntakeJob) =>
   const [err, setErr] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
   const handed = useRef<string | null>(null);
+  const [pollN, setPollN] = useState(0);
 
   useEffect(() => {
     if (!job || JOB_DONE.includes(job.status)) return;
+    // Keep polling through a transient error (503 busy, 502): back off for Retry-After, then try again.
+    const wait = err instanceof ApiError && err.status >= 500 ? (err.retryAfter || 10) * 1000 : 2500;
+    if (err && !(err instanceof ApiError && err.status >= 500)) return;
     const id = window.setTimeout(async () => {
       try {
-        setJob(await api<IntakeJob>(`/intake/jobs/${encodeURIComponent(job.id)}`));
+        const next = await api<IntakeJob>(`/intake/jobs/${encodeURIComponent(job.id)}`);
+        setErr(null);
+        setJob(next);
       } catch (e) {
         setErr(e);
+        setPollN((n) => n + 1);
       }
-    }, 2500);
+    }, wait);
     return () => window.clearTimeout(id);
-  }, [job, api]);
+  }, [job, api, err, pollN]);
 
   useEffect(() => {
     if (job?.result && job.status === "awaiting_teacher_confirmation" && handed.current !== job.id) {
@@ -378,15 +385,16 @@ export function IntakeUpload({ onExtracted }: { onExtracted: (job: IntakeJob) =>
         onChange={(e) => e.target.files?.[0] && void upload(e.target.files[0])}
       />
       <ErrorBox error={err} />
+      {(busy || (job && !JOB_DONE.includes(job.status))) && <Loading hint={t("wait_upload")} />}
       {job && (
         <div className="rounded-lg bg-slate-50 p-3 text-sm" aria-live="polite">
-          <p className="font-semibold">{t("upload_status")}: {job.status}</p>
+          <p className="font-semibold">{t("upload_status")}: {job.status.replace(/_/g, " ")}</p>
           <ol className="mt-1 space-y-0.5">
             {(job.steps || []).map((s) => (
               <li key={s.name} className="flex gap-2">
                 <span>{s.status === "done" ? "✓" : s.status === "failed" || s.status === "blocked" ? "✗" : "…"}</span>
-                <span>{s.name}</span>
-                <span className="text-xs text-slate-500">{s.status}</span>
+                <span>{s.name.replace(/_/g, " ")}</span>
+                <span className="text-xs text-slate-500">{s.status.replace(/_/g, " ")}</span>
               </li>
             ))}
           </ol>

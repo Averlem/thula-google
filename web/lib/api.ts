@@ -5,7 +5,7 @@ import { useAuth } from "./auth";
 import { API_BASE } from "./config";
 
 export class ApiError extends Error {
-  constructor(public status: number, public detail: unknown) {
+  constructor(public status: number, public detail: unknown, public retryAfter: number | null = null) {
     super(typeof detail === "string" ? detail : `HTTP ${status}`);
   }
 }
@@ -37,7 +37,8 @@ export async function apiFetch<T>(
     } catch {
       /* not JSON */
     }
-    throw new ApiError(res.status, typeof detail === "string" ? detail : JSON.stringify(detail));
+    const ra = Number(res.headers.get("Retry-After"));
+    throw new ApiError(res.status, typeof detail === "string" ? detail : JSON.stringify(detail), Number.isFinite(ra) && ra > 0 ? ra : null);
   }
   if (init.raw) return (await res.blob()) as unknown as T;
   if (res.status === 204) return undefined as T;

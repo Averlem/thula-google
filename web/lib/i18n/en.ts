@@ -36,6 +36,13 @@ const en = {
   view_ministry: "Ministry",
   view_public: "Public results",
   home_intro: "Thula turns transfer circulars and teachers' requests into a fair placement plan, and explains every decision in Sinhala, Tamil or English.",
+  // progress and errors on slow paths
+  err_busy: "Thula is busy right now: the AI service is at capacity. Please try again in about {s} seconds.",
+  err_upstream: "The AI service did not answer this time. Please try again.",
+  wait_assistant: "Sahaya is reading the circulars. Answers usually take 10 to 30 seconds.",
+  wait_upload: "Reading your form or voice note. This usually takes one to two minutes.",
+  wait_sandbox: "Running the scenario against the whole district. This can take up to two minutes.",
+  plan_empty: "No plan yet. Run the district plan to see stages, results and replacement chains.",
   // landing (Lanka revamp)
   hero_title: "Fair teacher transfers, explained in plain words.",
   hero_cta_teacher: "I'm a teacher",

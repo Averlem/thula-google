@@ -118,7 +118,7 @@ export function PolicyLab() {
             <button className="btn" disabled={busy || !base}>{t("compare")}</button>
           </form>
         </div>
-        {busy && <Loading />}
+        {busy && <Loading hint={t("wait_sandbox")} />}
         <ErrorBox error={err} />
       </Section>
       {cmp && (
@@ -170,7 +170,7 @@ export function FairnessPanel() {
       {f.data?.note && <p className="mb-3 text-xs text-slate-600">{f.data.note}</p>}
       <div className="grid gap-4 lg:grid-cols-2">
         {Object.entries(f.data?.dimensions || {}).map(([dim, d]) => (
-          <div key={dim}>
+          <div key={dim} className="min-w-0">
             <h3 className="mb-1 flex flex-wrap items-center gap-2 text-sm font-semibold">
               {dim}
               {(d.fill_disparity_flag || d.grant_disparity_flag) && <span className="chip bg-red-100 text-red-800">⚑ {t("disparity_flag")}</span>}

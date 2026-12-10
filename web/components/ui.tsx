@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { errorText } from "@/lib/api";
+import { ApiError, errorText } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { LotusBud, LotusLoader } from "./lanka";
 
@@ -19,11 +19,32 @@ export function Section({ title, children, actions }: { title: ReactNode; childr
   );
 }
 
-export function Loading({ rows = 0 }: { rows?: number }) {
+/** Seconds since mount, ticking once a second. */
+function useElapsed(): number {
+  const [s, setS] = useState(0);
+  useEffect(() => {
+    const t0 = Date.now();
+    const id = window.setInterval(() => setS(Math.floor((Date.now() - t0) / 1000)), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  return s;
+}
+
+/**
+ * Lotus loader. For slow calls pass `hint` (how long it usually takes): the loader then also shows the seconds
+ * waited, so a 20-second or 2-minute wait never looks frozen.
+ */
+export function Loading({ rows = 0, hint }: { rows?: number; hint?: string }) {
   const { t } = useI18n();
+  const secs = useElapsed();
   return (
     <div className="flex flex-col items-center gap-4 py-6">
       <LotusLoader size={64} label={t("loading")} />
+      {hint && (
+        <p className="max-w-md text-center text-sm text-slate-600" aria-live="off">
+          {hint} <span className="tabular-nums text-slate-500">({secs} s)</span>
+        </p>
+      )}
       {rows > 0 && (
         <div className="w-full space-y-2" aria-hidden>
           {Array.from({ length: rows }, (_, i) => (
@@ -38,6 +59,20 @@ export function Loading({ rows = 0 }: { rows?: number }) {
 export function ErrorBox({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
   const { t } = useI18n();
   if (!error) return null;
+  const st = error instanceof ApiError ? error.status : 0;
+  if (st === 503 || st === 502 || st === 504) {
+    const wait = error instanceof ApiError && error.retryAfter ? error.retryAfter : 30;
+    return (
+      <div role="alert" className="page-enter rounded-xl border-l-4 border-kamatha-200 border-l-kamatha-500 bg-kamatha-50 p-3 text-sm text-kamatha-700">
+        {st === 503 ? t("err_busy").replace("{s}", String(wait)) : t("err_upstream")}
+        {onRetry && (
+          <button className="ml-3 font-semibold underline" onClick={onRetry}>
+            {t("retry")}
+          </button>
+        )}
+      </div>
+    );
+  }
   return (
     <div role="alert" className="page-enter rounded-xl border-l-4 border-red-200 border-l-kumkum-600 bg-red-50 p-3 text-sm text-red-800">
       <span className="font-medium">{t("error")}:</span> {errorText(error)}
