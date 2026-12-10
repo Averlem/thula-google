@@ -1,13 +1,89 @@
 @import "tailwindcss";
 
+/*
+ * Thula "Lanka" theme.
+ * Palette drawn from Sri Lankan craft: kumkum/lacquer maroon (Kandyan lacquerwork), kamatha gold (brass lamps,
+ * Dumbara mats), lotus pink, tea-leaf green and ola-leaf ivory paper.
+ * The existing views use Tailwind's teal and slate classes, so those two scales are remapped here to the
+ * maroon and warm-sepia scales: every view picks up the new look without touching its markup.
+ * New code should prefer the semantic names (kumkum-*, kamatha-*, lotus-*, leaf-*, ola-*).
+ */
 @theme {
-  --color-teal-brand: #0f766e;
-  --color-teal-ink: #134e4a;
-  --color-teal-wash: #f0fdfa;
-  --color-vacant: #dc2626;
-  --color-partial: #f59e0b;
-  --color-full: #16a34a;
+  /* Kumkum maroon: primary */
+  --color-kumkum-50: #fbf1ee;
+  --color-kumkum-100: #f6ded8;
+  --color-kumkum-200: #edbdb2;
+  --color-kumkum-300: #df9283;
+  --color-kumkum-400: #cb6656;
+  --color-kumkum-500: #b04434;
+  --color-kumkum-600: #93322a;
+  --color-kumkum-700: #7a2522;
+  --color-kumkum-800: #5f1c1b;
+  --color-kumkum-900: #4a1616;
+  --color-kumkum-950: #2b0b0b;
+
+  /* Kamatha gold: accent */
+  --color-kamatha-50: #fdf8eb;
+  --color-kamatha-100: #f9ecc8;
+  --color-kamatha-200: #f2d68c;
+  --color-kamatha-300: #ebbd52;
+  --color-kamatha-400: #e3a11b;
+  --color-kamatha-500: #c98512;
+  --color-kamatha-600: #a3660e;
+  --color-kamatha-700: #7d4c10;
+
+  /* Lotus pink and tea-leaf green */
+  --color-lotus-100: #fbe3e8;
+  --color-lotus-300: #ef9fb0;
+  --color-lotus-500: #d9677b;
+  --color-lotus-700: #9e3a50;
+  --color-leaf-100: #e1eee0;
+  --color-leaf-500: #3f8a4b;
+  --color-leaf-700: #2f6b3a;
+
+  /* Ola-leaf paper */
+  --color-ola-50: #fffcf5;
+  --color-ola-100: #fbf5e9;
+  --color-ola-200: #f3e8d2;
+  --color-ola-300: #e6d5b5;
+
+  /* Remaps for existing markup */
+  --color-teal-50: var(--color-kumkum-50);
+  --color-teal-100: var(--color-kumkum-100);
+  --color-teal-200: var(--color-kumkum-200);
+  --color-teal-300: var(--color-kumkum-300);
+  --color-teal-400: var(--color-kumkum-400);
+  --color-teal-500: var(--color-kumkum-500);
+  --color-teal-600: var(--color-kumkum-600);
+  --color-teal-700: var(--color-kumkum-700);
+  --color-teal-800: var(--color-kumkum-800);
+  --color-teal-900: var(--color-kumkum-900);
+  --color-teal-950: var(--color-kumkum-950);
+  --color-slate-50: #faf6ef;
+  --color-slate-100: #f3ece0;
+  --color-slate-200: #e8dccb;
+  --color-slate-300: #d6c6af;
+  --color-slate-400: #a8957c;
+  --color-slate-500: #7d6a55;
+  --color-slate-600: #5e4d3d;
+  --color-slate-700: #46382c;
+  --color-slate-800: #30251d;
+  --color-slate-900: #221a14;
+
+  --color-teal-brand: var(--color-kumkum-700);
+  --color-teal-ink: var(--color-kumkum-900);
+  --color-teal-wash: var(--color-kumkum-50);
+  --color-vacant: #c0392b;
+  --color-partial: #e3a11b;
+  --color-full: #3f8a4b;
+
   --font-sans: var(--font-noto-sans), var(--font-noto-sinhala), var(--font-noto-tamil), system-ui, sans-serif;
+  --font-display: var(--font-abhaya), var(--font-noto-serif-tamil), Georgia, serif;
+
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade: fade 0.5s ease-out both;
+  --animate-spin-slow: turn 90s linear infinite;
+  --animate-sway: sway 4s ease-in-out infinite;
 }
 
 html {
@@ -15,32 +91,44 @@ html {
 }
 
 body {
-  background: #f8fafc;
-  color: #0f172a;
+  background-color: var(--color-ola-100);
+  /* faint woven-mat texture */
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(122 37 34 / 0.05) 1px, transparent 0),
+    linear-gradient(180deg, var(--color-ola-50), var(--color-ola-100) 40%);
+  background-size: 22px 22px, 100% 100%;
+  color: var(--color-slate-900);
 }
 
 :focus-visible {
-  outline: 3px solid #0f766e;
+  outline: 3px solid var(--color-kamatha-400);
   outline-offset: 2px;
 }
 
+.font-display {
+  font-family: var(--font-display);
+}
+
 .card {
-  @apply rounded-xl border border-slate-200 bg-white p-4 shadow-sm;
+  @apply rounded-2xl border border-ola-300/70 bg-white/90 p-4 shadow-[0_1px_0_rgb(122_37_34/0.04),0_8px_24px_-16px_rgb(74_22_22/0.35)] backdrop-blur-sm;
 }
 .btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-kumkum-700 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-px hover:bg-kumkum-800 hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50;
+}
+.btn-gold {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-kamatha-400 px-5 py-2.5 text-sm font-semibold text-kumkum-950 shadow-sm transition hover:-translate-y-px hover:bg-kamatha-300 hover:shadow-md active:translate-y-0;
 }
 .btn-ghost {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-ola-300 bg-white px-4 py-2 text-sm text-slate-700 transition hover:border-kamatha-400 hover:bg-kamatha-50 disabled:opacity-50;
 }
 .btn-danger {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-red-700 px-3 py-2 text-sm font-medium text-white hover:bg-red-800 disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-red-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-red-800 disabled:opacity-50;
 }
 .input {
-  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-teal-600 focus:outline-none;
+  @apply w-full rounded-xl border border-ola-300 bg-white px-3 py-2 text-sm transition focus:border-kamatha-400 focus:ring-2 focus:ring-kamatha-200 focus:outline-none;
 }
 .label {
-  @apply mb-1 block text-xs font-semibold tracking-wide text-slate-600 uppercase;
+  @apply mb-1 block text-xs font-semibold tracking-wide text-kumkum-800/80 uppercase;
 }
 .chip {
   @apply inline-flex items-center rounded-full border px-2 py-0.5 text-xs;
@@ -49,18 +137,148 @@ body {
   @apply w-full border-collapse text-sm;
 }
 .tbl th {
-  @apply border-b border-slate-200 px-2 py-1.5 text-left text-xs font-semibold text-slate-500;
+  @apply sticky top-0 border-b-2 border-kamatha-300 bg-ola-100 px-2 py-2 text-xs font-semibold text-kumkum-800;
+}
+:where(.tbl th) {
+  text-align: left;
 }
 .tbl td {
-  @apply border-b border-slate-100 px-2 py-1.5 align-top;
+  @apply border-b border-ola-200 px-2 py-1.5 align-top;
+}
+.tbl tbody tr {
+  @apply transition-colors hover:bg-kamatha-50/60;
+}
+
+/* ---------- motion ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes bloom {
+  0%,
+  100% {
+    transform: scale(0.35);
+    opacity: 0.25;
+  }
+  45%,
+  60% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes drift {
+  to {
+    background-position: 240px 0;
+  }
+}
+@keyframes word-in {
+  0% {
+    opacity: 0;
+    transform: translateY(60%);
+    filter: blur(4px);
+  }
+  12%,
+  88% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60%);
+    filter: blur(4px);
+  }
 }
 @keyframes dash {
   to {
     stroke-dashoffset: 0;
   }
 }
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
 .chain-path {
   stroke-dasharray: 600;
   stroke-dashoffset: 600;
   animation: dash 2.4s ease-out forwards;
+}
+.draw-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: dash 1.6s 0.3s ease-out forwards;
+}
+.lotus-petal {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bloom 1.8s ease-in-out infinite;
+}
+.stagger > * {
+  animation: var(--animate-rise);
+}
+.stagger > *:nth-child(2) { animation-delay: 80ms; }
+.stagger > *:nth-child(3) { animation-delay: 160ms; }
+.stagger > *:nth-child(4) { animation-delay: 240ms; }
+.stagger > *:nth-child(5) { animation-delay: 320ms; }
+.stagger > *:nth-child(6) { animation-delay: 400ms; }
+
+.page-enter {
+  animation: var(--animate-rise);
+}
+
+/* Liyapath band: drawn as an inline SVG pattern (see components/lanka.tsx) */
+.liyapath-drift {
+  animation: drift 30s linear infinite;
+}
+
+.skeleton {
+  @apply relative overflow-hidden rounded-lg bg-ola-200;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent);
+  animation: shimmer 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

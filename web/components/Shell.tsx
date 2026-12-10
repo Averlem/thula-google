@@ -7,6 +7,7 @@ import { FIREBASE_ENABLED } from "@/lib/config";
 import { LANGS, useI18n } from "@/lib/i18n";
 import type { DictKey } from "@/lib/i18n/en";
 import type { Role } from "@/lib/types";
+import { LiyapathBand, ThulaMark } from "./lanka";
 
 const NAV: Array<{ href: string; key: DictKey; roles: Role[] }> = [
   { href: "/teacher/", key: "view_teacher", roles: ["teacher", "admin"] },
@@ -19,55 +20,93 @@ const NAV: Array<{ href: string; key: DictKey; roles: Role[] }> = [
 export function Banner() {
   const { t } = useI18n();
   return (
-    <div role="note" className="bg-amber-100 px-4 py-1.5 text-center text-xs font-medium text-amber-900">
+    <div role="note" className="bg-kamatha-100 px-4 py-1.5 text-center text-xs font-medium text-kamatha-700">
+      <span className="mr-1.5 inline-block size-1.5 rounded-full bg-kamatha-500 align-middle" />
       {t("banner")}
     </div>
   );
 }
 
-export function Shell({ children }: { children: ReactNode }) {
+const SHORT: Record<string, string> = { si: "සිං", ta: "தமி", en: "EN" };
+
+/** Segmented language switch with a sliding gold pill. */
+function LangSwitch() {
   const { t, lang, setLang } = useI18n();
+  const idx = Math.max(0, LANGS.findIndex((l) => l.code === lang));
+  return (
+    <div role="radiogroup" aria-label={t("language")} className="relative grid grid-cols-3 rounded-full border border-ola-300 bg-ola-100 p-0.5 text-sm">
+      <span
+        aria-hidden
+        className="absolute inset-y-0.5 left-0.5 w-[calc((100%-4px)/3)] rounded-full bg-kumkum-700 shadow transition-transform duration-300 ease-out"
+        style={{ transform: `translateX(${idx * 100}%)` }}
+      />
+      {LANGS.map((l) => (
+        <button
+          key={l.code}
+          role="radio"
+          aria-checked={lang === l.code}
+          title={l.label}
+          lang={l.code}
+          onClick={() => setLang(l.code)}
+          className={`relative z-10 min-w-11 rounded-full px-2.5 py-1 font-semibold transition-colors ${lang === l.code ? "text-ola-50" : "text-kumkum-800 hover:text-kumkum-600"}`}
+        >
+          {SHORT[l.code] ?? l.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function Shell({ children }: { children: ReactNode }) {
+  const { t } = useI18n();
   const auth = useAuth();
   const path = usePathname();
   return (
     <>
       <Banner />
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-2">
-          <Link href="/" className="flex items-center gap-2 font-semibold text-teal-800">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icon.svg" alt="" width={28} height={28} />
-            <span>{t("app_name")}</span>
-            <span className="hidden text-xs font-normal text-slate-500 sm:inline">· {t("tagline")}</span>
+      <header className="sticky top-0 z-40 border-b border-ola-300/70 bg-ola-50/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-2.5">
+          <Link href="/" className="group flex items-center gap-2.5">
+            <ThulaMark size={40} className="transition-transform duration-500 group-hover:rotate-[15deg]" />
+            <span className="leading-tight">
+              <span className="block font-display text-xl font-extrabold text-kumkum-800">
+                {t("app_name")} <span className="text-kamatha-500">· තුලා</span>
+              </span>
+              <span className="hidden text-[11px] text-slate-500 sm:block">{t("tagline")}</span>
+            </span>
           </Link>
-          <nav className="flex flex-1 flex-wrap gap-1 text-sm" aria-label="Views">
-            {NAV.filter((n) => n.roles.includes(auth.role)).map((n) => (
-              <Link
-                key={n.href}
-                href={n.href}
-                className={`rounded-md px-2 py-1 ${path?.startsWith(n.href) ? "bg-teal-50 font-semibold text-teal-800" : "text-slate-600 hover:bg-slate-50"}`}
-              >
-                {t(n.key)}
-              </Link>
-            ))}
+          <nav className="flex flex-1 flex-wrap justify-center gap-1 text-sm" aria-label="Views">
+            {NAV.filter((n) => n.roles.includes(auth.role)).map((n) => {
+              const active = path?.startsWith(n.href);
+              return (
+                <Link
+                  key={n.href}
+                  href={n.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative rounded-full px-3 py-1.5 transition ${active ? "bg-kumkum-700 font-semibold text-ola-50 shadow-sm" : "text-slate-700 hover:bg-kamatha-100 hover:text-kumkum-800"}`}
+                >
+                  {t(n.key)}
+                </Link>
+              );
+            })}
           </nav>
-          <label className="flex items-center gap-1 text-xs text-slate-500">
-            <span className="sr-only">{t("language")}</span>
-            <select className="rounded-md border border-slate-300 px-1 py-1 text-sm" value={lang} onChange={(e) => setLang(e.target.value as typeof lang)}>
-              {LANGS.map((l) => (
-                <option key={l.code} value={l.code}>
-                  {l.label}
-                </option>
-              ))}
-            </select>
-          </label>
+          <LangSwitch />
           <SessionMenu />
         </div>
       </header>
-      <main className="mx-auto max-w-7xl px-4 py-5">{children}</main>
-      <footer className="mx-auto max-w-7xl px-4 pb-6 text-xs text-slate-500">
-        {t("ai_proposes")} · {FIREBASE_ENABLED ? "" : `${t("demo_mode")} · `}Thula · AI Kasthiram 2026 ·{" "}
-        <Link href="/privacy/" className="underline hover:text-teal-800">{t("privacy")}</Link>
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">{children}</main>
+      <footer className="mt-10">
+        <LiyapathBand tone="maroon" className="opacity-70" />
+        <div className="bg-kumkum-900 text-ola-200">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 py-6 text-xs">
+            <ThulaMark size={32} />
+            <span className="font-display text-base text-kamatha-200">තුලා · துலா · Thula</span>
+            <span className="flex-1">
+              {t("ai_proposes")} · {FIREBASE_ENABLED ? "" : `${t("demo_mode")} · `}AI Kasthiram 2026
+            </span>
+            <Link href="/privacy/" className="underline decoration-kamatha-400 underline-offset-4 hover:text-kamatha-200">{t("privacy")}</Link>
+          </div>
+        </div>
       </footer>
     </>
   );
@@ -84,7 +123,7 @@ function SessionMenu() {
         {auth.role === "public" ? t("sign_in") : `${auth.role}${auth.teacherId ? ` · ${auth.teacherId}` : ""}${auth.schoolId ? ` · ${auth.schoolId}` : ""}`}
       </button>
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-72 rounded-xl border border-slate-200 bg-white p-3 shadow-lg">
+        <div className="absolute right-0 z-50 mt-2 w-72 animate-[rise_.25s_ease-out_both] rounded-2xl border border-ola-300 bg-white p-4 shadow-xl">
           {auth.role !== "public" && (
             <button className="btn-ghost mb-3 w-full" onClick={() => void auth.signOut().then(() => setOpen(false))}>
               {t("sign_out")}
@@ -169,8 +208,12 @@ export function RoleGate({ roles, children }: { roles: Role[]; children: ReactNo
   if (!auth.ready) return null;
   if (!roles.includes(auth.role)) {
     return (
-      <div className="card text-sm text-slate-600">
-        {t("choose_role")}: {roles.filter((r) => r !== "admin").join(", ")} → {t("sign_in")} ↗
+      <div className="card page-enter mx-auto flex max-w-lg flex-col items-center gap-3 py-10 text-center text-sm text-slate-600">
+        <ThulaMark size={64} animated />
+        <p className="font-display text-xl font-bold text-kumkum-900">{t("sign_in")}</p>
+        <p>
+          {t("choose_role")}: <span className="font-semibold text-kumkum-800">{roles.filter((r) => r !== "admin").join(", ")}</span>
+        </p>
       </div>
     );
   }
