@@ -296,12 +296,18 @@ _MARK = "SEGMENTS_JSON:"
 
 
 def _rephrase(letter: Letter) -> None:
+    from thula.letters.audit import PROMISES  # audit imports this module
+
     payload = [{"key": s.key, "text": s.text, "keep_verbatim": [c.display for c in s.claims]} for s in letter.segments]
+    banned = ", ".join(f'"{w}"' for w in dict.fromkeys(PROMISES["en"] + PROMISES.get(letter.language, [])))
     prompt = (
         f"You polish official letters to teachers in language '{letter.language}'. For each segment, improve "
         "clarity and warmth for a teacher who may not be confident with official language. Rules: keep the "
         "meaning exactly; copy every string in keep_verbatim exactly as written; add no new facts, names, numbers, "
-        "dates or promises; keep the same keys and order.\n" + _MARK + "\n" + json.dumps(payload, ensure_ascii=False))
+        "dates or promises; keep the same keys and order. Warmth must not become reassurance: do not say or imply "
+        "that an appeal, a request or any later decision will succeed, and do not use these words or phrases, which "
+        f"the letter check rejects as outcome promises: {banned} (this includes 'rest assured').\n"
+        + _MARK + "\n" + json.dumps(payload, ensure_ascii=False))
     try:
         out = get_ai().generate_json("letter_phrasing", prompt, PHRASING_SCHEMA)
     except Exception:  # noqa: BLE001 - phrasing is optional; templates stand

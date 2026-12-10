@@ -1,11 +1,11 @@
 "use client";
 import { useState } from "react";
-import { AppealsPanel, AskThula, PlanPanel, RulebookStudio } from "@/components/board";
+import { AppealsPanel, AskThula, AuditLog, PlanPanel, RulebookStudio } from "@/components/board";
 import { RoleGate } from "@/components/Shell";
 import { Tabs } from "@/components/ui";
 import { useI18n } from "@/lib/i18n";
 
-type Tab = "rules" | "plan" | "appeals" | "ask";
+type Tab = "rules" | "plan" | "appeals" | "ask" | "audit";
 
 export default function BoardPage() {
   const { t } = useI18n();
@@ -21,12 +21,14 @@ export default function BoardPage() {
             { id: "plan", label: t("plan") },
             { id: "appeals", label: t("appeals") },
             { id: "ask", label: t("ask_thula") },
+            { id: "audit", label: t("audit_log") },
           ]}
         />
         {tab === "rules" && <RulebookStudio />}
         {tab === "plan" && <PlanPanel />}
         {tab === "appeals" && <AppealsPanel />}
         {tab === "ask" && <AskThula />}
+        {tab === "audit" && <AuditLog />}
       </div>
     </RoleGate>
   );

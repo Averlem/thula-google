@@ -3,8 +3,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
-import { chainPath, estimateAfter } from "@/lib/util";
-import type { AskResult, Chain, District, PlanItem, PlanSummary, PublicResults, Rule, Rulebook, StaffingConfirmation, WhyNot } from "@/lib/types";
+import { chainPath, claimCount, estimateAfter } from "@/lib/util";
+import type { AskResult, AuditEntry, Chain, District, Letter, PlanItem, PlanSummary, PublicResults, Rule, Rulebook, StaffingConfirmation, WhyNot } from "@/lib/types";
 import { DistrictMap } from "./DistrictMap";
 import { DataTable, KeyValues, MetricsTable, SchoolName, StaffingStatus, StagesView, WhyNotView } from "./shared";
 import { ErrorBox, Loading, Section, StatusChip, useLoad } from "./ui";
@@ -280,6 +280,8 @@ export function PlanPanel() {
         <ErrorBox error={err || plans.error} />
         <StaffingIndicator total={district.data?.totals?.schools} names={names} />
         {plans.loading && <Loading />}
+        {!plans.loading && !plans.error && (plans.data || []).length === 0 && !busy && <p className="py-6 text-center text-sm text-slate-600">{t("plan_empty")}</p>}
+        {busy && <Loading hint={t("running_plan")} />}
         {plan && (
           <div className="grid gap-4 xl:grid-cols-2">
             <div className="space-y-4">
@@ -298,9 +300,12 @@ export function PlanPanel() {
                 />
               </div>
               {plan.status !== "approved" && (
-                <div className="flex gap-2">
-                  <input className="input" placeholder={t("note")} value={note} onChange={(e) => setNote(e.target.value)} aria-label={t("note")} />
-                  <button className="btn" onClick={() => void approve()}>{t("approve_plan")}</button>
+                <div className="space-y-1">
+                  <div className="flex gap-2">
+                    <input className="input" placeholder={t("note")} value={note} onChange={(e) => setNote(e.target.value)} aria-label={t("note")} />
+                    <button className="btn" onClick={() => void approve()}>{t("approve_plan")}</button>
+                  </div>
+                  <p className="text-xs text-slate-500">{t("letters_need_approval")}</p>
                 </div>
               )}
             </div>
@@ -316,6 +321,7 @@ export function PlanPanel() {
           </div>
         )}
       </Section>
+      {plan && plan.status === "approved" && <LettersPanel planId={plan.plan_id} />}
       {plan && (
         <Section title={`${t("chains")} (${chains.data?.length ?? "…"})`}>
           <ErrorBox error={chains.error} />
@@ -341,6 +347,134 @@ export function PlanPanel() {
         </Section>
       )}
     </div>
+  );
+}
+
+// ------------------------------------------------------------------ letters: prepare, check, release
+
+type Prepared = { letters: number; ready: number; audit_failed: number; failed: Array<{ id: string; failures: unknown[] }> };
+
+/** Prepare one teacher's letter from an approved plan (composed and checked by the Auditor), preview it, release.
+ * One person at a time: preparing every letter of a district plan takes minutes. */
+function LettersPanel({ planId }: { planId: string }) {
+  const { t } = useI18n();
+  const api = useApi();
+  const [person, setPerson] = useState("T00042");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<unknown>(null);
+  const [prepared, setPrepared] = useState<Prepared | null>(null);
+  const [preview, setPreview] = useState<Letter | null>(null);
+  const [released, setReleased] = useState<{ released: number; blocked_by_audit: number } | null>(null);
+
+  async function prepare() {
+    setBusy(true);
+    setErr(null);
+    setReleased(null);
+    setPreview(null);
+    try {
+      const id = person.trim();
+      setPrepared(await api<Prepared>("/letters/generate", { body: { plan_id: planId, person_ids: [id] } }));
+      setPreview(await api<Letter>(`/letters/${encodeURIComponent(id)}?plan_id=${encodeURIComponent(planId)}&lang=en`));
+    } catch (e) {
+      setErr(e);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function release() {
+    setBusy(true);
+    setErr(null);
+    try {
+      setReleased(await api<{ released: number; blocked_by_audit: number }>("/letters/release", { body: { plan_id: planId } }));
+    } catch (e) {
+      setErr(e);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Section title={t("letters")}>
+      <p className="mb-2 text-sm text-slate-600">{t("letters_help")}</p>
+      <div className="flex flex-wrap items-center gap-2">
+        <input className="input max-w-[12rem]" value={person} onChange={(e) => setPerson(e.target.value)} aria-label={t("letters_person")} placeholder={t("letters_person")} />
+        <button className="btn" disabled={busy || !person.trim()} onClick={() => void prepare()}>{t("letters_prepare")}</button>
+        <button className="btn-ghost" disabled={busy || !prepared || prepared.ready === 0} onClick={() => void release()}>{t("letters_release")}</button>
+      </div>
+      {busy && <Loading hint={t("letters_preparing")} />}
+      <ErrorBox error={err} />
+      {prepared && (
+        <p className="mt-2 text-sm">
+          {t("letters_prepared").replace("{n}", String(prepared.letters)).replace("{ok}", String(prepared.ready)).replace("{bad}", String(prepared.audit_failed))}
+        </p>
+      )}
+      {released && (
+        <p className="mt-1 text-sm font-semibold text-leaf-700">
+          {t("letters_released").replace("{n}", String(released.released)).replace("{b}", String(released.blocked_by_audit))}
+        </p>
+      )}
+      {preview && (
+        <div className="mt-3 space-y-2">
+          <article lang={preview.language} className="max-h-80 overflow-y-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-white p-3 text-sm leading-relaxed">
+            {preview.text}
+          </article>
+          {preview.audit && (
+            <div className="text-xs text-slate-600">
+              <p>
+                {t("auditor")}: {preview.audit.pass ? "✓" : "✗"}{" "}
+                {claimCount(preview.audit.checked_claims) !== null ? `· ${claimCount(preview.audit.checked_claims)} ${t("claims_checked")}` : ""} · <StatusChip status={preview.status} />
+              </p>
+              {!preview.audit.pass && (
+                <ul className="mt-1 list-disc pl-5 text-red-700">
+                  {preview.audit.failures.map((f, i) => (
+                    <li key={i}>{typeof f === "string" ? f : JSON.stringify(f)}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+    </Section>
+  );
+}
+
+// ------------------------------------------------------------------ audit log
+
+export function AuditLog() {
+  const { t } = useI18n();
+  const api = useApi();
+  const rows = useLoad(() => api<AuditEntry[]>("/audit?limit=200"), []);
+  return (
+    <Section title={t("audit_log")} actions={<button className="btn-ghost" onClick={rows.reload}>{t("refresh")}</button>}>
+      <p className="mb-2 text-sm text-slate-600">{t("audit_help")}</p>
+      {rows.loading && <Loading />}
+      <ErrorBox error={rows.error} onRetry={rows.reload} />
+      {rows.data && rows.data.length === 0 && <p className="py-4 text-center text-sm text-slate-500">{t("audit_empty")}</p>}
+      {rows.data && rows.data.length > 0 && (
+        <table className="tbl">
+          <thead>
+            <tr>
+              <th>{t("audit_when")}</th>
+              <th>{t("audit_who")}</th>
+              <th>{t("audit_action")}</th>
+              <th>{t("audit_target")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.data.map((r, i) => (
+              <tr key={i}>
+                <td className="whitespace-nowrap">{r.at.slice(0, 19).replace("T", " ")}</td>
+                <td>{r.actor}</td>
+                <td>{r.action.replace(/[_.]/g, " ")}</td>
+                <td className="break-all">{r.target}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </Section>
   );
 }
 

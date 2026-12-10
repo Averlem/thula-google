@@ -218,8 +218,17 @@ export interface AskResult {
 export interface LetterAudit {
   pass: boolean;
   failures: Array<string | Record<string, unknown>>;
-  checked_claims?: unknown[];
+  /** how many claims the Auditor checked (a count from the API; older letters may carry the list) */
+  checked_claims?: number | unknown[];
   back_translation?: string | null;
+}
+
+export interface AuditEntry {
+  at: string;
+  actor: string;
+  action: string;
+  target: string;
+  detail?: Record<string, unknown>;
 }
 
 export interface Letter {

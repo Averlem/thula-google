@@ -4,7 +4,7 @@ import { test } from "node:test";
 import en from "../lib/i18n/en.ts";
 import si from "../lib/i18n/si.ts";
 import ta from "../lib/i18n/ta.ts";
-import { chainPath, citationHref, estimateAfter, matchLines, parseBbox, parsePairs, schoolsFromRows, vacancyColor } from "../lib/util.ts";
+import { chainPath, citationHref, claimCount, estimateAfter, matchLines, parseBbox, parsePairs, schoolsFromRows, vacancyColor } from "../lib/util.ts";
 
 test("si and ta dictionaries have exactly the English keys, none empty", () => {
   const keys = Object.keys(en).sort();
@@ -81,4 +81,10 @@ test("citationHref links stored circulars to the viewer, http sources out, gs://
   assert.equal(citationHref({ document: "nttp-2007-en", page: 3 }), "/circular/?id=nttp-2007-en&page=3");
   assert.equal(citationHref({ document: "projects/x/documents/y", uri: "https://example.org/a.pdf" }), "https://example.org/a.pdf");
   assert.equal(citationHref({ uri: "gs://bucket/a.pdf" }), undefined);
+});
+
+test("claimCount reads the Auditor's count (a number from the API) or a list", () => {
+  assert.equal(claimCount(7), 7);
+  assert.equal(claimCount([1, 2]), 2);
+  assert.equal(claimCount(undefined), null);
 });

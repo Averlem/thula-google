@@ -2,8 +2,9 @@
 
 Project doc §5.2: Vertex AI Search supports Sinhala and Tamil for search and answers, but not the grounded-generation
 API. So this returns the search summary (when the engine produces one) plus ranked results with citations. Sahaya
-then answers with Gemini, citing these results. When search is unavailable (stub mode, or an error), it falls back
-to the clause index and says so in `engine`.
+then answers with Gemini, citing these results. Vertex AI Search knows pages, not clauses, so each result is matched
+back to the circular's clauses (retrieval/clauses.py) and cited by clause. When search is unavailable (stub mode, or
+an error), it falls back to the clause index and says so in `engine`.
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ import logging
 from typing import Any
 
 from thula.config import settings
+from thula.retrieval.clauses import attach_clauses, result_citations
 from thula.retrieval.index import search_clauses
 from thula.store import Store
 
@@ -54,7 +56,7 @@ def _client():
     return de.SearchServiceClient(client_options=opts)
 
 
-def parse_search_response(resp) -> dict[str, Any]:
+def parse_search_response(resp, language: str | None = None) -> dict[str, Any]:
     from google.cloud import discoveryengine_v1 as de
 
     results = []
@@ -67,14 +69,16 @@ def parse_search_response(resp) -> dict[str, Any]:
         results.append({"id": r.id, "title": derived.get("title"), "uri": derived.get("link"),
                         "snippets": snippets, "extractive_answers": answers,
                         "page": next((p for p in pages if p), None)})
+    results = attach_clauses(results, language)
     summary = resp.summary
-    citations = []
+    refs = []
     if summary and summary.summary_with_metadata:
         for ref in summary.summary_with_metadata.references:
-            citations.append({"title": ref.title, "uri": ref.uri, "document": ref.document})
+            refs.append({"title": ref.title, "uri": ref.uri, "document": ref.document})
     text = summary.summary_text if summary else ""
     skipped = [str(x) for x in summary.summary_skipped_reasons] if summary else []
-    return {"answer": text or None, "summary_skipped": skipped, "citations": citations, "results": results}
+    return {"answer": text or None, "summary_skipped": skipped, "citations": result_citations(results),
+            "summary_references": refs, "results": results}
 
 
 def archive_search(query: str, *, language: str | None = None, k: int = 5, store: Store | None = None) -> dict[str, Any]:
@@ -83,7 +87,7 @@ def archive_search(query: str, *, language: str | None = None, k: int = 5, store
         try:
             pager = _client().search(request=build_search_request(query, language, k))
             first = next(iter(pager.pages))
-            return parse_search_response(first) | {"engine": "vertex_ai_search", "query": query, "language": language}
+            return parse_search_response(first, language) | {"engine": "vertex_ai_search", "query": query, "language": language}
         except Exception as e:  # noqa: BLE001 - degrade to the clause index, and say so
             log.warning("Vertex AI Search failed, using clause index: %s", e)
             fallback_reason = f"vertex_ai_search unavailable: {type(e).__name__}"

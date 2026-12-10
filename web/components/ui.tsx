@@ -1,13 +1,17 @@
 "use client";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { errorText } from "@/lib/api";
+import { ApiError, errorText } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
+import { LotusBud, LotusLoader } from "./lanka";
 
 export function Section({ title, children, actions }: { title: ReactNode; children: ReactNode; actions?: ReactNode }) {
   return (
-    <section className="card">
+    <section className="card page-enter">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-base font-semibold text-teal-900">{title}</h2>
+        <h2 className="flex items-center gap-2 font-display text-lg font-bold text-kumkum-900">
+          <LotusBud size={18} />
+          {title}
+        </h2>
         {actions}
       </div>
       {children}
@@ -15,20 +19,62 @@ export function Section({ title, children, actions }: { title: ReactNode; childr
   );
 }
 
-export function Loading() {
+/** Seconds since mount, ticking once a second. */
+function useElapsed(): number {
+  const [s, setS] = useState(0);
+  useEffect(() => {
+    const t0 = Date.now();
+    const id = window.setInterval(() => setS(Math.floor((Date.now() - t0) / 1000)), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  return s;
+}
+
+/**
+ * Lotus loader. For slow calls pass `hint` (how long it usually takes): the loader then also shows the seconds
+ * waited, so a 20-second or 2-minute wait never looks frozen.
+ */
+export function Loading({ rows = 0, hint }: { rows?: number; hint?: string }) {
   const { t } = useI18n();
+  const secs = useElapsed();
   return (
-    <p className="text-sm text-slate-500" role="status">
-      {t("loading")}
-    </p>
+    <div className="flex flex-col items-center gap-4 py-6">
+      <LotusLoader size={64} label={t("loading")} />
+      {hint && (
+        <p className="max-w-md text-center text-sm text-slate-600" aria-live="off">
+          {hint} <span className="tabular-nums text-slate-500">({secs} s)</span>
+        </p>
+      )}
+      {rows > 0 && (
+        <div className="w-full space-y-2" aria-hidden>
+          {Array.from({ length: rows }, (_, i) => (
+            <div key={i} className="skeleton h-8" style={{ opacity: 1 - i * 0.15 }} />
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 
 export function ErrorBox({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
   const { t } = useI18n();
   if (!error) return null;
+  const st = error instanceof ApiError ? error.status : 0;
+  if (st === 503 || st === 502 || st === 504) {
+    const wait = error instanceof ApiError && error.retryAfter ? error.retryAfter : 30;
+    return (
+      <div role="alert" className="page-enter rounded-xl border-l-4 border-kamatha-200 border-l-kamatha-500 bg-kamatha-50 p-3 text-sm text-kamatha-700">
+        {st === 503 ? t("err_busy").replace("{s}", String(wait)) : t("err_upstream")}
+        {onRetry && (
+          <button className="ml-3 font-semibold underline" onClick={onRetry}>
+            {t("retry")}
+          </button>
+        )}
+      </div>
+    );
+  }
   return (
-    <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+    <div role="alert" className="page-enter rounded-xl border-l-4 border-red-200 border-l-kumkum-600 bg-red-50 p-3 text-sm text-red-800">
       <span className="font-medium">{t("error")}:</span> {errorText(error)}
       {onRetry && (
         <button className="ml-3 underline" onClick={onRetry}>
@@ -41,15 +87,15 @@ export function ErrorBox({ error, onRetry }: { error: unknown; onRetry?: () => v
 
 export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: Array<{ id: T; label: string }>; value: T; onChange: (v: T) => void }) {
   return (
-    <div role="tablist" className="flex flex-wrap gap-1 border-b border-slate-200">
+    <div role="tablist" className="flex gap-1 overflow-x-auto rounded-full border border-ola-300 bg-white/80 p-1 shadow-sm">
       {tabs.map((tb) => (
         <button
           key={tb.id}
           role="tab"
           aria-selected={value === tb.id}
           onClick={() => onChange(tb.id)}
-          className={`-mb-px rounded-t-lg border-b-2 px-3 py-2 text-sm ${
-            value === tb.id ? "border-teal-700 font-semibold text-teal-800" : "border-transparent text-slate-600 hover:text-slate-900"
+          className={`flex-1 rounded-full px-4 py-2 text-sm whitespace-nowrap transition-all duration-300 ${
+            value === tb.id ? "bg-kumkum-700 font-semibold text-ola-50 shadow" : "text-slate-600 hover:bg-kamatha-50 hover:text-kumkum-800"
           }`}
         >
           {tb.label}

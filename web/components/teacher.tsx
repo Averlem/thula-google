@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { errorText, useApi } from "@/lib/api";
+import { ApiError, errorText, useApi } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { clearDraft, loadDraft, saveDraft } from "@/lib/drafts";
 import { useI18n } from "@/lib/i18n";
 import type { DictKey } from "@/lib/i18n/en";
 import type { AssistantReply, Citation, District, Letter, PlanItem, PlanSummary, Teacher, WhyNot } from "@/lib/types";
+import { claimCount } from "@/lib/util";
 import { ErrorBox, Loading, useLoad } from "./ui";
 import { Citations, OfflineBadge } from "./VoiceSession";
 import { WhyNotView } from "./shared";
@@ -71,7 +72,7 @@ export function SahayaChat({ intent, seed }: { intent?: string; seed?: string })
             {m.handoff && <p className="mt-1 text-xs text-amber-800">{t("handoff_done")}</p>}
           </div>
         ))}
-        {busy && <Loading />}
+        {busy && <Loading hint={t("wait_assistant")} />}
         <div ref={endRef} />
       </div>
       <ErrorBox error={err} />
@@ -197,7 +198,7 @@ export function ApplyForm({ prefill }: { prefill?: Partial<ApplyDraft> }) {
           <p className="text-xs font-semibold text-amber-900">{t("pick_school")}</p>
           {unresolved.map((c) => (
             <div key={c.rank}>
-              <p className="text-xs text-slate-700">#{c.rank} “{c.text}”</p>
+              <p className="line-clamp-2 text-xs text-slate-700 [overflow-wrap:anywhere]" title={c.text}>#{c.rank} “{c.text.length > 160 ? `${c.text.slice(0, 160)}…` : c.text}”</p>
               <div className="mt-1 flex flex-wrap gap-1">
                 {c.candidates.length === 0 && <span className="text-xs text-slate-500">{t("none")}</span>}
                 {c.candidates.map((cand) => (
@@ -328,18 +329,25 @@ export function IntakeUpload({ onExtracted }: { onExtracted: (job: IntakeJob) =>
   const [err, setErr] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
   const handed = useRef<string | null>(null);
+  const [pollN, setPollN] = useState(0);
 
   useEffect(() => {
     if (!job || JOB_DONE.includes(job.status)) return;
+    // Keep polling through a transient error (503 busy, 502): back off for Retry-After, then try again.
+    const wait = err instanceof ApiError && err.status >= 500 ? (err.retryAfter || 10) * 1000 : 2500;
+    if (err && !(err instanceof ApiError && err.status >= 500)) return;
     const id = window.setTimeout(async () => {
       try {
-        setJob(await api<IntakeJob>(`/intake/jobs/${encodeURIComponent(job.id)}`));
+        const next = await api<IntakeJob>(`/intake/jobs/${encodeURIComponent(job.id)}`);
+        setErr(null);
+        setJob(next);
       } catch (e) {
         setErr(e);
+        setPollN((n) => n + 1);
       }
-    }, 2500);
+    }, wait);
     return () => window.clearTimeout(id);
-  }, [job, api]);
+  }, [job, api, err, pollN]);
 
   useEffect(() => {
     if (job?.result && job.status === "awaiting_teacher_confirmation" && handed.current !== job.id) {
@@ -378,15 +386,18 @@ export function IntakeUpload({ onExtracted }: { onExtracted: (job: IntakeJob) =>
         onChange={(e) => e.target.files?.[0] && void upload(e.target.files[0])}
       />
       <ErrorBox error={err} />
+      {(busy || (job && !JOB_DONE.includes(job.status) && !(err && !(err instanceof ApiError && err.status >= 500)))) && (
+        <Loading hint={t("wait_upload")} />
+      )}
       {job && (
         <div className="rounded-lg bg-slate-50 p-3 text-sm" aria-live="polite">
-          <p className="font-semibold">{t("upload_status")}: {job.status}</p>
+          <p className="font-semibold">{t("upload_status")}: {job.status.replace(/_/g, " ")}</p>
           <ol className="mt-1 space-y-0.5">
             {(job.steps || []).map((s) => (
               <li key={s.name} className="flex gap-2">
                 <span>{s.status === "done" ? "✓" : s.status === "failed" || s.status === "blocked" ? "✗" : "…"}</span>
-                <span>{s.name}</span>
-                <span className="text-xs text-slate-500">{s.status}</span>
+                <span>{s.name.replace(/_/g, " ")}</span>
+                <span className="text-xs text-slate-500">{s.status.replace(/_/g, " ")}</span>
               </li>
             ))}
           </ol>
@@ -492,7 +503,7 @@ export function LetterView() {
       {audit && (
         <div className="text-xs text-slate-500">
           <p>
-            {t("auditor")}: {audit.pass ? "✓" : "✗"} {audit.checked_claims ? `· ${audit.checked_claims.length} ${t("claims_checked")}` : ""}
+            {t("auditor")}: {audit.pass ? "✓" : "✗"} {claimCount(audit.checked_claims) !== null ? `· ${claimCount(audit.checked_claims)} ${t("claims_checked")}` : ""}
           </p>
           {!audit.pass && audit.failures.length > 0 && (
             <ul className="mt-1 list-disc pl-5 text-red-700">

@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { DistrictMap } from "@/components/DistrictMap";
 import { ErrorBox, Loading, Section, StatusChip, useLoad } from "@/components/ui";
 import { useApi } from "@/lib/api";
@@ -34,7 +34,7 @@ export default function PublicPage() {
       <Section
         title={t("view_public")}
         actions={
-          <select className="rounded-md border border-slate-300 px-2 py-1 text-sm" value={zone} onChange={(e) => setZone(e.target.value)} aria-label={t("zone")}>
+          <select className="rounded-full border border-ola-300 bg-white px-3 py-1.5 text-sm" value={zone} onChange={(e) => setZone(e.target.value)} aria-label={t("zone")}>
             <option value="">{t("zone")}: *</option>
             {zones.map((z) => (
               <option key={z} value={z}>{z}</option>
@@ -45,13 +45,13 @@ export default function PublicPage() {
         <p className="mb-3 text-sm text-slate-600">
           {t("public_intro")} {res.data?.plan_status && <StatusChip status={res.data.plan_status} />}
         </p>
-        {rows.loading && <Loading />}
+        {rows.loading && <Loading rows={3} />}
         <ErrorBox error={rows.error} onRetry={rows.reload} />
         {rows.data && (
-          <div className="mb-4 grid grid-cols-3 gap-3 text-center">
-            <Stat label={t("vacancies_before")} value={totals.before} />
-            <Stat label={t("vacancies_after")} value={totals.after} />
-            <Stat label={t("placed_in")} value={totals.placed} />
+          <div className="stagger mb-4 grid grid-cols-3 gap-3 text-center">
+            <Stat label={t("vacancies_before")} value={totals.before} tone="kumkum" />
+            <Stat label={t("vacancies_after")} value={totals.after} tone="lotus" />
+            <Stat label={t("placed_in")} value={totals.placed} tone="leaf" />
           </div>
         )}
         {schools.length > 0 && <DistrictMap schools={schools} vacancies={vac} />}
@@ -90,11 +90,40 @@ export default function PublicPage() {
   );
 }
 
-function Stat({ label, value }: { label: string; value: number }) {
+const TONES = {
+  kumkum: "from-kumkum-50 border-kumkum-300 text-kumkum-800",
+  lotus: "from-lotus-100 border-lotus-300 text-lotus-700",
+  leaf: "from-leaf-100 border-leaf-500/40 text-leaf-700",
+};
+
+/** Animated count-up, eased; jumps straight to the value when the user prefers reduced motion. */
+function useCountUp(target: number, ms = 1100) {
+  const [v, setV] = useState(0);
+  const from = useRef(0);
+  useEffect(() => {
+    const start = from.current;
+    const dur = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : ms;
+    let raf = 0;
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const p = Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      setV(Math.round(start + (target - start) * e));
+      if (p < 1) raf = requestAnimationFrame(step);
+      else from.current = target;
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [target, ms]);
+  return v;
+}
+
+function Stat({ label, value, tone }: { label: string; value: number; tone: keyof typeof TONES }) {
+  const shown = useCountUp(value);
   return (
-    <div className="rounded-lg bg-teal-50 p-3">
-      <div className="text-2xl font-semibold tabular-nums text-teal-900">{value.toLocaleString()}</div>
-      <div className="text-xs text-slate-600">{label}</div>
+    <div className={`rounded-2xl border-t-4 bg-gradient-to-b to-white p-4 shadow-sm ${TONES[tone]}`}>
+      <div className="font-display text-4xl font-extrabold tabular-nums">{shown.toLocaleString()}</div>
+      <div className="mt-1 text-xs font-medium text-slate-600">{label}</div>
     </div>
   );
 }
