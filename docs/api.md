@@ -97,7 +97,7 @@ LetterFacts {
 }
 ```
 
-## Integration notes (orchestrator, 9 Dec)
+## Routing, agent identity and agent tool endpoints
 
 - Every route is also served under `/api/...`. In the default deployment nginx in `thula-web` forwards `/api/` with the
   full path to the API sidecar on 127.0.0.1:8081, behind Identity-Aware Proxy (one origin). Firebase Hosting forwards

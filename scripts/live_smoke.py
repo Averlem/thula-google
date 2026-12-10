@@ -527,7 +527,7 @@ def upload_checks(s: Smoke) -> None:
                 return f"stub pipeline ran end to end ({got})"
             # The product's contract: a school is either resolved, or (when two candidates are close) offered to the
             # teacher to confirm with the right school first. Never confidently wrong. Speech-to-text spelling varies
-            # between runs ("Vidyasekara Vidyalaya" without "primary" put VIDYAKARA M.V. 1.2 points behind, 9 Dec).
+            # between runs ("Vidyasekara Vidyalaya" without "primary" put VIDYAKARA M.V. 1.2 points behind).
             offered = {c["candidates"][0]["school_id"] for c in d.get("school_choices") or []
                        if not c.get("confident") and c.get("candidates")}
             wrong = [x for x in schools if x not in EXPECT_SCHOOLS]

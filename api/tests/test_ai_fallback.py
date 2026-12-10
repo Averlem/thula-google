@@ -1,6 +1,6 @@
 """Gemini calls from the API: per-attempt timeout, and the fallback model when the primary is out of capacity.
 
-Seen live (9 Dec 2026): gemini-3.8-flash congested on its own (median 67 s; gemini-3.5-flash 1.9 s in the same minute),
+gemini-3.8-flash congested on its own (median 67 s; gemini-3.5-flash 1.9 s in the same minute),
 so text intake ran past 120 s.
 """
 from __future__ import annotations

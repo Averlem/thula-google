@@ -25,7 +25,7 @@ class Settings:
     project: str = field(default_factory=lambda: _env("GOOGLE_CLOUD_PROJECT", "thula-averlem"))
     region: str = field(default_factory=lambda: _env("THULA_REGION", "asia-south1"))
 
-    # Model ids are config, never code: check what is actually served on build day (project doc §4.1).
+    # Model ids are config, never code (project doc §4.1).
     model_flash: str = field(default_factory=lambda: _env("THULA_MODEL_FLASH", "gemini-3.8-flash"))
     model_lite: str = field(default_factory=lambda: _env("THULA_MODEL_LITE", "gemini-3.5-flash-lite"))
     # Answers when model_flash is out of capacity (thula.ai.Breaker); "" turns the fallback off.

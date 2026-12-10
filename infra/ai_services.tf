@@ -25,7 +25,7 @@ resource "google_storage_bucket_object" "circulars" {
 resource "google_discovery_engine_data_store" "circulars" {
   count             = var.components.search ? 1 : 0
   location          = local.loc.vertex_search
-  data_store_id     = "thula-circular-archive" # new id: "thula-circulars" was deleted on 9 Dec (ids are held for hours after deletion)
+  data_store_id     = "thula-circular-archive" # a deleted data store id stays reserved for hours, so a recreate uses a new id
   display_name      = "Thula circular archive (si/ta/en)"
   industry_vertical = "GENERIC"
   content_config    = "CONTENT_REQUIRED"
@@ -34,7 +34,7 @@ resource "google_discovery_engine_data_store" "circulars" {
   document_processing_config {
     default_parsing_config {
       # OCR. true (not false) on purpose: false is the zero value, the provider drops it and the empty block, and
-      # the store silently falls back to digital parsing (seen 9 Dec 2026). true = OCR every page without a text
+      # the store silently falls back to digital parsing. true = OCR every page without a text
       # layer; all three circular PDFs are pure scans (pdftotext finds no text), so every page is OCR'd.
       ocr_parsing_config {
         use_native_text = true

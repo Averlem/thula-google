@@ -87,7 +87,7 @@ def test_segmentation_traps(clauses):
 
 
 # ----------------------------------------------------------------------------- Document AI column splits
-# Line boxes as Document AI returned them for circular 20/2007 (en), live run 9 Dec 2026: the margin column of clause
+# Line boxes as Document AI returned them for circular 20/2007 (en), live run: the margin column of clause
 # numbers and the column of years in 3.2 came back as separate blocks.
 def _ln(text, x0, y0, x1, y1, **kw):
     return {"text": text, "bbox": [x0, y0, x1, y1], **kw}

@@ -48,7 +48,7 @@ def test_dedicated_name_field_preserves_offsets_and_health(monkeypatch):
 
 def test_model_request_turns_thinking_off(monkeypatch):
     """With thinking on, Gemma 4 wrote ~600 hidden tokens per request: 90-110 s on Cloud Run's 4 vCPU, so every
-    call hit the 60 s timeout and the guard silently ran on rules only (9 Dec 2026). Off: 13-15 s."""
+    call hit the 60 s timeout and the guard silently ran on rules only. Off: 13-15 s."""
     sent = {}
 
     class Resp:
@@ -71,7 +71,7 @@ def test_model_request_turns_thinking_off(monkeypatch):
 
 
 def test_medical_details_have_their_own_field_filled_first(monkeypatch):
-    """Held-out set, 9 Dec 2026: with one mixed list Gemma left out medical words (recall 0.05)."""
+    """Held-out set: with one mixed list Gemma left out medical words (recall 0.05)."""
     assert list(guard.SCHEMA["properties"])[0] == "medical" and "medical" in guard.SCHEMA["required"]
     monkeypatch.setattr(guard, "ask_model", lambda text, lang: {
         "medical": ["kidney stones"], "entities": [{"text": "Nimal Perera", "label": "NAME"}],

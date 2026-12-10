@@ -116,7 +116,7 @@ def test_session_for_one_assistant_is_not_reused_for_another(engine):
     assert r.json()["session_id"] != sid
 
 
-# ----------------------------------------------------------------------------- review findings (9 Dec 2026)
+# ----------------------------------------------------------------------------- review findings
 
 
 def test_api_role_table_matches_the_agents_guard_table():
@@ -187,7 +187,7 @@ def test_offline_mode_keeps_the_session_across_turns(monkeypatch):
     ('data: {"author": "sahaya", "content": {"parts": []}}', 502),
 ])
 def test_engine_outage_or_empty_reply_is_an_error_not_an_empty_answer(engine, line, status):
-    """Seen live (9 Dec): Gemini 504s on every retry gave HTTP 200 with an empty answer."""
+    """Gemini 504s on every retry gave HTTP 200 with an empty answer."""
     client, fake = engine
     fake.post = lambda url, json=None, **kw: (FakeResp(body={"output": {"id": "engine-x"}}) if url.endswith(":query")
                                               else FakeResp(lines=[line]))

@@ -43,9 +43,8 @@ def evaluate(store, items: list[dict], k: int) -> dict:
 
 
 def index_languages(languages: list[str], engine: str | None = None, store=None):
-    """Index the circular once per language that has questions to score. Before 10 Dec only the English issue was
-    indexed, so Sinhala and Tamil questions would have searched an index with no clause in their language (and
-    scored 0) once written."""
+    """Index the circular once per language that has questions to score: with only the English issue indexed,
+    Sinhala and Tamil questions would search an index with no clause in their language and score 0."""
     store = store or MemoryStore()
     for lang in languages:
         ocr = ocr_circular(REPO / f"data/raw/circulars/NTTP-20-2007-{lang}.pdf", language=lang, circular_no="20/2007",

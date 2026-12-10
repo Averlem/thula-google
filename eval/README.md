@@ -14,22 +14,21 @@ teacher, recruit and request is synthetic.
 ## Results (live, 10 Dec 2026)
 
 Measured on the deployment in project `thula-averlem` (Gemini 3.8 Flash with Gemini 3.5 Flash as fallback, Gemma 4
-e4b on Cloud Run, Document AI, Vertex AI Search, Agent Engine), after the team's 10 Dec changes were deployed
-(`terraform plan` clean afterwards). Rows not re-measured on 10 Dec keep their 9 Dec result, because the code they
-measure did not change. Every row is also in BigQuery `thula.eval_runs`. All people in every set are synthetic.
+e4b on Cloud Run, Document AI, Vertex AI Search, Agent Engine). Rows marked (9 Dec) were measured on 9 Dec; the
+code they measure has not changed since. Every row is also in BigQuery `thula.eval_runs`. All people in every set are synthetic.
 "Answered by" is counted per call, because the fallback model answers when the primary is out of capacity.
 
 | Eval | Measured | Target (§8) | Data and notes |
 |---|---|---|---|
 | Clause retrieval (9 Dec) | hit@5 **1.00**, MRR 0.977 | ≥ 0.90 in top 5 | 22 English questions, Gemini Embedding. 40 Sinhala/Tamil questions await native review and were not scored |
-| Request understanding | field F1 **0.972** (schools 0.948, reason 1.00, years 0.967) | ≥ 0.90 | 60 synthetic requests with real school names. 31 answered by 3.8 Flash, 29 by 3.5 Flash (3.8 was congested). No school resolved confidently wrong; unresolved ones are offered to the teacher. 9 Dec: 0.986, all by 3.8 Flash |
-| Privacy guard, Gemma 4 e4b | redaction recall **0.94**; reason accuracy 0.90 | PII recall ≥ 0.98, category ≥ 0.90 | **Misses the redaction target.** Held-out set (80 rows, en/si/ta/mixed), all 80 answered by Gemma. NIC, phone, email 1.00; **names 0.91** (precision 1.00); address 0.90; medical 0.96. Median 27 s per request. 9 Dec: 0.86, names 0.74 (before names got their own schema field) |
+| Request understanding | field F1 **0.972** (schools 0.948, reason 1.00, years 0.967) | ≥ 0.90 | 60 synthetic requests with real school names. 31 answered by 3.8 Flash, 29 by 3.5 Flash. No school resolved confidently wrong; unresolved ones are offered to the teacher |
+| Privacy guard, Gemma 4 e4b | redaction recall **0.94**; reason accuracy 0.90 | PII recall ≥ 0.98, category ≥ 0.90 | **Misses the redaction target.** Held-out set (80 rows, en/si/ta/mixed), all 80 answered by Gemma. NIC, phone, email 1.00; **names 0.91** (precision 1.00); address 0.90; medical 0.96. Median 27 s per request |
 | Privacy guard, rules only (9 Dec) | redaction recall 0.28 | | Same set. The fallback when Gemma does not answer |
 | Privacy guard, Gemini zero-shot (9 Dec) | redaction recall 1.00 | | Same set, guard's earlier prompt; 60 answers by 3.8 Flash, 20 by 3.5 Flash. A comparison, not the product's path |
-| Policy Compiler (en) | enforceable rules P **0.83**, R **0.83**; all compiled P 0.32, R 0.86 | | Circular 20/2007, Document AI OCR, all answers by 3.8 Flash. Quotes verified 100%. Missed: over-55 (3.4 (i): drafted without the age) and subject match (3.4 (v)). 9 Dec: P 0.80, R 0.67 |
-| Letters | **24/24** delivered letters pass the Auditor; Gemini phrasing kept in 24, rejected in 0 | 100% before release | 8 synthetic cases × 3 languages. A phrasing that fails the audit is replaced by the template. 9 Dec: 4 phrasings rejected ("assured"); the phrasing prompt now forbids outcome promises |
+| Policy Compiler (en) | enforceable rules P **0.83**, R **0.83**; all compiled P 0.32, R 0.86 | | Circular 20/2007, Document AI OCR, all answers by 3.8 Flash. Quotes verified 100%. Missed: over-55 (3.4 (i): drafted without the age) and subject match (3.4 (v)) |
+| Letters | **24/24** delivered letters pass the Auditor; Gemini phrasing kept in 24, rejected in 0 | 100% before release | 8 synthetic cases × 3 languages. A phrasing that fails the audit is replaced by the template |
 | Auditor recall | **180/180** injected faults caught | 100% | Wrong school, number, rule id, quote, promise, tampered claim, extra school |
-| Assistant grounding | **0.79**; cites the gold clause 96%, citations valid 96% | ≥ 0.90 | **Misses the target.** 28 answerable questions (set reviewed by the team) through the deployed assistant, judged by Vertex AI's GROUNDING metric (judge Gemini 3.5 Flash). 24 scored; 4 got no verdict from the judge after a retry. 9 Dec: 0.78, gold clause cited 25% (search results now carry clause numbers) |
+| Assistant grounding | **0.79**; cites the gold clause 96%, citations valid 96% | ≥ 0.90 | **Misses the target.** 28 answerable questions through the deployed assistant, judged by Vertex AI's GROUNDING metric (judge Gemini 3.5 Flash). 24 scored; 4 got no verdict from the judge after a retry |
 | Plan quality | see below | | Real MoE school list, synthetic teachers, 5 seeds |
 
 System checks on the same deployment (10 Dec): live smoke test **65/65** (every role, Agent Engine, photo and
@@ -38,16 +37,14 @@ Sinhala voice-note uploads through the intake pipeline); `scripts/access-check.s
 What the misses mean:
 
 - **Guard (0.94).** A personal detail the guard misses stays in the text that request extraction sends to Gemini.
-  Names went from 0.74 to 0.91 and health details from 0.05 to 0.96 once each got its own schema field; the
-  earlier runs are in git history.
-- **Grounding (0.79).** Answers now cite the right clause almost always (96%); the judge's unsupported sentences
-  are mostly framing the circular does not state.
+  Names (0.91) and health details (0.96) each have their own schema field.
+- **Grounding (0.79).** Answers cite the right clause 96% of the time; the judge's unsupported sentences are mostly
+  framing the circular does not state.
 - **Plan.** The solver fixes the best classroom-fill and teacher-release outcomes before it weighs commute, so
   Thula's movers travel further: mean 3.04 km against 2.64 km for the baseline (straight-line). It has no
   objective for the Sinhala–Tamil medium fill gap: 2.28 points against 2.16 (`eval/results/plan.json`).
-- **Sinhala and Tamil compilation** (`compiler_si_ta_live.json`) was measured before the Document AI column fix.
-  With the fix, Sinhala clause structure matches English except 2 sub-clauses; Tamil still misses 6. Tamil is
-  the weakest language for OCR.
+- **Sinhala and Tamil compilation** (`compiler_si_ta_live.json`) predates the current OCR row handling. Sinhala clause
+  structure now matches English except 2 sub-clauses; Tamil misses 6. Tamil is the weakest language for OCR.
 
 ## Plan quality (`eval/plan`)
 
@@ -102,7 +99,7 @@ reply is checked:
 
 **Stub mode** (`THULA_MODE=local THULA_AI_MODE=stub .venv/bin/python eval/assistant_grounding/run.py`, also what
 `run_all.py` runs locally): the route answers by retrieval only (the clause index, no model), grounding is not
-scored and the file says `STUB`. It proves the harness, not Sahaya. Never quote it.
+scored and the file says `STUB`. It tests the harness, not Sahaya, and is not a result.
 
 **Live**, against the deployment (what the demo really runs: Agent Engine, Sahaya, Vertex AI Search):
 

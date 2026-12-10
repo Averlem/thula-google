@@ -213,7 +213,7 @@ class FirestoreStore:
             if c == "audit_log":
                 continue
             # Bulk, parallel deletes: one request per document took minutes for large collections (plan_items) and
-            # the nightly reset hit Cloud Run's request timeout halfway (10 Dec 2026).
+            # the nightly reset hit Cloud Run's request timeout halfway.
             self.db.recursive_delete(self.db.collection(c))
 
 

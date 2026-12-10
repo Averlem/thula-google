@@ -117,7 +117,7 @@ def test_every_class_method_we_call_is_declared_for_terraform():
 
 def test_model_outage_reaches_the_api_as_503_through_adks_real_server(engine, monkeypatch):
     """The router's MODEL_UNAVAILABLE event must survive ADK's own SSE serialisation, so the API answers 503 with
-    the localised notice instead of an empty 200 (seen live, 9 Dec)."""
+    the localised notice instead of an empty 200."""
     from fastapi import HTTPException
     from google.genai import errors
 

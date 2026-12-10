@@ -89,7 +89,7 @@ def test_unreachable_guard_falls_back_without_leaking(caplog):
 
 
 def test_guard_model_fallback_is_reported_as_fallback(monkeypatch):
-    """Seen live: the guard service answered with model "fallback:rules" (Gemma timed out) and the job said "used"."""
+    """the guard service answered with model "fallback:rules" (Gemma timed out) and the job said "used"."""
     from thula.intake import redact as R
 
     def answer(model, reason):

@@ -118,7 +118,7 @@ def cited_clauses(resp: dict[str, Any]) -> list[str]:
     """Clause ids from the reply's citations (the sources the web app shows with the answer, taken from the search
     tools' results) and from the answer text.
 
-    Since 10 Dec 2026 archive_search matches each Vertex AI Search snippet to its clause, so citations carry clause
+    archive_search matches each Vertex AI Search snippet to its clause, so citations carry clause
     numbers that come from retrieval, not from the model: cites_gold now includes them, and answer_names_gold is the
     number that measures whether the answer itself names the clause. Citations from the Sinhala or Tamil issue are
     skipped here: their clause numbers belong to that issue, and this eval checks against the English one.

@@ -212,7 +212,7 @@ def test_pipeline_service_handles_events(store, monkeypatch):
 
 
 def test_reseed_clears_meta_first_and_keeps_the_district(store, monkeypatch):
-    """The nightly reset timed out halfway on 10 Dec 2026 and left meta in place over a deleted district. Now meta
+    """The nightly reset timed out halfway and left meta in place over a deleted district. Now meta
     goes first (an interrupted reset reseeds on the next request) and an unchanged district is overwritten, not
     deleted."""
     from thula.service import data as data_svc

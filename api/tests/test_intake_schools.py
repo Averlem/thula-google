@@ -94,7 +94,7 @@ def test_misspelled_names_are_never_confidently_wrong():
 @pytest.mark.parametrize("said", ["Vidyasekara Primary School", "Vidyashekhara Primary School",
                                   "Vidyasekhara Prathamika Vidyalaya", "VIDYASEKHARA P.S."])
 def test_romanised_sinhala_names_resolve(said):
-    """How Gemini romanised the Sinhala voice note in data/samples (live, 9 Dec), and close variants."""
+    """How Gemini romanised the Sinhala voice note in data/samples, and close variants."""
     r = school_lookup(said, D)
     assert r["confident"] and r["candidates"][0]["school_id"] == "S5539"
 

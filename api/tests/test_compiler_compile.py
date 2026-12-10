@@ -135,7 +135,7 @@ def test_age_rule_without_an_age_needs_interpretation(ocr_and_clauses):
 
 
 def test_system_prompt_defines_every_kind():
-    """The model picked 'procedural' for enforceable clauses when kinds were only listed by name (9 Dec live run):
+    """The model picked 'procedural' for enforceable clauses when kinds were only listed by name:
     the prompt must say what each kind is for, and stay free of the circular's own wording."""
     from thula.compiler.compile import _system
     from thula.rules.rulebook import schema as rule_schema
