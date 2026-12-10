@@ -114,11 +114,14 @@ def main() -> None:
     ap.add_argument("--limit", type=int)
     ap.add_argument("--data", type=Path, default=DATA)
     a = ap.parse_args()
+    if a.limit is not None and a.limit <= 0:
+        ap.error("--limit must be positive")
     data = a.data.resolve()
     res = evaluate(a.mode, a.guard_url, a.limit, data)
-    out = REPO / "eval/guard/results" / f"{a.mode}-{data.stem}-{res['date']}.json"
+    suffix = f"-limit-{a.limit}" if a.limit is not None else ""
+    out = REPO / "eval/guard/results" / f"{a.mode}-{data.stem}-{res['date']}{suffix}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(res, indent=2, ensure_ascii=False))
+    out.write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(res, indent=2, ensure_ascii=False))
 
 

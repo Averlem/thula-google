@@ -82,6 +82,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=60)
     a = ap.parse_args()
+    if a.n < 1:
+        ap.error("--n must be positive")
     rows = build(a.n)
     s_f1 = reason_ok = years_ok = 0.0
     misses = []
@@ -104,9 +106,10 @@ def main() -> None:
            "field_f1_mean": round((s_f1 + reason_ok + years_ok) / (3 * n), 4), "school_misses": misses[:10],
            # answers per model: with the fallback, the configured model is not necessarily the one that answered
            "models_used": get_ai().models_used()}
-    dest = REPO / "eval/intake/results" / f"{'live' if out['ai_live'] else 'stub'}-{out['date']}.json"
+    suffix = "" if n == 60 else f"-n-{n}"
+    dest = REPO / "eval/intake/results" / f"{'live' if out['ai_live'] else 'stub'}-{out['date']}{suffix}.json"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(json.dumps(out, indent=2, ensure_ascii=False))
+    dest.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({k: v for k, v in out.items() if k != "school_misses"}, indent=2, ensure_ascii=False))
     print(f"school misses: {len(misses)}")
 

@@ -4,7 +4,7 @@ For each seed: generate the district (real MoE school list, synthetic people), c
 then measure
   before    nobody moves, recruits not yet placed
   baseline  thula.solver.baseline.seniority_baseline (a model of current practice, same rules)
-  thula     the staged CP-SAT plan
+  thula     the staged LP-first plan with CP-SAT fallback
 with thula.solver.metrics.plan_metrics, plus solve time per stage and per "why not?" answer.
 
 The plan is solved per (subject, medium, level) group. Every move keeps the group, and with no coverage floors
@@ -163,10 +163,12 @@ def markdown(summary: dict[str, Any], runs: list[dict[str, Any]]) -> str:
     for m, arms in summary.items():
         lines.append(f"| {m} | {f(arms['before'])} | {f(arms['baseline'])} | {f(arms['thula'])} |")
     t = [r["timing"] for r in runs]
+    timed = [x["why_not"] for x in t if x["why_not"]["n"]]
+    why_timing = (f"why-not mean {statistics.mean(x['mean_s'] for x in timed):.2f} s, "
+                  f"median {statistics.mean(x['median_s'] for x in timed):.2f} s" if timed else "why-not timing unavailable")
     lines += ["", f"Solve (per group, all stages): mean {statistics.mean(x['thula_by_group_wall_s'] for x in t):.1f} s; "
                   f"all stages optimal in {sum(x['all_stages_optimal'] for x in t)}/{len(t)} seeds; "
-                  f"why-not mean {statistics.mean(x['why_not']['mean_s'] for x in t if x['why_not']['mean_s'] is not None):.2f} s, "
-                  f"median {statistics.mean(x['why_not']['median_s'] for x in t if x['why_not']['median_s'] is not None):.2f} s, "
+                  f"{why_timing}, "
                   f"failed {sum(x['why_not']['answers'].get('error', 0) for x in t)}/{sum(x['why_not']['n'] for x in t)}."]
     full = [x["full_model"] for x in t if "full_model" in x]
     if full:
