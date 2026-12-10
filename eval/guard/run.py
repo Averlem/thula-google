@@ -66,6 +66,7 @@ def evaluate(mode: str, guard_url: str | None = None, limit: int | None = None, 
     hidden = total = correct_reason = 0
     answered_by: Counter = Counter()
     row_s: list[float] = []
+    name_misses = []
     t0 = time.perf_counter()
     for r in rows:
         t_row = time.perf_counter()
@@ -73,13 +74,15 @@ def evaluate(mode: str, guard_url: str | None = None, limit: int | None = None, 
         row_s.append(time.perf_counter() - t_row)
         answered_by[by] += 1
         correct_reason += reason == r["reason_category"]
-        for g in r["spans"]:
+        for span_index, g in enumerate(r["spans"]):
             total += 1
             hidden += any(_cover(g, p) >= 0.5 for p in pred)
             if any(p.label == g["label"] and _cover(g, p) >= 0.5 for p in pred):
                 tp_r[g["label"]] += 1
             else:
                 fn_r[g["label"]] += 1
+                if g["label"] == "NAME" and r.get("heldout") and mode == "guard":
+                    name_misses.append({"id": r["id"], "span_index": span_index, "answered_by": by})
         for p in pred:
             if any(g["label"] == p.label and _cover(p, g) >= 0.5 for g in r["spans"]):
                 tp_p[p.label] += 1
@@ -100,6 +103,7 @@ def evaluate(mode: str, guard_url: str | None = None, limit: int | None = None, 
         "per_label": per_label, "seconds": round(time.perf_counter() - t0, 2),
         # Who answered each row. In guard mode a row answered by "fallback:rules" is the rule layer, not Gemma.
         "answered_by": dict(answered_by),
+        **({"missed_name_spans": name_misses} if mode == "guard" and any(r.get("heldout") for r in rows) else {}),
         "seconds_per_row": {"median": round(statistics.median(row_s), 2), "max": round(max(row_s), 2)} if row_s else None,
         **({"warning": f"{sum(n for k, n in answered_by.items() if k.startswith('fallback'))} of {len(rows)} rows were "
                        "answered by the guard's rule fallback, not the model"}
