@@ -655,7 +655,7 @@ Nethum (M1–M5) and Navodhya (N1–N7) merged PRs #1–#6; then the J tasks and
   app served an empty district. Now: bulk deletes, `meta` cleared first (an interrupted reset reseeds on the next
   request), the unchanged district is overwritten instead of deleted, `thula-api` timeout 900 s, scheduler deadline
   920 s. A reset now takes about 80 s.
-- **J5:** `docs/submission.md` (12 fields, checked by `scripts/submission_check.py`), `docs/demo-script.md`,
+- **J5:** the submission text (kept outside the repository), `docs/demo-script.md`,
   `docs/architecture.png`, README sections for the architecture and the AI tools used.
 - **Re-measured live:** see section 8.
 
@@ -671,7 +671,7 @@ review; Sinhala/Tamil compilation not re-measured after the OCR fix; guard and g
 ## 11. Submission checklist
 
 1. Record the video from `docs/demo-script.md` (run `make seed` first and warm the services as it says).
-2. Paste `docs/submission.md` into the portal; tick the products in its table.
+2. Paste the submission text (kept outside the repository) into the portal; tick the products it lists.
 3. Push `main` and check the repository page shows the README and `docs/architecture.png`.
 
 ## 12. Gotchas (all hit during the build)
