@@ -44,3 +44,11 @@ python eval/guard/run.py --mode rules --data guard/train/data/heldout_guard_v1.j
 - **Limits:** the Sinhala, Tamil and code-mixed texts are machine-written and have NOT been proofread by a native
   speaker. It is a small set (126 NAME, 56 MEDICAL, 20 ADDRESS gold spans), and a synthetic one: report its numbers
   as "synthetic held-out set", not real-world accuracy.
+
+## Optional LoRA follow-up
+
+The notebook is a starting point. Training and export are commented out, the base checkpoint ID and system prompt are placeholders, and the notebook puts all labels into one entity list. Before a cloud training run, verify that the base checkpoint and tokenizer match the served Gemma revision, copy the deployed prompt exactly, and build targets that validate against its JSON schema, including each dedicated field.
+
+Use only `synthetic_guard_v1.jsonl` for training and development. Its generator cycles through the same language and reason templates, so the notebook's contiguous split reuses template families. Track those families when forming a development split, and record the data hash, base revision, seed and adapter settings. Reserve `heldout_guard_v1.jsonl` for the final comparison. The current team plan excludes GPU runs and prioritises measuring the M1 prompt change.
+
+Serving an adapter requires checking compatibility with the pinned Ollama runtime and building the derived model into a private, reproducible guard image. Janidu coordinates the Terraform deployment from reviewed main. Compare per-label precision and recall, any-label recall, reason accuracy, fallback counts and latency on the same held-out requests. Training, deployment and measurement are pending.
