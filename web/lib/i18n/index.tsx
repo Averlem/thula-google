@@ -17,6 +17,8 @@ interface I18n {
   lang: Lang;
   setLang: (l: Lang) => void;
   t: (k: DictKey) => string;
+  /** a data code shown to people (status, subject, metric…): "<prefix><code>" from the dictionary, else the code in words */
+  tc: (prefix: string, code: string | null | undefined) => string;
 }
 
 const Ctx = createContext<I18n | null>(null);
@@ -36,7 +38,15 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     setLangState(l);
   }, []);
   const t = useCallback((k: DictKey) => DICTS[lang][k] ?? en[k] ?? k, [lang]);
-  const v = useMemo(() => ({ lang, setLang, t }), [lang, setLang, t]);
+  const tc = useCallback(
+    (prefix: string, code: string | null | undefined) => {
+      if (!code) return "";
+      const k = (prefix + code) as DictKey;
+      return DICTS[lang][k] ?? en[k] ?? code.replace(/_/g, " ");
+    },
+    [lang],
+  );
+  const v = useMemo(() => ({ lang, setLang, t, tc }), [lang, setLang, t, tc]);
   return <Ctx.Provider value={v}>{children}</Ctx.Provider>;
 }
 
