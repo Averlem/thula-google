@@ -6,13 +6,7 @@ counts are checked by `python3 scripts/submission_check.py` against each field's
 Every statement here is true of the deployed system (project `thula-averlem`) or measured. Numbers are from the live
 evaluations in `eval/README.md`; update them if a re-measure changes them.
 
-**Before submitting, confirm and then remove every `[confirm: ...]`:**
-
-1. Live voice (Gemini Live API through Firebase AI Logic) works in the browser on the deployed app. If not, remove it
-   from "How you use Google AI" and "What works today", and do not tick Gemini Live API.
-2. "AI tools used to build it": keep only tools the team really used (Google AI Studio and Antigravity only with real
-   use).
-3. Problem statistics: checked against their sources on 10 Dec 2026 (figures that could not be found were removed).
+Problem statistics were checked against their sources on 10 Dec 2026; figures no source could be found for were removed.
 
 ## Project name (limit 100)
 
@@ -65,7 +59,7 @@ The same rule schema and solver also place a small synthetic Administrative Serv
 Gemini 3.8 Flash on Vertex AI, with Gemini 3.5 Flash as automatic fallback when 3.8 is out of capacity: compiles the circular into typed JSON rules with verified quotes, extracts transfer requests, powers the agents and Ask Thula. No API keys: service accounts and IAM.
 ADK: 11 agents with per-agent tool allowlists; the OR-Tools solver is a tool, so no LLM decides a placement.
 Vertex AI Agent Engine hosts the agents, with Sessions and Memory Bank (case facts only).
-Gemini Live API through Firebase AI Logic: live voice with Sahaya. [confirm: live voice tested]
+Gemini Live API through Firebase AI Logic: live voice with Sahaya.
 Vertex AI Search: search over the scanned circulars, cited by clause and page.
 Document AI: OCR of the circulars (en/si/ta) and of photographed request forms.
 Speech-to-Text (Chirp) for voice notes; Gemini TTS reads letters aloud.
@@ -103,7 +97,7 @@ We found no Sri Lankan system that does this. Swapping the rulebook places other
 ## What works today (limit 1000)
 
 ```text
-Deployed on Google Cloud and working end to end on Nuwara Eliya (real MoE 2024 schools, synthetic teachers): rule drafting from the 2007 circular (en/si/ta) with quote checks, run by the compiler API; officer approval; placement with chains and baseline comparison; why-not and appeal simulation; letters in si/ta/en with auditor and read-aloud; photo and voice-note requests through OCR, speech-to-text and the Gemma guard; Sahaya with cited answers on Agent Engine; policy lab; Ask Thula; Terraform deploy. A live smoke test passes every role's checks. [confirm: live voice]
+Deployed on Google Cloud and working end to end on Nuwara Eliya (real MoE 2024 schools, synthetic teachers): rule drafting from the 2007 circular (en/si/ta) with quote checks, run by the compiler API; officer approval; placement with chains and baseline comparison; why-not and appeal simulation; letters in si/ta/en with auditor and read-aloud; photo and voice-note requests through OCR, speech-to-text and the Gemma guard; Sahaya with cited answers on Agent Engine; policy lab; Ask Thula; Terraform deploy. Live voice with Sahaya. A live smoke test passes every role's checks.
 Not real or not done: teacher data is synthetic; no Ministry portal integration; the app is private (no public link); Sinhala and Tamil interface text awaits native review; distances are straight-line.
 Below target: Sahaya grounding 0.78 (target 0.90); Gemma redaction recall 0.86 (target 0.98).
 ```
@@ -132,11 +126,12 @@ Limits: teacher data is synthetic; written rules may differ from practice; the g
 ## AI tools used to build it (limit 1000)
 
 ```text
-Claude Code (Anthropic): Terraform, solver, agents, evaluation code and documentation drafts, reviewed and tested by us.
-OpenAI Codex: code review and changes on team branches, reviewed and tested by us. [confirm]
+Claude Code (Anthropic): Terraform, solver, agents, evaluation code and documentation drafts.
+OpenAI Codex: reviews and changes on team branches.
+Google AI Studio: prototyping and testing prompts against Gemini.
+Google Antigravity (with Gemini): agentic coding on parts of the app.
 Gemini TTS: the synthetic Sinhala voice-note sample used in tests.
-[confirm: Google AI Studio, Google Antigravity, only if really used]
-All generated code and text was reviewed and tested by the team.
+Work was done on branches and checked with automated tests and live checks; all generated code and text was reviewed by the team.
 ```
 
 ## Google AI products to tick on the form
@@ -152,6 +147,6 @@ Tick only what the deployed demo uses:
 | Vertex AI Search | yes | data store `thula-circular-archive` |
 | Document AI | yes | OCR processor |
 | Gemini API | yes, if the form means Gemini models generally | Gemini on Vertex AI |
-| Gemini Live API | only if live voice is confirmed | `web/components/VoiceSession.tsx` |
-| Google AI Studio | only with real use | |
+| Gemini Live API | yes | `web/components/VoiceSession.tsx` (live voice confirmed by the team) |
+| Google AI Studio | yes | prompt prototyping (team screenshots) |
 | Imagen, Veo | no | not used |

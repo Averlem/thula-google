@@ -47,6 +47,12 @@ decided it.
 
 See `docs/api.md` for the API contract, `infra/README.md` for deployment and `eval/README.md` for evaluation.
 
+## Architecture
+
+![Thula architecture on Google Cloud](docs/architecture.png)
+
+Source: `docs/architecture.dot` (Graphviz). Every box is created by the Terraform in `infra/`.
+
 ## Run it locally (no cloud account needed)
 
 ```bash
@@ -117,6 +123,17 @@ invoker: only the pipeline and agents service accounts (and the project's owners
   23 s per text on CPU; a photo or voice upload 50–130 s from upload to draft request. Gemini 3.8 Flash is at
   times congested (median 67 s one evening); calls then go to Gemini 3.5 Flash, and evaluations record which
   model answered.
+
+## AI tools used to build it
+
+- Claude Code (Anthropic): Terraform, solver, agents, evaluation code and documentation drafts.
+- OpenAI Codex: reviews and changes on team branches.
+- Google AI Studio: prototyping and testing prompts against Gemini.
+- Google Antigravity (with Gemini): agentic coding on parts of the app.
+- Gemini TTS: the synthetic Sinhala voice-note sample in `data/samples`.
+
+Work was done on branches and checked with automated tests and live checks; all generated code and text was
+reviewed by the team.
 
 ## License
 
