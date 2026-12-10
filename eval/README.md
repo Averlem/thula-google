@@ -44,7 +44,7 @@ What the misses mean:
   are mostly framing the circular does not state.
 - **Plan.** The solver fixes the best classroom-fill and teacher-release outcomes before it weighs commute, so
   Thula's movers travel further: mean 3.04 km against 2.64 km for the baseline (straight-line). It has no
-  objective for the Sinhala–Tamil medium fill gap: 2.28 points against 2.16 (`eval/plan/submission-note.md`).
+  objective for the Sinhala–Tamil medium fill gap: 2.28 points against 2.16 (`eval/results/plan.json`).
 - **Sinhala and Tamil compilation** (`compiler_si_ta_live.json`) was measured before the Document AI column fix.
   With the fix, Sinhala clause structure matches English except 2 sub-clauses; Tamil still misses 6. Tamil is
   the weakest language for OCR.
