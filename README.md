@@ -8,8 +8,8 @@ apply on paper, wait years, and get a decision with no reason. Thula turns the t
 rules, places teachers and new recruits with an exact optimiser, and gives every teacher a letter in Sinhala,
 Tamil or English that says what was decided and which clause decided it.
 
-**AI proposes; the Transfer Board decides.** Nothing is applied until an officer approves it, and every action is
-written to an append-only audit log.
+**AI proposes; the Transfer Board decides.** Nothing is applied until an officer approves it, and every decision
+(requests, rules, plans, overrides, letter releases) is written to an append-only audit log.
 
 > All people in this repository are synthetic. Schools are the real 2024 Ministry of Education list for
 > Nuwara Eliya (543 provincial schools); teachers, requests and recruits are generated (`api/thula/synth.py`).
@@ -28,7 +28,8 @@ written to an append-only audit log.
 ## How it works
 
 1. **Policy Compiler.** OCR the circular (Document AI), split it into clauses, draft rules with Gemini
-   structured output, and keep a rule only if its quote is found word for word on the cited page. Rules
+   structured output, and check each rule's quote against the cited clause (verbatim after normalising, or at least
+   97% similar); a rule whose quote fails is flagged needs_interpretation and needs an officer's note. Rules
    validate against `api/thula/rules/rule.schema.json` and carry their own test cases. An officer approves each
    rule; approval is refused if the rule's tests fail.
 2. **Planner.** OR-Tools, lexicographic: place recruits → fill classrooms (weighted by criticality) →
@@ -65,14 +66,15 @@ make deploy      # APIs, IAM, Firestore, BigQuery, AI services, image builds, Cl
 ```
 
 Details, region choices and cost notes are in `infra/README.md`. Default region is `asia-south1`; services
-not offered there run in the nearest supported location, and each exception is listed in `infra/regions.tf`.
+not offered there run in the nearest supported location, and each exception is listed in `infra/regions.tf`
+(Text-to-Speech, for reading letters aloud, uses Google's global endpoint).
 
 ## Access and security
 
 Nothing is public by default. The web app runs behind Identity-Aware Proxy, so only listed Google accounts reach it;
 inside, each person signs in with a demo account whose role (teacher, principal, board, ministry, admin) comes from
 server-set claims, and the API checks that role on every request. The standalone API service has no public
-invoker: only the pipeline and agents service accounts may call it. Details, limits and a read-only check (`scripts/access-check.sh <project_id>`) are in
+invoker: only the pipeline and agents service accounts (and the project's owners) may call it. Details, limits and a read-only check (`scripts/access-check.sh <project_id>`) are in
 [docs/security.md](docs/security.md) and [infra/README.md](infra/README.md#access). Demo logins:
 `gcloud secrets versions access latest --secret=demo-accounts --project <project_id>`.
 

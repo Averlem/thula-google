@@ -40,7 +40,7 @@ Sources: The Morning (22 Sep, 25 Oct 2026), Newswire (26 Nov 2026), Census Dept 
 
 ```text
 Teachers apply and ask in Sinhala, Tamil or English, by text, a photo of the paper form or a voice note, with no printed copies or office trips, and get a letter that explains the decision, cites the rule and says how to appeal. Boards get a cited, auditable draft plan in seconds instead of hand-built lists, and critical classrooms are filled first.
-Measured on Nuwara Eliya (real 2024 MoE list of 543 schools, 8,963 synthetic teachers, 5 seeds) against a seniority-first model of current practice: critical posts filled 97.9% vs 95.1%; critical vacancies 60 vs 142; transfer requests granted 1,196 vs 797; teachers released after 10+ years 368 vs 317; every stage proven optimal; full plan in about 3 s.
+Measured on Nuwara Eliya (real 2024 MoE list of 543 schools, about 9,000 synthetic teachers per seed, 5 seeds) against a seniority-first model of current practice: critical posts filled 97.9% vs 95.1%; critical vacancies 60 vs 142; transfer requests granted 1,196 vs 797; teachers released after 10+ years 368 vs 317; every stage proven optimal; full plan in about 3 s.
 Adoptable: it supports the existing Transfer Boards (AI proposes, the Board decides) and is built for the data protection law in force from 1 Jan 2027.
 ```
 
@@ -48,10 +48,10 @@ Adoptable: it supports the existing Transfer Boards (AI proposes, the Board deci
 
 ```text
 Thula is an end-to-end web app (installable PWA, Sinhala/Tamil/English) with five role views behind Google sign-in.
-1. Teacher: Sahaya, a chat assistant that answers policy questions citing the circular's clause and page, takes a transfer request by chat, typed form, photo of the paper form or voice note (personal data redacted before Gemini reads it), shows the request status, reads the decision letter aloud and answers "why not my first choice?".
+1. Teacher: Sahaya, a chat assistant that answers policy questions citing the circular's clause and page, takes a transfer request by chat, typed form, photo of the paper form or voice note (form, photo and voice requests are redacted before Gemini reads them), shows the request status, reads the decision letter aloud and answers "why not my first choice?".
 2. Principal: confirms requests from their school and confirms or flags staffing needs online, replacing printed copies.
 3. Transfer Board console:
-- Rulebook studio: Gemini drafts typed rules from the circular (English, Sinhala, Tamil); every rule quotes its clause, the quote is checked word for word against the page, and an officer approves each rule.
+- Rulebook studio: each rule shows its quoted clause and page, and an officer approves it. Gemini drafts the rules from the circular (en/si/ta, via the compiler API) and each quote is checked against the page text.
 - Plan: one click builds a district placement with Google OR-Tools: place recruits, fill critical posts, release long-waiting teachers through replacement chains (a recruit fills A's post, A moves to B's school, B goes home), then respect preferences and commute. Why-not, appeal simulation, logged overrides, approval and letter release; an append-only audit log.
 4. Ministry: policy lab (try a rule change such as a distance limit in a sandbox and compare vacancies, transfers and fairness), fairness audit, and Ask Thula, which answers questions in plain language with checked read-only SQL over BigQuery.
 5. Public page: per-school results, aggregate only.
@@ -62,7 +62,7 @@ The same rule schema and solver also place a small synthetic Administrative Serv
 ## How you use Google AI (limit 1500)
 
 ```text
-Gemini 3.8 Flash on Vertex AI, with Gemini 3.5 Flash as automatic fallback when 3.8 is out of capacity: compiles the circular into typed JSON rules with verified quotes, extracts transfer requests, phrases letters, powers the agents and Ask Thula. No API keys: service accounts and IAM.
+Gemini 3.8 Flash on Vertex AI, with Gemini 3.5 Flash as automatic fallback when 3.8 is out of capacity: compiles the circular into typed JSON rules with verified quotes, extracts transfer requests, powers the agents and Ask Thula. No API keys: service accounts and IAM.
 ADK: 11 agents with per-agent tool allowlists; the OR-Tools solver is a tool, so no LLM decides a placement.
 Vertex AI Agent Engine hosts the agents, with Sessions and Memory Bank (case facts only).
 Gemini Live API through Firebase AI Logic: live voice with Sahaya. [confirm: live voice tested]
@@ -80,10 +80,10 @@ Measured: retrieval top-5 100% (22 questions); request field F1 0.986 (60); enfo
 ## Architecture (limit 1500)
 
 ```text
-Interface: Next.js PWA (si/ta/en) served by Cloud Run behind Identity-Aware Proxy; inside, Identity Platform sign-in with role claims (teacher, principal, board, ministry, admin) and App Check (reCAPTCHA Enterprise); Google Maps JS API.
+Interface: Next.js PWA (si/ta/en) served by Cloud Run behind Identity-Aware Proxy; inside, Identity Platform sign-in with role claims (teacher, principal, board, ministry, admin) and App Check (reCAPTCHA Enterprise, monitor mode); Google Maps JS API.
 API: FastAPI on Cloud Run (a sidecar of the web service, so one origin) with the OR-Tools engine (each stage an LP solved with GLOP, CP-SAT fallback), letters, rulebook versioning and scenarios.
 Agents: ADK agents on Vertex AI Agent Engine (Sessions, Memory Bank), calling the API as tools; Gemini Live API for voice through Firebase AI Logic.
-Intake pipeline: upload to Cloud Storage, Eventarc, Cloud Run pipeline: Document AI OCR or Speech-to-Text, rule redaction plus the Gemma 4 guard (its own Cloud Run service), Model Armor, Gemini extraction, school matching, a draft the teacher confirms.
+Intake pipeline: upload to Cloud Storage, Eventarc, Cloud Run pipeline: Document AI OCR or Speech-to-Text, Model Armor, rule redaction plus the Gemma 4 guard (its own Cloud Run service), Gemini extraction, school matching, a draft the teacher confirms.
 Data: Firestore (cases, versioned rulebooks, plans, clause vectors from Gemini Embedding, append-only audit log); BigQuery (plan results, fairness, evaluation runs; authorised read-only views for Ask Thula); Vertex AI Search data store; Cloud Storage with 30-day deletion of uploads.
 Ops: Terraform creates every resource (two applies recreate the system); Cloud Build builds the images, and a Cloud Build config runs the tests and Terraform checks; Secret Manager; five service accounts with scoped roles, no keys; nothing public; budget alerts; nightly demo reset with Cloud Scheduler.
 ```
@@ -103,7 +103,7 @@ We found no Sri Lankan system that does this. Swapping the rulebook places other
 ## What works today (limit 1000)
 
 ```text
-Deployed on Google Cloud and working end to end on Nuwara Eliya (real MoE 2024 schools, synthetic teachers): rule compilation from the 2007 circular in English, Sinhala and Tamil with quote checks and officer approval; placement with chains and baseline comparison; why-not and appeal simulation; letters in si/ta/en with auditor and read-aloud; photo and voice-note requests through OCR, speech-to-text and the Gemma guard; Sahaya with cited answers on Agent Engine; policy lab; Ask Thula; Terraform deploy. A live smoke test passes every role's checks. [confirm: live voice]
+Deployed on Google Cloud and working end to end on Nuwara Eliya (real MoE 2024 schools, synthetic teachers): rule drafting from the 2007 circular (en/si/ta) with quote checks, run by the compiler API; officer approval; placement with chains and baseline comparison; why-not and appeal simulation; letters in si/ta/en with auditor and read-aloud; photo and voice-note requests through OCR, speech-to-text and the Gemma guard; Sahaya with cited answers on Agent Engine; policy lab; Ask Thula; Terraform deploy. A live smoke test passes every role's checks. [confirm: live voice]
 Not real or not done: teacher data is synthetic; no Ministry portal integration; the app is private (no public link); Sinhala and Tamil interface text awaits native review; distances are straight-line.
 Below target: Sahaya grounding 0.78 (target 0.90); Gemma redaction recall 0.86 (target 0.98).
 ```
