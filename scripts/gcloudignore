@@ -22,3 +22,8 @@ eval/out/
 **/.env
 **/.env.local
 **/.env.*.local
+# Terraform plan files embed state and variable values
+**/*.plan
+**/*.tfvars
+!**/*.tfvars.example
+**/.env.*

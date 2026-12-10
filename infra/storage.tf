@@ -21,21 +21,37 @@ resource "google_storage_bucket" "uploads" {
   depends_on = [google_project_service.apis]
 }
 
+# Only the API reads circulars (the agents and the pipeline go through the API or never touch them).
 resource "google_storage_bucket_iam_member" "circulars_read" {
-  for_each = toset(["api", "agents", "pipeline"])
+  for_each = toset(["api"])
   bucket   = google_storage_bucket.circulars.name
   role     = "roles/storage.objectViewer"
   member   = "serviceAccount:${google_service_account.sa[each.value].email}"
 }
 
+# The board uploads a circular PDF through the API (POST /circulars).
+resource "google_storage_bucket_iam_member" "circulars_api_create" {
+  bucket = google_storage_bucket.circulars.name
+  role   = "roles/storage.objectCreator"
+  member = "serviceAccount:${google_service_account.sa["api"].email}"
+}
+
+# The pipeline only reads the uploaded object (pipeline/main.py: get_blob, download_as_bytes).
 resource "google_storage_bucket_iam_member" "uploads_pipeline" {
   bucket = google_storage_bucket.uploads.name
-  role   = "roles/storage.objectAdmin"
+  role   = "roles/storage.objectViewer"
   member = "serviceAccount:${google_service_account.sa["pipeline"].email}"
 }
 
 resource "google_storage_bucket_iam_member" "uploads_api_create" {
   bucket = google_storage_bucket.uploads.name
   role   = "roles/storage.objectCreator"
+  member = "serviceAccount:${google_service_account.sa["api"].email}"
+}
+
+# POST /intake/ocr and /intake/stt (the agents' docai_ocr and stt tools) read an upload by its gs:// URI.
+resource "google_storage_bucket_iam_member" "uploads_api_read" {
+  bucket = google_storage_bucket.uploads.name
+  role   = "roles/storage.objectViewer"
   member = "serviceAccount:${google_service_account.sa["api"].email}"
 }

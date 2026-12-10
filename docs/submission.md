@@ -85,7 +85,7 @@ API: FastAPI on Cloud Run (a sidecar of the web service, so one origin) with the
 Agents: ADK agents on Vertex AI Agent Engine (Sessions, Memory Bank), calling the API as tools; Gemini Live API for voice through Firebase AI Logic.
 Intake pipeline: upload to Cloud Storage, Eventarc, Cloud Run pipeline: Document AI OCR or Speech-to-Text, rule redaction plus the Gemma 4 guard (its own Cloud Run service), Model Armor, Gemini extraction, school matching, a draft the teacher confirms.
 Data: Firestore (cases, versioned rulebooks, plans, clause vectors from Gemini Embedding, append-only audit log); BigQuery (plan results, fairness, evaluation runs; authorised read-only views for Ask Thula); Vertex AI Search data store; Cloud Storage with 30-day deletion of uploads.
-Ops: Terraform creates every resource (two applies recreate the system); Cloud Build builds images and runs tests and Terraform checks; Secret Manager; five least-privilege service accounts, no keys; nothing public; budget alerts; nightly demo reset with Cloud Scheduler.
+Ops: Terraform creates every resource (two applies recreate the system); Cloud Build builds the images, and a Cloud Build config runs the tests and Terraform checks; Secret Manager; five service accounts with scoped roles, no keys; nothing public; budget alerts; nightly demo reset with Cloud Scheduler.
 ```
 
 ## What makes it different (limit 1000)

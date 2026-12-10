@@ -111,7 +111,7 @@ Everything scales to zero; maximum instances are capped on every service. Budget
 | Gemini calls | compiler, intake, letters, agents. The largest variable cost |
 | Agent Engine | billed while instances run. `agent_engine_min_instances = 0` avoids a monthly always-on charge |
 | Cloud Run guard (4 vCPU, 16 GiB) | only while it is processing uploads; cold start loads Gemma weights |
-| Web warm instance | `web_min_instances = 1` during judging, about one small instance-month |
+| Web warm instance | `web_min_instances = 1` keeps one full web instance (5 vCPU, about 8.5 GiB with the API sidecar) warm: a large share of the credit. This deployment keeps 0 |
 | Cloud Build | the guard image (Gemma weights) is the slow, large one |
 
 To tear down: `make destroy` (main stack). The project itself is protected; set `deletion_policy = "DELETE"`

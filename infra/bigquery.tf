@@ -68,12 +68,6 @@ resource "google_bigquery_dataset_access" "api_write" {
   user_by_email = google_service_account.sa["api"].email
 }
 
-resource "google_bigquery_dataset_iam_member" "agents_read_views" {
-  dataset_id = google_bigquery_dataset.views.dataset_id
-  role       = "roles/bigquery.dataViewer"
-  member     = "serviceAccount:${google_service_account.sa["agents"].email}"
-}
-
 resource "google_bigquery_dataset_iam_member" "api_read_views" {
   dataset_id = google_bigquery_dataset.views.dataset_id
   role       = "roles/bigquery.dataViewer"
