@@ -1,7 +1,7 @@
 # Demo video scene: secure login and IAM (about 30 seconds)
 
-Shows only what the deployed app does today (see `docs/security.md`). The web app has no audit-log screen, so the
-audit log is shown through the API it already serves (`GET /api/audit`, board only). Everything else is on screen
+Shows only what the deployed app does today (see `docs/security.md`). The board page has an **Audit log** tab (added 10 Dec);
+the shot below can use it instead of the API call (`GET /api/audit`, board only). Everything else is on screen
 in the normal UI or in Chrome DevTools.
 
 ## Before recording (off screen)
