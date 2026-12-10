@@ -217,10 +217,16 @@ export function RoleGate({ roles, children }: { roles: Role[]; children: ReactNo
     return (
       <div className="card page-enter mx-auto flex max-w-lg flex-col items-center gap-3 py-10 text-center text-sm text-slate-600">
         <ThulaMark size={64} animated />
-        <p className="font-display text-xl font-bold text-kumkum-900">{t("sign_in")}</p>
+        <p className="font-display text-xl font-bold text-kumkum-900">{auth.role === "public" ? t("sign_in") : t("not_your_view")}</p>
         <p>
-          {t("choose_role")}: <span className="font-semibold text-kumkum-800">{roles.filter((r) => r !== "admin").join(", ")}</span>
+          {auth.role === "public" ? t("choose_role") : t("view_for")}:{" "}
+          <span className="font-semibold text-kumkum-800">{roles.filter((r) => r !== "admin").join(", ")}</span>
         </p>
+        {auth.role !== "public" && (
+          <p>
+            {t("signed_in_as")}: <span className="font-semibold">{auth.role}</span>
+          </p>
+        )}
       </div>
     );
   }

@@ -6,6 +6,7 @@ import { clearDraft, loadDraft, saveDraft } from "@/lib/drafts";
 import { useI18n } from "@/lib/i18n";
 import type { DictKey } from "@/lib/i18n/en";
 import type { AssistantReply, Citation, District, Letter, PlanItem, PlanSummary, Teacher, WhyNot } from "@/lib/types";
+import { claimCount } from "@/lib/util";
 import { ErrorBox, Loading, useLoad } from "./ui";
 import { Citations, OfflineBadge } from "./VoiceSession";
 import { WhyNotView } from "./shared";
@@ -197,7 +198,7 @@ export function ApplyForm({ prefill }: { prefill?: Partial<ApplyDraft> }) {
           <p className="text-xs font-semibold text-amber-900">{t("pick_school")}</p>
           {unresolved.map((c) => (
             <div key={c.rank}>
-              <p className="text-xs text-slate-700">#{c.rank} “{c.text}”</p>
+              <p className="line-clamp-2 text-xs text-slate-700 [overflow-wrap:anywhere]" title={c.text}>#{c.rank} “{c.text.length > 160 ? `${c.text.slice(0, 160)}…` : c.text}”</p>
               <div className="mt-1 flex flex-wrap gap-1">
                 {c.candidates.length === 0 && <span className="text-xs text-slate-500">{t("none")}</span>}
                 {c.candidates.map((cand) => (
@@ -500,7 +501,7 @@ export function LetterView() {
       {audit && (
         <div className="text-xs text-slate-500">
           <p>
-            {t("auditor")}: {audit.pass ? "✓" : "✗"} {audit.checked_claims ? `· ${audit.checked_claims.length} ${t("claims_checked")}` : ""}
+            {t("auditor")}: {audit.pass ? "✓" : "✗"} {claimCount(audit.checked_claims) !== null ? `· ${claimCount(audit.checked_claims)} ${t("claims_checked")}` : ""}
           </p>
           {!audit.pass && audit.failures.length > 0 && (
             <ul className="mt-1 list-disc pl-5 text-red-700">

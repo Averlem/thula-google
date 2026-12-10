@@ -108,3 +108,9 @@ export function citationHref(c: Citation): string | undefined {
   if (c.uri && /^https?:/.test(c.uri)) return c.uri;
   return undefined;
 }
+
+/** The Auditor's checked-claims field is a count; tolerate a list too. */
+export function claimCount(c: number | unknown[] | undefined | null): number | null {
+  if (typeof c === "number") return c;
+  return Array.isArray(c) ? c.length : null;
+}
