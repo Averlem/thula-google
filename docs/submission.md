@@ -126,12 +126,7 @@ Limits: teacher data is synthetic; written rules may differ from practice; the g
 ## AI tools used to build it (limit 1000)
 
 ```text
-Claude Code (Anthropic): Terraform, solver, agents, evaluation code and documentation drafts.
-OpenAI Codex: reviews and changes on team branches.
-Google AI Studio: prototyping and testing prompts against Gemini.
-Google Antigravity (with Gemini): agentic coding on parts of the app.
-Gemini TTS: the synthetic Sinhala voice-note sample used in tests.
-Work was done on branches and checked with automated tests and live checks; all generated code and text was reviewed by the team.
+Paste README.md, section "AI tools used to build it" (the only place the repository lists them).
 ```
 
 ## Google AI products to tick on the form
@@ -148,5 +143,7 @@ Tick only what the deployed demo uses:
 | Document AI | yes | OCR processor |
 | Gemini API | yes, if the form means Gemini models generally | Gemini on Vertex AI |
 | Gemini Live API | yes | `web/components/VoiceSession.tsx` (live voice confirmed by the team) |
-| Google AI Studio | yes | prompt prototyping (team screenshots) |
 | Imagen, Veo | no | not used |
+
+Tools used to build the project (for the form's AI-tools field and any matching tick): README.md, section
+"AI tools used to build it".

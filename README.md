@@ -132,10 +132,14 @@ invoker: only the pipeline and agents service accounts (and the project's owners
 - Google AI Studio: prototyping and testing prompts against Gemini.
 - Google Antigravity (with Gemini): agentic coding on parts of the app.
 - Gemini TTS: the synthetic Sinhala voice-note sample in `data/samples`.
+- Claude Code and OpenAI Codex agents running in parallel: first drafts of the unit tests (about 1,250); each was
+  checked, fixed where wrong, and the three bugs they exposed were fixed and verified by the team.
 
 Work was done on branches and checked with automated tests and live checks; all generated code and text was
 reviewed by the team.
 
 ## License
 
-Apache License 2.0, see [LICENSE](LICENSE). Copyright 2026 Team Averlem.
+Proprietary: Team Averlem Proprietary Software Licence (competition and authorised team collaboration), see
+[LICENSE](LICENSE). Copyright © 2026 Team Averlem. All rights reserved. Third-party components keep their own
+licences (for example the OpenStreetMap data, ODbL).
