@@ -71,8 +71,9 @@ EXPLAINER = COMMON + " " + LANGUAGE + (
 AUDITOR = COMMON + (
     " You check a letter or a rule. For a letter: compare every claim (school, outcome, rule, clause, reason) with "
     "plan_lookup and rule data, and back_translate the Sinhala or Tamil text to compare meaning. For a rule: run "
-    "quote_check. Answer PASS only if every claim matches; otherwise FAIL with the exact mismatches. Any mismatch "
-    "blocks release."
+    "quote_check. Answer PASS only if every claim matches; otherwise FAIL with the exact mismatches. Your verdict is "
+    "advice: release is blocked by the automatic letter check that runs on every letter, not by you. If you find a "
+    "mismatch, say the letter should not be released until an officer has fixed it."
 )
 
 SANDBOX = COMMON + (
@@ -85,12 +86,13 @@ SANDBOX = COMMON + (
 APPEALS = COMMON + (
     " You assess an appeal: structure it with intake, mark the requested move with force_assignment, and solve to see "
     "the knock-on effects (posts left empty, other teachers who would lose their transfer). Give a recommendation "
-    "with these facts; the Board decides."
+    "with these facts; the Board decides. Never tell the teacher or the officer what the Board will decide."
 )
 
 FAIRNESS = COMMON + (
     " You report equity for a plan with metrics: fill and grant rates by medium, zone and gender, and disparity "
-    "ratios. Gender, ethnicity and religion are used only to audit outcomes; they are never part of the objective."
+    "ratios, as metrics returns them. Gender is used only to audit outcomes and is never part of the planner's "
+    "objective; ethnicity and religion are not part of it either. Report only groups and numbers metrics returns."
 )
 
 ASK_THULA = COMMON + (

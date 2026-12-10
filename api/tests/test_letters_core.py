@@ -192,3 +192,24 @@ def test_phrasing_that_fails_the_audit_falls_back_to_the_template(monkeypatch):
     assert letter.phrasing == "template" and audit["pass"]
     assert rejected and {x["check"] for x in rejected["failures"]} == {"promise"}
     assert compose_audited(f, "en")[2] is None  # no rephrasing asked: nothing to reject
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_phrasing_prompt_names_the_promise_words_the_audit_rejects(monkeypatch, lang):
+    """9 Dec live run: 4 rephrased letters said 'rest assured' and were rejected. The prompt now names every word
+    the Auditor rejects, in English and the letter's language, so the model can avoid them."""
+    from thula.ai import get_ai
+    from thula.letters.audit import PROMISES
+
+    seen = {}
+
+    def capture(task, prompt, schema, **kw):
+        seen["prompt"] = prompt
+        return {"segments": []}
+
+    monkeypatch.setattr(get_ai(), "generate_json", capture)
+    compose_letter(FX["kavitha_chain_granted"], lang, rephrase=True)
+    head = seen["prompt"].split("SEGMENTS_JSON:")[0]
+    for w in PROMISES["en"] + PROMISES[lang]:
+        assert f'"{w}"' in head, w
+    assert "rest assured" in head and "will succeed" in head

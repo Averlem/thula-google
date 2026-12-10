@@ -105,6 +105,27 @@ def validate_sql(sql: str, *, require_plan_param: bool = False) -> str:
     return s
 
 
+_AFTER_TABLE = ("where", "group", "order", "limit", "join", "inner", "left", "right", "full", "cross", "on", "using",
+                "union", "having", "except", "intersect")
+_VIEW_REF = re.compile(rf"(?i)\b(from|join)\s+({'|'.join(VIEW_COLUMNS)})\b"
+                       rf"(\s+(?:as\s+)?(?!(?:{'|'.join(_AFTER_TABLE)})\b)[A-Za-z_]\w*)?")
+
+
+def scope_to_plan(sql: str) -> str:
+    """Read every view through `(SELECT * FROM view WHERE plan_id = @plan_id)`.
+
+    validate_sql only checks that @plan_id appears somewhere, so "plan_id = @plan_id OR 1 = 1" or a JOIN to an
+    unfiltered view would mix plans into an answer about one plan. Scoping each view makes that impossible.
+    String literals are left untouched.
+    """
+    def one(m: re.Match[str]) -> str:
+        alias = m.group(3) or f" AS {m.group(2)}"
+        return f"{m.group(1)} (SELECT * FROM {m.group(2)} WHERE plan_id = @plan_id){alias}"
+
+    parts = re.split(r"('(?:[^']|'')*')", sql)
+    return "".join(p if i % 2 else _VIEW_REF.sub(one, p) for i, p in enumerate(parts))
+
+
 def _prompt(question: str, plan_id: str | None, zone: str | None) -> str:
     schema = "\n".join(f"- {v}({', '.join(cols)})" for v, cols in VIEW_COLUMNS.items())
     ctx = []
@@ -174,6 +195,8 @@ def ask(question: str, plan_id: str | None = None, zone: str | None = None) -> d
         return {"question": question, "sql": None, "columns": [], "rows": [], "map_layer": None,
                 "explanation": (gen or {}).get("explanation") or "This question cannot be answered from the plan views."}
     sql = validate_sql(raw, require_plan_param=bool(plan_id))
+    if plan_id:
+        sql = scope_to_plan(sql)  # the officer sees the SQL that actually ran
     cols, rows = run_sql(sql, plan_id)
     return {"question": question, "sql": sql, "columns": cols, "rows": rows, "map_layer": map_layer(cols, rows),
             "explanation": gen.get("explanation", "")}

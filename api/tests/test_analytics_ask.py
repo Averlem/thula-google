@@ -9,7 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from thula.analytics import export as export_mod
-from thula.analytics.ask import UnsafeSQL, ask, map_layer, validate_sql
+from thula.analytics.ask import UnsafeSQL, ask, map_layer, scope_to_plan, validate_sql
 from thula.analytics.bundle import PlanBundle, set_plan_loader
 from thula.analytics.export import SqliteMirror, plan_rows
 from thula.analytics.fairness import fairness_report
@@ -255,3 +255,31 @@ class _MemStore:
 
     def put(self, coll, key, doc, merge=False):
         self.docs[(coll, key)] = doc
+
+
+@pytest.mark.parametrize("sql", [
+    "SELECT plan_id, school_id FROM v_post_vacancies WHERE plan_id = @plan_id OR 1 = 1",
+    "SELECT a.plan_id, a.school_id FROM v_post_vacancies a JOIN v_school_summary AS b ON a.school_id = b.school_id "
+    "WHERE b.plan_id = @plan_id",
+    "SELECT plan_id, school_id FROM v_post_vacancies WHERE @plan_id IS NOT NULL",
+])
+def test_answer_about_one_plan_never_reads_another(mirror, monkeypatch, sql):
+    """validate_sql only checks that @plan_id appears; scoping every view keeps other plans out of the answer."""
+    from thula.analytics import ask as ask_mod
+
+    mirror.load(plan_rows(toy_bundle("p-other")))
+    _, leak = mirror.query(validate_sql(sql).replace("@plan_id", ":plan_id"), {"plan_id": "p-toy"})
+    assert {r[0] for r in leak} == {"p-toy", "p-other"}  # the problem, without scoping
+    monkeypatch.setattr(ask_mod, "generate_sql", lambda q, p=None, z=None: {"sql": sql, "explanation": ""})
+    out = ask("q", plan_id="p-toy")
+    assert out["rows"] and {r[0] for r in out["rows"]} == {"p-toy"}
+    assert "(SELECT * FROM v_post_vacancies WHERE plan_id = @plan_id)" in out["sql"]
+
+
+def test_scoping_keeps_aliases_and_literals():
+    s = scope_to_plan("SELECT x.zone FROM v_zone_summary x JOIN v_fairness ON 1 = 1 WHERE x.zone = 'from v_metrics'")
+    assert s == ("SELECT x.zone FROM (SELECT * FROM v_zone_summary WHERE plan_id = @plan_id) x "
+                 "JOIN (SELECT * FROM v_fairness WHERE plan_id = @plan_id) AS v_fairness ON 1 = 1 "
+                 "WHERE x.zone = 'from v_metrics'")
+    assert scope_to_plan("SELECT * FROM v_metrics WHERE label = 'a'") == (
+        "SELECT * FROM (SELECT * FROM v_metrics WHERE plan_id = @plan_id) AS v_metrics WHERE label = 'a'")
