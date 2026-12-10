@@ -102,3 +102,24 @@ def test_romanised_sinhala_names_resolve(said):
 def test_medium_words_still_separate_schools():
     assert school_lookup("Lindula Sinhala Maha Vidyalaya", D)["candidates"][0]["name"] == "LINDULA SINHALA M.V."
     assert school_lookup("Lindula Tamil Vidyalaya", D)["candidates"][0]["name"] == "LINDULA TAMIL VIDYALAYAM"
+
+
+@pytest.mark.parametrize("suffix", ["ප්‍රාථමික විද්‍යාලය", "ஆரம்பப் பள்ளி"])
+def test_original_script_primary_type_in_a_mixed_school_name(suffix):
+    result = school_lookup(f"Vidyasekara {suffix}", D)
+    assert result["confident"] and result["candidates"][0]["school_id"] == "S5539"
+    assert not school_lookup(suffix, D)["confident"]
+
+
+@pytest.mark.parametrize("suffix", ["මහා විද්‍යාලය", "மகா வித்தியாலயம்"])
+def test_original_script_maha_type_in_a_mixed_school_name(suffix):
+    assert normalise(f"Walapane {suffix}") == normalise("WALAPANE M.V.")
+
+
+def test_displaying_one_school_does_not_make_an_ambiguous_query_confident():
+    query = "Vidyasekara Vidyalaya"
+    result = school_lookup(query, D)
+    first = school_lookup(query, D, k=1)
+    assert first["candidates"] == result["candidates"][:1]
+    assert not result["confident"] and not first["confident"]
+    assert school_lookup(query, D, k=0)["candidates"] == []

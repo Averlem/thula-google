@@ -46,8 +46,17 @@ CONFIDENT_MARGIN = 5.0
 CLEAR_LEAD_SCORE = 60.0  # ... or a typo'd name that is still far ahead of the next candidate
 CLEAR_LEAD_MARGIN = 10.0
 
+# Some transcripts keep the distinctive name in Latin letters and the type in the original script.
+NATIVE_TYPES = [
+    (re.compile(r"(?<!\S)(?:ප්‍රාථමික(?:\s+විද්‍යාලය)?|ஆரம்ப(?:ப்)?\s+(?:பள்ளி|பாடசாலை))\s*$"), " PRIMARY"),
+    (re.compile(r"(?<!\S)(?:මහා\s+විද්‍යාලය|மகா\s+வித்தியாலயம்)\s*$"), " MAHA VIDYALAYA"),
+]
+
 
 def normalise(name: str) -> str:
+    if not name.isascii() and re.search(r"[A-Za-z]", name):
+        for pattern, replacement in NATIVE_TYPES:
+            name = pattern.sub(replacement, name)
     s = " " + name.upper().replace("’", "'").replace(",", " ") + " "  # "M.V., NORWOOD": the comma blocks expansion
     for rx, rep in ABBREV:
         s = re.sub(rx, rep, s)
@@ -125,7 +134,7 @@ def school_lookup(name_text: str, district: str, k: int = 3) -> dict:
     """Top-k candidates and whether the best one is confident enough to use without asking."""
     refs = district_schools(district)
     q = normalise(name_text)
-    if not q or not refs:
+    if not q or not refs or k < 1:
         return {"query": name_text, "candidates": [], "confident": False}
     fuzzy = process.extract(q, [r.norm for r in refs], scorer=name_score, limit=max(15, k))
     qv = get_ai().embed([q], task_type="RETRIEVAL_QUERY")[0]
@@ -135,9 +144,10 @@ def school_lookup(name_text: str, district: str, k: int = 3) -> dict:
         sim = max(0.0, cosine(qv, list(vecs[idx]))) * 100
         scored.append((0.7 * fscore + 0.3 * sim, idx))
     scored.sort(key=lambda t: -t[0])
-    cands = [Match(refs[i].id, refs[i].name, refs[i].zone, round(s, 1)) for s, i in scored[:k]]
-    top = cands[0].score
-    second = cands[1].score if len(cands) > 1 else 0.0
+    # Confidence compares the best two candidates even when the caller displays only one.
+    top = round(scored[0][0], 1)
+    second = round(scored[1][0], 1) if len(scored) > 1 else 0.0
     lead = top - second
     confident = (top >= CONFIDENT_SCORE and lead >= CONFIDENT_MARGIN) or (top >= CLEAR_LEAD_SCORE and lead >= CLEAR_LEAD_MARGIN)
+    cands = [Match(refs[i].id, refs[i].name, refs[i].zone, round(s, 1)) for s, i in scored[:k]]
     return {"query": name_text, "candidates": [c.__dict__ for c in cands], "confident": confident}
