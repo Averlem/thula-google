@@ -8,6 +8,7 @@ import { LANGS, useI18n } from "@/lib/i18n";
 import type { DictKey } from "@/lib/i18n/en";
 import type { Role } from "@/lib/types";
 import { LiyapathBand, ThulaLogo, ThulaMark } from "./lanka";
+import { FirebaseSignIn, TwoStepPanel } from "./SignIn";
 
 const NAV: Array<{ href: string; key: DictKey; roles: Role[] }> = [
   { href: "/teacher/", key: "view_teacher", roles: ["teacher", "admin"] },
@@ -130,41 +131,20 @@ function SessionMenu() {
         {auth.role === "public" ? t("sign_in") : `${auth.role}${auth.teacherId ? ` · ${auth.teacherId}` : ""}${auth.schoolId ? ` · ${auth.schoolId}` : ""}`}
       </button>
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-72 animate-[rise_.25s_ease-out_both] rounded-2xl border border-ola-300 bg-white p-4 shadow-xl">
+        <div className="absolute right-0 z-50 mt-2 max-h-[80vh] w-[min(20rem,calc(100vw-2rem))] overflow-y-auto animate-[rise_.25s_ease-out_both] rounded-2xl border border-ola-300 bg-white p-4 shadow-xl">
           {auth.role !== "public" && (
             <button className="btn-ghost mb-3 w-full" onClick={() => void auth.signOut().then(() => setOpen(false))}>
               {t("sign_out")}
             </button>
           )}
-          {auth.mode === "firebase" ? <FirebaseSignIn onDone={() => setOpen(false)} /> : <DemoSwitcher onDone={() => setOpen(false)} />}
+          {auth.mode === "firebase" ? (
+            auth.role === "public" ? <FirebaseSignIn onDone={() => setOpen(false)} /> : <TwoStepPanel />
+          ) : (
+            <DemoSwitcher onDone={() => setOpen(false)} />
+          )}
         </div>
       )}
     </div>
-  );
-}
-
-function FirebaseSignIn({ onDone }: { onDone: () => void }) {
-  const { t } = useI18n();
-  const { signIn } = useAuth();
-  const [email, setEmail] = useState("");
-  const [pw, setPw] = useState("");
-  const [err, setErr] = useState<string | null>(null);
-  return (
-    <form
-      className="space-y-2"
-      onSubmit={(e) => {
-        e.preventDefault();
-        setErr(null);
-        signIn(email, pw).then(onDone).catch((x: Error) => setErr(x.message));
-      }}
-    >
-      <label className="label" htmlFor="em">{t("email")}</label>
-      <input id="em" className="input" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />
-      <label className="label" htmlFor="pw">{t("password")}</label>
-      <input id="pw" className="input" type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} />
-      {err && <p className="text-xs text-red-700">{err}</p>}
-      <button className="btn w-full" type="submit">{t("sign_in")}</button>
-    </form>
   );
 }
 

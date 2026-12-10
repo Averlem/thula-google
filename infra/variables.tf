@@ -123,6 +123,47 @@ variable "iap_members" {
   }
 }
 
+variable "mfa_state" {
+  type        = string
+  default     = "ENABLED"
+  description = "Two-step verification (authenticator app, TOTP) in Identity Platform: DISABLED | ENABLED (each user may turn it on) | MANDATORY."
+  validation {
+    condition     = contains(["DISABLED", "ENABLED", "MANDATORY"], var.mfa_state)
+    error_message = "mfa_state: DISABLED, ENABLED or MANDATORY."
+  }
+}
+
+variable "require_mfa_roles" {
+  type        = list(string)
+  default     = []
+  description = "Roles whose API calls need a token from a two-step sign-in, e.g. [\"board\", \"admin\"]. Empty: not required. Turn on only after those users have set up an authenticator app."
+}
+
+variable "google_signin_client_id" {
+  type        = string
+  default     = ""
+  description = "OAuth web client id for Sign in with Google (Google Auth Platform > Clients). Empty: off."
+}
+
+variable "google_signin_client_secret" {
+  type      = string
+  default   = ""
+  sensitive = true
+}
+
+variable "apple_signin_services_id" {
+  type        = string
+  default     = ""
+  description = "Sign in with Apple (needs an Apple Developer account): the Services ID. Empty: off."
+}
+
+variable "apple_signin_client_secret" {
+  type        = string
+  default     = ""
+  sensitive   = true
+  description = "The JWT signed with the Sign in with Apple key (team id, key id); Apple lets it live at most 6 months."
+}
+
 variable "app_check_api" {
   type        = string
   default     = "monitor"

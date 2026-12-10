@@ -26,6 +26,8 @@ locals {
         NEXT_PUBLIC_FIREBASE_APP_ID         = local.fb ? google_firebase_web_app.web[0].app_id : ""
         NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET = google_storage_bucket.uploads.name
         NEXT_PUBLIC_APPCHECK_SITE_KEY       = local.recaptcha_site_key
+        NEXT_PUBLIC_AUTH_PROVIDERS          = join(",", compact([var.google_signin_client_id != "" ? "google" : "", var.apple_signin_services_id != "" ? "apple" : ""]))
+        NEXT_PUBLIC_MFA                     = var.mfa_state
         NEXT_PUBLIC_MAPS_KEY                = google_apikeys_key.maps_browser.key_string
         NEXT_PUBLIC_AI_BACKEND              = "vertex"
         NEXT_PUBLIC_AI_LOCATION             = local.loc.gemini

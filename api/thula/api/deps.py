@@ -45,18 +45,28 @@ def _google_request():
     return google.auth.transport.requests.Request()
 
 
+def require_second_factor(role: str, claims: dict) -> None:
+    """THULA_REQUIRE_MFA_ROLES (e.g. "board,admin"): those roles need a token from a two-step sign-in. Firebase puts
+    the second factor used (e.g. "totp") in the token's firebase.sign_in_second_factor claim."""
+    if role in settings().require_mfa_roles and not (claims.get("firebase") or {}).get("sign_in_second_factor"):
+        raise HTTPException(403, "two-step verification is required for this role: set it up, then sign in again")
+
+
 def _verify_bearer(token: str, host: str | None = None) -> Principal:
     from google.oauth2 import id_token
 
     s = settings()
+    c = None
     try:  # Firebase user
         c = id_token.verify_firebase_token(token, _google_request(), audience=s.project)
+    except Exception:  # noqa: BLE001 - try the next token type
+        pass
+    if c:
         role = c.get("role", "public")
         if role not in ROLES or role == "service":
             role = "public"
+        require_second_factor(role, c)
         return Principal(role, c.get("user_id") or c.get("sub", "?"), c.get("teacher_id"), c.get("school_id"))
-    except Exception:  # noqa: BLE001 - try the next token type
-        pass
     try:  # our own service accounts (scheduler, agents, pipeline) via Google OIDC
         # Audience = this service's own URL (the Scheduler job and the agents call the Cloud Run URL directly),
         # so a token our service account minted for some other service is not accepted here.

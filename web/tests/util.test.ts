@@ -88,3 +88,15 @@ test("claimCount reads the Auditor's count (a number from the API) or a list", (
   assert.equal(claimCount([1, 2]), 2);
   assert.equal(claimCount(undefined), null);
 });
+
+test("sign-in errors become plain words, never raw Firebase messages", async () => {
+  const { authErrorKey } = await import("../lib/authErrors.ts");
+  assert.equal(authErrorKey({ code: "auth/invalid-credential" }), "err_wrong_login");
+  assert.equal(authErrorKey({ code: "auth/invalid-verification-code" }), "err_wrong_code");
+  assert.equal(authErrorKey({ code: "auth/admin-restricted-operation" }), "err_no_account");
+  assert.equal(authErrorKey({ code: "auth/popup-blocked" }), "err_popup");
+  assert.equal(authErrorKey({ code: "auth/network-request-failed" }), "err_network");
+  assert.equal(authErrorKey(new Error("boom")), "err_generic");
+  assert.equal(authErrorKey(undefined), "err_generic");
+  for (const k of ["err_wrong_login", "err_wrong_code", "err_no_account", "err_popup", "err_network", "err_generic"]) assert.ok(k in en, k);
+});
