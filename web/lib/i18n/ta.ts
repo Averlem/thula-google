@@ -1,4 +1,4 @@
-// Tamil UI strings. Machine-drafted; the strings that were still English were translated on 10 Dec 2026, with
+// Tamil UI strings. Machine-drafted; the strings that were still English were translated, with
 // common UI words taken from Firefox and MediaWiki Tamil. A Tamil reader must still check all of it.
 import type { Dict } from "./en";
 

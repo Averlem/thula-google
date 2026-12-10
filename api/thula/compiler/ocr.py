@@ -160,7 +160,7 @@ def join_split_rows(lines: list[dict[str, Any]]) -> list[dict[str, Any]]:
     Document AI reads a column as its own block. In circular 20/2007 that split the clause numbers in the left margin
     from their paragraphs ("iii / iv / V / vi / vii", then five paragraphs: the segmenter merged 3.4 (iv)-(vii) and
     lost 5-7) and the years from the school categories in 3.2 ("very difficult ... more congenial", then "-03 -04
-    -08 -06"). Live run, 9 Dec 2026.
+    -08 -06"). Live run.
 
     Two lines are one row when they overlap vertically by at least half the shorter one's height, one lies wholly to
     the right of the other, and one of them is a fragment (a clause number, or at most FRAGMENT_CHARS characters):

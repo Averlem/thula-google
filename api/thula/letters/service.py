@@ -79,7 +79,7 @@ def generate(plan_id: str, person_ids: list[str] | None = None, languages: list[
 def compose_audited(facts: dict[str, Any], lang: str, *, rephrase: bool = False) -> tuple[Any, dict[str, Any], Any]:
     """Compose and audit a letter. If Gemini's rephrasing fails the audit, the template letter is audited and used
     instead: the teacher still gets a faithful letter, and the rejected phrasing's failures are returned (live
-    evaluation, 9 Dec 2026: 7 of 24 rephrased letters failed, e.g. "rest assured" read as an outcome promise)."""
+    evaluation: 7 of 24 rephrased letters failed, e.g. "rest assured" read as an outcome promise)."""
     letter = compose_letter(facts, lang, rephrase=rephrase)
     audit = audit_letter(letter, facts)
     if audit["pass"] or getattr(letter, "phrasing", None) != "gemini":

@@ -76,17 +76,20 @@ service account has a user-managed key, that IAP is enabled on `thula-web` and t
 is disabled. It prints PASS or FAIL per check and exits non-zero on any FAIL. Demo logins:
 `gcloud secrets versions access latest --secret=demo-accounts --project <project_id>`.
 
-## Found by testing and fixed
+## Access fixes covered by regression tests
 
-`scripts/live_smoke.py` signs in as every role and calls every feature. Its first run (9 Dec 2026, against a local
-server) found two access holes, fixed in commit `a5497b0` with regression tests in `api/tests/test_integration.py`:
+`scripts/live_smoke.py` signs in as every role and calls every feature; the unit tests cover each route's rules.
+These access holes were found that way, fixed, and are covered by regression tests (`api/tests/test_integration.py`,
+`api/tests/test_unit_api_auth.py`):
 
 - `GET /compiler/jobs/{id}` had no role check and read the shared `jobs` collection, so anyone holding a job id
   could read a teacher's intake job (the redacted draft). It is now board-only and serves compile jobs only.
 - `GET /plans/{id}/why-not/{teacher}` let a teacher query a draft plan and a principal query another school's
   teacher. It now follows the plan-items rules: approved plans only, own case or own school.
 
-Job ids are random 24-hex strings, so the first was hard to exploit, but it was still a hole.
+- `POST /requests/{id}/confirm` accepted an intake draft's id, so an officer could confirm a draft the teacher had
+  not checked. Only a teacher's own request is confirmed there; a draft is confirmed by the teacher through
+  `/intake/jobs/{id}/confirm`.
 
 ## Known limits
 

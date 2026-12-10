@@ -119,7 +119,7 @@ in the bootstrap variables to allow deleting it.
 
 ## If an apply is interrupted
 
-Seen on 9 Dec 2026, when the network dropped mid-apply: Terraform cannot upload its state or release the lock, and
+If the network drops mid-apply, Terraform cannot upload its state or release the lock, and
 writes the state it has to `infra/errored.tfstate`. Nothing is lost if you push that file back:
 
 ```bash

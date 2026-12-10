@@ -37,7 +37,7 @@ def register_stub(task: str, fn: StubHandler) -> None:
 _CLIENT_LOCK = threading.Lock()
 
 
-# Per-attempt limits. Measured from this project (9 Dec 2026): gemini-3.8-flash latency is heavy-tailed and was at
+# Per-attempt limits. Measured from this project: gemini-3.8-flash latency is heavy-tailed and was at
 # times congested on its own (median 67 s while gemini-3.5-flash answered in 1.9 s), so a slow attempt is abandoned
 # and the request goes to the fallback model. Rule compilation writes long JSON and gets more time.
 TIMEOUT_S = 40.0

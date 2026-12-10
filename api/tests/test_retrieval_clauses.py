@@ -23,7 +23,7 @@ def test_stem_from_the_file_name_in_title_or_link_never_from_the_language():
 
 
 def test_snippets_map_to_the_clause_that_holds_them():
-    # Snippet text as Vertex AI Search returned it in the 9 Dec live run (table columns split by OCR, <b> marks).
+    # Snippet text as Vertex AI Search returned it in a live run (table columns split by OCR, <b> marks).
     cases = {
         "Teachers who are over 55 years of age should not be <b>transferred</b> except on their own request": "3.4 (i)",
         "In instances where a teacher who has obtained a transfers forwards an appeal against such transfer":

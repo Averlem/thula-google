@@ -7,11 +7,11 @@ voice go to Gemini directly; the privacy notice says so.
 ## Runtime
 
 - **Ollama on Cloud Run, CPU only.** Free Trial accounts can't use GPUs.
-- **Model:** `GUARD_MODEL` (default `gemma4:e4b`). Confirm the exact tag with `ollama show` on build day.
+- **Model:** `GUARD_MODEL` (default `gemma4:e4b`).
 - **Output:** constrained to a JSON schema (`format`). The model returns entity strings, and `app.py` finds their
   offsets.
 - **Thinking is off** (`"think": false`). Gemma 4 otherwise writes several hundred hidden reasoning tokens before
-  the JSON. Until 9 Dec 2026 that made every live call time out (60 s), and redaction silently ran on the rules alone.
+  the JSON, which takes longer than the guard's timeout on CPU (table below).
 - **Measured latency** (Cloud Run job on the guard image, 4 vCPU / 16 GiB, 3 synthetic requests en/si/ta, 9 Dec 2026):
 
   | Model | Thinking | Per request | Output tokens | Load |

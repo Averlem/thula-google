@@ -55,7 +55,7 @@ variable "models" {
     tts      = optional(string, "gemini-2.5-flash-tts")
   })
   default     = {}
-  description = "Model ids are configuration (project doc 4.1): set what is actually served on build day."
+  description = "Model ids are configuration (project doc 4.1): set the ids that are served in your project."
 }
 
 variable "agents_entrypoint" {

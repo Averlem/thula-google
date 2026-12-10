@@ -1,4 +1,4 @@
-// Sinhala UI strings. Rewritten 10 Dec 2026 in plain everyday Sinhala (not the formal circular register),
+// Sinhala UI strings. Written in plain everyday Sinhala (not the formal circular register),
 // with common UI words taken from Firefox and MediaWiki Sinhala, which native speakers translated.
 // Product names (Google, Gemini, PDF, AI) stay in English. A native speaker should still read it through.
 import type { Dict } from "./en";

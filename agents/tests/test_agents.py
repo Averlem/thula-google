@@ -304,7 +304,7 @@ def _turn(model, lang="si"):
 
 
 def test_model_outage_ends_the_turn_politely_in_the_users_language():
-    """Seen live (9 Dec): every retry hit 504 DEADLINE_EXCEEDED and the reply came back empty."""
+    """every retry hit 504 DEADLINE_EXCEEDED and the reply came back empty."""
     from thula_agents.agent import BUSY, MODEL_UNAVAILABLE
 
     events = _turn(FailingLlm(model="failing", code=504))
@@ -320,7 +320,7 @@ def test_a_bad_request_is_a_bug_not_an_outage():
 
 
 def test_memory_is_written_once_per_distinct_set_of_facts():
-    """Seen live: the same case facts were stored again on every turn (10 memories after a few turns)."""
+    """the same case facts were stored again on every turn (10 memories after a few turns)."""
     from google.genai import errors
 
     stored = {}

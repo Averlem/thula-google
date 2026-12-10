@@ -32,7 +32,7 @@ REPO = Path(__file__).resolve().parents[1]
 RAW = REPO / "data" / "raw" / "osm"
 DERIVED = REPO / "data" / "derived"
 OVERPASS = "https://overpass-api.de/api/interpreter"
-UA = "thula-research/0.1 (hackathon prototype)"
+UA = "thula-research/0.1"
 
 ZONE_CENTRE = {
     "Nuwara Eliya": (6.970, 80.770), "Hatton": (6.890, 80.595), "Walapane": (7.080, 80.870),

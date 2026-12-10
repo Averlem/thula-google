@@ -168,7 +168,7 @@ async def sahaya_remember(callback_context) -> types.Content | None:
         return None
     from google.adk.memory.memory_entry import MemoryEntry
 
-    # The id comes from the content: the same facts again are refused by Memory Bank as a duplicate (seen live: one
+    # The id comes from the content: the same facts again are refused by Memory Bank as a duplicate (one
     # memory per turn), while changed facts (e.g. a request now submitted) are a new memory.
     memory_id = memory_id_for(line)
     try:

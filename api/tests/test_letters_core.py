@@ -90,7 +90,7 @@ def test_back_translation_failure_blocks(monkeypatch):
 
 
 def test_back_translation_ignores_punctuation_but_not_omissions(monkeypatch):
-    """Seen live: Cloud Translation rendered "LINDULA SINHALA M.V." as "LINDULA SINHALA MV"; that is not a loss."""
+    """Cloud Translation rendered "LINDULA SINHALA M.V." as "LINDULA SINHALA MV"; that is not a loss."""
     from thula.letters import audit
 
     class FakeAI:
@@ -171,7 +171,7 @@ def _rephrase_all(monkeypatch, edit):
 
 
 def test_sentence_final_full_stop_is_not_part_of_a_name_or_rule_id(monkeypatch):
-    """Live evaluation, 9 Dec 2026: "... with AI." and "... rule NTTP2007-3.4vii-no-excess." were flagged."""
+    """Live evaluation: "... with AI." and "... rule NTTP2007-3.4vii-no-excess." were flagged."""
     f = FX["blocked_capacity"]
     base = compose_letter(f, "en").to_dict()
     rid = next(c["display"] for s in base["segments"] for c in s["claims"] if c["fact_path"].endswith("rule_id"))
@@ -196,7 +196,7 @@ def test_phrasing_that_fails_the_audit_falls_back_to_the_template(monkeypatch):
 
 @pytest.mark.parametrize("lang", LANGS)
 def test_phrasing_prompt_names_the_promise_words_the_audit_rejects(monkeypatch, lang):
-    """9 Dec live run: 4 rephrased letters said 'rest assured' and were rejected. The prompt now names every word
+    """In a live run, 4 rephrased letters said 'rest assured' and were rejected. The prompt now names every word
     the Auditor rejects, in English and the letter's language, so the model can avoid them."""
     from thula.ai import get_ai
     from thula.letters.audit import PROMISES

@@ -8,7 +8,7 @@ offsets are unreliable. The rule layer (NIC, phone, email, address, self-introdu
 runs as well. If the model is unreachable or times out, the rule layer + keyword classifier answer alone and
 `model` says "fallback:rules". The service never logs request text.
 
-Config: OLLAMA_URL (default http://127.0.0.1:11434), GUARD_MODEL (default gemma4:e4b; check the tag on build day),
+Config: OLLAMA_URL (default http://127.0.0.1:11434), GUARD_MODEL (default gemma4:e4b),
 GUARD_TIMEOUT seconds (default 60). LoRA: build a derived model (see README.md) and set GUARD_MODEL to it.
 """
 
@@ -32,7 +32,7 @@ TIMEOUT = float(os.environ.get("GUARD_TIMEOUT", "60"))
 REASONS = ["medical", "spouse", "hardship_service", "children_schooling", "other"]
 
 # Health details get their own field, filled first. With one mixed list and thinking off, Gemma listed names and
-# NIC numbers and left out the medical words while still calling the request medical (held-out set, 9 Dec 2026:
+# NIC numbers and left out the medical words while still calling the request medical (held-out set:
 # MEDICAL recall 0.05, reason accuracy 0.93). The examples below are deliberately not words from the held-out set.
 SYSTEM = (
     "You are a privacy filter for Sri Lankan teacher transfer requests written in Sinhala, Tamil, English or a mix. "
@@ -81,7 +81,7 @@ class RedactIn(BaseModel):
 
 def ask_model(text: str, language: str) -> dict:
     # think=False: Gemma 4 otherwise writes ~600 hidden reasoning tokens first; on 4 vCPU that took 90-110 s per
-    # request against 13 s without (Cloud Run benchmark, 9 Dec 2026). num_predict bounds a runaway answer.
+    # request against 13 s without (Cloud Run benchmark). num_predict bounds a runaway answer.
     r = httpx.post(f"{OLLAMA_URL}/api/chat", timeout=TIMEOUT, json={
         "model": GUARD_MODEL, "stream": False, "format": SCHEMA, "think": False, "keep_alive": -1,
         "options": {"temperature": 0, "num_ctx": 4096, "num_predict": 512},
