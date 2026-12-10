@@ -35,7 +35,7 @@ def run_one(name: str) -> dict:
 def collect() -> dict:
     out = {}
     for p in sorted(RESULTS.glob("*.json")):
-        if p.name == "summary.json" or p.stem.startswith("plan_seed_"):  # checkpoints, not results
+        if p.name == "summary.json" or p.stem.startswith("plan_seed_") or p.name.endswith(".stub.json"):
             continue
         try:
             d = json.loads(p.read_text("utf-8"))
@@ -48,6 +48,8 @@ def collect() -> dict:
     newest: dict[str, Path] = {}
     for p in sorted((EVAL / "guard" / "results").glob("*-*-????-??-??.json")):
         mode, dataset = p.stem.rsplit("-", 3)[0].split("-", 1)
+        if mode == "rules" and dataset == "synthetic_guard_v1":
+            continue  # The generator uses the rule lexicons. Keep this diagnostic out of published metrics.
         newest[f"guard_{ {'guard': 'gemma'}.get(mode, mode)}_{dataset}"] = p
     for p in sorted((EVAL / "intake" / "results").glob("live-????-??-??.json")):
         newest["intake"] = p
@@ -90,6 +92,8 @@ def main() -> None:
     runs = [] if a.collect_only else [run_one(n) for n in names]
     for r in runs:
         print(f"{r['eval']}: rc={r['returncode']} {r['wall_s']} s" + (f"\n{r['stderr_tail']}" if r["returncode"] else ""))
+    if any(r["returncode"] for r in runs):
+        sys.exit(1)  # A previous result on disk may predate the failed run.
     RESULTS.mkdir(parents=True, exist_ok=True)
     summary = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "runs": runs,
                "results": collect(),
@@ -102,8 +106,6 @@ def main() -> None:
 
         s = settings()
         to_bigquery(summary, s.project, s.bq_dataset)
-    if any(r["returncode"] for r in runs):
-        sys.exit(1)
 
 
 if __name__ == "__main__":

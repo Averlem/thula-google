@@ -34,6 +34,18 @@ def test_model_down_falls_back_to_rules(monkeypatch):
     assert {s["label"] for s in r["spans"]} >= {"NAME", "PHONE", "MEDICAL"}
 
 
+def test_dedicated_name_field_preserves_offsets_and_health(monkeypatch):
+    assert "names" in guard.SCHEMA["required"]
+    text = "Sender: L. Vemori\nSigned, L. Vemori. Recovering from a sprain."
+    monkeypatch.setattr(guard, "ask_model", lambda *_: {
+        "medical": ["sprain"], "names": ["L. Vemori"], "entities": [], "reason_category": "medical"})
+    out = guard.redact_endpoint(guard.RedactIn(text=text))
+    assert [(s["start"], text[s["start"]:s["end"]], s["label"]) for s in out["spans"]] == [
+        (text.index("L. Vemori"), "L. Vemori", "NAME"),
+        (text.rindex("L. Vemori"), "L. Vemori", "NAME"),
+        (text.index("sprain"), "sprain", "MEDICAL")]
+
+
 def test_model_request_turns_thinking_off(monkeypatch):
     """With thinking on, Gemma 4 wrote ~600 hidden tokens per request: 90-110 s on Cloud Run's 4 vCPU, so every
     call hit the 60 s timeout and the guard silently ran on rules only (9 Dec 2026). Off: 13-15 s."""
