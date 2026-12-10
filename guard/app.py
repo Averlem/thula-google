@@ -40,7 +40,10 @@ SYSTEM = (
     "First, in 'medical', list every word or phrase about anyone's health: an illness, disease, condition, "
     "injury, disability, pregnancy, operation or surgery, treatment, therapy, medicine or medical test (for "
     "example 'asthma', 'a broken leg', 'chemotherapy', 'insulin', 'high blood pressure'). "
-    "Then, in 'entities', list the other personal data: NAME = names of people (not schools, towns or offices); "
+    "Next, in 'names', copy every person's name, including initials, in the original script and spelling. "
+    "Check the sender line, introductions, relatives and other people mentioned in the body, and closing signatures. "
+    "Include short or romanised names. Exclude school names, towns and offices. "
+    "Then, in 'entities', list the remaining personal data: "
     "ADDRESS = home or postal addresses; NIC = national identity card numbers; PHONE = phone numbers; "
     "EMAIL = email addresses. Then give the main reason for the transfer request: medical, spouse, "
     "hardship_service, children_schooling or other. School names are not personal data."
@@ -50,18 +53,21 @@ SCHEMA = {
     "type": "object",
     "properties": {
         "medical": {"type": "array", "items": {"type": "string"}},
+        "names": {"type": "array", "items": {"type": "string"}},
         "entities": {"type": "array", "items": {"type": "object", "properties": {
-            "text": {"type": "string"}, "label": {"type": "string", "enum": list(LABELS)}},
+            "text": {"type": "string"}, "label": {"type": "string", "enum": [
+                label for label in LABELS if label not in ("MEDICAL", "NAME")]}},
             "required": ["text", "label"]}},
         "reason_category": {"type": "string", "enum": REASONS},
     },
-    "required": ["medical", "entities", "reason_category"],
+    "required": ["medical", "names", "entities", "reason_category"],
 }
 
 
 def model_entities(out: dict) -> list[tuple[str, str]]:
-    """(text, label) pairs from the model's answer: the medical list plus the other entities."""
+    """Read dedicated fields and accept entities from the previous schema."""
     pairs = [(m, "MEDICAL") for m in out.get("medical") or [] if isinstance(m, str)]
+    pairs += [(name, "NAME") for name in out.get("names") or [] if isinstance(name, str)]
     pairs += [(e.get("text", ""), e["label"]) for e in out.get("entities") or [] if e.get("label") in LABELS]
     return pairs
 
