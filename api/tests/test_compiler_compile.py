@@ -132,3 +132,15 @@ def test_age_rule_without_an_age_needs_interpretation(ocr_and_clauses):
     cand = {**g, "status": "draft", "params": {"condition": "age_over"}}
     accepted, _ = postprocess([cand], clauses, ocr, "T")
     assert accepted[0]["status"] == "needs_interpretation" and "age limit" in accepted[0]["interpretation_note"]
+
+
+def test_system_prompt_defines_every_kind():
+    """The model picked 'procedural' for enforceable clauses when kinds were only listed by name (9 Dec live run):
+    the prompt must say what each kind is for, and stay free of the circular's own wording."""
+    from thula.compiler.compile import _system
+    from thula.rules.rulebook import schema as rule_schema
+
+    text = _system()
+    for kind in rule_schema()["$defs"]["kind"]["enum"]:
+        assert f"  {kind}:" in text or f"  {kind} /" in text or f"/ {kind}:" in text, kind
+    assert "over 55" not in text and "salary increment" not in text

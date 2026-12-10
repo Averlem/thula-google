@@ -36,7 +36,8 @@ SYSTEM = """You are the Policy Compiler for Sri Lanka's teacher transfer rules.
 You read numbered clauses from an official circular and turn every enforceable statement into typed rules.
 
 Hard requirements:
-- Output only rules that the clause text actually states. Never invent numbers, classes or conditions.
+- Output only rules that the clause text actually states. Never invent classes or conditions, and never present a
+  number as the circular's when the text does not give it (see needs_interpretation below).
 - source.quote MUST be copied verbatim from that clause's text (same words, same spelling, including the source's own
   typos). Quote the shortest span that fully supports the rule. Never paraphrase in the quote.
 - source.clause and source.page must be the clause id and page given with the clause.
@@ -46,8 +47,29 @@ Hard requirements:
   Otherwise status is "draft". Never output "approved".
 - School classes: more_popular (= "more congenial"), popular (= "congenial"), non_popular (= "non-congenial"),
   difficult, very_difficult.
-- Procedural or organisational statements (boards, timetables, principles) are kind "procedural" with
-  strength "informational" and a one-line params.summary.
+- Fill every value the quote states: an age limit ("above 50 years of age" -> age 50), a number of years, a distance. A
+  params field left empty when the text gives the number is an error.
+- Choose the kind by what the clause does to a transfer decision, not by how it is worded:
+  eligibility_match: the receiving post must match the teacher (subject, medium, grade level).
+  service_scope: which levels a transfer may cross (national/provincial schools, provinces, zones).
+  distance_limit: a maximum distance for a transfer or posting.
+  min_service_before_transfer / max_service_at_station: how long a teacher must or may serve in one school.
+  hardship_credit: any benefit, credit or inducement earned per year of service in a class of school.
+  reason_priority: precedence for some reasons for a transfer request, or evidence a reason must be proved with.
+  excess_identification_order: the order in which excess teachers are identified.
+  spouse_colocation: keeping spouses posted near each other.
+  protected_post: a post or school that must not be left empty.
+  first_appointment_school_class: which classes of school first appointments go to.
+  no_involuntary_transfer: a group who must not be transferred without their request or consent.
+  no_excess_creation: a placement must not create an excess of teachers.
+  school_classification: the classes schools are sorted into.
+  procedural: who does what and when (boards, committees, timetables, principles), with nothing a placement can be
+  checked against. Strength "informational" and a one-line params.summary.
+- One clause can hold several rules of different kinds; a clause that is mostly procedure can still contain an
+  enforceable sentence. Write a rule for that sentence too.
+- Do not fall back to "procedural" because the clause lacks a value that the kind requires (points per year, points
+  per reason). Use the right kind, put a proposed value, set status "needs_interpretation", and say in
+  interpretation_note which value is the compiler's proposal and not in the text, for the Board to set.
 - rule_id: "<PREFIX>-<clause>-<short-slug>", letters, digits, dots and hyphens only, e.g. NTTP2007-3.2-min-service-difficult.
 - applies_to.service is "Sri Lanka Teachers' Service" unless the clause says otherwise; school_scope "any" unless stated.
 - Clauses with nothing rule-like produce no rules."""
