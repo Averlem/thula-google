@@ -69,8 +69,11 @@ def _response():
 def test_vertex_response_parsing():
     out = parse_search_response(_response())
     assert out["answer"].startswith("The Appeal Board")
-    assert out["citations"] == [{"title": "NTTP 2007", "uri": "gs://b/nttp.pdf", "document": "projects/p/doc/d1"}]
+    assert out["summary_references"] == [{"title": "NTTP 2007", "uri": "gs://b/nttp.pdf",
+                                          "document": "projects/p/doc/d1"}]
     r = out["results"][0]
+    assert r["clause"] is None  # title names no circular file and no language was given: cited by page only
+    assert out["citations"][0]["page"] == 3 and out["citations"][0]["clause"] is None
     assert r["title"] == "NTTP 2007" and r["snippets"] == ["Appeal Board should consist of"] and r["page"] == "3"
 
 
